@@ -1,0 +1,28 @@
+import * as rootParams from "next/root-params";
+import { notFound } from "next/navigation";
+import { getRequestConfig } from "next-intl/server";
+import { hasLocale } from "next-intl";
+
+import { routing } from "./routing";
+
+export default getRequestConfig(async ({ locale }) => {
+    const resolvedLocale = locale ?? await rootParams.locale();
+
+    if (!hasLocale(routing.locales, resolvedLocale)) {
+        notFound();
+    }
+
+    const messages = {
+        common: (await import(`../messages/${resolvedLocale}/common.json`)).default,
+        auth: (await import(`../messages/${resolvedLocale}/auth.json`)).default,
+        dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
+        members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
+        attendance: (await import(`../messages/${resolvedLocale}/attendance.json`)).default,
+        workspace: (await import(`../messages/${resolvedLocale}/workspace.json`)).default,
+    };
+
+    return {
+        locale: resolvedLocale,
+        messages,
+    };
+});
