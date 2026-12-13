@@ -10,10 +10,7 @@ interface IProps {
     params: Promise<{ locale: string }>;
 }
 
-export default async function AuthLayout({
-    children,
-    params,
-}: IProps) {
+export default async function AuthLayout({ children, params }: IProps) {
     const { locale } = await params;
 
     return (
