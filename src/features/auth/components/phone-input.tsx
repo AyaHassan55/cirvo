@@ -41,7 +41,7 @@ export function PhoneInput({
                     onChange={(event) => onCountryCodeChange(event.target.value)}
                     disabled={disabled}
                     aria-label="Country code"
-                    className="h-10 min-w-[65px] cursor-pointer appearance-none rounded-lg border border-input bg-background py-2 ps-3 pe-7 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50"
+                    className="h-10 min-w-16.25 cursor-pointer appearance-none rounded-lg border border-input bg-white py-2 ps-3 pe-7 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50"
                 >
                     {countries.map((country) => (
                         <option key={country.code} value={country.code}>
@@ -50,7 +50,7 @@ export function PhoneInput({
                     ))}
                 </select>
 
-                <ChevronDown className="pointer-events-none absolute end-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                <ChevronDown className="pointer-events-none absolute inset-e-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             </div>
 
             <Input
@@ -63,7 +63,7 @@ export function PhoneInput({
                 placeholder={placeholder}
                 disabled={disabled}
                 aria-invalid={invalid}
-                className="h-10 flex-1"
+                className="h-10 flex-1 w-full bg-white"
             />
         </div>
     );

@@ -30,7 +30,7 @@ export function SignInForm() {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="w-full! space-y-5">
             <AuthFormField
                 id="phone"
                 label="Phone number"

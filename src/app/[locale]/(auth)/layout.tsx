@@ -27,9 +27,9 @@ export default async function AuthLayout({
             {/* Right Side */}
             <section
                 dir={locale === "ar" ? "rtl" : "ltr"}
-                className="flex min-h-screen items-center justify-center px-6 py-10 sm:px-10 lg:px-16"
+                className="flex min-h-screen items-center justify-start  px-6 py-10 sm:px-10 lg:px-16"
             >
-                <div className="w-full max-w-105">
+                <div className="w-full ">
                     {children}
                 </div>
             </section>
