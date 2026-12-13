@@ -162,22 +162,6 @@
   --text-64: 64px;
   --text-72: 72px;
 
-  /* Line Heights */
-  --leading-10: 10px;
-  --leading-12: 12px;
-  --leading-16: 16px;
-  --leading-20: 20px;
-  --leading-22: 22px;
-  --leading-24: 24px;
-  --leading-28: 28px;
-  --leading-30: 30px;
-  --leading-38: 38px;
-  --leading-48: 48px;
-  --leading-58: 58px;
-  --leading-68: 68px;
-  --leading-76: 76px;
-  --leading-88: 88px;
-
   /* Font Weights */
   --font-weight-thin: 100;
   --font-weight-extralight: 200;
@@ -249,24 +233,6 @@
 
   --text-caption-2: 9px;
   --text-caption-2--line-height: 10px;
-
-  /* Spacing */
-  --spacing-0: 0px;
-  --spacing-2: 2px;
-  --spacing-4: 4px;
-  --spacing-6: 6px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-48: 48px;
-  --spacing-64: 64px;
-  --spacing-80: 80px;
-  --spacing-96: 96px;
-  --spacing-128: 128px;
 
   /* Border Width */
   --border-width-0: 0px;
