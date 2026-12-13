@@ -105,14 +105,13 @@ export function SignInForm() {
                 <div className="h-px flex-1 bg-border" />
             </div>
 
-            <Button
-                type="button"
-                variant="outline"
-                size="xl"
-                className="w-full border-gray-300 bg-transparent text-muted-foreground hover:bg-muted"
+
+            <Link
+                href="/sign-up"
+                className="flex h-12 w-full items-center justify-center rounded-lg border border-gray-300 bg-transparent px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
             >
                 Register your company
-            </Button>
+            </Link>
 
             <p className="px-5 text-center text-xs leading-5 text-muted-foreground">
                 Students don't register. Sign in with the account your company
