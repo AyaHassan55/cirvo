@@ -14,7 +14,7 @@ const page = ({ }: IProps) => {
         <AuthPageHeader
           title="Register your company"
           description="Send a request. Once an admin approves it, you can sign in and create accounts for your students."
-          backHref="/sign-in"
+          backHref="/login"
         />
 
         <SignUpForm />
