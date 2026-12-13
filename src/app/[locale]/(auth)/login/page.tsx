@@ -1,22 +1,27 @@
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+
+import { SignInForm } from "@/features/auth/components/sign-in-form"
 
 interface IProps {
-
-
-
 }
 
 const page = ({ }: IProps) => {
     return (
-        <div className="flex w-full flex-col gap-3">
-            <Input />
-            <Button variant="gradient" size="xl" className="w-full">
-                Sign In
-            </Button>
-            <Button variant='outline' size="xl" className='w-full text-gray-400'>reg</Button>
+        <main className="flex min-h-full w-full items-center justify-center px-6 py-10">
+            <div className="w-full max-w-[377px]">
+                <div className="mb-6 space-y-3">
+                    <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+                        Sign in
+                    </h1>
 
-        </div>
+                    <p className="text-sm leading-5 text-gray-500">
+                        Students and companies sign in with their phone number and
+                        password.
+                    </p>
+                </div>
+
+                <SignInForm />
+            </div>
+        </main>
     )
 }
 

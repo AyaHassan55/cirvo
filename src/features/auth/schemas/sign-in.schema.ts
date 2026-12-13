@@ -2,6 +2,8 @@
 import { z } from "zod";
 
 export const signInSchema = z.object({
+    countryCode: z.string().min(1, "Select a country code"),
+
     phone: z
         .string()
         .min(1, "Phone number is required")
