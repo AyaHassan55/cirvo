@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
+import { Inter } from "next/font/google";
 
 import { AuthVisualPanel } from "@/features/auth/components/auth-visual-panel";
+
+const inter = Inter({ subsets: ["latin"] });
 
 interface IProps {
     children: ReactNode;
@@ -16,7 +19,7 @@ export default async function AuthLayout({
     return (
         <main
             dir="ltr"
-            className="grid min-h-screen grid-cols-1 bg-[#F7F7F8] lg:grid-cols-[42%_58%]"
+            className={`${inter.className} grid min-h-screen grid-cols-1 bg-[#F7F7F8] lg:grid-cols-[42%_58%]`}
         >
             {/* Left Side */}
             <AuthVisualPanel />
