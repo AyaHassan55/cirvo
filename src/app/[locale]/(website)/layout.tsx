@@ -11,10 +11,10 @@ const inter = Inter({ subsets: ["latin"] });
 const layout = ({ children }: IProps) => {
   return (
 
-    <div className={`${inter.className}`}>
+    <div className={`${inter.className} flex min-h-screen flex-col`}>
       <Navbar />
 
-      <main>{children}</main>
+      <main className="flex-1">{children}</main>
 
       <Footer />
     </div>

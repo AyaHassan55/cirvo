@@ -55,6 +55,7 @@
   --color-primary-900: var(--primary-900);
   --color-primary-950: var(--primary-950);
   --color-primary-1000: var(--primary-1000);
+  --color-text-muted: var(--text-muted);
 
   /* Secondary Palette */
   --color-secondary-25: var(--secondary-25);
@@ -100,6 +101,7 @@
   --color-gray-900: var(--gray-900);
   --color-gray-950: var(--gray-950);
   --color-gray-1000: var(--gray-1000);
+  --color-muted: var(--muted);
 
   /* Success Palette */
   --color-success-25: var(--success-25);
@@ -338,6 +340,7 @@
   --secondary-900: #062E3A;
   --secondary-950: #04232B;
   --secondary-1000: #03171D;
+  --text-muted: #5E678A;
 
   /* Info */
   --info-25: #F9FAFB;
@@ -544,5 +547,11 @@
 
   html {
     @apply font-sans;
+  }
+}
+
+@layer components {
+  .website-container {
+    @apply mx-auto max-w-7xl px-5 
   }
 }
