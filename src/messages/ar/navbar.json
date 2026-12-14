@@ -1,0 +1,17 @@
+{
+    "mainNavigation": "القائمة الرئيسية",
+    "switchLanguage": "تغيير اللغة",
+    "toggleTheme": "تغيير المظهر",
+    "signIn": "تسجيل الدخول",
+    "startFree": "ابدأ مجانًا",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "links": {
+        "home": "الرئيسية",
+        "features": "المميزات",
+        "about": "من نحن",
+        "pricing": "الأسعار",
+        "security": "الأمان",
+        "help": "المساعدة"
+    }
+}
