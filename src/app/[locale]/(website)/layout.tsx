@@ -1,16 +1,25 @@
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { ReactNode } from "react";
+
 interface IProps {
-children: React.ReactNode;
+  children: ReactNode;
 
 
 }
 
-const layout=({children}:IProps)=> {
+const layout = ({ children }: IProps) => {
   return (
-    <div>
-    {children}
 
-    </div>
-  )
+    <>
+      <Navbar />
+
+      <main>{children}</main>
+
+      <Footer />
+    </>
+  );
+
 }
 
 export default layout

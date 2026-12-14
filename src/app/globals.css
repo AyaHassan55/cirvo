@@ -467,6 +467,8 @@
   --sidebar-accent-foreground: #202226;
   --sidebar-border: #DFE0E2;
   --sidebar-ring: #786DDE;
+
+  --active-gradient: conic-gradient(from 180deg at 50% 50%, #7E68FF 0deg, #1AA5D3 360deg);
 }
 
 /* ========================================
@@ -523,6 +525,13 @@
 /* ========================================
    BASE STYLES
 ======================================== */
+
+@utility text-active-gradient {
+  background-image: var(--active-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 @layer base {
   * {
