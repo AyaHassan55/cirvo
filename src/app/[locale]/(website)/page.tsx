@@ -1,3 +1,5 @@
+import { HeroSection } from "@/features/website/home/components/hero-section"
+
 interface IProps {
 
 
@@ -7,7 +9,7 @@ interface IProps {
 const page = ({ }: IProps) => {
   return (
     <div>
-      Hommme
+      <HeroSection />
 
     </div>
   )

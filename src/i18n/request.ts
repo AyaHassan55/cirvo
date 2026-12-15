@@ -16,6 +16,7 @@ export default getRequestConfig(async ({ locale }) => {
         common: (await import(`../messages/${resolvedLocale}/common.json`)).default,
         auth: (await import(`../messages/${resolvedLocale}/auth.json`)).default,
         navbar: (await import(`../messages/${resolvedLocale}/navbar.json`)).default,
+        home: (await import(`../messages/${resolvedLocale}/home.json`)).default,
         footer: (await import(`../messages/${resolvedLocale}/footer.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
         members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
