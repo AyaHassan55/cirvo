@@ -5,5 +5,53 @@
         "primaryCta": "Create Your office",
         "secondaryCta": "Walk around the demo",
         "imageAlt": "Cirvo virtual office workspace"
+    },
+    "howItWorks": {
+        "title": "From schedule to report, without anyone filling a sheet",
+        "description": "Attendance is calculated from what actually happens in the office, not from what was planned.",
+        "steps": [
+            {
+                "title": "Schedule",
+                "description": "Set days, hours, timezone and a grace period for each mentor and student."
+            },
+            {
+                "title": "Join",
+                "description": "Members sign in with their phone and walk into the virtual office."
+            },
+            {
+                "title": "Measure",
+                "description": "Joins, heartbeats, disconnects and breaks become verified connected time."
+            },
+            {
+                "title": "Report",
+                "description": "Daily, weekly and monthly reports per team, mentor and student, exportable to CSV."
+            }
+        ]
+    },
+    "features": {
+        "attendance": {
+            "title": "Lateness you can explain to anyone",
+            "description": "Counted lateness is the time after scheduled start, minus the grace period your organization sets.",
+            "bullets": [
+                "Six clear statuses: On time, Late, Absent, Partial, Excused, Pending review",
+                "Reconnections never double-count time across tabs or devices",
+                "Every correction needs a reason and lands in the audit log"
+            ]
+        },
+        "recordings": {
+            "title": "Recordings land in your Google Drive by themselves",
+            "description": "Connect Drive once, pick a folder, and finished meetings upload in the background with retries.",
+            "bullets": [
+                "Organized as Organization / Year / Month / Team / Session",
+                "Links stay private by default",
+                "Failed uploads alert an admin with a safe retry"
+            ]
+        },
+        "accessLinks": {
+            "title": "Links that open the right door, and only that door",
+            "description": "Private links still require sign-in. Guest links come with expiry, a participant cap and host approval. A guest can never act as a student or mentor.",
+            "bullets": [],
+            "cta": "See access links"
+        }
     }
 }
