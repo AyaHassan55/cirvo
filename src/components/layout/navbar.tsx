@@ -2,11 +2,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import {
     ArrowUpRight,
     Menu,
     Moon,
+    Sun,
     X,
 } from "lucide-react";
 import logo from "@/assets/images/web-logo.svg";
@@ -14,6 +15,7 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { useTheme } from "next-themes";
 
 const navLinks = [
     { label: "home", href: "/" },
@@ -46,6 +48,19 @@ export function Navbar() {
         });
     };
 
+    // ====== dark mode ==========
+    const { theme, setTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    const isDark = theme === "dark";
+
+    const toggleTheme = () => {
+        setTheme(isDark ? "light" : "dark");
+    };
     return (
         <header className="sticky top-0 z-50 w-full bg-white/90">
             <div className="website-container flex h-19 items-center justify-between">
@@ -93,10 +108,18 @@ export function Navbar() {
                         type="button"
                         variant="outline"
                         size="icon"
-                        aria-label={t("toggleTheme")}
-                        className="h-10 w-10 radius-12 border border-[#DCE3F2] bg-gray-50 text-[#17172F] shadow-none hover:bg-[#EDEDF2]"
+                        onClick={toggleTheme}
+                        disabled={!mounted}
+                        aria-label={isDark ? t("switchToLight") : t("switchToDark")}
+                        className="h-10 w-10 radius-12 border border-[#DCE3F2] bg-gray-50 text-[#17172F] shadow-none transition-colors hover:bg-[#EDEDF2] dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
                     >
-                        <Moon className="h-4.5 w-4.5 stroke-2" />
+                        {mounted && (
+                            isDark ? (
+                                <Sun className="h-4.5 w-4.5" />
+                            ) : (
+                                <Moon className="h-4.5 w-4.5" />
+                            )
+                        )}
                     </Button>
 
                     <Link

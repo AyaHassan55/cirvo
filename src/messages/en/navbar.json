@@ -1,6 +1,8 @@
 {
     "mainNavigation": "Main navigation",
     "switchLanguage": "Switch language",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
     "toggleTheme": "Toggle theme",
     "signIn": "Sign in",
     "startFree": "Start free",

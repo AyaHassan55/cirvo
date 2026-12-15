@@ -1,6 +1,8 @@
 {
     "mainNavigation": "القائمة الرئيسية",
     "switchLanguage": "تغيير اللغة",
+    "switchToLight": "التبديل للوضع الفاتح",
+    "switchToDark": "التبديل للوضع الداكن",
     "toggleTheme": "تغيير المظهر",
     "signIn": "تسجيل الدخول",
     "startFree": "ابدأ مجانًا",
