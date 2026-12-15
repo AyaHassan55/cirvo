@@ -128,5 +128,53 @@
                 "href": "#contact-sales"
             }
         ]
+    },
+    "faq": {
+        "title": "Questions teams ask before switching",
+        "items": [
+            {
+                "question": "Does a schedule mark someone present?",
+                "answer": "No. Presence only comes from a verified join. A schedule alone never creates a present event."
+            },
+            {
+                "question": "Is connected time the same as working time?",
+                "answer": "No. Connected time measures a verified session connection. It does not automatically mean someone was actively working."
+            },
+            {
+                "question": "How do people sign in?",
+                "answer": "Members sign in using their approved account and join the virtual office. Guest access follows the permissions of the shared guest link."
+            },
+            {
+                "question": "Can Organization A see Organization B?",
+                "answer": "No. Each organization can only access its own members, sessions, attendance and reports."
+            }
+        ]
+    },
+    "testimonials": {
+        "title": "What teams that moved to Cirvo say",
+        "description": "From small bootcamps to academies with hundreds of students.",
+        "items": [
+            {
+                "quote": "We stopped chasing attendance sheets. The report is ready before the session ends.",
+                "name": "Mona Adel",
+                "role": "Program lead, Masar Bootcamp",
+                "initials": "MA",
+                "avatarColor": "bg-[#8066FF]"
+            },
+            {
+                "quote": "Students like walking into the office more than any meeting. We feel like one team again.",
+                "name": "Omar Haddad",
+                "role": "Frontend mentor, Masar Bootcamp",
+                "initials": "OH",
+                "avatarColor": "bg-[#3155B8]"
+            },
+            {
+                "quote": "The grace period and audit log settle any attendance dispute in a minute.",
+                "name": "Laila Mansour",
+                "role": "Academy director, Qimma Tech",
+                "initials": "LM",
+                "avatarColor": "bg-[#A64B0B]"
+            }
+        ]
     }
 }

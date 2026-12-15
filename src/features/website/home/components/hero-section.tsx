@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import heroImg from '@/assets/images/office-render.svg'
+import heroImmg from '@/assets/images/animate-img.svg'
 export async function HeroSection() {
     const t = await getTranslations("home.hero");
 
@@ -47,13 +48,13 @@ export async function HeroSection() {
                 </div>
 
                 {/* Visual */}
-                <div className="hero-visual-enter relative mx-auto w-full max-w-[620px]">
+                <div className=" relative mx-auto w-full max-w-[620px]">
                     {/* Soft glow */}
-                    <div className="hero-glow absolute left-1/2 top-1/2 -z-10 h-[65%] w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/20 blur-[90px]" />
+                    {/* <div className="hero-glow absolute left-1/2 top-1/2 -z-10 h-[65%] w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/20 blur-[90px]" /> */}
 
                     <div className="hero-float">
                         <Image
-                            src={heroImg}
+                            src={heroImmg}
                             alt={t("imageAlt")}
                             width={1200}
                             height={1000}
@@ -61,6 +62,7 @@ export async function HeroSection() {
                             sizes="(max-width: 1024px) 100vw, 50vw"
                             className="h-auto w-full rounded-24 object-contain"
                         />
+
                     </div>
                 </div>
             </div>
