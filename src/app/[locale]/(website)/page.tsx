@@ -7,6 +7,7 @@ import { HowItWorksSection } from "@/features/website/home/components/how-it-wor
 import { PricingSection } from "@/features/website/home/components/pricing-section"
 import { RecordingsSection } from "@/features/website/home/components/recordings-section"
 import { RolesSection } from "@/features/website/home/components/roles-section"
+import { TestimonialsSection } from "@/features/website/home/components/testimonials-section"
 
 interface IProps {
 
@@ -26,6 +27,7 @@ const page = ({ }: IProps) => {
       <RolesSection />
       <PricingSection />
       <FAQSection />
+      <TestimonialsSection />
 
     </div>
   )
