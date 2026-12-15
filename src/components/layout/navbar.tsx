@@ -131,7 +131,7 @@ export function Navbar() {
 
                     <Link
                         href="/sign-up"
-                        className="inline-flex h-12 items-center justify-center rounded-8 bg-[linear-gradient(90deg,#7E68FF_0%,#1AA5D3_49.52%,#2F8BFF_100%)] px-4 py-2 text-lg font-medium leading-7 text-white transition-all hover:brightness-105 active:scale-[0.98]"
+                        className="inline-flex h-12 items-center justify-center rounded-8 bg-primary-gradient px-4 py-2 text-lg font-medium leading-7 text-white transition-all hover:brightness-105 active:scale-[0.98]"
                     >
                         {t("startFree")}
                     </Link>
