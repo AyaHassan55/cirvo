@@ -1,16 +1,25 @@
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { ReactNode } from "react";
+import { Inter } from "next/font/google";
 interface IProps {
-children: React.ReactNode;
+  children: ReactNode;
 
 
 }
-
-const layout=({children}:IProps)=> {
+const inter = Inter({ subsets: ["latin"] });
+const layout = ({ children }: IProps) => {
   return (
-    <div>
-    {children}
 
+    <div className={`${inter.className} flex min-h-screen flex-col`}>
+      <Navbar />
+
+      <main className="flex-1">{children}</main>
+
+      <Footer />
     </div>
-  )
+  );
+
 }
 
 export default layout
