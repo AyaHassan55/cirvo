@@ -53,5 +53,80 @@
             "bullets": [],
             "cta": "See access links"
         }
+    },
+    "roles": {
+        "title": "Everyone sees what their role allows",
+        "description": "Permissions are checked on the server for every request — hiding a button is never the security.",
+        "items": [
+            {
+                "title": "Super admin",
+                "description": "Runs the platform, plans and teams. Customer control access is audited."
+            },
+            {
+                "title": "Organization admin",
+                "description": "Members, schedules, reports, Drive and links — for their own organization only."
+            },
+            {
+                "title": "Mentor",
+                "description": "Own schedule, sessions and attendance. Records meetings when allowed."
+            },
+            {
+                "title": "Student",
+                "description": "Joins permitted spaces, sees own schedule and attendance."
+            },
+            {
+                "title": "Guest",
+                "description": "Limited room, time and features through a guest link."
+            }
+        ]
+    },
+    "pricing": {
+        "title": "Priced per seat, billed simply",
+        "description": "Every plan includes the virtual office, attendance and audit log.",
+        "period": "seat / month",
+        "plans": [
+            {
+                "name": "Starter",
+                "description": "For a single cohort getting started.",
+                "price": "0",
+                "features": [
+                    "Up to 15 members",
+                    "1 workspace, 4 rooms",
+                    "Daily attendance report",
+                    "CSV export"
+                ],
+                "buttonLabel": "Start free",
+                "href": "#signup"
+            },
+            {
+                "name": "Academy",
+                "description": "For mentors and students across several teams.",
+                "price": "8",
+                "features": [
+                    "Unlimited members",
+                    "5 workspaces, unlimited rooms",
+                    "Weekly & monthly reports",
+                    "Google Drive recordings",
+                    "Guest & passwordless links"
+                ],
+                "buttonLabel": "Start 14-day trial",
+                "href": "#signup",
+                "featured": true,
+                "badge": "Most teams"
+            },
+            {
+                "name": "Institution",
+                "description": "For schools and companies with compliance needs.",
+                "price": "14",
+                "features": [
+                    "Everything in Academy",
+                    "Custom retention policies",
+                    "Advanced analytics",
+                    "Dedicated support"
+                ],
+                "buttonLabel": "Talk to sales",
+                "href": "#contact-sales"
+            }
+        ]
     }
 }

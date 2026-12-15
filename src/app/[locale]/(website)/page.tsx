@@ -3,7 +3,9 @@ import { AttendanceSection } from "@/features/website/home/components/attendance
 import { CustomersSection } from "@/features/website/home/components/customers-section"
 import { HeroSection } from "@/features/website/home/components/hero-section"
 import { HowItWorksSection } from "@/features/website/home/components/how-it-works-section"
+import { PricingSection } from "@/features/website/home/components/pricing-section"
 import { RecordingsSection } from "@/features/website/home/components/recordings-section"
+import { RolesSection } from "@/features/website/home/components/roles-section"
 
 interface IProps {
 
@@ -20,6 +22,8 @@ const page = ({ }: IProps) => {
       <AttendanceSection />
       <RecordingsSection />
       <AccessLinksSection />
+      <RolesSection />
+      <PricingSection />
 
     </div>
   )
