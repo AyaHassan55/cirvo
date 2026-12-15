@@ -31,7 +31,7 @@ export async function HeroSection() {
                     <div className="hero-actions-enter mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
                         <Link
                             href="#pricing"
-                            className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-[linear-gradient(90deg,#7E68FF_0%,#1AA5D3_49.52%,#2F8BFF_100%)] px-4 py-2 text-base font-semibold text-white shadow-lg shadow-primary-500/20 transition hover:-translate-y-0.5 hover:bg-primary-600 sm:w-auto"
+                            className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary-gradient px-4 py-2 text-base font-semibold text-white shadow-lg shadow-primary-500/20 transition hover:-translate-y-0.5 hover:bg-primary-600 sm:w-auto"
                         >
                             {t("primaryCta")}
                         </Link>

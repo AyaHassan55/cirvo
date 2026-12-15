@@ -176,5 +176,34 @@
                 "avatarColor": "bg-[#A64B0B]"
             }
         ]
+    },
+    "resources": {
+        "title": "Learn more about Cirvo",
+        "items": [
+            {
+                "title": "All feature",
+                "description": "Virtual office, attendance, schedules, reports and recordings.",
+                "linkLabel": "See feature",
+                "href": "/features"
+            },
+            {
+                "title": "Security & Privacy",
+                "description": "Organization isolation, server-side permissions and an immutable audit log.",
+                "linkLabel": "How we protect your data",
+                "href": "/security"
+            },
+            {
+                "title": "Help center",
+                "description": "Step-by-step guides for admins, mentors and students.",
+                "linkLabel": "Open the help center",
+                "href": "/help-center"
+            }
+        ]
+    },
+    "cta": {
+        "title": "Open your office before tomorrow’s first session",
+        "description": "14 days free. No card. Bring your team in with a link.",
+        "primaryButton": "Start free",
+        "secondaryButton": "Compare plans"
     }
 }

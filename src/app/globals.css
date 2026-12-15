@@ -640,3 +640,9 @@
     animation: none;
   }
 }
+
+@layer utilities {
+  .bg-primary-gradient {
+    background: linear-gradient(to right, #8064FF, #168FE8);
+  }
+}
