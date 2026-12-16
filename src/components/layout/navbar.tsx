@@ -62,7 +62,7 @@ export function Navbar() {
         setTheme(isDark ? "light" : "dark");
     };
     return (
-        <header className="sticky top-0 z-50 w-full bg-white/90">
+        <header className="sticky top-0 z-50 w-full bg-white">
             <div className="website-container flex h-19 items-center justify-between">
                 {/* Logo */}
                 <Image src={logo} alt="Cirvo" />
