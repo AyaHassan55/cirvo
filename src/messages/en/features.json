@@ -140,5 +140,47 @@
                 }
             ]
         }
+    },
+    "comparison": {
+        "title": "The details that make a difference",
+        "description": "Small things that make the numbers in your reports worth trusting.",
+        "traditional": {
+            "title": "The usual attendance sheet",
+            "items": [
+                {
+                    "title": "Reconnects",
+                    "description": "Two tabs or a dropped connection get counted twice."
+                },
+                {
+                    "title": "Verification window",
+                    "description": "Marked absent at 6:01 PM, before anyone had a chance to join."
+                },
+                {
+                    "title": "Corrections",
+                    "description": "Cells edited quietly, with no record of who or why."
+                },
+                {
+                    "title": "What gets measured",
+                    "description": "One number labelled “hours worked”."
+                }
+            ]
+        },
+        "cirvo": {
+            "title": "With Cirvo",
+            "items": [
+                {
+                    "description": "Counted once across tabs and devices, with disconnected time kept separate."
+                },
+                {
+                    "description": "Absent only after the session and its verification window end."
+                },
+                {
+                    "description": "Every change needs a reason and lands in the audit log with the actor and time."
+                },
+                {
+                    "description": "Connected time, idle time and audio/video participation, each shown honestly on its own."
+                }
+            ]
+        }
     }
 }
