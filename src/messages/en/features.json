@@ -4,5 +4,141 @@
         "title": "Everything your team needs to work together, in one place",
         "description": "A virtual office you move around in, attendance that counts itself, and recordings saved to Drive without anyone remembering.",
         "imageAlt": "Isometric illustration of a virtual office with meeting rooms, workspaces and the Cirvo logo"
+    },
+    "overview": {
+        "title": "Six parts that work together",
+        "description": "Each part feeds the next, so attendance and reports come from what really happened.",
+        "office": {
+            "title": "Virtual office",
+            "description": "Rooms, desks and a lounge. Walk up to someone and audio and video start on their own; private rooms stay locked.",
+            "lobby": "Lobby",
+            "mentorRoom": "Mentor Room A",
+            "lounge": "Lounge",
+            "focusRoom": "Focus room",
+            "public": "Public",
+            "private": "Private",
+            "proximityAudio": "Proximity audio",
+            "quiet": "Quiet",
+            "online": "online",
+            "onlineSummary": "{count} online now, {talking} talking in the Lobby",
+            "demoLink": "Walk around the demo",
+            "mentor": "Mentor",
+            "student": "New student"
+        },
+        "attendance": {
+            "title": "Smart attendance",
+            "description": "Every event becomes one clear status.",
+            "events": [
+                {
+                    "label": "Joined",
+                    "time": "6:07 PM",
+                    "status": "success"
+                },
+                {
+                    "label": "Heartbeat confirmed",
+                    "time": "7:30 PM",
+                    "status": "info"
+                },
+                {
+                    "label": "Disconnected",
+                    "time": "7:20 PM",
+                    "status": "warning"
+                },
+                {
+                    "label": "Reconnected, not double counted",
+                    "time": "7:22 PM",
+                    "status": "success"
+                }
+            ],
+            "onTime": "On Time"
+        },
+        "reports": {
+            "title": "Reports",
+            "description": "Daily, weekly and monthly, exportable to CSV.",
+            "percentage": "93%",
+            "growth": "15%",
+            "metric": "Punctuality, last 8 weeks",
+            "chartData": [
+                {
+                    "day": "W1",
+                    "value": 18
+                },
+                {
+                    "day": "W2",
+                    "value": 28
+                },
+                {
+                    "day": "W3",
+                    "value": 38
+                },
+                {
+                    "day": "W4",
+                    "value": 25
+                },
+                {
+                    "day": "W5",
+                    "value": 42
+                },
+                {
+                    "day": "W6",
+                    "value": 52
+                },
+                {
+                    "day": "W7",
+                    "value": 65
+                },
+                {
+                    "day": "W8",
+                    "value": 82
+                }
+            ]
+        },
+        "schedules": {
+            "title": "Schedules",
+            "description": "Days, hours, time zone and grace period.",
+            "days": [
+                "S",
+                "S",
+                "M",
+                "T",
+                "W",
+                "T",
+                "F"
+            ]
+        },
+        "recordings": {
+            "title": "Recordings to Drive",
+            "description": "Uploads to your folder, with retries.",
+            "items": [
+                {
+                    "name": "Frontend standup",
+                    "status": "Uploaded",
+                    "statusType": "uploaded"
+                },
+                {
+                    "name": "Design critique",
+                    "status": "Uploading",
+                    "statusType": "uploading"
+                }
+            ]
+        },
+        "accessLinks": {
+            "title": "Access links",
+            "description": "The right door, and only that door.",
+            "items": [
+                {
+                    "name": "Private",
+                    "detail": "sign-in required"
+                },
+                {
+                    "name": "Guest",
+                    "detail": "expires Dec 8"
+                },
+                {
+                    "name": "Passwordless",
+                    "detail": "single use"
+                }
+            ]
+        }
     }
 }
