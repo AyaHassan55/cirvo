@@ -4,6 +4,7 @@ import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
 
 import { routing } from "./routing";
+import { features } from "process";
 
 export default getRequestConfig(async ({ locale }) => {
     const resolvedLocale = locale ?? await rootParams.locale();
@@ -17,6 +18,7 @@ export default getRequestConfig(async ({ locale }) => {
         auth: (await import(`../messages/${resolvedLocale}/auth.json`)).default,
         navbar: (await import(`../messages/${resolvedLocale}/navbar.json`)).default,
         home: (await import(`../messages/${resolvedLocale}/home.json`)).default,
+        features: (await import(`../messages/${resolvedLocale}/features.json`)).default,
         footer: (await import(`../messages/${resolvedLocale}/footer.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
         members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
