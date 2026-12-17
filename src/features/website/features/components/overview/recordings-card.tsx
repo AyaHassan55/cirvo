@@ -3,7 +3,7 @@ import { VideoIcon } from "lucide-react";
 import { OverviewCard } from "./overview-card";
 import { OverviewCardHeader } from "./overview-card-header";
 
-interface RecordingItem {
+export interface RecordingItem {
     name: string;
     status: string;
     statusType: "uploaded" | "uploading";
