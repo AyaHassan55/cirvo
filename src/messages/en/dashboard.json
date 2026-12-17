@@ -1,1 +1,126 @@
-{}
+{
+    "meta": {
+        "title": "Dashboard · Cirvo"
+    },
+    "nav": {
+        "overview": "Overview",
+        "office": "Virtual office",
+        "message": "Message",
+        "attendance": "Today’s attendance",
+        "schedules": "Schedules",
+        "reports": "Reports",
+        "members": "Members",
+        "student": "Student",
+        "rooms": "Rooms",
+        "recording": "Recording",
+        "accessLinks": "Access Link",
+        "auditLog": "Audit log",
+        "billing": "Plan & Billing",
+        "preferences": "Preferences",
+        "groups": {
+            "attendance": "Attendance",
+            "workspace": "Workspace",
+            "organization": "Organization"
+        }
+    },
+    "a11y": {
+        "mainNav": "Main navigation",
+        "sidebar": "Sidebar"
+    },
+    "org": {
+        "switchLabel": "Switch organization",
+        "role": "Admin"
+    },
+    "roleCard": {
+        "title": "Google Drive connected",
+        "body": "Recordings upload automatically to Cirvo Recordings / Mentorship HQ."
+    },
+    "profile": {
+        "role": "Admin",
+        "signOut": "Sign out",
+        "menuLabel": "Account menu"
+    },
+    "header": {
+        "title": "Dashboard",
+        "subtitle": "{date}",
+        "searchLabel": "Search",
+        "searchPlaceholder": "Search members, sessions…",
+        "searchShortcut": "⌘K",
+        "themeToggle": "Toggle dark mode",
+        "notifications": "Notifications",
+        "enterOffice": "Enter office",
+        "openMenu": "Open navigation menu"
+    },
+    "greeting": {
+        "evening": "Good evening, {name}",
+        "meta": "{date} · {count} members expected today"
+    },
+    "filter": {
+        "label": "Filter by team",
+        "allTeams": "All teams",
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "uiux": "UI/UX"
+    },
+    "stats": {
+        "presentNow": "Present now",
+        "ofExpected": "of {count} expected",
+        "onTime": "On time",
+        "onTimeDelta": "▲ {value}%",
+        "late": "Late",
+        "lateDelta": "▲ {value}",
+        "absent": "Absent",
+        "absentNote": "final after window",
+        "pending": "Pending review",
+        "pendingNote": "needs a decision"
+    },
+    "attendance": {
+        "title": "Attendance by date",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "pickDate": "Pick a date",
+        "late": "Late",
+        "absent": "Absent",
+        "mobile": "Mobile",
+        "empty": "No records for this date.",
+        "sampleNote": "Sample phone numbers shown."
+    },
+    "punctuality": {
+        "title": "Punctuality, last 14 days",
+        "legend": {
+            "onTime": "On time",
+            "late": "Late",
+            "absent": "Absent"
+        }
+    },
+    "review": {
+        "title": "Needs your review",
+        "openAll": "Open All",
+        "status": {
+            "pendingReview": "Pending review",
+            "partial": "Partial",
+            "late": "Late",
+            "absent": "Absent"
+        },
+        "details": {
+            "laila": "Reconnected 4 times · 2h 30m confirmed",
+            "dina": "Left 1h 40m early",
+            "karim": "Joined 15 min late, asked for correction",
+            "salma": "No join yet · window ends 10:30 PM"
+        }
+    },
+    "live": {
+        "title": "Live in the office now",
+        "enterOffice": "Enter office",
+        "status": {
+            "available": "Available",
+            "inConversation": "In a conversation"
+        }
+    },
+    "teams": {
+        "title": "Teams compared",
+        "thisWeek": "this week",
+        "punctual": "punctual",
+        "note": "Connected time shows time connected to the office, not productive work."
+    }
+}

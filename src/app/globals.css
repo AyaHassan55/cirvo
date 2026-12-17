@@ -148,14 +148,44 @@
   --color-error-950: var(--error-950);
   --color-error-1000: var(--error-1000);
 
+  /* Dashboard-specific palette */
+  --color-dashboard-border: var(--dashboard-border);
+  --color-dashboard-hover: var(--dashboard-hover);
+  --color-dashboard-secondary-hover: var(--dashboard-secondary-hover);
+  --color-dashboard-primary-soft: var(--dashboard-primary-soft);
+  --color-dashboard-primary-selected: var(--dashboard-primary-selected);
+  --color-dashboard-text-blue: var(--dashboard-text-blue);
+  --color-dashboard-muted-blue: var(--dashboard-muted-blue);
+  --color-dashboard-icon-dark: var(--dashboard-icon-dark);
+  --color-dashboard-icon-black: var(--dashboard-icon-black);
+  --color-dashboard-badge-warning-bg: var(--dashboard-badge-warning-bg);
+  --color-dashboard-badge-warning-text: var(--dashboard-badge-warning-text);
+  --color-dashboard-chart-blue: var(--dashboard-chart-blue);
+  --color-dashboard-chart-grid: var(--dashboard-chart-grid);
+  --color-dashboard-avatar-warning-bg: var(--dashboard-avatar-warning-bg);
+  --color-dashboard-avatar-warning-text: var(--dashboard-avatar-warning-text);
+  --color-dashboard-avatar-primary-bg: var(--dashboard-avatar-primary-bg);
+  --color-dashboard-avatar-primary-text: var(--dashboard-avatar-primary-text);
+  --color-dashboard-avatar-violet: var(--dashboard-avatar-violet);
+  --color-dashboard-avatar-cyan: var(--dashboard-avatar-cyan);
+  --color-dashboard-team-violet: var(--dashboard-team-violet);
+  --color-dashboard-team-cyan: var(--dashboard-team-cyan);
+  --color-dashboard-overlay: var(--dashboard-overlay);
+  --color-dashboard-on-color: var(--dashboard-on-color);
+
   /* Typography Primitives */
   --text-9: 9px;
   --text-10: 10px;
+  --text-11: 11px;
   --text-12: 12px;
+  --text-12-5: 12.5px;
+  --text-13: 13px;
   --text-14: 14px;
+  --text-15: 15px;
   --text-16: 16px;
   --text-18: 18px;
   --text-20: 20px;
+  --text-22: 22px;
   --text-24: 24px;
   --text-32: 32px;
   --text-40: 40px;
@@ -417,6 +447,31 @@
   --error-950: #3B0D0D;
   --error-1000: #270909;
 
+  /* Dashboard-specific colors not covered by the shared palettes */
+  --dashboard-border: #E4E7F0;
+  --dashboard-hover: #E9E8F2;
+  --dashboard-secondary-hover: #E9F5F8;
+  --dashboard-primary-soft: #F1EEFF;
+  --dashboard-primary-selected: #B8B5EB;
+  --dashboard-text-blue: #3F4868;
+  --dashboard-muted-blue: #8C95BC;
+  --dashboard-icon-dark: #141B34;
+  --dashboard-icon-black: #161616;
+  --dashboard-badge-warning-bg: #FEF3E2;
+  --dashboard-badge-warning-text: #9A4A06;
+  --dashboard-chart-blue: #2F8BFF;
+  --dashboard-chart-grid: #1F2856;
+  --dashboard-avatar-warning-bg: #FFE7D1;
+  --dashboard-avatar-warning-text: #8A3D05;
+  --dashboard-avatar-primary-bg: #E0DBFF;
+  --dashboard-avatar-primary-text: #3B2DB8;
+  --dashboard-avatar-violet: #7E68FF;
+  --dashboard-avatar-cyan: #1AA5D3;
+  --dashboard-team-violet: #9B5CFF;
+  --dashboard-team-cyan: #12C2E0;
+  --dashboard-overlay: rgb(0 0 0 / 40%);
+  --dashboard-on-color: #FFFFFF;
+
   /* Paragraph Spacing */
   --paragraph-spacing-none: 0px;
   --paragraph-spacing-small: 4px;
@@ -471,7 +526,23 @@
   --sidebar-border: #DFE0E2;
   --sidebar-ring: #786DDE;
 
-  --active-gradient: conic-gradient(from 180deg at 50% 50%, #7E68FF 0deg, #1AA5D3 360deg);
+  --active-gradient: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--dashboard-avatar-violet) 0deg,
+    var(--dashboard-avatar-cyan) 360deg
+  );
+  --dashboard-header-gradient: linear-gradient(
+    90deg,
+    var(--dashboard-avatar-violet) 0%,
+    var(--dashboard-avatar-cyan) 50%,
+    var(--dashboard-chart-blue) 100%
+  );
+  --dashboard-hero-gradient: linear-gradient(
+    90deg,
+    var(--dashboard-avatar-cyan) 0%,
+    var(--dashboard-chart-blue) 51%,
+    var(--dashboard-avatar-violet) 100%
+  );
 }
 
 /* ========================================
@@ -651,5 +722,30 @@
 @layer utilities {
   .bg-primary-gradient {
     background: linear-gradient(to right, #8064FF, #168FE8);
+  }
+
+  .bg-dashboard-header {
+    background-image: var(--dashboard-header-gradient);
+  }
+
+  .bg-dashboard-hero {
+    background-image: var(--dashboard-hero-gradient);
+  }
+
+  /* Dashboard webfonts (variables injected by the (dashboard) route layout). */
+  .font-pjs {
+    font-family: var(--nj-pjs, "Plus Jakarta Sans"), Arial, sans-serif;
+  }
+
+  .font-inter {
+    font-family: var(--nj-inter, "Inter"), Arial, sans-serif;
+  }
+
+  .font-manrope {
+    font-family: var(--nj-manrope, "Manrope"), Arial, sans-serif;
+  }
+
+  .font-readex {
+    font-family: var(--nj-readex, "Readex Pro"), Arial, sans-serif;
   }
 }

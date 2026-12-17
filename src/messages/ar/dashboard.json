@@ -1,1 +1,126 @@
-{}
+{
+    "meta": {
+        "title": "لوحة التحكم · سيرفو"
+    },
+    "nav": {
+        "overview": "نظرة عامة",
+        "office": "المكتب الافتراضي",
+        "message": "الرسائل",
+        "attendance": "حضور اليوم",
+        "schedules": "الجداول",
+        "reports": "التقارير",
+        "members": "الأعضاء",
+        "student": "الطلاب",
+        "rooms": "الغرف",
+        "recording": "التسجيلات",
+        "accessLinks": "روابط الدخول",
+        "auditLog": "سجل التدقيق",
+        "billing": "الخطة والفوترة",
+        "preferences": "التفضيلات",
+        "groups": {
+            "attendance": "الحضور",
+            "workspace": "مساحة العمل",
+            "organization": "المؤسسة"
+        }
+    },
+    "a11y": {
+        "mainNav": "التنقل الرئيسي",
+        "sidebar": "الشريط الجانبي"
+    },
+    "org": {
+        "switchLabel": "تبديل المؤسسة",
+        "role": "مدير"
+    },
+    "roleCard": {
+        "title": "متصل بـ Google Drive",
+        "body": "تُرفع التسجيلات تلقائيًا إلى Cirvo Recordings / Mentorship HQ."
+    },
+    "profile": {
+        "role": "مدير",
+        "signOut": "تسجيل الخروج",
+        "menuLabel": "قائمة الحساب"
+    },
+    "header": {
+        "title": "لوحة التحكم",
+        "subtitle": "{date}",
+        "searchLabel": "بحث",
+        "searchPlaceholder": "ابحث عن الأعضاء، الجلسات…",
+        "searchShortcut": "⌘K",
+        "themeToggle": "تبديل الوضع الداكن",
+        "notifications": "الإشعارات",
+        "enterOffice": "دخول المكتب",
+        "openMenu": "فتح قائمة التنقل"
+    },
+    "greeting": {
+        "evening": "مساء الخير، {name}",
+        "meta": "{date} · {count} أعضاء متوقعون اليوم"
+    },
+    "filter": {
+        "label": "تصفية حسب الفريق",
+        "allTeams": "كل الفرق",
+        "frontend": "الفرونت إند",
+        "backend": "الباك إند",
+        "uiux": "الواجهات"
+    },
+    "stats": {
+        "presentNow": "حاضر الآن",
+        "ofExpected": "من {count} متوقع",
+        "onTime": "في الموعد",
+        "onTimeDelta": "▲ {value}%",
+        "late": "متأخر",
+        "lateDelta": "▲ {value}",
+        "absent": "غائب",
+        "absentNote": "نهائي بعد انتهاء النافذة",
+        "pending": "بانتظار المراجعة",
+        "pendingNote": "يحتاج إلى قرار"
+    },
+    "attendance": {
+        "title": "الحضور حسب التاريخ",
+        "today": "اليوم",
+        "yesterday": "أمس",
+        "pickDate": "اختر تاريخًا",
+        "late": "متأخرون",
+        "absent": "غائبون",
+        "mobile": "الجوال",
+        "empty": "لا توجد سجلات لهذا التاريخ.",
+        "sampleNote": "أرقام الهواتف المعروضة تجريبية."
+    },
+    "punctuality": {
+        "title": "الالتزام بالمواعيد، آخر 14 يومًا",
+        "legend": {
+            "onTime": "في الموعد",
+            "late": "متأخر",
+            "absent": "غائب"
+        }
+    },
+    "review": {
+        "title": "بحاجة إلى مراجعتك",
+        "openAll": "فتح الكل",
+        "status": {
+            "pendingReview": "بانتظار المراجعة",
+            "partial": "جزئي",
+            "late": "متأخر",
+            "absent": "غائب"
+        },
+        "details": {
+            "laila": "أعاد الاتصال 4 مرات · تم تأكيد 2س 30د",
+            "dina": "غادرت مبكرًا بعد 1س 40د",
+            "karim": "انضم متأخرًا 15 دقيقة وطلب تصحيحًا",
+            "salma": "لم تنضم بعد · تنتهي النافذة 10:30 مساءً"
+        }
+    },
+    "live": {
+        "title": "مقيمون في المكتب الآن",
+        "enterOffice": "دخول المكتب",
+        "status": {
+            "available": "متاح",
+            "inConversation": "في محادثة"
+        }
+    },
+    "teams": {
+        "title": "مقارنة الفرق",
+        "thisWeek": "هذا الأسبوع",
+        "punctual": "ملتزمون",
+        "note": "وقت الاتصال يعني الوقت المتصل بالمكتب وليس العمل المنتج."
+    }
+}

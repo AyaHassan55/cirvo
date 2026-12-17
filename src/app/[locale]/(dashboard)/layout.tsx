@@ -1,11 +1,19 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Inter } from "next/font/google";
 
+
+const inter = Inter({ subsets: ["latin"] });
 interface IProps {
     children: ReactNode;
 }
 
-const layout = ({ children }: IProps) => {
-    return <>{children}</>;
-}
 
-export default layout
+export default function DashboardGroupLayout({ children }: IProps) {
+    return (
+        <div
+            className={`${inter.className}`}
+        >
+            {children}
+        </div>
+    );
+}
