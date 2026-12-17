@@ -639,6 +639,13 @@
   .hero-glow {
     animation: none;
   }
+
+  .motion-guard {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 @layer utilities {

@@ -2,6 +2,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { OverviewDashboard } from "./overview/overview-dashboard";
+import type { RecordingItem } from "./overview/recordings-card";
 
 interface OverviewEvent {
     label: string;
@@ -60,10 +61,7 @@ export async function FeaturesOverviewSection() {
     const recordings = {
         title: t("recordings.title"),
         description: t("recordings.description"),
-        items: t.raw("recordings.items") as {
-            name: string;
-            status: string;
-        }[],
+        items: t.raw("recordings.items") as RecordingItem[],
     };
 
     const accessLinks = {
