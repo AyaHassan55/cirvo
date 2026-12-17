@@ -11,7 +11,7 @@ async function TeamsCardContent({ teams }: TeamsCardProps) {
     const t = await getTranslations("dashboard");
 
     return (
-        <section className="flex h-full flex-col gap-6 rounded-[24px] border border-gray-200 bg-card px-4 py-6 font-inter">
+        <section className="flex h-full flex-col gap-6 rounded-24 border border-gray-200 bg-card px-4 py-6 font-inter">
             <div className="flex flex-col gap-1">
                 <h2 className="text-20 font-bold leading-6 text-gray-950">
                     {t("teams.title")}
@@ -54,7 +54,7 @@ async function TeamsCardContent({ teams }: TeamsCardProps) {
                 ))}
             </ul>
 
-            <p className="mt-auto rounded-[24px] bg-gray-50 px-4 py-[18px] text-14 leading-5 text-gray-400">
+            <p className="mt-auto rounded-24 bg-gray-50 px-4 py-4.5 text-14 leading-5 text-gray-400">
                 {t("teams.note")}
             </p>
         </section>

@@ -70,7 +70,7 @@ export function UserMenu({ user }: UserMenuProps) {
                 <div
                     role="menu"
                     aria-label={t("profile.menuLabel")}
-                    className="absolute end-0 top-full z-40 mt-2 w-56 overflow-hidden rounded-xl border border-dashboard-border bg-card p-1 shadow-xl"
+                    className="absolute inset-e-0 top-full z-40 mt-2 w-56 overflow-hidden rounded-xl border border-dashboard-border bg-card p-1 shadow-xl"
                 >
                     <div className="px-3 py-2">
                         <p className="truncate text-14 font-bold leading-5 text-gray-950">

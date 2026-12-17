@@ -56,7 +56,7 @@ export function OrgSwitcher({ orgs }: OrgSwitcherProps) {
             >
                 <span
                     aria-hidden
-                    className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-dashboard-primary-soft text-13 font-bold text-primary-500"
+                    className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full bg-dashboard-primary-soft text-13 font-bold text-primary-500"
                 >
                     {selectedOrg.initials}
                 </span>
@@ -72,8 +72,8 @@ export function OrgSwitcher({ orgs }: OrgSwitcherProps) {
                     aria-hidden
                     className="flex w-6 shrink-0 flex-col items-center text-gray-300"
                 >
-                    <ChevronUp className="h-[18px] w-[18px]" strokeWidth={2} />
-                    <ChevronDown className="-mt-1 h-[18px] w-[18px]" strokeWidth={2} />
+                    <ChevronUp className="h-4.5 w-4.5" strokeWidth={2} />
+                    <ChevronDown className="-mt-1 h-4.5 w-4.5" strokeWidth={2} />
                 </span>
             </button>
 
@@ -81,7 +81,7 @@ export function OrgSwitcher({ orgs }: OrgSwitcherProps) {
                 <ul
                     role="listbox"
                     aria-label={t("org.switchLabel")}
-                    className="absolute start-0 top-full z-30 mt-1 w-full overflow-hidden rounded-xl border border-dashboard-border bg-card py-1 shadow-xl"
+                    className="absolute inset-s-0 top-full z-30 mt-1 w-full overflow-hidden rounded-xl border border-dashboard-border bg-card py-1 shadow-xl"
                 >
                     {orgs.map((org) => {
                         const isSelected = org.id === selectedOrg.id;

@@ -11,10 +11,7 @@ interface MobileSidebarProps {
     children: ReactNode;
 }
 
-/**
- * Off-canvas navigation drawer for < lg. The content itself comes from the
- * server (`SidebarContent`), so nothing is duplicated.
- */
+
 export function MobileSidebar({ children }: MobileSidebarProps) {
     const t = useTranslations("dashboard");
     const { isOpen, close } = useMobileNav();
@@ -56,7 +53,7 @@ export function MobileSidebar({ children }: MobileSidebarProps) {
                 aria-hidden={!isOpen}
                 inert={!isOpen}
                 className={[
-                    "fixed inset-y-0 start-0 z-50 flex w-[264px] max-w-[85vw] flex-col gap-[18px] overflow-y-auto border-e border-dashboard-border bg-sidebar px-4 py-6 font-pjs",
+                    "fixed inset-y-0 inset-s-0 z-50 flex w-66 max-w-[85vw] flex-col gap-4.5 overflow-y-auto border-e border-dashboard-border bg-sidebar px-4 py-6 ",
                     "transition-transform duration-300 motion-reduce:transition-none lg:hidden",
                     isOpen ? "translate-x-0" : "ltr:-translate-x-full rtl:translate-x-full",
                 ].join(" ")}

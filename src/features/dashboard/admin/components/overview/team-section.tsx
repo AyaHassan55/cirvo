@@ -27,10 +27,10 @@ function StatCard({
     noteClassName = "text-gray-950",
 }: StatCardProps) {
     return (
-        <div className="flex h-[176px] flex-col gap-[18px] rounded-[24px] bg-card px-4 py-6">
-            <p className={`text-16 leading-[22px] ${labelClassName}`}>{label}</p>
-            <p className="text-40 font-bold leading-[48px] text-gray-950">{value}</p>
-            <p className={`text-16 leading-[22px] ${noteClassName}`}>{note}</p>
+        <div className="flex h-44 flex-col gap-4.5 rounded-24 bg-card px-4 py-6">
+            <p className={`text-16 leading-5.5 ${labelClassName}`}>{label}</p>
+            <p className="text-40 font-bold leading-12 text-gray-950">{value}</p>
+            <p className={`text-16 leading-5.5 ${noteClassName}`}>{note}</p>
         </div>
     );
 }
@@ -49,10 +49,10 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
             {/* Greeting + team filter */}
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-col gap-3">
-                    <p className="text-32 font-bold leading-[38px] text-gray-950">
+                    <p className="text-32 font-bold leading-9.5 text-gray-950">
                         {t("greeting.evening", { name: data.userName })}
                     </p>
-                    <p className="text-16 leading-[22px] text-gray-400">
+                    <p className="text-16 leading-5.5 text-gray-400">
                         {t("greeting.meta", {
                             date: dateLabel,
                             count: String(stats.expected),
@@ -74,11 +74,11 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
                                 aria-pressed={isSelected}
                                 onClick={() => setTeam(option.id)}
                                 className={[
-                                    "flex shrink-0 items-center justify-center rounded-lg px-5 text-16 leading-[22px] transition-colors",
+                                    "flex shrink-0 items-center justify-center rounded-lg px-5 text-16 leading-5.5 transition-colors",
                                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
                                     isSelected
                                         ? "h-8 border border-primary-500 bg-dashboard-primary-selected text-gray-950"
-                                        : "h-[30px] border border-transparent text-gray-400 hover:text-gray-950",
+                                        : "h-7.5 border border-transparent text-gray-400 hover:text-gray-950",
                                 ].join(" ")}
                             >
                                 {t(option.labelKey)}
@@ -90,14 +90,14 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
 
             {/* Hero stats: present now (gradient) + on time */}
             <div className="grid gap-6 md:grid-cols-3">
-                <div className="flex h-[176px] flex-col gap-[18px] rounded-[18px] bg-dashboard-hero px-4 py-6 md:col-span-2">
-                    <p className="text-16 leading-[22px] text-dashboard-on-color">
+                <div className="flex h-44 flex-col gap-4.5 rounded-[18px] bg-dashboard-hero px-4 py-6 md:col-span-2">
+                    <p className="text-16 leading-5.5 text-dashboard-on-color">
                         {t("stats.presentNow")}
                     </p>
-                    <p className="text-40 font-bold leading-[48px] text-dashboard-on-color">
+                    <p className="text-40 font-bold leading-12 text-dashboard-on-color">
                         {stats.present}
                     </p>
-                    <p className="text-16 leading-[22px] text-dashboard-on-color">
+                    <p className="text-16 leading-5.5 text-dashboard-on-color">
                         {t("stats.ofExpected", { count: String(stats.expected) })}
                     </p>
                 </div>

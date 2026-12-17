@@ -24,14 +24,14 @@ export async function SidebarContent({ navConfig, orgs, user }: SidebarContentPr
 
     return (
         <>
-            <div className="flex flex-col gap-[52px]">
+            <div className="flex flex-col gap-13">
                 <div className="flex flex-col gap-3">
                     <Image
                         src={logo}
                         alt="Cirvo"
                         width={130}
                         height={49}
-                        className="h-[49px] w-[130px] self-start object-contain object-start"
+                        className="h-12.25 w-32.5 self-start object-contain object-start"
                     />
                     <OrgSwitcher orgs={orgs} />
                     <Navigation navConfig={navConfig} />
@@ -87,7 +87,7 @@ interface SidebarProps extends SidebarContentProps {}
 /** Desktop sidebar (≥ lg). Hidden below lg — the mobile drawer takes over. */
 export async function Sidebar(props: SidebarProps) {
     return (
-        <aside className="hidden w-[264px] shrink-0 flex-col gap-[18px] border-e border-dashboard-border bg-sidebar px-4 py-6 font-pjs lg:flex">
+        <aside className="hidden w-66 shrink-0 flex-col gap-4.5 border-e border-dashboard-border bg-sidebar px-4 py-6 font-pjs lg:flex">
             <SidebarContent {...props} />
         </aside>
     );

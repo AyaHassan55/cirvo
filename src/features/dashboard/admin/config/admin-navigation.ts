@@ -12,6 +12,7 @@ export const adminNavigation: NavConfig = {
                     labelKey: "nav.overview",
                     href: "/dashboard",
                     icon: "LayoutDashboard",
+                    end:true
                 },
                 {
                     id: "office",

@@ -57,7 +57,7 @@ export function NavLink({ item }: NavLinkProps) {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={[
-                "relative flex h-[42px] items-center gap-3 rounded-[10px] px-3 text-15 transition-colors",
+                "relative flex h-10.5 items-center gap-3 rounded-[10px] px-3 text-15 transition-colors",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
                 isActive
                     ? "bg-primary-100 font-bold text-primary-500"
@@ -67,7 +67,7 @@ export function NavLink({ item }: NavLinkProps) {
             {isActive && (
                 <span
                     aria-hidden
-                    className="absolute start-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-primary-500"
+                    className="absolute inset-s-0 top-1/2 h-5 w-0.75 -translate-y-1/2 rounded-full bg-primary-500"
                 />
             )}
             <Icon
@@ -80,7 +80,7 @@ export function NavLink({ item }: NavLinkProps) {
             />
             <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
             {item.badge !== undefined && (
-                <span className="shrink-0 rounded-full bg-dashboard-badge-warning-bg px-[7px] py-0.5 text-12 font-bold leading-[15px] text-dashboard-badge-warning-text">
+                <span className="shrink-0 rounded-full bg-dashboard-badge-warning-bg px-1.75 py-0.5 text-12 font-bold leading-3.75 text-dashboard-badge-warning-text">
                     {item.badge}
                 </span>
             )}

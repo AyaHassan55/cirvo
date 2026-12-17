@@ -44,7 +44,7 @@ async function ReviewCardContent({ items }: ReviewCardProps) {
     const t = await getTranslations("dashboard");
 
     return (
-        <section className="flex h-full flex-col gap-6 rounded-[24px] border border-gray-200 bg-card px-4 py-6 font-inter">
+        <section className="flex h-full flex-col gap-6 rounded-24 border border-gray-200 bg-card px-4 py-6 font-inter">
             <div className="flex items-center justify-between">
                 <h2 className="text-20 font-bold leading-6 text-gray-950">
                     {t("review.title")}
@@ -64,7 +64,7 @@ async function ReviewCardContent({ items }: ReviewCardProps) {
                         <li key={item.id} className="flex items-start gap-2">
                             <span
                                 aria-hidden
-                                className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full text-14 font-bold text-gray-50"
+                                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-14 font-bold text-gray-50"
                                 style={{ backgroundColor: item.avatarBg }}
                             >
                                 {item.initials}
@@ -84,7 +84,7 @@ async function ReviewCardContent({ items }: ReviewCardProps) {
                                     />
                                     {t(statusLabelKeys[item.status])}
                                 </span>
-                                <span className="text-16 font-bold leading-[22px] text-gray-950">
+                                <span className="text-16 font-bold leading-5.5 text-gray-950">
                                     {item.name}
                                 </span>
                                 <span className="text-12 leading-4 text-gray-950">
