@@ -1,0 +1,100 @@
+{
+    "hero": {
+        "badge": "About Cirvo",
+        "title": "Built so remote teams feel like they share one place",
+        "description": "We started when we saw bootcamps and academies losing hours every week on attendance sheets nobody trusted.",
+        "stats": [
+            {
+                "value": "120+",
+                "label": "organizations use Cirvo"
+            },
+            {
+                "value": "9,000+",
+                "label": "students and mentors"
+            },
+            {
+                "value": "4.2M",
+                "label": "connected hours measured"
+            },
+            {
+                "value": "99.9%",
+                "label": "uptime"
+            }
+        ]
+    },
+    "story": {
+        "title": "Our story",
+        "paragraphs": [
+            "In 2024 we ran an online bootcamp for 200 students. Every day we spent an hour matching meeting links against the attendance sheet, and the numbers still disagreed.",
+            "So we built Cirvo: a virtual office people like walking into, with attendance that comes out of it by clear rules anyone can explain."
+        ],
+        "imageAlt": "A view of a Cirvo virtual office with connected rooms and people"
+    },
+    "principles": {
+        "title": "What we believe",
+        "items": [
+            {
+                "title": "Real simplicity",
+                "description": "One button to start"
+            },
+            {
+                "title": "Privacy first",
+                "description": "Your data stays yours"
+            },
+            {
+                "eyebrow": "Honest numbers",
+                "title": "Numbers you can explain",
+                "description": ""
+            }
+        ],
+        "card": {
+            "eyebrow": "Honest numbers",
+            "title": "We call connected time connected time, not productivity.",
+            "innerTitle": "In the product",
+            "innerDescription": "In every report, connected, idle and audio/video time sit in separate columns, each with its rule.",
+            "bars": [
+                {
+                    "label": "Connected",
+                    "value": 52.42
+                },
+                {
+                    "label": "Idle",
+                    "value": 64.29
+                },
+                {
+                    "label": "Audio / video",
+                    "value": 21.43
+                }
+            ]
+        }
+    },
+    "team": {
+        "title": "The team",
+        "members": [
+            {
+                "initials": "YF",
+                "name": "Yasmin Fouad",
+                "role": "Co-founder, CEO",
+                "bio": "Ran a 200-student bootcamp before building Cirvo."
+            },
+            {
+                "initials": "MR",
+                "name": "Mohamed Rashad",
+                "role": "Co-founder, CTO",
+                "bio": "Owns the attendance engine and its rules."
+            },
+            {
+                "initials": "HS",
+                "name": "Heba Samy",
+                "role": "Head of design",
+                "bio": "Draws every room in the virtual office."
+            },
+            {
+                "initials": "KN",
+                "name": "Khaled Nabil",
+                "role": "Customer success",
+                "bio": "Onboards every new academy personally."
+            }
+        ]
+    }
+}
