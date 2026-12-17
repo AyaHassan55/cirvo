@@ -1,17 +1,11 @@
+import { ComparisonSection } from "@/features/website/pricing/components/comparison-section";
+import { PricingPlansSection } from "@/features/website/pricing/components/pricing-plans-section";
 
-interface IProps {
-
-
-
-}
-
-const page = ({ }: IProps) => {
+export default function PricingPage() {
     return (
-        <div>
-            price
-
-        </div>
-    )
+        <>
+            <PricingPlansSection />
+            <ComparisonSection />
+        </>
+    );
 }
-
-export default page

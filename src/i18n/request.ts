@@ -20,6 +20,7 @@ export default getRequestConfig(async ({ locale }) => {
         features: (await import(`../messages/${resolvedLocale}/features.json`)).default,
         footer: (await import(`../messages/${resolvedLocale}/footer.json`)).default,
         about: (await import(`../messages/${resolvedLocale}/about.json`)).default,
+        pricing: (await import(`../messages/${resolvedLocale}/pricing.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
         members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
         attendance: (await import(`../messages/${resolvedLocale}/attendance.json`)).default,

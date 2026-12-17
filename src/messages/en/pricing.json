@@ -1,0 +1,235 @@
+{
+    "hero": {
+        "title": "Priced per seat, billed simply",
+        "description": "Every plan includes the virtual office, attendance and audit log."
+    },
+    "billing": {
+        "groupLabel": "Billing period",
+        "monthly": "Monthly",
+        "yearly": "Yearly · 2 months free"
+    },
+    "periods": {
+        "monthly": "seat / month",
+        "yearly": "seat / month, billed yearly"
+    },
+    "plans": {
+        "monthly": [
+            {
+                "name": "Starter",
+                "description": "For a single cohort getting started.",
+                "price": "0",
+                "features": [
+                    "Up to 15 members",
+                    "1 workspace, 4 rooms",
+                    "Daily attendance report",
+                    "CSV export"
+                ],
+                "buttonLabel": "Start free",
+                "href": "#signup"
+            },
+            {
+                "name": "Academy",
+                "description": "For mentors and students across several teams.",
+                "price": "8",
+                "features": [
+                    "Unlimited members",
+                    "5 workspaces, unlimited rooms",
+                    "Weekly & monthly reports",
+                    "Google Drive recordings",
+                    "Guest & passwordless links"
+                ],
+                "buttonLabel": "Start 14-day trial",
+                "href": "#signup",
+                "featured": true,
+                "badge": "Most teams"
+            },
+            {
+                "name": "Institution",
+                "description": "For schools and companies with compliance needs.",
+                "price": "14",
+                "features": [
+                    "Everything in Academy",
+                    "Custom retention policies",
+                    "Advanced analytics",
+                    "Dedicated support"
+                ],
+                "buttonLabel": "Talk to sales",
+                "href": "#contact-sales"
+            }
+        ],
+        "yearly": [
+            {
+                "name": "Starter",
+                "description": "For a single cohort getting started.",
+                "price": "0",
+                "features": [
+                    "Up to 15 members",
+                    "1 workspace, 4 rooms",
+                    "Daily attendance report",
+                    "CSV export"
+                ],
+                "buttonLabel": "Start free",
+                "href": "#signup"
+            },
+            {
+                "name": "Academy",
+                "description": "For mentors and students across several teams.",
+                "price": "6.67",
+                "features": [
+                    "Unlimited members",
+                    "5 workspaces, unlimited rooms",
+                    "Weekly & monthly reports",
+                    "Google Drive recordings",
+                    "Guest & passwordless links"
+                ],
+                "buttonLabel": "Start 14-day trial",
+                "href": "#signup",
+                "featured": true,
+                "badge": "Most teams"
+            },
+            {
+                "name": "Institution",
+                "description": "For schools and companies with compliance needs.",
+                "price": "11.67",
+                "features": [
+                    "Everything in Academy",
+                    "Custom retention policies",
+                    "Advanced analytics",
+                    "Dedicated support"
+                ],
+                "buttonLabel": "Talk to sales",
+                "href": "#contact-sales"
+            }
+        ]
+    },
+    "comparison": {
+        "title": "Compare plans in detail",
+        "description": "Compare limits and included features. Prices shown are for monthly billing.",
+        "table": {
+            "featureHeader": "Plan features",
+            "billingHeader": "Monthly billing"
+        },
+        "groups": [
+            {
+                "title": "Workspace & members",
+                "rows": [
+                    {
+                        "feature": "Members",
+                        "cells": [
+                            { "text": "Up to 15" },
+                            { "text": "Unlimited" },
+                            { "text": "Unlimited" }
+                        ]
+                    },
+                    {
+                        "feature": "Workspaces",
+                        "cells": [
+                            { "text": "1" },
+                            { "text": "5" },
+                            { "text": "5" }
+                        ]
+                    },
+                    {
+                        "feature": "Rooms",
+                        "cells": [
+                            { "text": "4" },
+                            { "text": "Unlimited" },
+                            { "text": "Unlimited" }
+                        ]
+                    },
+                    {
+                        "feature": "Virtual office",
+                        "cells": [
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "Attendance tracking",
+                        "cells": [
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "Audit log",
+                        "cells": [
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Reporting & recordings",
+                "rows": [
+                    {
+                        "feature": "Attendance reports",
+                        "cells": [
+                            { "text": "Daily" },
+                            { "text": "Weekly & monthly" },
+                            { "text": "Weekly & monthly" }
+                        ]
+                    },
+                    {
+                        "feature": "CSV export",
+                        "cells": [
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Not listed", "tone": "muted" }
+                        ]
+                    },
+                    {
+                        "feature": "Google Drive recordings",
+                        "cells": [
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Access, governance & support",
+                "rows": [
+                    {
+                        "feature": "Guest & passwordless links",
+                        "cells": [
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Included", "tone": "positive" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "Custom retention policies",
+                        "cells": [
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "Advanced analytics",
+                        "cells": [
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "Dedicated support",
+                        "cells": [
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Not listed", "tone": "muted" },
+                            { "text": "Included", "tone": "positive" }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "footnote": "Institution includes everything in Academy. “Not listed” means the current plan description does not specify that feature."
+    }
+}

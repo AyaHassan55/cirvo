@@ -13,7 +13,7 @@ import {
     type ReportData,
 } from "./reports-card";
 import { SchedulesCard } from "./schedules-card";
-import { RecordingsCard } from "./recordings-card";
+import { RecordingsCard, type RecordingItem } from "./recordings-card";
 import { AccessLinksCard } from "./access-links-card";
 
 interface OverviewDashboardProps {
@@ -40,7 +40,7 @@ interface OverviewDashboardProps {
     recordings: {
         title: string;
         description: string;
-        items: { name: string; status: string }[];
+        items: RecordingItem[];
     };
     accessLinks: {
         title: string;

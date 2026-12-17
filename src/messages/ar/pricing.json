@@ -1,0 +1,235 @@
+{
+    "hero": {
+        "title": "أسعار بسيطة لكل مستخدم",
+        "description": "تتضمن كل خطة المكتب الافتراضي والحضور وسجل المراجعة."
+    },
+    "billing": {
+        "groupLabel": "دورة الفوترة",
+        "monthly": "شهريًا",
+        "yearly": "سنويًا · شهرين مجانًا"
+    },
+    "periods": {
+        "monthly": "للمستخدم / شهريًا",
+        "yearly": "للمستخدم / شهريًا، تُدفع سنويًا"
+    },
+    "plans": {
+        "monthly": [
+            {
+                "name": "Starter",
+                "description": "للفرق الصغيرة التي تبدأ استخدام المنصة.",
+                "price": "0",
+                "features": [
+                    "حتى 15 عضوًا",
+                    "مساحة عمل واحدة و4 غرف",
+                    "تقرير حضور يومي",
+                    "تصدير CSV"
+                ],
+                "buttonLabel": "ابدأ مجانًا",
+                "href": "#signup"
+            },
+            {
+                "name": "Academy",
+                "description": "للمرشدين والطلاب عبر عدة فرق.",
+                "price": "8",
+                "features": [
+                    "عدد غير محدود من الأعضاء",
+                    "5 مساحات عمل وغرف غير محدودة",
+                    "تقارير أسبوعية وشهرية",
+                    "تسجيلات Google Drive",
+                    "روابط للضيوف ودخول بدون كلمة مرور"
+                ],
+                "buttonLabel": "ابدأ تجربة 14 يومًا",
+                "href": "#signup",
+                "featured": true,
+                "badge": "الأكثر اختيارًا"
+            },
+            {
+                "name": "Institution",
+                "description": "للمدارس والشركات التي تحتاج إلى سياسات امتثال.",
+                "price": "14",
+                "features": [
+                    "كل مميزات خطة Academy",
+                    "سياسات مخصصة للاحتفاظ بالبيانات",
+                    "تحليلات متقدمة",
+                    "دعم مخصص"
+                ],
+                "buttonLabel": "تواصل مع المبيعات",
+                "href": "#contact-sales"
+            }
+        ],
+        "yearly": [
+            {
+                "name": "Starter",
+                "description": "للفرق الصغيرة التي تبدأ استخدام المنصة.",
+                "price": "0",
+                "features": [
+                    "حتى 15 عضوًا",
+                    "مساحة عمل واحدة و4 غرف",
+                    "تقرير حضور يومي",
+                    "تصدير CSV"
+                ],
+                "buttonLabel": "ابدأ مجانًا",
+                "href": "#signup"
+            },
+            {
+                "name": "Academy",
+                "description": "للمرشدين والطلاب عبر عدة فرق.",
+                "price": "6.67",
+                "features": [
+                    "عدد غير محدود من الأعضاء",
+                    "5 مساحات عمل وغرف غير محدودة",
+                    "تقارير أسبوعية وشهرية",
+                    "تسجيلات Google Drive",
+                    "روابط للضيوف ودخول بدون كلمة مرور"
+                ],
+                "buttonLabel": "ابدأ تجربة 14 يومًا",
+                "href": "#signup",
+                "featured": true,
+                "badge": "الأكثر اختيارًا"
+            },
+            {
+                "name": "Institution",
+                "description": "للمدارس والشركات التي تحتاج إلى سياسات امتثال.",
+                "price": "11.67",
+                "features": [
+                    "كل مميزات خطة Academy",
+                    "سياسات مخصصة للاحتفاظ بالبيانات",
+                    "تحليلات متقدمة",
+                    "دعم مخصص"
+                ],
+                "buttonLabel": "تواصل مع المبيعات",
+                "href": "#contact-sales"
+            }
+        ]
+    },
+    "comparison": {
+        "title": "قارن الخطط بالتفصيل",
+        "description": "قارن الحدود والمميزات المشمولة. الأسعار المعروضة للفوترة الشهرية.",
+        "table": {
+            "featureHeader": "ميزات الخطة",
+            "billingHeader": "الفوترة الشهرية"
+        },
+        "groups": [
+            {
+                "title": "مساحة العمل والأعضاء",
+                "rows": [
+                    {
+                        "feature": "الأعضاء",
+                        "cells": [
+                            { "text": "حتى 15" },
+                            { "text": "غير محدود" },
+                            { "text": "غير محدود" }
+                        ]
+                    },
+                    {
+                        "feature": "مساحات العمل",
+                        "cells": [
+                            { "text": "1" },
+                            { "text": "5" },
+                            { "text": "5" }
+                        ]
+                    },
+                    {
+                        "feature": "الغرف",
+                        "cells": [
+                            { "text": "4" },
+                            { "text": "غير محدود" },
+                            { "text": "غير محدود" }
+                        ]
+                    },
+                    {
+                        "feature": "المكتب الافتراضي",
+                        "cells": [
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "تتبع الحضور",
+                        "cells": [
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "سجل المراجعة",
+                        "cells": [
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "التقارير والتسجيلات",
+                "rows": [
+                    {
+                        "feature": "تقارير الحضور",
+                        "cells": [
+                            { "text": "يوميًا" },
+                            { "text": "أسبوعي وشهري" },
+                            { "text": "أسبوعي وشهري" }
+                        ]
+                    },
+                    {
+                        "feature": "تصدير CSV",
+                        "cells": [
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "غير مدرج", "tone": "muted" }
+                        ]
+                    },
+                    {
+                        "feature": "تسجيلات Google Drive",
+                        "cells": [
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "الوصول والحوكمة والدعم",
+                "rows": [
+                    {
+                        "feature": "روابط الضيوف ودخول بدون كلمة مرور",
+                        "cells": [
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "مشمول", "tone": "positive" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "سياسات الاحتفاظ المخصصة",
+                        "cells": [
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "تحليلات متقدمة",
+                        "cells": [
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    },
+                    {
+                        "feature": "دعم مخصص",
+                        "cells": [
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "غير مدرج", "tone": "muted" },
+                            { "text": "مشمول", "tone": "positive" }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "footnote": "تشمل خطة Institution كل ما في خطة Academy. «غير مدرج» يعني أن وصف الخطة الحالي لا يذكر هذه الميزة."
+    }
+}
