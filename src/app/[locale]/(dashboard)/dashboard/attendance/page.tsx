@@ -15,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Admin · Today's attendance (Figma node 360:19105): heading row with the CSV
- * export dialog trigger, the six stat cards and the filterable 12-row table.
+ * Admin · Today's attendance ->> heading row with the CSV
  */
 export default async function AttendancePage() {
     const [csv, rows] = await Promise.all([
