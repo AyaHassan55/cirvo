@@ -25,6 +25,8 @@ export default getRequestConfig(async ({ locale }) => {
         members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
         attendance: (await import(`../messages/${resolvedLocale}/attendance.json`)).default,
         workspace: (await import(`../messages/${resolvedLocale}/workspace.json`)).default,
+        dashboardCommon:(await import(`../messages/${resolvedLocale}/dashboard/common.json`)).default
+
     };
 
     return {

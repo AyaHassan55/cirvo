@@ -20,7 +20,7 @@ export async function FeaturesHeroSection() {
                 </h1>
 
                 {/* Description */}
-                <p className="mt-3 max-w-125 text-[11px]  text-[#65708F] sm:text-sm">
+                <p className="mt-3 max-w-125 text-11  text-text-muted sm:text-sm">
                     {t("description")}
                 </p>
 
