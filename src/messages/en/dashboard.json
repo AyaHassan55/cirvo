@@ -83,7 +83,64 @@
         "absent": "Absent",
         "mobile": "Mobile",
         "empty": "No records for this date.",
-        "sampleNote": "Sample phone numbers shown."
+        "sampleNote": "Sample phone numbers shown.",
+        "page": {
+            "title": "Today’s attendance",
+            "subtitle": "Statuses are final only after each session and its verification window end.",
+            "exportCv": "Export CV"
+        },
+        "stats": {
+            "onTime": "On time",
+            "late": "Late",
+            "absent": "Absent",
+            "partial": "Partial",
+            "excused": "Excused",
+            "pending": "Pending review"
+        },
+        "filters": {
+            "date": "Date",
+            "team": "Team",
+            "role": "Role",
+            "status": "Status",
+            "allRoles": "All roles",
+            "allStatus": "All status"
+        },
+        "roles": {
+            "mentor": "Mentor",
+            "student": "Student"
+        },
+        "columns": {
+            "member": "Member",
+            "team": "Team",
+            "scheduled": "Scheduled",
+            "firstJoin": "First join",
+            "lateness": "Counted\nlateness",
+            "connected": "Connected",
+            "disconnects": "Disconnects",
+            "status": "Status"
+        },
+        "adjust": "Adjust",
+        "tableEmpty": "No members match these filters.",
+        "statuses": {
+            "ontime": "On time",
+            "late": "Late",
+            "pending": "Pending review",
+            "excused": "Excused",
+            "absent": "Absent",
+            "partial": "Partial"
+        },
+        "csv": {
+            "title": "CSV ready",
+            "subtitle": "Copy it into a spreadsheet. Respects your role and timezone.",
+            "close": "Close",
+            "copy": "Copy CV",
+            "preview": "CSV preview",
+            "copied": "CSV copied to clipboard.",
+            "copyFailed": "Could not copy to the clipboard.",
+            "scrollUp": "Scroll preview up",
+            "scrollDown": "Scroll preview down",
+            "closeLabel": "Close CSV export dialog"
+        }
     },
     "punctuality": {
         "title": "Punctuality, last 14 days",
