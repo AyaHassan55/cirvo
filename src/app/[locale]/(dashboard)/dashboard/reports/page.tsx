@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Admin · Reports (Figma node 360:20108): heading, the range controls with
+ * Admin · Reports  heading, the range controls with
  * the scheduled-vs-connected and punctuality charts, and the by-member table
  * built on the shared `DataTable`.
  */

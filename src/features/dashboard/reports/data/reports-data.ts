@@ -7,14 +7,9 @@ import type {
     ReportRow,
 } from "../types";
 
-/** Segmented-control options, left to right (Figma: Daily · Weekly · Monthly). */
 export const REPORT_RANGES: ReportRange[] = ["daily", "weekly", "monthly"];
 
-/**
- * Scheduled vs verified connected hours per bucket (hours). The `monthly`
- * series reproduces Figma node 360:20108 exactly; the other ranges are
- * plausible mocks until the reports endpoint exists.
- */
+
 const MONTHLY_HOURS: HoursBar[] = [
     { date: "2026-07-01T12:00:00", scheduled: 160, connected: 147.5 },
     { date: "2026-08-01T12:00:00", scheduled: 180, connected: 170 },
@@ -43,7 +38,6 @@ const DAILY_HOURS: HoursBar[] = [
     { date: "2026-12-18T18:00:00", scheduled: 120, connected: 112 },
 ];
 
-/** Punctuality trend (percent). `monthly` matches the 12 Figma points exactly. */
 const MONTHLY_PUNCTUALITY: PunctualityPoint[] = [
     { date: "2026-01-01T12:00:00", value: 82.5 },
     { date: "2026-02-01T12:00:00", value: 75 },
@@ -220,15 +214,11 @@ export const REPORT_ROWS: ReportRow[] = [
     },
 ];
 
-/**
- * Mock fetch seam for the by-member rows — swap for
- * `GET /api/reports/members` when the backend lands.
- */
+
 export async function getReportRows(): Promise<ReportRow[]> {
     return REPORT_ROWS;
 }
 
-/** Locale-aware tooltip label for a chart anchor date and active range. */
 export function formatRangeLabel(
     isoDate: string,
     range: ReportRange,
@@ -239,8 +229,8 @@ export function formatRangeLabel(
         range === "daily"
             ? { hour: "numeric" }
             : range === "weekly"
-              ? { weekday: "short" }
-              : { month: "short" };
+                ? { weekday: "short" }
+                : { month: "short" };
 
     return new Intl.DateTimeFormat(intlLocale(locale), options).format(date);
 }

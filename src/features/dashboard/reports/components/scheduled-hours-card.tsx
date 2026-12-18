@@ -22,11 +22,7 @@ const TOOLTIP_STYLE: CSSProperties = {
     color: "#202226",
 };
 
-/**
- * "Scheduled hours vs verified connected hours" (Figma card, r24): six
- * grouped bars — connected `#2f8bff` left, scheduled `#1b1f4a` right, 26px
- * wide with a 4px gap — over the five full-width grid lines.
- */
+
 export function ScheduledHoursCard({ range }: ScheduledHoursCardProps) {
     const t = useTranslations("dashboard");
     const locale = useLocale();
@@ -36,12 +32,12 @@ export function ScheduledHoursCard({ range }: ScheduledHoursCardProps) {
 
     return (
         <section className="flex min-w-0 flex-1 flex-col gap-3.5 rounded-24 border border-gray-200 bg-card p-5 font-inter">
-            <h2 className="text-16 font-semibold leading-[22px] text-gray-950">
+            <h2 className="text-16 font-semibold leading-5.5 text-gray-950">
                 {title}
             </h2>
 
             <div
-                className="relative h-[220px] w-[500px] max-w-full"
+                className="relative h-55 w-125 max-w-full"
                 role="img"
                 aria-label={title}
             >

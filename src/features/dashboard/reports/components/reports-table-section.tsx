@@ -9,23 +9,16 @@ import {
 
 import type { ReportRow } from "../types";
 
-/** Same fill as the attendance table's connected-time bar (Figma gradient). */
 const PROGRESS_GRADIENT =
-    "linear-gradient(90deg, #9b5cff 0%, #2f8bff 55%, #12d6f2 100%)";
+    "bg-primary-gradient";
 
 interface ReportsTableSectionProps {
     rows: ReportRow[];
 }
 
-/**
- * "By member" card (Figma node 360:20108): header over the shared
- * `DataTable` with the Reports table metrics — 36px header, 62px transparent
- * rows, 12px column gap, the Member column absorbing leftover width.
- */
+
 export async function ReportsTableSection({ rows }: ReportsTableSectionProps) {
     const t = await getTranslations("dashboard");
-
-    /** Single-line headers (the design overflows "Connected / scheduled" by 3px). */
     const header = (label: string) => (
         <span className="whitespace-nowrap">{label}</span>
     );
