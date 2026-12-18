@@ -8,8 +8,13 @@ export interface DataTableColumn<T> {
     id: string;
     /** Header content (usually translated text). `null` renders an empty header cell. */
     header: ReactNode;
-    /** Column width in px (grid template column). */
+    /** Column width in px (grid template column — also the column's minimum). */
     width: number;
+    /**
+     * Lets the column absorb leftover horizontal space (`minmax(width, 1fr)`).
+     * Off by default so fixed-width tables stay pixel-identical.
+     */
+    grow?: boolean;
     /** Renders the cell content for one row. */
     cell: (row: T) => ReactNode;
 }
@@ -20,6 +25,14 @@ export interface DataTableProps<T> {
     rowKey: (row: T) => string;
     /** Row height in px (Figma: 60). */
     rowHeight?: number;
+    /** Header row height in px (Figma: 52). */
+    headerHeight?: number;
+    /** Gap between columns in px (Figma: 24). */
+    columnGap?: number;
+    /** Gap between the header row and the body rows in px (Figma: 14). */
+    headerBodyGap?: number;
+    /** Extra classes for every body row — e.g. transparent, borderless rows. */
+    rowClassName?: string;
     /** Extra class for the horizontal-scroll wrapper. */
     className?: string;
     /** Renders skeleton rows instead of the data. */
@@ -45,16 +58,22 @@ export function DataTable<T>({
     rows,
     rowKey,
     rowHeight = 60,
+    headerHeight = HEADER_HEIGHT,
+    columnGap: columnGapProp = COLUMN_GAP,
+    headerBodyGap = HEADER_BODY_GAP,
+    rowClassName,
     className,
     loading = false,
     emptyMessage,
     errorMessage,
 }: DataTableProps<T>) {
-    const gridTemplateColumns = columns.map((column) => `${column.width}px`).join(" ");
-    const columnGap = `${COLUMN_GAP}px`;
+    const gridTemplateColumns = columns
+        .map((column) => (column.grow ? `minmax(${column.width}px, 1fr)` : `${column.width}px`))
+        .join(" ");
+    const columnGap = `${columnGapProp}px`;
     const minWidth =
         columns.reduce((total, column) => total + column.width, 0) +
-        (columns.length - 1) * COLUMN_GAP +
+        (columns.length - 1) * columnGapProp +
         2 * ROW_PADDING_X;
 
     const showRows = !loading && !errorMessage && rows.length > 0;
@@ -88,12 +107,12 @@ export function DataTable<T>({
 
     return (
         <div className={cn("overflow-x-auto", className)}>
-            <div role="table" className="flex flex-col" style={{ minWidth, gap: `${HEADER_BODY_GAP}px` }}>
+            <div role="table" className="flex flex-col" style={{ minWidth, gap: `${headerBodyGap}px` }}>
                 {/* Header row */}
                 <div
                     role="row"
                     className="grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4"
-                    style={{ gridTemplateColumns, columnGap, height: HEADER_HEIGHT }}
+                    style={{ gridTemplateColumns, columnGap, height: headerHeight }}
                 >
                     {columns.map((column) => (
                         <div
@@ -113,7 +132,10 @@ export function DataTable<T>({
                               <div
                                   key={`skeleton-${index}`}
                                   role="row"
-                                  className="grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4"
+                                  className={cn(
+                                      "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
+                                      rowClassName,
+                                  )}
                                   style={{ gridTemplateColumns, columnGap, height: rowHeight }}
                               >
                                   {columns.map((column) => (
@@ -127,7 +149,10 @@ export function DataTable<T>({
                               <div
                                   key={rowKey(row)}
                                   role="row"
-                                  className="grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4"
+                                  className={cn(
+                                      "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
+                                      rowClassName,
+                                  )}
                                   style={{ gridTemplateColumns, columnGap, height: rowHeight }}
                               >
                                   {columns.map((column) => (

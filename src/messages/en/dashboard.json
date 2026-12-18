@@ -150,6 +150,42 @@
             "absent": "Absent"
         }
     },
+    "reports": {
+        "page": {
+            "title": "Reports",
+            "subtitle": "Scheduled vs attended, punctuality and connected time."
+        },
+        "range": {
+            "label": "Reporting range",
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly"
+        },
+        "email": {
+            "schedule": "Email schedule",
+            "queued": "Schedule email queued."
+        },
+        "charts": {
+            "hours": "Scheduled hours vs verified connected hours",
+            "punctuality": "Punctuality trend",
+            "percent": "%",
+            "scheduled": "Scheduled",
+            "connected": "Connected"
+        },
+        "table": {
+            "title": "By member",
+            "empty": "No members to report yet.",
+            "columns": {
+                "member": "Member",
+                "role": "Role",
+                "sessions": "Sessions",
+                "punctuality": "Punctuality",
+                "avgLateness": "Avg. lateness",
+                "connectedScheduled": "Connected / scheduled",
+                "leftEarly": "Left early"
+            }
+        }
+    },
     "review": {
         "title": "Needs your review",
         "openAll": "Open All",

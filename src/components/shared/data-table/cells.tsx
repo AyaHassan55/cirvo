@@ -9,12 +9,13 @@ interface CellProps {
 
 /** Primary table text: 14px Inter Regular in `--gray-950`. */
 export function TextCell({ children, className }: CellProps) {
-    return <span className={cn("block truncate text-14 leading-5 text-gray-950", className)}>{children}</span>;
+    // `text-[14px]` (not `text-14`) so twMerge can't group it with the color.
+    return <span className={cn("block truncate text-[14px] leading-5 text-gray-950", className)}>{children}</span>;
 }
 
 /** Secondary table text: 12px Inter Regular in `--gray-400` — dates, counts, meta. */
 export function MutedCell({ children, className }: CellProps) {
-    return <span className={cn("block truncate text-12 leading-4 text-gray-400", className)}>{children}</span>;
+    return <span className={cn("block truncate text-[12px] leading-4 text-gray-400", className)}>{children}</span>;
 }
 
 interface AvatarCellProps {
@@ -62,7 +63,7 @@ export function BadgeCell({ label, color, background, className }: BadgeCellProp
     return (
         <span
             className={cn(
-                "inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-readex text-12-5 leading-4",
+                "inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 font-readex text-[12.5px] leading-4",
                 className,
             )}
             style={{ color, backgroundColor: background ?? `${color}26` }}

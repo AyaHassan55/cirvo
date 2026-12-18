@@ -1,16 +1,29 @@
-interface IProps {
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
+import { ReportsDashboard } from "@/features/dashboard/reports/components/reports-dashboard";
+import { ReportsTableSection } from "@/features/dashboard/reports/components/reports-table-section";
+import { ReportsTitleRow } from "@/features/dashboard/reports/components/reports-title-row";
+import { getReportRows } from "@/features/dashboard/reports/data/reports-data";
 
-
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("dashboard");
+    return { title: t("meta.title") };
 }
 
-const page=({}:IProps)=> {
-  return (
-    <div>
+/**
+ * Admin · Reports (Figma node 360:20108): heading, the range controls with
+ * the scheduled-vs-connected and punctuality charts, and the by-member table
+ * built on the shared `DataTable`.
+ */
+export default async function ReportsPage() {
+    const rows = await getReportRows();
 
-reports
-    </div>
-  )
+    return (
+        <>
+            <ReportsTitleRow />
+            <ReportsDashboard />
+            <ReportsTableSection rows={rows} />
+        </>
+    );
 }
-
-export default page
