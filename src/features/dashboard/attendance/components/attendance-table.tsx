@@ -21,7 +21,7 @@ import type {
     AttendanceStatus,
 } from "../types";
 
-/** Table pill colors (Figma status variants at 15% opacity backgrounds). */
+//  Table pill colors  
 const STATUS_COLORS: Record<AttendanceStatus, string> = {
     ontime: "#0ea371",
     late: "#d98a00",
@@ -52,7 +52,7 @@ interface FilterSelectProps {
     options: FilterOption[];
 }
 
-/** Chip-styled native select (Figma filter row): real filtering, no fake UI. */
+
 function FilterSelect({ value, onChange, ariaLabel, options }: FilterSelectProps) {
     return (
         <div className="relative">
@@ -60,7 +60,7 @@ function FilterSelect({ value, onChange, ariaLabel, options }: FilterSelectProps
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
                 aria-label={ariaLabel}
-                className="h-[42px] appearance-none rounded-[10px] border border-[#dde3f2] bg-card ps-3 pe-[44px] font-readex text-14 leading-[22px] text-[#0c1233] outline-none transition-colors hover:border-[#c3c6ca] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                className="h-10.5 appearance-none rounded-[10px] border border-[#dde3f2] bg-card ps-3 pe-11 font-readex text-14 leading-5.5 text-info-1000 outline-none transition-colors hover:border-[#c3c6ca] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
             >
                 {options.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -70,7 +70,7 @@ function FilterSelect({ value, onChange, ariaLabel, options }: FilterSelectProps
             </select>
             <ChevronDown
                 aria-hidden
-                className="pointer-events-none absolute end-3 top-1/2 h-6 w-6 -translate-y-1/2 text-[#9fa3ad]"
+                className="pointer-events-none absolute inset-e-3 top-1/2 h-6 w-6 -translate-y-1/2 text-grgay-300"
             />
         </div>
     );
@@ -80,10 +80,7 @@ interface AttendanceTableProps {
     rows: AttendanceRow[];
 }
 
-/**
- * Filter row + the 12-row table (Figma card node 360:19105). Date, team, role
- * and status are real state: every selection re-filters the rows passed in.
- */
+
 export function AttendanceTable({ rows }: AttendanceTableProps) {
     const t = useTranslations("dashboard");
 
@@ -166,13 +163,13 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
                 header: t("attendance.columns.connected"),
                 width: 120,
                 cell: (row) => (
-                    <span className="flex flex-col gap-[5px]">
+                    <span className="flex flex-col gap-1.25">
                         <span className="text-14 leading-5 text-gray-950">
                             {row.connectedLabel ?? "—"}
                         </span>
-                        <span className="relative block h-1.5 w-[120px] overflow-hidden rounded-[9px] bg-[#dde3f2]">
+                        <span className="relative block h-1.5 w-30 overflow-hidden rounded-[9px] bg-[#dde3f2]">
                             <span
-                                className="absolute inset-y-0 start-0 block rounded-[9px]"
+                                className="absolute inset-y-0 inset-s-6-0 block rounded-[9px]"
                                 style={{
                                     width: `${row.connectedRatio * 100}%`,
                                     backgroundImage: PROGRESS_GRADIENT,
@@ -208,7 +205,7 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
                         {/* Design-only action: the adjust flow lands with the backend. */}
                         <button
                             type="button"
-                            className="h-10 w-[87px] rounded-lg border border-[#9fa3ad] px-2 font-pjs text-14 font-semibold text-gray-400 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                            className="h-10 w-21.75 rounded-lg border border-gray-300 px-2 font-pjs text-14 font-semibold text-gray-400 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
                         >
                             {t("attendance.adjust")}
                         </button>

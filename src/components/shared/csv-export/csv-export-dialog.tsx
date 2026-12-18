@@ -4,43 +4,42 @@ import type { ReactNode } from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 export interface CsvExportLabels {
-    /** Modal heading, e.g. "CSV ready". */
+   
     title: string;
-    /** Modal subtitle under the heading. */
+    
     subtitle: string;
-    /** Close button label. */
+    
     close: string;
-    /** Copy button label, e.g. "Copy CV". */
+  
     copy: string;
-    /** Region label for the scrollable CSV preview. */
+   
     previewLabel: string;
-    /** Announced copy success (screen-reader only). */
+   
     success: string;
-    /** Announced copy failure (screen-reader only). */
+  
     error: string;
-    /** Accessible label for the scroll-up control. */
+    
     scrollUpLabel: string;
-    /** Accessible label for the scroll-down control. */
+ 
     scrollDownLabel: string;
-    /** Accessible label for the close control. */
+    
     closeLabel: string;
 }
 
 export interface CsvExportDialogProps {
     open: boolean;
     onClose: () => void;
-    /** The CSV payload shown in the preview and written to the clipboard. */
+   
     csv: string;
     labels: CsvExportLabels;
-    /** Screen-reader-only live-region content (copy feedback). */
+    
     status?: ReactNode;
-    /** Invoked after a successful clipboard write. */
+   
     onCopied?: () => void;
-    /** Invoked when the clipboard write fails. */
+   
     onCopyError?: () => void;
 }
 
-/** Inline stroked chevron (matches the 13px design glyph, not a lucide icon). */
 function Chevron({ up = false }: { up?: boolean }) {
     return (
         <svg
@@ -51,7 +50,7 @@ function Chevron({ up = false }: { up?: boolean }) {
             strokeWidth="1.4"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-[13px] w-[13px]"
+            className="h-3.25 w-3.25"
         >
             <path d={up ? "m3 8 3.5-3.5L10 8" : "m3 5 3.5 3.5L10 5"} />
         </svg>
@@ -61,12 +60,6 @@ function Chevron({ up = false }: { up?: boolean }) {
 const COPY_GRADIENT = "linear-gradient(90deg, #7e68ff 0%, #1aa5d3 50%, #2f8bff 100%)";
 const SCROLL_STEP_PX = 60;
 
-/**
- * CSV export dialog (Figma node 360:19469): a light veil over the page and a
- * 640×568 modal with title, scrollable read-only CSV preview (custom rail
- * scrollbar) and Close / Copy CV actions. Presentational — the caller supplies
- * the CSV string and every label, so no feature text is hardcoded here.
- */
 export function CsvExportDialog({
     open,
     onClose,
@@ -101,7 +94,6 @@ export function CsvExportDialog({
         setThumb({ height, top });
     }, []);
 
-    // Remember the opener, lock page scroll, close on Escape, restore focus.
     useEffect(() => {
         if (!open) return undefined;
         openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -151,14 +143,14 @@ export function CsvExportDialog({
                 aria-labelledby={titleId}
                 aria-describedby={subtitleId}
                 tabIndex={-1}
-                className="flex h-[568px] max-h-[calc(100dvh-32px)] w-[640px] max-w-full flex-col gap-6 rounded-24 bg-white p-6 outline-none"
+                className="flex h-142 max-h-[calc(100dvh-32px)] w-160 max-w-full flex-col gap-6 rounded-24 bg-white p-6 outline-none"
             >
                 {/* Header */}
                 <div className="flex shrink-0 flex-col gap-3">
-                    <h2 id={titleId} className="font-inter text-24 font-bold leading-[30px] text-gray-950">
+                    <h2 id={titleId} className="font-inter text-24 font-bold leading-7.5 text-gray-950">
                         {labels.title}
                     </h2>
-                    <p id={subtitleId} className="font-inter text-16 leading-[22px] text-gray-400">
+                    <p id={subtitleId} className="font-inter text-16 leading-5.5 text-gray-400">
                         {labels.subtitle}
                     </p>
                 </div>
@@ -172,26 +164,26 @@ export function CsvExportDialog({
                             aria-label={labels.previewLabel}
                             tabIndex={0}
                             onScroll={updateThumb}
-                            className="min-w-0 flex-1 overflow-y-auto font-inter text-14 leading-5 break-words text-black outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                            className="min-w-0 flex-1 overflow-y-auto font-inter text-14 leading-5 wrap-break-word text-black outline-none [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
                         >
                             {csv}
                         </div>
 
                         {/* Custom scrollbar rail: 15px white, chevrons + thumb */}
-                        <div className="flex w-[15px] shrink-0 flex-col items-center gap-0.5 bg-white px-px py-0.5">
+                        <div className="flex w-3.75 shrink-0 flex-col items-center gap-0.5 bg-white px-px py-0.5">
                             <button
                                 type="button"
                                 aria-label={labels.scrollUpLabel}
                                 tabIndex={-1}
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => scrollBy(-SCROLL_STEP_PX)}
-                                className="grid h-[13px] w-[13px] shrink-0 place-items-center text-[#9fa3ad] transition-colors hover:text-gray-950"
+                                className="grid h-3.25 w-3.25 shrink-0 place-items-center text-[#9fa3ad] transition-colors hover:text-gray-950"
                             >
                                 <Chevron up />
                             </button>
-                            <div className="relative min-h-0 w-[13px] flex-1">
+                            <div className="relative min-h-0 w-3.25 flex-1">
                                 <div
-                                    className="absolute left-0 w-[13px] rounded-full bg-[#c3c6ca]"
+                                    className="absolute left-0 w-3.25 rounded-full bg-[#c3c6ca]"
                                     style={{ height: `${thumb.height}px`, top: `${thumb.top}px` }}
                                 />
                             </div>
@@ -201,7 +193,7 @@ export function CsvExportDialog({
                                 tabIndex={-1}
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => scrollBy(SCROLL_STEP_PX)}
-                                className="grid h-[13px] w-[13px] shrink-0 place-items-center text-[#9fa3ad] transition-colors hover:text-gray-950"
+                                className="grid h-3.25 w-3.25 shrink-0 place-items-center text-[#9fa3ad] transition-colors hover:text-gray-950"
                             >
                                 <Chevron />
                             </button>
