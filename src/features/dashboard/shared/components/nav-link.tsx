@@ -57,10 +57,10 @@ export function NavLink({ item }: NavLinkProps) {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={[
-                "relative flex h-10.5 items-center gap-3 rounded-[10px] px-3 text-15 transition-colors",
+                "relative flex h-10.5 items-center gap-3 rounded-[10px] px-3 text-base text-gray-400 transition-colors",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
                 isActive
-                    ? "bg-primary-100 font-bold text-primary-500"
+                    ? "bg-primary-100 font-medium text-primary-500"
                     : "font-medium text-dashboard-text-blue hover:bg-gray-50",
             ].join(" ")}
         >
@@ -75,7 +75,7 @@ export function NavLink({ item }: NavLinkProps) {
                 strokeWidth={1.75}
                 className={[
                     "h-5 w-5 shrink-0",
-                    isActive ? "text-primary-500" : "text-dashboard-icon-dark",
+                    isActive ? "text-primary-500" : "text-gray-400",
                 ].join(" ")}
             />
             <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>

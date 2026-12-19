@@ -14,17 +14,15 @@ interface SidebarContentProps {
     user: DashboardUser;
 }
 
-/**
- * The full sidebar content (logo → org → nav → role card → profile).
- * Server component shared by the desktop sidebar and the mobile drawer, so the
- * markup/logic exists exactly once.
- */
+
+//  The full sidebar content (logo → org → nav → role card → profile).
+
 export async function SidebarContent({ navConfig, orgs, user }: SidebarContentProps) {
     const t = await getTranslations("dashboard");
 
     return (
         <>
-            <div className="flex flex-col gap-13">
+            <div className="font-inter flex flex-col gap-13">
                 <div className="flex flex-col gap-3">
                     <Image
                         src={logo}
@@ -38,7 +36,7 @@ export async function SidebarContent({ navConfig, orgs, user }: SidebarContentPr
                 </div>
 
                 {/* Google Drive / recordings status card */}
-                <div className="flex flex-col gap-2 rounded-[14px] border border-gray-200 bg-gray-50 p-3.5">
+                <div className="font-inter flex flex-col gap-2 rounded-[14px] border border-gray-200 bg-gray-50 p-3.5">
                     <div className="flex items-center gap-2">
                         <span
                             aria-hidden
@@ -82,7 +80,7 @@ export async function SidebarContent({ navConfig, orgs, user }: SidebarContentPr
     );
 }
 
-interface SidebarProps extends SidebarContentProps {}
+interface SidebarProps extends SidebarContentProps { }
 
 /** Desktop sidebar (≥ lg). Hidden below lg — the mobile drawer takes over. */
 export async function Sidebar(props: SidebarProps) {

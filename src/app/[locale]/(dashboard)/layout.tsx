@@ -16,19 +16,14 @@ interface IProps {
     children: ReactNode;
 }
 
-/**
- * Dashboard group layout: loads the four Figma webfonts as CSS variables so
- * the `.font-inter / .font-pjs / .font-readex / .font-manrope` utilities in
- * globals.css resolve, and defaults the shell to Inter.
- */
 export default function DashboardGroupLayout({ children }: IProps) {
     return (
         <div
             className={`${inter.variable} ${pjs.variable} ${readex.variable} ${manrope.variable} font-inter`}
         >
             {children}
-            {/* Shared toast host (e.g. Reports · Email schedule). */}
-            <Toaster position="top-center" />
+
+            <Toaster position="top-right" rich-colors />
         </div>
     );
 }

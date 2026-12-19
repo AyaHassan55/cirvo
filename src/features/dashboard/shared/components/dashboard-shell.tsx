@@ -33,7 +33,7 @@ export function DashboardShell({
 }: DashboardShellProps) {
     return (
         <MobileNavProvider>
-            <div className="flex min-h-screen bg-gray-50 text-foreground">
+            <div className="flex min-h-screen bg-gray-50 text-foreground ">
                 <Sidebar navConfig={navConfig} orgs={orgs} user={user} />
 
                 <div className="flex min-w-0 flex-1 flex-col">

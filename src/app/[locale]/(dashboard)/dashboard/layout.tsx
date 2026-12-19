@@ -14,11 +14,7 @@ interface IProps {
     children: ReactNode;
 }
 
-/**
- * Admin role layout: composes the shared `DashboardShell` with the Admin
- * navigation config. Mentor/Student get their own route layouts later — no
- * role conditionals live here or in the shell.
- */
+
 export default async function AdminDashboardLayout({ children }: IProps) {
     const [t, locale] = await Promise.all([getTranslations("dashboard"), getLocale()]);
 
