@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import type { OverviewTopData, TeamId } from "../../data/overview-data";
+import { SegmentedTabs } from "@/features/dashboard/shared/components/segmented-tabs";
 
 interface TeamSectionProps {
     data: OverviewTopData;
@@ -35,10 +36,9 @@ function StatCard({
     );
 }
 
-/**
- * Greeting + team filter + the five stat cards. The filter is real state: it
- * re-derives every stat from the typed per-team mock data.
- */
+
+//  ======================= Greeting + team filter =======================  
+
 export function TeamSection({ data, dateLabel }: TeamSectionProps) {
     const t = useTranslations("dashboard");
     const [team, setTeam] = useState<TeamId>("all");
@@ -60,35 +60,20 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
                     </p>
                 </div>
 
-                <div
-                    role="group"
-                    aria-label={t("filter.label")}
-                    className="flex h-12 shrink-0 items-center gap-6 self-start rounded-lg bg-card px-4 py-2 md:self-auto"
-                >
-                    {data.teams.map((option) => {
-                        const isSelected = team === option.id;
-                        return (
-                            <button
-                                key={option.id}
-                                type="button"
-                                aria-pressed={isSelected}
-                                onClick={() => setTeam(option.id)}
-                                className={[
-                                    "flex shrink-0 items-center justify-center rounded-lg px-5 text-16 leading-5.5 transition-colors",
-                                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
-                                    isSelected
-                                        ? "h-8 border border-primary-500 bg-dashboard-primary-selected text-gray-950"
-                                        : "h-7.5 border border-transparent text-gray-400 hover:text-gray-950",
-                                ].join(" ")}
-                            >
-                                {t(option.labelKey)}
-                            </button>
-                        );
-                    })}
-                </div>
+                <SegmentedTabs
+                    options={data.teams.map((option) => ({
+                        value: option.id,
+                        label: t(option.labelKey),
+                    }))}
+                    value={team}
+                    onValueChange={setTeam}
+                    ariaLabel={t("filter.label")}
+                    variant="outlined"
+                    className="self-start md:self-auto"
+                />
             </div>
 
-            {/* Hero stats: present now (gradient) + on time */}
+            {/*=================== Hero stats===================*/}
             <div className="grid gap-6 md:grid-cols-3">
                 <div className="flex h-44 flex-col gap-4.5 rounded-[18px] bg-dashboard-hero px-4 py-6 md:col-span-2">
                     <p className="text-16 leading-5.5 text-dashboard-on-color">
@@ -111,7 +96,7 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
                 />
             </div>
 
-            {/* Late / absent / pending review */}
+            {/*=================== Late / absent / pending review======================== */}
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 <StatCard
                     label={t("stats.late")}

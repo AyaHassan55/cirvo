@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { REPORT_RANGES } from "../data/reports-data";
 import type { ReportRange } from "../types";
 import { Button } from "@/components/ui/button";
+import { SegmentedTabs } from "../../shared/components/segmented-tabs";
 
 const RANGE_LABEL_KEYS: Record<ReportRange, string> = {
     daily: "reports.range.daily",
@@ -30,37 +31,16 @@ export function ReportsControls({ range, onRangeChange }: ReportsControlsProps) 
 
     return (
         <div className="flex flex-wrap items-center gap-6">
-            <div
-                role="group"
-                aria-label={t("reports.range.label")}
-                className="flex h-12 w-104.25 max-w-full items-center justify-center rounded-lg bg-card px-4 py-2"
-            >
-                <div className="flex w-full items-center justify-center gap-6">
-                    {REPORT_RANGES.map((option) => {
-                        const active = option === range;
-
-                        return (
-                            <button
-                                key={option}
-                                type="button"
-                                aria-pressed={active}
-                                onClick={() => onRangeChange(option)}
-                                className={cn(
-                                    "flex h-7.5 items-center justify-center whitespace-nowrap rounded-lg font-inter text-16 leading-5.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
-                                    RANGE_WIDTHS[option],
-                                    active
-                                        ? "h-8 border border-[#4f3fe3] bg-[#b8b5eb] text-gray-950"
-                                        : "text-gray-400 hover:text-gray-950",
-                                )}
-                            >
-                                {t(RANGE_LABEL_KEYS[option])}
-                            </button>
-                        );
-                    })}
-                </div>
-            </div>
-
-
+            <SegmentedTabs
+                options={REPORT_RANGES.map((option) => ({
+                    value: option,
+                    label: t(RANGE_LABEL_KEYS[option]),
+                }))}
+                value={range}
+                onValueChange={onRangeChange}
+                ariaLabel={t('reports.range.label')}
+                variant="outlined"
+            />
             <Button variant="gradient" size='xl'>
                 {t("reports.email.schedule")}
             </Button>
