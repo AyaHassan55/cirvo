@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
-import { getReviewItems, type ReviewItem, type ReviewStatus } from "../../data/overview-data";
+import { getReviewItems, type ReviewItem, type ReviewStatus } from "../data/overview-data";
 
 const statusStyles: Record<
     ReviewStatus,

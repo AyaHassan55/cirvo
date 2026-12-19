@@ -1,22 +1,9 @@
-/**
- * Typed mock data for the Admin overview page (Figma: "Admin (overview)").
- * Stands in until the real endpoints exist:
- *   GET /api/dashboard/overview            -> getOverviewTop
- *   GET /api/dashboard/attendance?date=…   -> getAttendance
- *   GET /api/dashboard/punctuality         -> getPunctuality
- *   GET /api/dashboard/review-queue        -> getReviewItems
- *   GET /api/dashboard/live-office         -> getLiveMembers
- *   GET /api/dashboard/teams               -> getTeamComparison
- *
- * All getters are async (no artificial delay) so sections can stream behind
- * Suspense exactly like they will once they hit the network.
- */
+
 
 export type TeamId = "all" | "frontend" | "backend" | "uiux";
 
 export interface TeamOption {
     id: TeamId;
-    /** next-intl key, e.g. `filter.allTeams`. */
     labelKey: string;
 }
 
@@ -32,9 +19,8 @@ export interface TeamStats {
 }
 
 export interface OverviewTopData {
-    /** Name used in the greeting, e.g. "Mona". */
+
     userName: string;
-    /** Fixed mock date rendered with Intl for the active locale. */
     greetingDate: Date;
     teams: TeamOption[];
     statsByTeam: Record<TeamId, TeamStats>;
@@ -115,9 +101,8 @@ export interface AttendanceDay {
 }
 
 export interface AttendanceData {
-    /** Mock "today" (yyyy-mm-dd). */
     today: string;
-    /** Mock "yesterday" (yyyy-mm-dd). */
+
     yesterday: string;
     days: Record<string, AttendanceDay>;
 }

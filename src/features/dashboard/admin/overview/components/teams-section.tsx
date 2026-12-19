@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
-import { getTeamComparison, type TeamPunctuality } from "../../data/overview-data";
+import { getTeamComparison, type TeamPunctuality } from "../data/overview-data";
 
 interface TeamsCardProps {
     teams: TeamPunctuality[];

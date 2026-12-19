@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
 import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
-import { getLiveMembers, type LiveMember } from "../../data/overview-data";
+import { getLiveMembers, type LiveMember } from "../data/overview-data";
 
 interface LiveCardProps {
     members: LiveMember[];

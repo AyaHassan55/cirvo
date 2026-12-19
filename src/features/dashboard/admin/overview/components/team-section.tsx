@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import type { OverviewTopData, TeamId } from "../../data/overview-data";
+import type { OverviewTopData, TeamId } from "../data/overview-data";
 import { SegmentedTabs } from "@/features/dashboard/shared/components/segmented-tabs";
 
 interface TeamSectionProps {
@@ -47,7 +47,7 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
     return (
         <div className="flex flex-col gap-6 font-inter">
             {/* Greeting + team filter */}
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-col gap-3">
                     <p className="text-32 font-bold leading-9.5 text-gray-950">
                         {t("greeting.evening", { name: data.userName })}
@@ -69,7 +69,7 @@ export function TeamSection({ data, dateLabel }: TeamSectionProps) {
                     onValueChange={setTeam}
                     ariaLabel={t("filter.label")}
                     variant="outlined"
-                    className="self-start md:self-auto"
+                    className=""
                 />
             </div>
 

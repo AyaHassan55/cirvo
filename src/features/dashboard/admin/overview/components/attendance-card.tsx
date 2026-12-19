@@ -5,7 +5,7 @@ import { Calendar, Phone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { formatIsoDate } from "@/features/dashboard/shared/config/dates";
-import type { AttendanceData, MemberContact } from "../../data/overview-data";
+import type { AttendanceData, MemberContact } from "../data/overview-data";
 
 interface AttendanceCardProps {
     data: AttendanceData;

@@ -2,9 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { AttendanceSection } from "@/features/dashboard/admin/components/overview/attendance-section";
-import { LiveSection } from "@/features/dashboard/admin/components/overview/live-section";
-import { OverviewTop } from "@/features/dashboard/admin/components/overview/overview-top";
+import { AttendanceSection } from "@/features/dashboard/admin/overview/components/attendance-section";
+import { LiveSection } from "@/features/dashboard/admin/overview/components/live-section";
+import { OverviewTop } from "@/features/dashboard/admin/overview/components/overview-top";
 import {
     AttendanceSkeleton,
     LiveSkeleton,
@@ -12,10 +12,10 @@ import {
     ReviewSkeleton,
     TeamsSkeleton,
     TopSkeleton,
-} from "@/features/dashboard/admin/components/overview/overview-skeletons";
-import { PunctualitySection } from "@/features/dashboard/admin/components/overview/punctuality-section";
-import { ReviewSection } from "@/features/dashboard/admin/components/overview/review-section";
-import { TeamsSection } from "@/features/dashboard/admin/components/overview/teams-section";
+} from "@/features/dashboard/admin/overview/components/overview-skeletons";
+import { PunctualitySection } from "@/features/dashboard/admin/overview/components/punctuality-section";
+import { ReviewSection } from "@/features/dashboard/admin/overview/components/review-section";
+import { TeamsSection } from "@/features/dashboard/admin/overview/components/teams-section";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("dashboard");
@@ -33,7 +33,7 @@ export default function DashboardOverviewPage() {
                 <AttendanceSection />
             </Suspense>
 
-          
+
             <div className="grid gap-6 xl:grid-cols-3">
                 <div className="min-w-0 xl:col-span-2">
                     <Suspense fallback={<PunctualitySkeleton />}>
@@ -47,7 +47,7 @@ export default function DashboardOverviewPage() {
                 </div>
             </div>
 
-          
+
             <div className="grid gap-6 xl:grid-cols-3">
                 <div className="min-w-0 xl:col-span-2">
                     <Suspense fallback={<LiveSkeleton />}>

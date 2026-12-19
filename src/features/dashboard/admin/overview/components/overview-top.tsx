@@ -2,7 +2,7 @@ import { getLocale } from "next-intl/server";
 
 import { formatFullDate } from "@/features/dashboard/shared/config/dates";
 import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
-import { getOverviewTop } from "../../data/overview-data";
+import { getOverviewTop } from "../data/overview-data";
 import { TeamSection } from "./team-section";
 
 

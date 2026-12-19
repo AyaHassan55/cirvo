@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, YAxis } from "recharts";
 
-import type { PunctualityPoint } from "../../data/overview-data";
+import type { PunctualityPoint } from "../data/overview-data";
 
 interface PunctualityChartProps {
     data: PunctualityPoint[];
