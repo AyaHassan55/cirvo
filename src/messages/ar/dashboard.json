@@ -313,6 +313,41 @@
             }
         }
     },
+    "recordings": {
+        "page": {
+            "title": "التسجيلات",
+            "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا."
+        },
+        "drive": {
+            "title": "Google Drive، متصل",
+            "connected": "متصل",
+            "changeFolder": "تغيير المجلد",
+            "disconnect": "قطع الاتصال"
+        },
+        "columns": {
+            "session": "الجلسة",
+            "host": "المضيف",
+            "duration": "المدة",
+            "size": "الحجم",
+            "upload": "الرفع"
+        },
+        "status": {
+            "uploaded": "تم الرفع",
+            "uploading": "جارٍ الرفع",
+            "retrying": "إعادة المحاولة",
+            "failed": "فشل",
+            "queued": "في الانتظار"
+        },
+        "actions": {
+            "openInDrive": "فتح في Drive",
+            "retryUpload": "إعادة الرفع"
+        },
+        "table": {
+            "progressPct": "{pct}%",
+            "retryNote": "المحاولة {attempt} من {max}، التالية خلال {seconds} ث",
+            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة."
+        }
+    },
     "messages": {
         "page": {
             "title": "الرسائل",

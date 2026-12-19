@@ -313,6 +313,41 @@
             }
         }
     },
+    "recordings": {
+        "page": {
+            "title": "Recordings",
+            "subtitle": "Finished recordings upload to Google Drive automatically."
+        },
+        "drive": {
+            "title": "Google Drive, connected",
+            "connected": "Connected",
+            "changeFolder": "Change folder",
+            "disconnect": "Disconnect"
+        },
+        "columns": {
+            "session": "Session",
+            "host": "Host",
+            "duration": "Duration",
+            "size": "Size",
+            "upload": "Upload"
+        },
+        "status": {
+            "uploaded": "Uploaded",
+            "uploading": "Uploading",
+            "retrying": "Retrying",
+            "failed": "Failed",
+            "queued": "Queued"
+        },
+        "actions": {
+            "openInDrive": "Open in Drive",
+            "retryUpload": "Retry upload"
+        },
+        "table": {
+            "progressPct": "{pct}%",
+            "retryNote": "Attempt {attempt} of {max}, next in {seconds}s",
+            "storageFull": "Drive storage is full. Free up space, then retry."
+        }
+    },
     "messages": {
         "page": {
             "title": "Messages",

@@ -16,8 +16,9 @@ export interface DataTableProps<T> {
     columns: DataTableColumn<T>[];
     rows: T[];
     rowKey: (row: T) => string;
-    rowHeight?: number;
+    rowHeight?: number | ((row: T) => number);
     headerHeight?: number;
+    headerClassName?: string;
     columnGap?: number;
     headerBodyGap?: number;
     rowClassName?: string | ((row: T) => string);
@@ -39,6 +40,7 @@ export function DataTable<T>({
     rowKey,
     rowHeight = 60,
     headerHeight = HEADER_HEIGHT,
+    headerClassName,
     columnGap: columnGapProp = COLUMN_GAP,
     headerBodyGap = HEADER_BODY_GAP,
     rowClassName,
@@ -63,6 +65,11 @@ export function DataTable<T>({
 
     const getRowClassName = (row: T): string | undefined =>
         typeof rowClassName === "function" ? rowClassName(row) : rowClassName;
+
+    const getRowHeight = (row: T): number =>
+        typeof rowHeight === "function" ? rowHeight(row) : rowHeight;
+
+    const skeletonRowHeight = typeof rowHeight === "function" ? 60 : rowHeight;
 
     const showRows = !loading && !errorMessage && rows.length > 0;
     const showTable = loading || showRows;
@@ -99,7 +106,10 @@ export function DataTable<T>({
                 {/* Header row */}
                 <div
                     role="row"
-                    className="grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4"
+                    className={cn(
+                        "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
+                        headerClassName,
+                    )}
                     style={{ gridTemplateColumns, columnGap, height: headerHeight }}
                 >
                     {columns.map((column) => (
@@ -124,7 +134,7 @@ export function DataTable<T>({
                                       "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
                                       resolvedRowClassName,
                                   )}
-                                  style={{ gridTemplateColumns, columnGap, height: rowHeight }}
+                                  style={{ gridTemplateColumns, columnGap, height: skeletonRowHeight }}
                               >
                                   {columns.map((column) => (
                                       <div key={column.id} role="cell" className="min-w-0" aria-hidden>
@@ -141,7 +151,7 @@ export function DataTable<T>({
                                       "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
                                       getRowClassName(row),
                                   )}
-                                  style={{ gridTemplateColumns, columnGap, height: rowHeight }}
+                                  style={{ gridTemplateColumns, columnGap, height: getRowHeight(row) }}
                               >
                                   {columns.map((column) => (
                                       <div key={column.id} role="cell" className="min-w-0">

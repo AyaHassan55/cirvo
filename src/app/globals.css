@@ -193,6 +193,7 @@
   --color-dashboard-students-dark-text: var(--dashboard-students-dark-text);
   --color-dashboard-students-danger: var(--dashboard-students-danger);
   --color-dashboard-students-warning: var(--dashboard-students-warning);
+  --color-dashboard-recordings-tile: var(--dashboard-recordings-tile);
 
   /* Typography Primitives */
   --text-9: 9px;
@@ -516,6 +517,9 @@
   --dashboard-students-dark-text: #0E1530;
   --dashboard-students-danger: #E0435C;
   --dashboard-students-warning: #D98A00;
+  /* Shared Recordings page (Figma 360:21583) */
+  --dashboard-recordings-tile: #F0F1F5;
+  --dashboard-recordings-progress-end: #12D6F2;
 
   /* Paragraph Spacing */
   --paragraph-spacing-none: 0px;
@@ -776,6 +780,17 @@
   .bg-dashboard-hero {
     background-image: var(--dashboard-hero-gradient);
   }
+
+  /* Recordings upload progress fill (violet → blue → cyan). */
+  .bg-dashboard-recordings-progress {
+    background-image: linear-gradient(
+      90deg,
+      var(--dashboard-team-violet) 0%,
+      var(--dashboard-members-pending) 55%,
+      var(--dashboard-recordings-progress-end) 100%
+    );
+  }
+
 
   /* Dashboard webfonts (variables injected by the (dashboard) route layout). */
   .font-pjs {
