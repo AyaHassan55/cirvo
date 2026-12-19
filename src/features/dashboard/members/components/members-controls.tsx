@@ -9,6 +9,7 @@ import type {
     MembersTeamFilter,
 } from "../types";
 import { SegmentedTabs } from "../../shared/components/segmented-tabs";
+import { AppSelect } from "../../shared/components/app-select";
 
 const FILTER_LABEL_KEYS: Record<MemberFilter, string> = {
     all: "members.filters.all",
@@ -32,6 +33,13 @@ export function MembersControls({
     onTeamChange,
 }: MembersControlsProps) {
     const t = useTranslations("dashboard");
+    const teamOptions = TEAM_FILTERS.map((option) => ({
+        value: option,
+        label:
+            option === "all"
+                ? t("filter.allTeams")
+                : t(`filter.${option}`),
+    }));
 
     return (
         <div className="flex flex-wrap items-center gap-2">
@@ -48,28 +56,16 @@ export function MembersControls({
             />
 
 
-            <div className="relative shrink-0">
-                <select
-                    aria-label={t("filter.label")}
-                    value={team}
-                    onChange={(event) =>
-                        onTeamChange(event.target.value as MembersTeamFilter)
-                    }
-                    className="h-9.5 min-w-29 appearance-none rounded-[10px] border border-gray-200 bg-card ps-3 pe-8 font-inter text-14 font-medium leading-5 text-gray-950 outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                >
-                    {TEAM_FILTERS.map((option) => (
-                        <option key={option} value={option}>
-                            {option === "all"
-                                ? t("filter.allTeams")
-                                : t(`filter.${option}`)}
-                        </option>
-                    ))}
-                </select>
-                <ChevronDown
-                    aria-hidden
-                    className="pointer-events-none absolute inset-e-3 top-1/2 size-5 -translate-y-1/2 text-gray-300"
-                />
-            </div>
+            <AppSelect
+                value={team}
+                onValueChange={(value) =>
+                    onTeamChange(value as MembersTeamFilter)
+                }
+                options={teamOptions}
+                ariaLabel={t("filter.label")}
+
+                triggerClassName="h-11! min-w-29 rounded-[10px] border-gray-200 px-3 font-inter text-14 font-medium leading-5 text-gray-950"
+            />
         </div>
     );
 }

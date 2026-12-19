@@ -14,6 +14,7 @@ import type {
     MemberRole,
     MemberRow,
 } from "../types";
+import { AppSelect } from "../../shared/components/app-select";
 
 const PRESENCE_DOT_CLASS: Record<MemberPresence, string> = {
     online: "bg-success-500",
@@ -85,32 +86,25 @@ export function MembersTable({
             header: header(t("members.columns.role")),
             width: 110,
             cell: (row) => (
-                <span className="relative inline-flex">
-                    <select
-                        aria-label={`${t("members.columns.role")}: ${row.name}`}
-                        value={row.role}
-                        onChange={(event) =>
-                            onRoleChange(
-                                row.id,
-                                event.target.value as MemberRole,
-                            )
-                        }
-                        className={`h-9.5 appearance-none rounded-[10px] border border-dashboard-members-border bg-card ps-3 pe-8 font-inter text-14 leading-5 text-gray-950 outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
-                            row.role === "mentor" ? "w-25.25" : "w-26.75"
-                        }`}
-                    >
-                        <option value="mentor">
-                            {t("attendance.roles.mentor")}
-                        </option>
-                        <option value="student">
-                            {t("attendance.roles.student")}
-                        </option>
-                    </select>
-                    <ChevronDown
-                        aria-hidden
-                        className="pointer-events-none absolute inset-e-3 top-1/2 size-5 -translate-y-1/2 text-gray-300"
-                    />
-                </span>
+                <AppSelect
+                    value={row.role}
+                    onValueChange={(value) =>
+                        onRoleChange(row.id, value as MemberRole)
+                    }
+                    ariaLabel={`${t("members.columns.role")}: ${row.name}`}
+                    options={[
+                        {
+                            value: "mentor",
+                            label: t("attendance.roles.mentor"),
+                        },
+                        {
+                            value: "student",
+                            label: t("attendance.roles.student"),
+                        },
+                    ]}
+                    triggerClassName={`h-9.5 ${row.role === "mentor" ? "w-25.25" : "w-26.75"
+                        } rounded-[10px] border-dashboard-members-border bg-card px-3 font-inter text-14 leading-5 text-gray-950`}
+                />
             ),
         },
         {
