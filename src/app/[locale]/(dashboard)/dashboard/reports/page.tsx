@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { ReportsDashboard } from "@/features/dashboard/reports/components/reports-dashboard";
-import { ReportsTableSection } from "@/features/dashboard/reports/components/reports-table-section";
-import { ReportsTitleRow } from "@/features/dashboard/reports/components/reports-title-row";
-import { getReportRows } from "@/features/dashboard/reports/data/reports-data";
+import { ReportsDashboard } from "@/features/dashboard/admin/reports/components/reports-dashboard";
+import { ReportsTableSection } from "@/features/dashboard/admin/reports/components/reports-table-section";
+import { ReportsTitleRow } from "@/features/dashboard/admin/reports/components/reports-title-row";
+import { getReportRows } from "@/features/dashboard/admin/reports/data/reports-data";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("dashboard");

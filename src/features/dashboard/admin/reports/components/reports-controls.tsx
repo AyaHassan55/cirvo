@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { REPORT_RANGES } from "../data/reports-data";
 import type { ReportRange } from "../types";
 import { Button } from "@/components/ui/button";
-import { SegmentedTabs } from "../../shared/components/segmented-tabs";
+import { SegmentedTabs } from "../../../shared/components/segmented-tabs";
 
 const RANGE_LABEL_KEYS: Record<ReportRange, string> = {
     daily: "reports.range.daily",
