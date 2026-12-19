@@ -312,5 +312,29 @@
                 "invalid": "Enter a valid phone number on each line."
             }
         }
+    },
+    "messages": {
+        "page": {
+            "title": "Messages",
+            "subtitle": "Channels and direct messages"
+        },
+        "channels": "Channels",
+        "directMessages": "Direct messages",
+        "inputPlaceholder": "Write a message...",
+        "send": "Send",
+        "empty": "No messages yet. Start the conversation.",
+        "mock": {
+            "channels": {
+                "general": "general",
+                "frontend": "Frontend",
+                "mentors": "Mentors"
+            },
+            "messages": {
+                "general1": "Good evening everyone, Studio A is open for the standup.",
+                "general2": "On my way, walking over now 🚶🏻",
+                "general3": "Backend office hours moved to the Lounge today.",
+                "general4": "Okay, I'll come to you after the session."
+            }
+        }
     }
 }
