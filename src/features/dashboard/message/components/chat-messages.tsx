@@ -57,8 +57,8 @@ export function ChatMessages({ messages }: ChatMessagesProps) {
 
                         <div
                             className={`rounded-xl border px-3 py-2 text-sm leading-5 ${message.isOwn
-                                    ? "rounded-ee-sm border-primary-500 bg-primary-500 text-white"
-                                    : "rounded-es-sm border-gray-100 bg-gray-50 text-gray-900"
+                                ? "rounded-ee-sm  bg-dashboard-chart-blue text-white"
+                                : "rounded-es-sm border-gray-100 bg-[#F7F9FE] text-gray-900"
                                 }`}
                         >
                             {message.text ??
