@@ -8,7 +8,7 @@ import { DriveIcon } from "./drive-icon";
 import { UploadStatusPill } from "./upload-status-pill";
 
 const OUTLINE_BUTTON_CLASS =
-    "h-10 rounded-[8px] border-gray-300 bg-card px-4 font-pjs text-14 font-semibold leading-none text-gray-400";
+    "h-10 rounded-[8px] border-gray-300 bg-card px-4 font-manrope text-base font-medium leading-none text-gray-400";
 
 /**
  * Recordings · Google Drive connection card (Figma 360:21583, top card).
@@ -24,7 +24,7 @@ export async function DriveConnectionCard() {
                 aria-hidden
                 className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-dashboard-recordings-tile"
             >
-                <DriveIcon className="size-5 text-dashboard-muted-blue" />
+                <DriveIcon className="size-5 text-dashboard-chart-blue" />
             </span>
 
             <div className="flex min-w-[220px] flex-1 flex-col gap-[3px]">

@@ -30,9 +30,9 @@ const STATUS_LABEL_KEY: Record<RecordingStatus, string> = {
 };
 
 const OUTLINE_BUTTON_CLASS =
-    "h-10 min-w-[143px] rounded-[8px] border-gray-300 bg-card px-4 font-pjs text-14 font-semibold leading-none text-gray-400";
+    "h-10 rounded-[8px] border-gray-300 bg-card px-4 font-manrope text-base font-medium leading-none text-gray-400";
 const PRIMARY_BUTTON_CLASS =
-    "h-10 min-w-[140px] rounded-[8px] px-4 font-pjs text-14 font-semibold leading-none text-white";
+    "h-10 min-w-[140px] rounded-[8px] px-4 font-manrope text-base font-medium leading-[28px] text-white";
 
 const LAST_ROW_ID = RECORDINGS[RECORDINGS.length - 1].id;
 
@@ -77,7 +77,7 @@ export async function RecordingsTable() {
                         aria-hidden
                         className="grid size-8.5 shrink-0 place-items-center rounded-[9px] bg-dashboard-recordings-tile"
                     >
-                        <Video className="size-6 text-dashboard-icon-dark" />
+                        <Video className="size-6 text-dashboard-chart-blue" />
                     </span>
                     <span className="flex min-w-0 flex-col gap-px">
                         <span className="truncate font-inter text-14 leading-5 font-medium text-gray-950">
@@ -146,15 +146,15 @@ export async function RecordingsTable() {
                                 <span className="block font-inter text-14 leading-5 text-gray-400">
                                     {row.status === "uploading"
                                         ? t("recordings.table.progressPct", {
-                                              pct: row.progressPct,
-                                          })
+                                            pct: row.progressPct,
+                                        })
                                         : row.retry
-                                          ? t("recordings.table.retryNote", {
+                                            ? t("recordings.table.retryNote", {
                                                 attempt: row.retry.attempt,
                                                 max: row.retry.maxAttempts,
                                                 seconds: row.retry.nextInSeconds,
                                             })
-                                          : null}
+                                            : null}
                                 </span>
                             </>
                         )}

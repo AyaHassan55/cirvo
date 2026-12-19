@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 export type UploadStatusTone = "success" | "info" | "warning" | "danger";
 
 const TONE_CLASS: Record<UploadStatusTone, string> = {
-    success: "text-dashboard-members-active",
-    info: "text-dashboard-members-pending",
-    warning: "text-dashboard-students-warning",
-    danger: "text-dashboard-students-danger",
+    success: "text-dashboard-members-active bg-success-50",
+    info: "text-dashboard-members-pending bg-[#E7F2F8]",
+    warning: "text-dashboard-students-warning bg-warning-50",
+    danger: "text-dashboard-students-danger bg-error-50",
 };
 
 interface UploadStatusPillProps {
@@ -29,7 +29,7 @@ export function UploadStatusPill({
     return (
         <span
             className={cn(
-                "inline-flex h-6 w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 font-readex text-12-5 leading-[1.55]",
+                "inline-flex font-inter h-6 w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1  text-sm leading-[155%]",
                 TONE_CLASS[tone],
                 className,
             )}
