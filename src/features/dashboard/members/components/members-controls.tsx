@@ -8,6 +8,7 @@ import type {
     MemberFilter,
     MembersTeamFilter,
 } from "../types";
+import { SegmentedTabs } from "../../shared/components/segmented-tabs";
 
 const FILTER_LABEL_KEYS: Record<MemberFilter, string> = {
     all: "members.filters.all",
@@ -34,31 +35,18 @@ export function MembersControls({
 
     return (
         <div className="flex flex-wrap items-center gap-2">
-            <div
-                role="group"
-                aria-label={t("members.filters.label")}
-                className="flex h-10 w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-[10px] border border-gray-200 bg-card p-0.75"
-            >
-                {MEMBER_FILTERS.map((option) => {
-                    const active = option === filter;
 
-                    return (
-                        <button
-                            key={option}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => onFilterChange(option)}
-                            className={`flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-8 px-2 py-1.5 font-inter text-14 leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:px-3 ${
-                                active
-                                    ? "bg-dashboard-members-segment font-medium text-gray-950"
-                                    : "font-normal text-gray-400 hover:text-gray-950"
-                            }`}
-                        >
-                            {t(FILTER_LABEL_KEYS[option])}
-                        </button>
-                    );
-                })}
-            </div>
+            <SegmentedTabs
+                options={MEMBER_FILTERS.map((option) => ({
+                    value: option,
+                    label: t(FILTER_LABEL_KEYS[option]),
+                }))}
+                value={filter}
+                onValueChange={onFilterChange}
+                ariaLabel={t("members.filters.label")}
+                className="h-11"
+            />
+
 
             <div className="relative shrink-0">
                 <select

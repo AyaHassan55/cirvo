@@ -5,7 +5,7 @@ import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fa
 import { getOverviewTop } from "../../data/overview-data";
 import { TeamSection } from "./team-section";
 
-/** Server wrapper: fetches the greeting/filter/stats data, formats the date. */
+
 export async function OverviewTop() {
     const [data, locale] = await Promise.all([getOverviewTop(), getLocale()]);
     const dateLabel = formatFullDate(data.greetingDate, locale);
