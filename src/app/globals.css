@@ -172,6 +172,16 @@
   --color-dashboard-team-cyan: var(--dashboard-team-cyan);
   --color-dashboard-overlay: var(--dashboard-overlay);
   --color-dashboard-on-color: var(--dashboard-on-color);
+  --color-dashboard-schedule-office: var(--dashboard-schedule-office);
+  --color-dashboard-schedule-extra: var(--dashboard-schedule-extra);
+  --color-dashboard-schedule-holiday: var(--dashboard-schedule-holiday);
+  --color-dashboard-schedule-stepper: var(--dashboard-schedule-stepper);
+  --color-dashboard-schedule-check: var(--dashboard-schedule-check);
+  --color-dashboard-schedule-check-border: var(--dashboard-schedule-check-border);
+  --color-dashboard-schedule-check-mark: var(--dashboard-schedule-check-mark);
+  --color-dashboard-schedule-field-border: var(--dashboard-schedule-field-border);
+  --color-dashboard-schedule-field-text: var(--dashboard-schedule-field-text);
+  --color-dashboard-schedule-day-text: var(--dashboard-schedule-day-text);
 
   /* Typography Primitives */
   --text-9: 9px;
@@ -471,6 +481,17 @@
   --dashboard-team-cyan: #12C2E0;
   --dashboard-overlay: rgb(0 0 0 / 40%);
   --dashboard-on-color: #FFFFFF;
+  /* Schedules page + dialog (Figma 360:19852 / 360:19966) */
+  --dashboard-schedule-office: #E86FD0;
+  --dashboard-schedule-extra: #F2A93B;
+  --dashboard-schedule-holiday: #F1F2F7;
+  --dashboard-schedule-stepper: #BD62FF;
+  --dashboard-schedule-check: #357AE9;
+  --dashboard-schedule-check-border: #E1E1E2;
+  --dashboard-schedule-check-mark: #0D0D0D;
+  --dashboard-schedule-field-border: #A0A0A0;
+  --dashboard-schedule-field-text: #333333;
+  --dashboard-schedule-day-text: #1A1A1A;
 
   /* Paragraph Spacing */
   --paragraph-spacing-none: 0px;

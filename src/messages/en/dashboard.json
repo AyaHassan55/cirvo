@@ -150,6 +150,55 @@
             "absent": "Absent"
         }
     },
+    "schedules": {
+        "page": {
+            "title": "Schedules",
+            "subtitle": "Recurring weekly sessions in Africa/Cairo. Changes apply forward; past reports keep their original policy."
+        },
+        "filter": {
+            "label": "Schedule audience",
+            "everyone": "Everyone",
+            "mentors": "Mentors",
+            "students": "Students"
+        },
+        "newSchedule": "New schedule",
+        "grid": {
+            "label": "Weekly schedule",
+            "grace": "10 min grace",
+            "holiday": "Public holiday"
+        },
+        "events": {
+            "frontend": "Frontend cohort",
+            "backend": "Backend cohort",
+            "uiux": "UI/UX studio",
+            "evening": "Evening track",
+            "extra": "Extra session",
+            "omarOffice": "Omar, office hours",
+            "hanyOffice": "Hany, office hours",
+            "laylaReview": "Layla, review"
+        },
+        "dialog": {
+            "title": "New schedule",
+            "subtitle": "Repeats every week until you change it.",
+            "membersLabel": "Members or team",
+            "startLabel": "Start",
+            "endLabel": "End",
+            "graceLabel": "Grace period (min)",
+            "graceDecrease": "Decrease grace period",
+            "graceIncrease": "Increase grace period",
+            "timezoneLabel": "Timezone",
+            "cancel": "Cancel",
+            "create": "Create Schedule",
+            "created": "Schedule created.",
+            "errors": {
+                "members": "Choose a member or team for this schedule.",
+                "timeRequired": "Enter a start and end time.",
+                "timeOrder": "End time must be after the start time.",
+                "days": "Select at least one day.",
+                "grace": "Grace period must be between 0 and 180 minutes."
+            }
+        }
+    },
     "reports": {
         "page": {
             "title": "Reports",

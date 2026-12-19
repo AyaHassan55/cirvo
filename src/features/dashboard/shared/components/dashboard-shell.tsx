@@ -38,7 +38,7 @@ export function DashboardShell({
 
                 <div className="flex min-w-0 flex-1 flex-col">
                     <Header header={header} user={user} />
-                    <main className="flex flex-1 flex-col gap-6 px-4 pb-8 pt-8 sm:px-5 lg:px-5.5">
+                    <main className="flex flex-1 flex-col gap-6 px-4 pb-8 pt-8 sm:px-5 lg:px-6">
                         {children}
                     </main>
                 </div>
