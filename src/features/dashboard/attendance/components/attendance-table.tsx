@@ -1,8 +1,8 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronDown } from "lucide-react";
 
 import {
     ActionCell,
@@ -13,15 +13,22 @@ import {
     TextCell,
     type DataTableColumn,
 } from "@/components/shared/data-table";
+import {
+    AppSelect,
+    type AppSelectOption,
+} from "@/features/dashboard/shared/components/app-select"
 
-import { roleOptions, statusOptions, teamOptions } from "../data/attendance-data";
+import {
+    roleOptions,
+    statusOptions,
+    teamOptions,
+} from "../data/attendance-data";
 import type {
     AttendanceFilterOption,
     AttendanceRow,
     AttendanceStatus,
 } from "../types";
 
-//  Table pill colors  
 const STATUS_COLORS: Record<AttendanceStatus, string> = {
     ontime: "#0ea371",
     late: "#d98a00",
@@ -40,46 +47,19 @@ const TEAM_LABEL_KEYS: Record<AttendanceRow["team"], string> = {
 const PROGRESS_GRADIENT =
     "linear-gradient(90deg, #9b5cff 0%, #2f8bff 55%, #12d6f2 100%)";
 
-interface FilterOption {
-    value: string;
-    label: string;
-}
-
-interface FilterSelectProps {
-    value: string;
-    onChange: (value: string) => void;
-    ariaLabel: string;
-    options: FilterOption[];
-}
-
-
-function FilterSelect({ value, onChange, ariaLabel, options }: FilterSelectProps) {
-    return (
-        <div className="relative">
-            <select
-                value={value}
-                onChange={(event) => onChange(event.target.value)}
-                aria-label={ariaLabel}
-                className="h-10.5 appearance-none rounded-[10px] border border-[#dde3f2] bg-card ps-3 pe-11 font-readex text-14 leading-5.5 text-info-1000 outline-none transition-colors hover:border-[#c3c6ca] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-            >
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
-            <ChevronDown
-                aria-hidden
-                className="pointer-events-none absolute inset-e-3 top-1/2 h-6 w-6 -translate-y-1/2 text-grgay-300"
-            />
-        </div>
-    );
-}
-
 interface AttendanceTableProps {
     rows: AttendanceRow[];
 }
 
+function getTranslatedOptions(
+    options: AttendanceFilterOption[],
+    translate: (key: string) => string,
+): AppSelectOption[] {
+    return options.map(({ value, labelKey }) => ({
+        value,
+        label: translate(labelKey),
+    }));
+}
 
 export function AttendanceTable({ rows }: AttendanceTableProps) {
     const t = useTranslations("dashboard");
@@ -89,7 +69,7 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
     const [role, setRole] = useState("all");
     const [status, setStatus] = useState("all");
 
-    const dateOptions = useMemo(
+    const dateOptions = useMemo<AppSelectOption[]>(
         () =>
             Array.from(new Set(rows.map((row) => row.date))).map((value) => ({
                 value,
@@ -98,8 +78,20 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
         [rows],
     );
 
-    const selectOptions = (options: AttendanceFilterOption[]): FilterOption[] =>
-        options.map((option) => ({ value: option.value, label: t(option.labelKey) }));
+    const teamSelectOptions = useMemo(
+        () => getTranslatedOptions(teamOptions, t),
+        [t],
+    );
+
+    const roleSelectOptions = useMemo(
+        () => getTranslatedOptions(roleOptions, t),
+        [t],
+    );
+
+    const statusSelectOptions = useMemo(
+        () => getTranslatedOptions(statusOptions, t),
+        [t],
+    );
 
     const filteredRows = useMemo(
         () =>
@@ -132,7 +124,9 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
                 id: "team",
                 header: t("attendance.columns.team"),
                 width: 74,
-                cell: (row) => <TextCell>{t(TEAM_LABEL_KEYS[row.team])}</TextCell>,
+                cell: (row) => (
+                    <TextCell>{t(TEAM_LABEL_KEYS[row.team])}</TextCell>
+                ),
             },
             {
                 id: "scheduled",
@@ -152,7 +146,9 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
                 width: 56,
                 cell: (row) => (
                     <MutedCell
-                        className={row.latenessMin > 0 ? "text-[#b45309]" : undefined}
+                        className={
+                            row.latenessMin > 0 ? "text-[#b45309]" : undefined
+                        }
                     >
                         {row.latenessMin}
                     </MutedCell>
@@ -167,9 +163,10 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
                         <span className="text-14 leading-5 text-gray-950">
                             {row.connectedLabel ?? "—"}
                         </span>
+
                         <span className="relative block h-1.5 w-30 overflow-hidden rounded-[9px] bg-[#dde3f2]">
                             <span
-                                className="absolute inset-y-0 inset-s-6-0 block rounded-[9px]"
+                                className="absolute inset-y-0 start-0 block rounded-[9px]"
                                 style={{
                                     width: `${row.connectedRatio * 100}%`,
                                     backgroundImage: PROGRESS_GRADIENT,
@@ -198,11 +195,14 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
             },
             {
                 id: "action",
-                header: <span className="sr-only">{t("attendance.adjust")}</span>,
+                header: (
+                    <span className="sr-only">
+                        {t("attendance.adjust")}
+                    </span>
+                ),
                 width: 87,
                 cell: () => (
                     <ActionCell>
-                        {/* Design-only action: the adjust flow lands with the backend. */}
                         <button
                             type="button"
                             className="h-10 w-21.75 rounded-lg border border-gray-300 px-2 font-pjs text-14 font-semibold text-gray-400 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
@@ -219,29 +219,33 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
     return (
         <>
             <div className="flex flex-wrap items-center gap-2 ps-4">
-                <FilterSelect
+                <AppSelect
                     value={date}
-                    onChange={setDate}
+                    onValueChange={setDate}
                     ariaLabel={t("attendance.filters.date")}
+                    placeholder={t("attendance.filters.date")}
                     options={dateOptions}
                 />
-                <FilterSelect
+
+                <AppSelect
                     value={team}
-                    onChange={setTeam}
+                    onValueChange={setTeam}
                     ariaLabel={t("attendance.filters.team")}
-                    options={selectOptions(teamOptions)}
+                    options={teamSelectOptions}
                 />
-                <FilterSelect
+
+                <AppSelect
                     value={role}
-                    onChange={setRole}
+                    onValueChange={setRole}
                     ariaLabel={t("attendance.filters.role")}
-                    options={selectOptions(roleOptions)}
+                    options={roleSelectOptions}
                 />
-                <FilterSelect
+
+                <AppSelect
                     value={status}
-                    onChange={setStatus}
+                    onValueChange={setStatus}
                     ariaLabel={t("attendance.filters.status")}
-                    options={selectOptions(statusOptions)}
+                    options={statusSelectOptions}
                 />
             </div>
 
