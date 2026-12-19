@@ -182,6 +182,11 @@
   --color-dashboard-schedule-field-border: var(--dashboard-schedule-field-border);
   --color-dashboard-schedule-field-text: var(--dashboard-schedule-field-text);
   --color-dashboard-schedule-day-text: var(--dashboard-schedule-day-text);
+  --color-dashboard-members-border: var(--dashboard-members-border);
+  --color-dashboard-members-segment: var(--dashboard-members-segment);
+  --color-dashboard-members-away: var(--dashboard-members-away);
+  --color-dashboard-members-active: var(--dashboard-members-active);
+  --color-dashboard-members-pending: var(--dashboard-members-pending);
 
   /* Typography Primitives */
   --text-9: 9px;
@@ -492,6 +497,12 @@
   --dashboard-schedule-field-border: #A0A0A0;
   --dashboard-schedule-field-text: #333333;
   --dashboard-schedule-day-text: #1A1A1A;
+  /* Members page + invite dialog (Figma 360:20712 / 360:21042) */
+  --dashboard-members-border: #DDE3F2;
+  --dashboard-members-segment: #F1F2F7;
+  --dashboard-members-away: #F2A93B;
+  --dashboard-members-active: #0EA371;
+  --dashboard-members-pending: #2F8BFF;
 
   /* Paragraph Spacing */
   --paragraph-spacing-none: 0px;

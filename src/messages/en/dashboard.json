@@ -264,5 +264,53 @@
         "thisWeek": "this week",
         "punctual": "punctual",
         "note": "Connected time shows time connected to the office, not productive work."
+    },
+    "members": {
+        "page": {
+            "title": "Members",
+            "subtitle": "46 members across 3 teams"
+        },
+        "invite": "Invite member",
+        "filters": {
+            "label": "Filter members",
+            "all": "All",
+            "mentors": "Mentors",
+            "students": "Students",
+            "pendingInvites": "Pending invites"
+        },
+        "columns": {
+            "member": "Member",
+            "mobile": "Mobile",
+            "role": "Role",
+            "team": "The team",
+            "presence": "Presence",
+            "membership": "Membership"
+        },
+        "presence": {
+            "online": "Online",
+            "away": "Away",
+            "offline": "Offline",
+            "inMeeting": "In a meeting"
+        },
+        "membership": {
+            "active": "Active",
+            "invitePending": "Invite pending"
+        },
+        "revokeSessions": "Revoke sessions",
+        "revoked": "Sessions revoked for {name}.",
+        "tableEmpty": "No members match these filters.",
+        "dialog": {
+            "title": "Invite members",
+            "subtitle": "They’ll get an SMS invite to join Masar Bootcamp.",
+            "label": "Phone numbers, one per line",
+            "placeholder": "+20 10 5555 0101\n+20 11 5555 0202",
+            "close": "Close",
+            "send": "Send invitation",
+            "sent": "Invitation sent.",
+            "errors": {
+                "phones": "Enter at least one phone number.",
+                "invalid": "Enter a valid phone number on each line."
+            }
+        }
     }
 }
