@@ -8,7 +8,6 @@ import { SegmentedTabs } from "@/features/dashboard/shared/components/segmented-
 
 interface TeamSectionProps {
     data: OverviewTopData;
-    /** Pre-formatted greeting date for the active locale. */
     dateLabel: string;
 }
 

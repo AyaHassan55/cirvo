@@ -43,9 +43,11 @@ export function SegmentedTabs<T extends string>({
             className={cn(
                 variant === "default" &&
                 "h-10 w-fit gap-0.5 rounded-lg border border-border bg-card p-1",
+
                 variant === "outlined" &&
-                "h-12 w-full max-w-[417px] justify-center gap-4 rounded-8 bg-card px-4 py-2 sm:gap-6",
-                className
+                "h-12 w-full max-w-[417px] gap-2 rounded-8 bg-card px-2 py-2",
+
+                className,
             )}
         >
             {options.map((option) => (
@@ -54,15 +56,15 @@ export function SegmentedTabs<T extends string>({
                     value={option.value}
                     disabled={option.disabled}
                     className={cn(
-                        "shrink-0 whitespace-nowrap transition-colors",
+                        "min-w-0 shrink-0 whitespace-nowrap transition-colors",
 
                         variant === "default" &&
                         "h-8 rounded-md px-3 text-sm font-normal text-muted-foreground data-[state=on]:bg-dashboard-members-segment data-[state=on]:font-medium data-[state=on]:text-foreground",
 
                         variant === "outlined" &&
-                        "flex h-7.5 min-w-0 flex-1 items-center justify-center rounded-8 border border-transparent px-0 font-inter text-16 leading-5.5 text-gray-400 hover:text-gray-950 data-[state=on]:h-8 data-[state=on]:border-primary data-[state=on]:bg-dashboard-primary-selected data-[state=on]:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:w-[111px] sm:flex-none",
+                        "flex h-7.5 min-w-0 flex-1 items-center justify-center rounded-8 border border-transparent px-1 font-inter text-16 leading-5.5 text-gray-400 hover:text-gray-950 data-[state=on]:h-8 data-[state=on]:border-primary-500 data-[state=on]:bg-dashboard-primary-selected data-[state=on]:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
 
-                        itemClassName
+                        itemClassName,
                     )}
                 >
                     {option.label}
