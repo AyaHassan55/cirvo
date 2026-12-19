@@ -20,7 +20,7 @@ export interface DataTableProps<T> {
     headerHeight?: number;
     columnGap?: number;
     headerBodyGap?: number;
-    rowClassName?: string;
+    rowClassName?: string | ((row: T) => string);
     className?: string;
     loading?: boolean;
     emptyMessage?: string;
@@ -55,6 +55,14 @@ export function DataTable<T>({
         columns.reduce((total, column) => total + column.width, 0) +
         (columns.length - 1) * columnGapProp +
         2 * ROW_PADDING_X;
+
+    const resolvedRowClassName =
+        typeof rowClassName === "function"
+            ? undefined
+            : rowClassName;
+
+    const getRowClassName = (row: T): string | undefined =>
+        typeof rowClassName === "function" ? rowClassName(row) : rowClassName;
 
     const showRows = !loading && !errorMessage && rows.length > 0;
     const showTable = loading || showRows;
@@ -114,7 +122,7 @@ export function DataTable<T>({
                                   role="row"
                                   className={cn(
                                       "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
-                                      rowClassName,
+                                      resolvedRowClassName,
                                   )}
                                   style={{ gridTemplateColumns, columnGap, height: rowHeight }}
                               >
@@ -131,7 +139,7 @@ export function DataTable<T>({
                                   role="row"
                                   className={cn(
                                       "grid shrink-0 items-center rounded-[10px] bg-[#f7f9fe] px-4",
-                                      rowClassName,
+                                      getRowClassName(row),
                                   )}
                                   style={{ gridTemplateColumns, columnGap, height: rowHeight }}
                               >

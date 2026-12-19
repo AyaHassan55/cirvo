@@ -187,6 +187,12 @@
   --color-dashboard-members-away: var(--dashboard-members-away);
   --color-dashboard-members-active: var(--dashboard-members-active);
   --color-dashboard-members-pending: var(--dashboard-members-pending);
+  --color-dashboard-students-border: var(--dashboard-students-border);
+  --color-dashboard-students-surface: var(--dashboard-students-surface);
+  --color-dashboard-students-dark-label: var(--dashboard-students-dark-label);
+  --color-dashboard-students-dark-text: var(--dashboard-students-dark-text);
+  --color-dashboard-students-danger: var(--dashboard-students-danger);
+  --color-dashboard-students-warning: var(--dashboard-students-warning);
 
   /* Typography Primitives */
   --text-9: 9px;
@@ -503,6 +509,13 @@
   --dashboard-members-away: #F2A93B;
   --dashboard-members-active: #0EA371;
   --dashboard-members-pending: #2F8BFF;
+  /* Admin · Students page (Figma 360:18155) */
+  --dashboard-students-border: #C3C6CA;
+  --dashboard-students-surface: #F2F2F3;
+  --dashboard-students-dark-label: #A7C8D3;
+  --dashboard-students-dark-text: #0E1530;
+  --dashboard-students-danger: #E0435C;
+  --dashboard-students-warning: #D98A00;
 
   /* Paragraph Spacing */
   --paragraph-spacing-none: 0px;
