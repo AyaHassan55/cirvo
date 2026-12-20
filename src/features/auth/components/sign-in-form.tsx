@@ -19,6 +19,7 @@ export function SignInForm() {
     } = useForm<SignInFormValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
+            countryCode: "EG",
             phone: "",
             password: "",
         },
@@ -34,7 +35,7 @@ export function SignInForm() {
             <AuthFormField
                 id="phone"
                 label="Phone number"
-                error={errors.phone?.message}
+                error={errors.phone?.message || errors.countryCode?.message}
             >
                 <Controller
                     name="phone"
@@ -48,10 +49,12 @@ export function SignInForm() {
                             disabled={isSubmitting}
                             countryCode={watch("countryCode")}
                             onCountryCodeChange={(value) =>
-                                setValue("countryCode", value, { shouldValidate: true })
+                                setValue("countryCode", value, {
+                                    shouldValidate: true,
+                                    shouldDirty: true,
+                                })
                             }
-
-                            invalid={!!errors.phone}
+                            invalid={!!errors.phone || !!errors.countryCode}
                         />
                     )}
                 />

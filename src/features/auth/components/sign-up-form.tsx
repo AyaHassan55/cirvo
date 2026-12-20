@@ -27,7 +27,7 @@ export function SignUpForm() {
         defaultValues: {
             companyName: "",
             fullName: "",
-            countryCode: "+20",
+            countryCode: "EG",
             phone: "",
             password: "",
             confirmPassword: "",
@@ -95,7 +95,7 @@ export function SignUpForm() {
                                 })
                             }
                             disabled={isSubmitting}
-                            invalid={!!errors.phone}
+                            invalid={!!errors.phone || !!errors.countryCode}
                         />
                     )}
                 />
