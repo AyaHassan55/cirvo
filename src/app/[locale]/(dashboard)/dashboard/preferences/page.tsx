@@ -126,7 +126,7 @@ export default async function PreferencesPage() {
                     <Button
                         type="button"
                         variant="gradient"
-                        className="h-10 min-w-[140px] rounded-lg px-4 font-pjs text-14 font-semibold"
+                        className="h-10 min-w-35 rounded-lg px-4 font-manrope! text-white! text-14 font-medium cursor-pointer"
                     >
                         {t("page.save")}
                     </Button>
