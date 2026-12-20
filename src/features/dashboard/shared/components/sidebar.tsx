@@ -65,7 +65,7 @@ export async function SidebarContent({ navConfig, orgs, user }: SidebarContentPr
                         {user.name}
                     </span>
                     <span className="truncate text-12 leading-4 text-gray-400">
-                        {t(user.roleKey)}
+                        {user.roleLabel}
                     </span>
                 </span>
                 <Link

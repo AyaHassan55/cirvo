@@ -4,6 +4,7 @@ import {
     Building,
     CalendarDays,
     ChartColumn,
+    Clock,
     CreditCard,
     DoorOpen,
     GraduationCap,
@@ -20,12 +21,13 @@ import {
 import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
-import type { DashboardNavIcon, NavItem } from "../config/types";
+import type { DashboardNavIcon, DashboardNavNamespace, NavItem } from "../config/types";
 
 const navIcons = {
     Building,
     CalendarDays,
     ChartColumn,
+    Clock,
     CreditCard,
     DoorOpen,
     GraduationCap,
@@ -41,10 +43,12 @@ const navIcons = {
 
 interface NavLinkProps {
     item: NavItem;
+    /** Namespace the label resolves from (defaults to the admin namespace). */
+    labelNs?: DashboardNavNamespace;
 }
 
-export function NavLink({ item }: NavLinkProps) {
-    const t = useTranslations("dashboard");
+export function NavLink({ item, labelNs }: NavLinkProps) {
+    const t = useTranslations(labelNs ?? "dashboard");
     const pathname = usePathname();
     const Icon = navIcons[item.icon];
 

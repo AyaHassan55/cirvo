@@ -21,13 +21,25 @@ export default async function AdminDashboardLayout({ children }: IProps) {
     return (
         <DashboardShell
             navConfig={adminNavigation}
-            orgs={shellOrgs}
-            user={shellUser}
+            orgs={shellOrgs.map(({ roleKey, ...org }) => ({
+                ...org,
+                roleLabel: t(roleKey),
+            }))}
+            user={{
+                name: shellUser.name,
+                initials: shellUser.initials,
+                roleLabel: t(shellUser.roleKey),
+            }}
             header={{
                 title: t("header.title"),
                 subtitle: t("header.subtitle", {
                     date: formatHeaderDate(headerSubtitleDate, locale),
                 }),
+                showSearch: true,
+                primaryAction: {
+                    label: t("header.enterOffice"),
+                    href: "/dashboard/office",
+                },
             }}
         >
             {children}

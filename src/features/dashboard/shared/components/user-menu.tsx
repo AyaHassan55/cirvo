@@ -52,7 +52,11 @@ export function UserMenu({ user }: UserMenuProps) {
             >
                 <span
                     aria-hidden
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-100 text-13 font-bold text-primary-500"
+                    className={[
+                        "grid h-9 w-9 shrink-0 place-items-center rounded-full text-13 font-bold",
+                        user.avatarClassName ?? "bg-primary-100",
+                        user.avatarTextClassName ?? "text-primary-500",
+                    ].join(" ")}
                 >
                     {user.initials}
                 </span>
@@ -61,7 +65,7 @@ export function UserMenu({ user }: UserMenuProps) {
                         {user.name}
                     </span>
                     <span className="text-12 leading-4 text-gray-400">
-                        {t(user.roleKey)}
+                        {user.roleLabel}
                     </span>
                 </span>
             </button>
@@ -77,7 +81,7 @@ export function UserMenu({ user }: UserMenuProps) {
                             {user.name}
                         </p>
                         <p className="truncate text-12 leading-4 text-gray-400">
-                            {t(user.roleKey)}
+                            {user.roleLabel}
                         </p>
                     </div>
                     <div className="mx-1 my-1 h-px bg-dashboard-border" />

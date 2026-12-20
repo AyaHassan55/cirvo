@@ -65,7 +65,7 @@ export function OrgSwitcher({ orgs }: OrgSwitcherProps) {
                         {selectedOrg.name}
                     </span>
                     <span className="truncate text-12 leading-4 text-gray-400">
-                        {t(selectedOrg.roleKey)} · {selectedOrg.timezone}
+                        {selectedOrg.roleLabel} · {selectedOrg.timezone}
                     </span>
                 </span>
                 <span
@@ -100,7 +100,7 @@ export function OrgSwitcher({ orgs }: OrgSwitcherProps) {
                                             {org.name}
                                         </span>
                                         <span className="block truncate text-12 leading-4 text-gray-400">
-                                            {t(org.roleKey)} · {org.timezone}
+                                            {org.roleLabel} · {org.timezone}
                                         </span>
                                     </span>
                                     {isSelected && (

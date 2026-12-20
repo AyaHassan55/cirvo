@@ -1,12 +1,17 @@
-import type { DashboardUser, OrganizationSummary } from "../config/types";
+import type {
+    DashboardUserSeed,
+    OrganizationSummarySeed,
+} from "../config/types";
 
 /**
  * Mock shell data — stands in for the future session/profile endpoints:
  *   GET /api/me            -> shellUser
  *   GET /api/organizations -> shellOrgs
+ * Role labels (`roleKey`) are resolved into translated `roleLabel`s by each
+ * role's route layout.
  */
 
-export const shellOrgs: OrganizationSummary[] = [
+export const shellOrgs: OrganizationSummarySeed[] = [
     {
         id: "mentorship-hq",
         name: "Mentorship HQ",
@@ -23,7 +28,7 @@ export const shellOrgs: OrganizationSummary[] = [
     },
 ];
 
-export const shellUser: DashboardUser = {
+export const shellUser: DashboardUserSeed = {
     name: "Sara Al-Amri",
     initials: "SA",
     roleKey: "profile.role",

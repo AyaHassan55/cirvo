@@ -27,7 +27,10 @@ export default getRequestConfig(async ({ locale }) => {
         dashboardAdminAccessLink: (await import(`../messages/${resolvedLocale}/dashboard/admin/access-link.json`)).default,
         dashboardAdminPlanBilling: (await import(`../messages/${resolvedLocale}/dashboard/admin/plan-billing.json`)).default,
         dashboardPreferences: (await import(`../messages/${resolvedLocale}/dashboard/preferences.json`)).default,
-        dashboardCommon: (await import(`../messages/${resolvedLocale}/dashboard/common.json`)).default
+        dashboardCommon: (await import(`../messages/${resolvedLocale}/dashboard/common.json`)).default,
+        dashboardMentor: (await import(`../messages/${resolvedLocale}/dashboard/mentor.json`)).default,
+        dashboardStudent: (await import(`../messages/${resolvedLocale}/dashboard/student.json`)).default,
+        dashboardOverview: (await import(`../messages/${resolvedLocale}/dashboard/overview.json`)).default
 
     };
 

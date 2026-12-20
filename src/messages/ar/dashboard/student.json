@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "لوحة الطالب · سيرفو",
+        "placeholder": "{page} · الطالب · سيرفو"
+    },
+    "org": {
+        "role": "طالب"
+    },
+    "header": {
+        "title": "لوحة التحكم",
+        "subtitle": "{date}",
+        "status": "ضمن المجموعة",
+        "enterOffice": "دخول المكتب"
+    },
+    "nav": {
+        "overview": "نظرة عامة",
+        "office": "المكتب الافتراضي",
+        "messages": "الرسائل",
+        "groupStudies": "الدراسة",
+        "schedules": "الجداول",
+        "attendance": "الحضور",
+        "recording": "التسجيلات",
+        "groupAccount": "الحساب",
+        "preferences": "التفضيلات"
+    },
+    "kpi": {
+        "thisWeek": "جلسات هذا الأسبوع",
+        "upcoming": "الجلسات القادمة",
+        "missed": "الجلسات الفائتة"
+    },
+    "session": {
+        "status": {
+            "upcoming": "قادمة",
+            "inProgress": "جارية الآن",
+            "completed": "مكتملة",
+            "canceled": "ملغاة"
+        }
+    },
+    "person": {
+        "status": {
+            "present": "حاضر",
+            "late": "متأخر",
+            "absent": "غائب"
+        }
+    },
+    "panels": {
+        "viewAll": "عرض الكل",
+        "sessions": {
+            "title": "الجلسات القادمة",
+            "item1": {
+                "title": "اجتماع الفرونت إند اليومي",
+                "meta": "مع يوسف عادل · Studio A",
+                "time": "10:00 ص"
+            },
+            "item2": {
+                "title": "معمل معمارية المكونات",
+                "meta": "مجموعة الفرونت إند · Room B",
+                "time": "12:30 م"
+            },
+            "item3": {
+                "title": "جلسة إرشاد فردية",
+                "meta": "مع عمر حسن · Lounge",
+                "time": "04:00 م"
+            }
+        },
+        "people": {
+            "title": "زملاء المجموعة",
+            "item1": {
+                "name": "عمر حسن",
+                "group": "مجموعة الفرونت إند"
+            },
+            "item2": {
+                "name": "سلمى طارق",
+                "group": "مجموعة الفرونت إند"
+            },
+            "item3": {
+                "name": "كريم نبيل",
+                "group": "استوديو الواجهات"
+            }
+        },
+        "recordings": {
+            "title": "أحدث التسجيلات",
+            "item1": {
+                "title": "مقدمة في التوجيه بـ Next.js",
+                "meta": "أمس · 1س 05د"
+            },
+            "item2": {
+                "title": "معمل التصميم المتجاوب",
+                "meta": "منذ 3 أيام · 50د"
+            },
+            "item3": {
+                "title": "أساسيات سهولة الوصول",
+                "meta": "منذ 5 أيام · 45د"
+            }
+        }
+    }
+}
