@@ -15,10 +15,23 @@ export default getRequestConfig(async ({ locale }) => {
     const messages = {
         common: (await import(`../messages/${resolvedLocale}/common.json`)).default,
         auth: (await import(`../messages/${resolvedLocale}/auth.json`)).default,
+        navbar: (await import(`../messages/${resolvedLocale}/navbar.json`)).default,
+        home: (await import(`../messages/${resolvedLocale}/home.json`)).default,
+        features: (await import(`../messages/${resolvedLocale}/features.json`)).default,
+        footer: (await import(`../messages/${resolvedLocale}/footer.json`)).default,
+        about: (await import(`../messages/${resolvedLocale}/about.json`)).default,
+        pricing: (await import(`../messages/${resolvedLocale}/pricing.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
-        members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
-        attendance: (await import(`../messages/${resolvedLocale}/attendance.json`)).default,
-        workspace: (await import(`../messages/${resolvedLocale}/workspace.json`)).default,
+        dashboardAdminStudent: (await import(`../messages/${resolvedLocale}/dashboard/admin/student.json`)).default,
+        dashboardAdminRooms: (await import(`../messages/${resolvedLocale}/dashboard/admin/rooms.json`)).default,
+        dashboardAdminAccessLink: (await import(`../messages/${resolvedLocale}/dashboard/admin/access-link.json`)).default,
+        dashboardAdminPlanBilling: (await import(`../messages/${resolvedLocale}/dashboard/admin/plan-billing.json`)).default,
+        dashboardPreferences: (await import(`../messages/${resolvedLocale}/dashboard/preferences.json`)).default,
+        dashboardCommon: (await import(`../messages/${resolvedLocale}/dashboard/common.json`)).default,
+        dashboardMentor: (await import(`../messages/${resolvedLocale}/dashboard/mentor.json`)).default,
+        dashboardStudent: (await import(`../messages/${resolvedLocale}/dashboard/student.json`)).default,
+        dashboardOverview: (await import(`../messages/${resolvedLocale}/dashboard/overview.json`)).default
+
     };
 
     return {

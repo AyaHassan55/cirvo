@@ -1,0 +1,55 @@
+
+{
+  "comingSoon": "هذه الصفحة قادمة قريبًا.",
+  "virtualOffice": {
+    "title": "المكتب الافتراضي",
+    "description": "مقر الإرشاد · اقترب من أحد الأشخاص لبدء المحادثة",
+    "resetView": "إعادة ضبط العرض",
+    "invite": "دعوة",
+    "youAreIn": "أنت الآن في",
+    "lobby": "الردهة",
+    "fullscreen": "تبديل وضع ملء الشاشة",
+    "you": "أنت",
+    "guest": "ضيف",
+    "cancel": "إلغاء",
+    "leaveTitle": "مغادرة المكتب الافتراضي؟",
+    "leaveDescription": "هل أنت متأكد أنك تريد مغادرة هذا المكتب؟",
+    "confirmLeave": "مغادرة",
+    "participants": {
+      "online": "متصل الآن · {count}"
+    },
+    "toolbar": {
+      "leave": "مغادرة",
+      "cameraOn": "إيقاف الكاميرا",
+      "cameraOff": "تشغيل الكاميرا",
+      "raiseHand": "رفع اليد",
+      "screenShare": "مشاركة الشاشة",
+      "mute": "كتم الميكروفون",
+      "unmute": "تشغيل الميكروفون"
+    },
+    "dialog": {
+      "title": "إنشاء رابط دخول",
+      "description": "لن يحصل الضيوف على هوية طالب أو منتور.",
+      "close": "إغلاق",
+      "type": "النوع",
+      "room": "الغرفة",
+      "guest": "ضيف",
+      "student": "طالب",
+      "mentor": "منتور",
+      "lobby": "الردهة",
+      "expires": "تاريخ الانتهاء",
+      "participantCap": "الحد الأقصى للمشاركين",
+      "hostApproval": "موافقة المضيف",
+      "microphone": "الميكروفون",
+      "camera": "الكاميرا",
+      "screenShare": "مشاركة الشاشة",
+      "chat": "المحادثة",
+      "cancel": "إلغاء",
+      "createLink": "إنشاء الرابط",
+      "linkCreated": "تم إنشاء رابط تجريبي",
+      "copyLink": "نسخ الرابط",
+      "copied": "تم النسخ!",
+      "demoNotice": "هذا رابط تجريبي مؤقت. يجب ربط الـ API الحقيقي قبل استخدامه."
+    }
+  }
+}

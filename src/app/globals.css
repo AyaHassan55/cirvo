@@ -55,7 +55,8 @@
   --color-primary-900: var(--primary-900);
   --color-primary-950: var(--primary-950);
   --color-primary-1000: var(--primary-1000);
-
+  <<<<<<< HEAD=======--color-text-muted: var(--text-muted);
+  >>>>>>>92352e0cbd38b99caf1978b29f36258aedc288dc
   /* Secondary Palette */
   --color-secondary-25: var(--secondary-25);
   --color-secondary-50: var(--secondary-50);
@@ -100,6 +101,7 @@
   --color-gray-900: var(--gray-900);
   --color-gray-950: var(--gray-950);
   --color-gray-1000: var(--gray-1000);
+  --color-muted: var(--muted);
 
   /* Success Palette */
   --color-success-25: var(--success-25);
@@ -146,14 +148,66 @@
   --color-error-950: var(--error-950);
   --color-error-1000: var(--error-1000);
 
+  /* Dashboard-specific palette */
+  --color-dashboard-border: var(--dashboard-border);
+  --color-dashboard-hover: var(--dashboard-hover);
+  --color-dashboard-secondary-hover: var(--dashboard-secondary-hover);
+  --color-dashboard-primary-soft: var(--dashboard-primary-soft);
+  --color-dashboard-primary-selected: var(--dashboard-primary-selected);
+  --color-dashboard-text-blue: var(--dashboard-text-blue);
+  --color-dashboard-muted-blue: var(--dashboard-muted-blue);
+  --color-dashboard-icon-dark: var(--dashboard-icon-dark);
+  --color-dashboard-icon-black: var(--dashboard-icon-black);
+  --color-dashboard-badge-warning-bg: var(--dashboard-badge-warning-bg);
+  --color-dashboard-badge-warning-text: var(--dashboard-badge-warning-text);
+  --color-dashboard-chart-blue: var(--dashboard-chart-blue);
+  --color-dashboard-chart-grid: var(--dashboard-chart-grid);
+  --color-dashboard-avatar-warning-bg: var(--dashboard-avatar-warning-bg);
+  --color-dashboard-avatar-warning-text: var(--dashboard-avatar-warning-text);
+  --color-dashboard-avatar-primary-bg: var(--dashboard-avatar-primary-bg);
+  --color-dashboard-avatar-primary-text: var(--dashboard-avatar-primary-text);
+  --color-dashboard-avatar-violet: var(--dashboard-avatar-violet);
+  --color-dashboard-avatar-cyan: var(--dashboard-avatar-cyan);
+  --color-dashboard-team-violet: var(--dashboard-team-violet);
+  --color-dashboard-team-cyan: var(--dashboard-team-cyan);
+  --color-dashboard-overlay: var(--dashboard-overlay);
+  --color-dashboard-on-color: var(--dashboard-on-color);
+  --color-dashboard-schedule-office: var(--dashboard-schedule-office);
+  --color-dashboard-schedule-extra: var(--dashboard-schedule-extra);
+  --color-dashboard-schedule-holiday: var(--dashboard-schedule-holiday);
+  --color-dashboard-schedule-stepper: var(--dashboard-schedule-stepper);
+  --color-dashboard-schedule-check: var(--dashboard-schedule-check);
+  --color-dashboard-schedule-check-border: var(--dashboard-schedule-check-border);
+  --color-dashboard-schedule-check-mark: var(--dashboard-schedule-check-mark);
+  --color-dashboard-schedule-field-border: var(--dashboard-schedule-field-border);
+  --color-dashboard-schedule-field-text: var(--dashboard-schedule-field-text);
+  --color-dashboard-schedule-day-text: var(--dashboard-schedule-day-text);
+  --color-dashboard-members-border: var(--dashboard-members-border);
+  --color-dashboard-members-segment: var(--dashboard-members-segment);
+  --color-dashboard-members-away: var(--dashboard-members-away);
+  --color-dashboard-members-active: var(--dashboard-members-active);
+  --color-dashboard-members-pending: var(--dashboard-members-pending);
+  --color-dashboard-students-border: var(--dashboard-students-border);
+  --color-dashboard-students-surface: var(--dashboard-students-surface);
+  --color-dashboard-students-dark-label: var(--dashboard-students-dark-label);
+  --color-dashboard-students-dark-text: var(--dashboard-students-dark-text);
+  --color-dashboard-students-danger: var(--dashboard-students-danger);
+  --color-dashboard-students-warning: var(--dashboard-students-warning);
+  --color-dashboard-recordings-tile: var(--dashboard-recordings-tile);
+
   /* Typography Primitives */
   --text-9: 9px;
   --text-10: 10px;
+  --text-11: 11px;
   --text-12: 12px;
+  --text-12-5: 12.5px;
+  --text-13: 13px;
   --text-14: 14px;
+  --text-15: 15px;
   --text-16: 16px;
   --text-18: 18px;
   --text-20: 20px;
+  --text-22: 22px;
   --text-24: 24px;
   --text-32: 32px;
   --text-40: 40px;
@@ -338,6 +392,7 @@
   --secondary-900: #062E3A;
   --secondary-950: #04232B;
   --secondary-1000: #03171D;
+  --text-muted: #5E678A;
 
   /* Info */
   --info-25: #F9FAFB;
@@ -414,6 +469,58 @@
   --error-950: #3B0D0D;
   --error-1000: #270909;
 
+  /* Dashboard-specific colors not covered by the shared palettes */
+  --dashboard-border: #E4E7F0;
+  --dashboard-hover: #E9E8F2;
+  --dashboard-secondary-hover: #E9F5F8;
+  --dashboard-primary-soft: #F1EEFF;
+  --dashboard-primary-selected: #B8B5EB;
+  --dashboard-text-blue: #3F4868;
+  --dashboard-muted-blue: #8C95BC;
+  --dashboard-icon-dark: #141B34;
+  --dashboard-icon-black: #161616;
+  --dashboard-badge-warning-bg: #FEF3E2;
+  --dashboard-badge-warning-text: #9A4A06;
+  --dashboard-chart-blue: #2F8BFF;
+  --dashboard-chart-grid: #1F2856;
+  --dashboard-avatar-warning-bg: #FFE7D1;
+  --dashboard-avatar-warning-text: #8A3D05;
+  --dashboard-avatar-primary-bg: #E0DBFF;
+  --dashboard-avatar-primary-text: #3B2DB8;
+  --dashboard-avatar-violet: #7E68FF;
+  --dashboard-avatar-cyan: #1AA5D3;
+  --dashboard-team-violet: #9B5CFF;
+  --dashboard-team-cyan: #12C2E0;
+  --dashboard-overlay: rgb(0 0 0 / 40%);
+  --dashboard-on-color: #FFFFFF;
+  /* Schedules page + dialog (Figma 360:19852 / 360:19966) */
+  --dashboard-schedule-office: #E86FD0;
+  --dashboard-schedule-extra: #F2A93B;
+  --dashboard-schedule-holiday: #F1F2F7;
+  --dashboard-schedule-stepper: #BD62FF;
+  --dashboard-schedule-check: #357AE9;
+  --dashboard-schedule-check-border: #E1E1E2;
+  --dashboard-schedule-check-mark: #0D0D0D;
+  --dashboard-schedule-field-border: #A0A0A0;
+  --dashboard-schedule-field-text: #333333;
+  --dashboard-schedule-day-text: #1A1A1A;
+  /* Members page + invite dialog (Figma 360:20712 / 360:21042) */
+  --dashboard-members-border: #DDE3F2;
+  --dashboard-members-segment: #F1F2F7;
+  --dashboard-members-away: #F2A93B;
+  --dashboard-members-active: #0EA371;
+  --dashboard-members-pending: #2F8BFF;
+  /* Admin · Students page (Figma 360:18155) */
+  --dashboard-students-border: #C3C6CA;
+  --dashboard-students-surface: #F2F2F3;
+  --dashboard-students-dark-label: #A7C8D3;
+  --dashboard-students-dark-text: #0E1530;
+  --dashboard-students-danger: #E0435C;
+  --dashboard-students-warning: #D98A00;
+  /* Shared Recordings page (Figma 360:21583) */
+  --dashboard-recordings-tile: #F0F1F5;
+  --dashboard-recordings-progress-end: #12D6F2;
+
   /* Paragraph Spacing */
   --paragraph-spacing-none: 0px;
   --paragraph-spacing-small: 4px;
@@ -467,6 +574,18 @@
   --sidebar-accent-foreground: #202226;
   --sidebar-border: #DFE0E2;
   --sidebar-ring: #786DDE;
+
+  --active-gradient: conic-gradient(from 180deg at 50% 50%,
+      var(--dashboard-avatar-violet) 0deg,
+      var(--dashboard-avatar-cyan) 360deg);
+  --dashboard-header-gradient: linear-gradient(90deg,
+      var(--dashboard-avatar-violet) 0%,
+      var(--dashboard-avatar-cyan) 50%,
+      var(--dashboard-chart-blue) 100%);
+  --dashboard-hero-gradient: linear-gradient(90deg,
+      var(--dashboard-avatar-cyan) 0%,
+      var(--dashboard-chart-blue) 51%,
+      var(--dashboard-avatar-violet) 100%);
 }
 
 /* ========================================
@@ -524,6 +643,13 @@
    BASE STYLES
 ======================================== */
 
+@utility text-active-gradient {
+  background-image: var(--active-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -536,4 +662,157 @@
   html {
     @apply font-sans;
   }
-}
+
+  @layer components {
+    .website-container {
+      @apply mx-auto max-w-7xl px-5
+    }
+  }
+
+  /* Hero entrance */
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-fade-in {
+    from {
+      opacity: 0;
+      transform: translateX(25px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Floating illustration */
+  @keyframes hero-float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  /* Soft glowing effect */
+  @keyframes hero-glow-pulse {
+
+    0%,
+    100% {
+      opacity: 0.45;
+      scale: 0.9;
+    }
+
+    50% {
+      opacity: 0.8;
+      scale: 1.1;
+    }
+  }
+
+  .hero-content-enter {
+    animation: hero-fade-up 0.8s ease-out both;
+  }
+
+  .hero-actions-enter {
+    animation: hero-fade-up 0.8s ease-out 0.3s both;
+  }
+
+  .hero-visual-enter {
+    animation: hero-fade-in 1s ease-out 0.2s both;
+  }
+
+  .hero-float {
+    animation: hero-float 6s ease-in-out 1s infinite;
+  }
+
+  .hero-glow {
+    animation: hero-glow-pulse 5s ease-in-out infinite;
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+
+    .hero-content-enter,
+    .hero-actions-enter,
+    .hero-visual-enter,
+    .hero-float,
+    .hero-glow {
+      animation: none;
+    }
+
+    .motion-guard {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  @layer utilities {
+    .bg-primary-gradient {
+      background: linear-gradient(to right, #8064FF, #168FE8);
+    }
+
+    .bg-dashboard-header {
+      background-image: var(--dashboard-header-gradient);
+    }
+
+    .bg-dashboard-hero {
+      background-image: var(--dashboard-hero-gradient);
+    }
+
+    /* Recordings upload progress fill (violet → blue → cyan). */
+    .bg-dashboard-recordings-progress {
+      background-image: linear-gradient(90deg,
+          var(--dashboard-team-violet) 0%,
+          var(--dashboard-members-pending) 55%,
+          var(--dashboard-recordings-progress-end) 100%);
+    }
+
+
+    /* Plan & Billing usage progress fill (violet → blue → cyan). */
+    .bg-dashboard-plan-progress {
+      background-image: linear-gradient(90deg,
+          var(--dashboard-avatar-violet) 0%,
+          var(--dashboard-chart-blue) 55%,
+          var(--dashboard-avatar-cyan) 100%);
+    }
+
+    /* Plan & Billing "Current plan" card background. */
+    .bg-dashboard-plan-card {
+      background-image: linear-gradient(90deg,
+          var(--dashboard-students-dark-text) 0%,
+          #1b1f4a 60%,
+          var(--secondary) 100%);
+    }
+
+    /* Dashboard webfonts (variables injected by the (dashboard) route layout). */
+    .font-pjs {
+      font-family: var(--nj-pjs, "Plus Jakarta Sans"), Arial, sans-serif;
+    }
+
+    .font-inter {
+      font-family: var(--nj-inter, "Inter"), Arial, sans-serif;
+    }
+
+    .font-manrope {
+      font-family: var(--nj-manrope, "Manrope"), Arial, sans-serif;
+    }
+
+    .font-readex {
+      font-family: var(--nj-readex, "Readex Pro"), Arial, sans-serif;
+    }
+  }

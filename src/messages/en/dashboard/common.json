@@ -1,0 +1,55 @@
+
+{
+  "comingSoon": "This page is coming soon.",
+  "virtualOffice": {
+    "title": "Virtual office",
+    "description": "Mentorship HQ · Walk close to someone to start talking",
+    "resetView": "Reset view",
+    "invite": "Invite",
+    "youAreIn": "You are in",
+    "lobby": "Lobby",
+    "fullscreen": "Toggle fullscreen",
+    "you": "You",
+    "guest": "Guest",
+    "cancel": "Cancel",
+    "leaveTitle": "Leave virtual office?",
+    "leaveDescription": "Are you sure you want to leave this office?",
+    "confirmLeave": "Leave",
+    "participants": {
+      "online": "Online · {count}"
+    },
+    "toolbar": {
+      "leave": "Leave",
+      "cameraOn": "Turn camera off",
+      "cameraOff": "Turn camera on",
+      "raiseHand": "Raise hand",
+      "screenShare": "Share screen",
+      "mute": "Mute microphone",
+      "unmute": "Unmute microphone"
+    },
+    "dialog": {
+      "title": "Create access link",
+      "description": "Guests never get a student or mentor identity.",
+      "close": "Close",
+      "type": "Type",
+      "room": "Room",
+      "guest": "Guest",
+      "student": "Student",
+      "mentor": "Mentor",
+      "lobby": "Lobby",
+      "expires": "Expires",
+      "participantCap": "Participant cap",
+      "hostApproval": "Host approval",
+      "microphone": "Microphone",
+      "camera": "Camera",
+      "screenShare": "Screen share",
+      "chat": "Chat",
+      "cancel": "Cancel",
+      "createLink": "Create link",
+      "linkCreated": "Demo link created",
+      "copyLink": "Copy link",
+      "copied": "Copied!",
+      "demoNotice": "This is a temporary demo link. Connect the real API before using it."
+    }
+  }
+}

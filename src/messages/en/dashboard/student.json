@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Student Dashboard · Cirvo",
+        "placeholder": "{page} · Student · Cirvo"
+    },
+    "org": {
+        "role": "Student"
+    },
+    "header": {
+        "title": "Dashboard",
+        "subtitle": "{date}",
+        "status": "In cohort",
+        "enterOffice": "Enter office"
+    },
+    "nav": {
+        "overview": "Overview",
+        "office": "Virtual office",
+        "messages": "Messages",
+        "groupStudies": "Studies",
+        "schedules": "Schedules",
+        "attendance": "Attendance",
+        "recording": "Recording",
+        "groupAccount": "Account",
+        "preferences": "Preferences"
+    },
+    "kpi": {
+        "thisWeek": "Sessions this week",
+        "upcoming": "Upcoming sessions",
+        "missed": "Missed sessions"
+    },
+    "session": {
+        "status": {
+            "upcoming": "Upcoming",
+            "inProgress": "In progress",
+            "completed": "Completed",
+            "canceled": "Canceled"
+        }
+    },
+    "person": {
+        "status": {
+            "present": "Present",
+            "late": "Late",
+            "absent": "Absent"
+        }
+    },
+    "panels": {
+        "viewAll": "View all",
+        "sessions": {
+            "title": "Upcoming sessions",
+            "item1": {
+                "title": "Frontend standup",
+                "meta": "With Yusuf Adel · Studio A",
+                "time": "10:00 AM"
+            },
+            "item2": {
+                "title": "Component architecture lab",
+                "meta": "Frontend cohort · Room B",
+                "time": "12:30 PM"
+            },
+            "item3": {
+                "title": "1:1 mentorship check-in",
+                "meta": "With Omar Hassan · Lounge",
+                "time": "04:00 PM"
+            }
+        },
+        "people": {
+            "title": "Cohort peers",
+            "item1": {
+                "name": "Omar Hassan",
+                "group": "Frontend cohort"
+            },
+            "item2": {
+                "name": "Salma Tariq",
+                "group": "Frontend cohort"
+            },
+            "item3": {
+                "name": "Karim Nabil",
+                "group": "UI/UX studio"
+            }
+        },
+        "recordings": {
+            "title": "Recent recordings",
+            "item1": {
+                "title": "Intro to Next.js routing",
+                "meta": "Yesterday · 1h 05m"
+            },
+            "item2": {
+                "title": "Responsive layouts lab",
+                "meta": "3 days ago · 50m"
+            },
+            "item3": {
+                "title": "Accessibility fundamentals",
+                "meta": "5 days ago · 45m"
+            }
+        }
+    }
+}

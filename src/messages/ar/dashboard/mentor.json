@@ -1,0 +1,91 @@
+{
+    "meta": {
+        "title": "لوحة المنتور · سيرفو",
+        "placeholder": "{page} · المنتور · سيرفو"
+    },
+    "org": {
+        "role": "منتور"
+    },
+    "header": {
+        "title": "لوحة التحكم",
+        "subtitle": "{date}",
+        "status": "متاح",
+        "enterOffice": "دخول المكتب"
+    },
+    "nav": {
+        "overview": "نظرة عامة",
+        "office": "المكتب الافتراضي",
+        "messages": "الرسائل",
+        "groupWork": "العمل",
+        "sessions": "الجلسات",
+        "attendance": "الحضور",
+        "recording": "التسجيلات",
+        "groupAccount": "الحساب",
+        "myAttendance": "حضوري",
+        "preferences": "التفضيلات"
+    },
+    "greeting": {
+        "eyebrow": "مساحة عمل المنتور",
+        "title": "مساء الخير،",
+        "meta": "يوسف"
+    },
+    "banner": {
+        "eyebrow": "لديك 2 جلسات مجدولة اليوم.",
+        "action": "جدولة جلسة"
+    },
+    "kpi": {
+        "thisWeek": "جلسات هذا الأسبوع",
+        "nextToday": "القادمة اليوم",
+        "activeStudents": "الطلاب النشطون",
+        "totalHours": "إجمالي الساعات"
+    },
+    "session": {
+        "status": {
+            "upcoming": "قادمة",
+            "inProgress": "جارية الآن",
+            "completed": "مكتملة",
+            "canceled": "ملغاة"
+        }
+    },
+    "panels": {
+        "schedule": "جدولة جلسة",
+        "sessions": {
+            "title": "جلسات اليوم",
+            "item1": {
+                "title": "مراجعة كود الفرونت إند",
+                "meta": "مجموعة الفرونت إند · Studio A",
+                "time": "05:00 م"
+            },
+            "item2": {
+                "title": "ساعات عمل الباك إند",
+                "meta": "مجموعة الباك إند · Lounge",
+                "time": "06:00 م"
+            },
+            "item3": {
+                "title": "مراجعة ملفات أعمال الواجهات",
+                "meta": "استوديو الواجهات · Room B",
+                "time": "08:00 م"
+            }
+        },
+        "note": {
+            "title": "ملاحظات المنتور",
+            "line1": "المتابعة مع مجموعة الفرونت إند حول إدارة الحالة.",
+            "line2": "رفع الشرائح قبل جلسة المراجعة المسائية."
+        },
+        "recordings": {
+            "title": "أحدث التسجيلات",
+            "item1": {
+                "title": "شرح متعمق لـ React Hooks",
+                "meta": "أمس · 1س 15د"
+            },
+            "item2": {
+                "title": "ورشة تصميم الـ API",
+                "meta": "منذ يومين · 58د"
+            },
+            "item3": {
+                "title": "أسئلة وأجوبة أنظمة التصميم",
+                "meta": "منذ 4 أيام · 42د"
+            }
+        }
+    }
+}

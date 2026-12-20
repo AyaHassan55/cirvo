@@ -1,0 +1,18 @@
+{
+    "page": {
+        "title": "Rooms",
+        "subtitle": "Masar HQ workspace · room access is enforced by the server"
+    },
+    "newRoom": "New room",
+    "status": {
+        "public": "Public",
+        "private": "Private, invite only",
+        "membersOnly": "Members only",
+        "guestsAllowed": "Guests allowed"
+    },
+    "inside": "{count} inside",
+    "actions": {
+        "goToRoom": "go to room",
+        "accessRules": "Access rules"
+    }
+}

@@ -1,0 +1,91 @@
+{
+    "meta": {
+        "title": "Mentor Dashboard · Cirvo",
+        "placeholder": "{page} · Mentor · Cirvo"
+    },
+    "org": {
+        "role": "Mentor"
+    },
+    "header": {
+        "title": "Dashboard",
+        "subtitle": "{date}",
+        "status": "Available",
+        "enterOffice": "Enter office"
+    },
+    "nav": {
+        "overview": "Overview",
+        "office": "Virtual office",
+        "messages": "Messages",
+        "groupWork": "Work",
+        "sessions": "Sessions",
+        "attendance": "Attendance",
+        "recording": "Recording",
+        "groupAccount": "Account",
+        "myAttendance": "My attendance",
+        "preferences": "Preferences"
+    },
+    "greeting": {
+        "eyebrow": "Mentor workspace",
+        "title": "Good evening,",
+        "meta": "Yusuf"
+    },
+    "banner": {
+        "eyebrow": "You have 2 sessions scheduled today.",
+        "action": "Schedule a session"
+    },
+    "kpi": {
+        "thisWeek": "Sessions this week",
+        "nextToday": "Next today",
+        "activeStudents": "Active students",
+        "totalHours": "Total hours"
+    },
+    "session": {
+        "status": {
+            "upcoming": "Upcoming",
+            "inProgress": "In progress",
+            "completed": "Completed",
+            "canceled": "Canceled"
+        }
+    },
+    "panels": {
+        "schedule": "Schedule a session",
+        "sessions": {
+            "title": "Today’s sessions",
+            "item1": {
+                "title": "Frontend code review",
+                "meta": "Frontend cohort · Studio A",
+                "time": "05:00 PM"
+            },
+            "item2": {
+                "title": "Backend office hours",
+                "meta": "Backend cohort · Lounge",
+                "time": "06:00 PM"
+            },
+            "item3": {
+                "title": "UI/UX portfolio feedback",
+                "meta": "UI/UX studio · Room B",
+                "time": "08:00 PM"
+            }
+        },
+        "note": {
+            "title": "Mentor notes",
+            "line1": "Follow up with Frontend cohort on state management.",
+            "line2": "Upload slides before the evening review session."
+        },
+        "recordings": {
+            "title": "Recent recordings",
+            "item1": {
+                "title": "React hooks deep dive",
+                "meta": "Yesterday · 1h 15m"
+            },
+            "item2": {
+                "title": "API design workshop",
+                "meta": "2 days ago · 58m"
+            },
+            "item3": {
+                "title": "Design systems Q&A",
+                "meta": "4 days ago · 42m"
+            }
+        }
+    }
+}
