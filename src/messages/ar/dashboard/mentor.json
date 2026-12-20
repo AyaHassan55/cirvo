@@ -13,14 +13,12 @@
         "enterOffice": "دخول المكتب"
     },
     "nav": {
-        "overview": "نظرة عامة",
+        "home": "الرئيسية",
         "office": "المكتب الافتراضي",
         "messages": "الرسائل",
-        "groupWork": "العمل",
-        "sessions": "الجلسات",
-        "attendance": "الحضور",
+        "mySessions": "جلساتي",
+        "studentAttendance": "حضور الطلاب",
         "recording": "التسجيلات",
-        "groupAccount": "الحساب",
         "myAttendance": "حضوري",
         "preferences": "التفضيلات"
     },

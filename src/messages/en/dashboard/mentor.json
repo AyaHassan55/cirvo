@@ -13,14 +13,12 @@
         "enterOffice": "Enter office"
     },
     "nav": {
-        "overview": "Overview",
+        "home": "Home",
         "office": "Virtual office",
         "messages": "Messages",
-        "groupWork": "Work",
-        "sessions": "Sessions",
-        "attendance": "Attendance",
+        "mySessions": "My sessions",
+        "studentAttendance": "Student attendance",
         "recording": "Recording",
-        "groupAccount": "Account",
         "myAttendance": "My attendance",
         "preferences": "Preferences"
     },

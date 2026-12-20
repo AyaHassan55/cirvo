@@ -19,7 +19,7 @@ export function formatFullDate(date: Date, locale: string): string {
     }).format(date);
 }
 
-/** "Tuesday, November 24" / "الثلاثاء، 24 نوفمبر" */
+/** "Tuesday, November 24"  */
 export function formatHeaderDate(date: Date, locale: string): string {
     return new Intl.DateTimeFormat(intlLocale(locale), {
         weekday: "long",

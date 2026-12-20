@@ -20,7 +20,7 @@ export async function PlaceholderPage({ title }: PlaceholderPageProps) {
         <>
             <DashboardPageHeader title={title} />
 
-            <SectionFadeIn delay={0.05} className="mt-[29px]">
+            <SectionFadeIn delay={0.05} className="mt-7.25">
                 <div className="flex min-h-80 flex-col items-center justify-center gap-3 rounded-[14px] border border-dashboard-border bg-card px-6 py-10 text-center">
                     <p className="font-pjs text-16 leading-5.5 text-gray-400">
                         {t("comingSoon")}
