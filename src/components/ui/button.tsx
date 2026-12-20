@@ -1,6 +1,6 @@
 
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 
@@ -79,7 +79,10 @@ function Button({
       {isLoading && (
         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
       )}
-      {isLoading && loadingText ? loadingText : children}
+
+      <Slottable>
+        {isLoading && loadingText ? loadingText : children}
+      </Slottable>
     </Comp>
   );
 }
