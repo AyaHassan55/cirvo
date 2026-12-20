@@ -55,6 +55,15 @@
             "inProgress": "جارية الآن",
             "completed": "مكتملة",
             "canceled": "ملغاة"
+        },
+        "actions": {
+            "recording": "التسجيل",
+            "join": "انضمام",
+            "details": "التفاصيل"
+        },
+        "empty": {
+            "title": "لا توجد جلسات",
+            "description": "لا توجد جلسات لعرضها في هذه الفترة."
         }
     },
     "panels": {

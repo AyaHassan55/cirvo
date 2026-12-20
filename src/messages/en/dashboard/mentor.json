@@ -55,6 +55,15 @@
             "inProgress": "In progress",
             "completed": "Completed",
             "canceled": "Canceled"
+        },
+        "actions": {
+            "recording": "Recording",
+            "join": "Join",
+            "details": "Details"
+        },
+        "empty": {
+            "title": "No sessions found",
+            "description": "There are no sessions to display for this period."
         }
     },
     "panels": {

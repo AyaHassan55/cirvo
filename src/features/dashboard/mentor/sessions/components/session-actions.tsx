@@ -4,17 +4,11 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { SegmentedTabs } from "../../shared/components/segmented-tabs";
+import { SegmentedTabs } from "../../../shared/components/segmented-tabs";
 
 const SESSIONS_FILTERS = ["thisWeek", "nextWeek", "past"] as const;
 
-type SessionsFilter = (typeof SESSIONS_FILTERS)[number];
-
-const FILTER_LABEL_KEYS: Record<SessionsFilter, string> = {
-    thisWeek: "filters.thisWeek",
-    nextWeek: "filters.nextWeek",
-    past: "filters.past",
-};
+export type SessionsFilter = (typeof SESSIONS_FILTERS)[number];
 
 interface SessionActionsProps {
     value?: SessionsFilter;
@@ -26,13 +20,17 @@ export default function SessionActions({
     onFilterChange,
 }: SessionActionsProps) {
     const t = useTranslations("dashboardMentor.session");
+
     const [internalFilter, setInternalFilter] =
         useState<SessionsFilter>("thisWeek");
 
     const selectedFilter = value ?? internalFilter;
 
     const handleFilterChange = (nextFilter: SessionsFilter) => {
-        setInternalFilter(nextFilter);
+        if (value === undefined) {
+            setInternalFilter(nextFilter);
+        }
+
         onFilterChange?.(nextFilter);
     };
 
@@ -40,7 +38,7 @@ export default function SessionActions({
         <SegmentedTabs
             options={SESSIONS_FILTERS.map((option) => ({
                 value: option,
-                label:t(`filters.${option}`),
+                label: t(`filters.${option}`),
             }))}
             value={selectedFilter}
             onValueChange={handleFilterChange}
