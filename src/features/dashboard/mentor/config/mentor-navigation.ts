@@ -1,6 +1,5 @@
 import type { NavConfig } from "@/features/dashboard/shared/config/types";
 
-
 export const mentorNavigation: NavConfig = {
     role: "mentor",
     labelNs: "dashboardMentor",
@@ -12,7 +11,7 @@ export const mentorNavigation: NavConfig = {
                     id: "home",
                     href: "/mentor",
                     labelKey: "nav.home",
-                    icon: "LayoutDashboard",
+                    icon: "Home",
                     end: true,
                 },
                 {
@@ -28,6 +27,12 @@ export const mentorNavigation: NavConfig = {
                     icon: "MessageSquare",
                     badge: 2,
                 },
+            ],
+        },
+        {
+            id: "work",
+            labelKey: "nav.myWork",
+            items: [
                 {
                     id: "sessions",
                     href: "/mentor/sessions",
@@ -47,6 +52,12 @@ export const mentorNavigation: NavConfig = {
                     labelKey: "nav.recording",
                     icon: "Video",
                 },
+            ],
+        },
+        {
+            id: "account",
+            labelKey: "nav.myAccount",
+            items: [
                 {
                     id: "my-attendance",
                     href: "/mentor/my-attendance",

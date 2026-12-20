@@ -16,9 +16,11 @@
         "home": "Home",
         "office": "Virtual office",
         "messages": "Messages",
+        "myWork": "My work",
         "mySessions": "My sessions",
         "studentAttendance": "Student attendance",
         "recording": "Recording",
+        "myAccount": "My account",
         "myAttendance": "My attendance",
         "preferences": "Preferences"
     },

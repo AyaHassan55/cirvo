@@ -16,9 +16,11 @@
         "home": "الرئيسية",
         "office": "المكتب الافتراضي",
         "messages": "الرسائل",
+        "myWork": "مهامي",
         "mySessions": "جلساتي",
         "studentAttendance": "حضور الطلاب",
         "recording": "التسجيلات",
+        "myAccount": "حسابي",
         "myAttendance": "حضوري",
         "preferences": "التفضيلات"
     },

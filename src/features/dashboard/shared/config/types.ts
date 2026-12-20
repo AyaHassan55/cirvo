@@ -16,6 +16,7 @@ export type DashboardNavIcon =
     | "Link"
     | "ListChecks"
     | "MessageSquare"
+    |'Home'
     | "ScrollText"
     | "Settings2"
     | "Users"
