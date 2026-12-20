@@ -103,7 +103,7 @@ export const adminNavigation: NavConfig = {
                 {
                     id: "billing",
                     labelKey: "nav.billing",
-                    href: "/dashboard/billing",
+                    href: "/dashboard/plan-billing",
                     icon: "CreditCard",
                 },
                 {

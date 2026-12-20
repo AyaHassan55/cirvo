@@ -792,6 +792,26 @@
   }
 
 
+  /* Plan & Billing usage progress fill (violet → blue → cyan). */
+  .bg-dashboard-plan-progress {
+    background-image: linear-gradient(
+      90deg,
+      var(--dashboard-avatar-violet) 0%,
+      var(--dashboard-chart-blue) 55%,
+      var(--dashboard-avatar-cyan) 100%
+    );
+  }
+
+  /* Plan & Billing "Current plan" card background. */
+  .bg-dashboard-plan-card {
+    background-image: linear-gradient(
+      90deg,
+      var(--dashboard-students-dark-text) 0%,
+      #1b1f4a 60%,
+      var(--secondary) 100%
+    );
+  }
+
   /* Dashboard webfonts (variables injected by the (dashboard) route layout). */
   .font-pjs {
     font-family: var(--nj-pjs, "Plus Jakarta Sans"), Arial, sans-serif;
