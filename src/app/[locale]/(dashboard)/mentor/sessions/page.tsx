@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-
-import { PlaceholderPage } from "../_placeholder";
+import { DashboardPageHeader } from "@/features/dashboard/shared/components/dashboard-page-header";
+import SessionActions from "@/features/dashboard/mentor/components/session-actions";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("dashboardMentor");
@@ -11,5 +11,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MentorSessionsPage() {
     const t = await getTranslations("dashboardMentor");
 
-    return <PlaceholderPage title={t("nav.sessions")} />;
+    return (
+        <>
+            <DashboardPageHeader
+                title={t("session.page.title")}
+                description={t("session.page.subtitle")}
+                actions={<SessionActions />}
+
+            />
+        </>
+    );
 }

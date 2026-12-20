@@ -40,6 +40,16 @@
         "totalHours": "Total hours"
     },
     "session": {
+        "page": {
+            "title": "My Sessions",
+            "subtitle": "Keep track of your upcoming and past sessions, including their schedules and details."
+        },
+        "filters": {
+            "label": "Filter sessions",
+            "thisWeek": "This Week",
+            "nextWeek": "Next Week",
+            "past": "Past"
+        },
         "status": {
             "upcoming": "Upcoming",
             "inProgress": "In progress",
