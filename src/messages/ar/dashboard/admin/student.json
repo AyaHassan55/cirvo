@@ -1,0 +1,54 @@
+{
+    "page": {
+        "title": "الطلاب",
+        "subtitle": "تُرفع التسجيلات المكتملة إلى Google Drive تلقائيًا."
+    },
+    "kpi": {
+        "total": "إجمالي الطلاب",
+        "totalNote": "▲ 4 هذا الشهر",
+        "avgAttendance": "متوسط الحضور",
+        "avgAttendanceNote": "الحد الأدنى 80%",
+        "belowMinimum": "تحت الحد الأدنى",
+        "belowMinimumNote": "يحتاج إلى متابعة",
+        "lateArrivals": "التأخير هذا الأسبوع",
+        "lateArrivalsNote": "▼ 3 مقابل الأسبوع الماضي"
+    },
+    "filters": {
+        "label": "تصفية الطلاب",
+        "all": "الكل"
+    },
+    "searchPlaceholder": "ابحث عن الطلاب",
+    "columns": {
+        "student": "الطالب",
+        "cohort": "المجموعة",
+        "mentor": "المشرف",
+        "attendance": "الحضور",
+        "late": "التأخير",
+        "status": "الحالة"
+    },
+    "status": {
+        "ontime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب",
+        "info": "مرفوع"
+    },
+    "panel": {
+        "role": "{role}، مجموعة {cohort}",
+        "mentor": "المشرف",
+        "mobile": "الجوال",
+        "joined": "تاريخ الانضمام",
+        "lastSeen": "آخر ظهور",
+        "attendance": "الحضور",
+        "connected": "الاتصال",
+        "late": "التأخير",
+        "last4Weeks": "آخر 4 أسابيع",
+        "viewFullProfile": "عرض الملف الكامل",
+        "messageStudent": "مراسلة الطالب"
+    },
+    "legend": {
+        "ontime": "في الموعد",
+        "late": "متأخر",
+        "absent": "غائب"
+    },
+    "tableEmpty": "لا يوجد طلاب يطابقون هذه التصفية."
+}

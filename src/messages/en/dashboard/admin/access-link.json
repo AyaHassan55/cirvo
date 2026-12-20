@@ -1,0 +1,52 @@
+{
+    "page": {
+        "title": "Access links",
+        "subtitle": "Every link is scoped, can expire and can be revoked."
+    },
+    "createLink": "Create Link",
+    "stats": {
+        "title": "Access links statistics",
+        "activeLinks": "Active links",
+        "guestsThisMonth": "Guests this month",
+        "revokedLinks": "Revoked links"
+    },
+    "table": {
+        "link": "Link",
+        "type": "Type",
+        "destination": "Destination",
+        "expires": "Expires",
+        "usage": "Usage",
+        "status": "Status",
+        "empty": "No access links found"
+    },
+    "types": {
+        "privateSpace": "Private space",
+        "publicGuest": "Public guest",
+        "memberInvite": "Member invite",
+        "passwordless": "Passwordless"
+    },
+    "destinations": {
+        "masarHQ": "Masar HQ",
+        "guestBooth": "Guest booth",
+        "backendTeam": "Backend team",
+        "studioA": "Studio A",
+        "reception": "Reception"
+    },
+    "expires": {
+        "never": "Never expires",
+        "dec8": "Dec 8",
+        "dec5": "Dec 5",
+        "fifteenMinutes": "15 minutes",
+        "nov28": "Nov 28"
+    },
+    "status": {
+        "active": "Active",
+        "used": "Used",
+        "expired": "Expired",
+        "revoked": "Revoked"
+    },
+    "actions": {
+        "revoke": "Revoke"
+    },
+    "note": "A private link still requires sign-in and membership. A guest link has an expiry, a participant cap and host approval. A passwordless link works once, for one person."
+}

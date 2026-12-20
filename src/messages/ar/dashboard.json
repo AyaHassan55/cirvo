@@ -1,1 +1,375 @@
-{}
+{
+    "meta": {
+        "title": "لوحة التحكم · سيرفو"
+    },
+    "nav": {
+        "overview": "نظرة عامة",
+        "office": "المكتب الافتراضي",
+        "message": "الرسائل",
+        "attendance": "حضور اليوم",
+        "schedules": "الجداول",
+        "reports": "التقارير",
+        "members": "الأعضاء",
+        "student": "الطلاب",
+        "rooms": "الغرف",
+        "recording": "التسجيلات",
+        "accessLinks": "روابط الدخول",
+        "auditLog": "سجل التدقيق",
+        "billing": "الخطة والفوترة",
+        "preferences": "التفضيلات",
+        "groups": {
+            "attendance": "الحضور",
+            "workspace": "مساحة العمل",
+            "organization": "المؤسسة"
+        }
+    },
+    "a11y": {
+        "mainNav": "التنقل الرئيسي",
+        "sidebar": "الشريط الجانبي"
+    },
+    "org": {
+        "switchLabel": "تبديل المؤسسة",
+        "role": "مدير"
+    },
+    "roleCard": {
+        "title": "متصل بـ Google Drive",
+        "body": "تُرفع التسجيلات تلقائيًا إلى Cirvo Recordings / Mentorship HQ."
+    },
+    "profile": {
+        "role": "مدير",
+        "signOut": "تسجيل الخروج",
+        "menuLabel": "قائمة الحساب"
+    },
+    "header": {
+        "title": "لوحة التحكم",
+        "subtitle": "{date}",
+        "searchLabel": "بحث",
+        "searchPlaceholder": "ابحث عن الأعضاء، الجلسات…",
+        "searchShortcut": "⌘K",
+        "themeToggle": "تبديل الوضع الداكن",
+        "notifications": "الإشعارات",
+        "enterOffice": "دخول المكتب",
+        "openMenu": "فتح قائمة التنقل"
+    },
+    "greeting": {
+        "evening": "مساء الخير، {name}",
+        "meta": "{date} · {count} أعضاء متوقعون اليوم"
+    },
+    "filter": {
+        "label": "تصفية حسب الفريق",
+        "allTeams": "كل الفرق",
+        "frontend": "الفرونت إند",
+        "backend": "الباك إند",
+        "uiux": "الواجهات"
+    },
+    "stats": {
+        "presentNow": "حاضر الآن",
+        "ofExpected": "من {count} متوقع",
+        "onTime": "في الموعد",
+        "onTimeDelta": "▲ {value}%",
+        "late": "متأخر",
+        "lateDelta": "▲ {value}",
+        "absent": "غائب",
+        "absentNote": "نهائي بعد انتهاء النافذة",
+        "pending": "بانتظار المراجعة",
+        "pendingNote": "يحتاج إلى قرار"
+    },
+    "attendance": {
+        "title": "الحضور حسب التاريخ",
+        "today": "اليوم",
+        "yesterday": "أمس",
+        "pickDate": "اختر تاريخًا",
+        "late": "متأخرون",
+        "absent": "غائبون",
+        "mobile": "الجوال",
+        "empty": "لا توجد سجلات لهذا التاريخ.",
+        "sampleNote": "أرقام الهواتف المعروضة تجريبية.",
+        "page": {
+            "title": "حضور اليوم",
+            "subtitle": "لا تُعتمد الحالات نهائيًا إلا بعد انتهاء كل جلسة ونافذة التحقق الخاصة بها.",
+            "exportCv": "تصدير CV"
+        },
+        "stats": {
+            "onTime": "في الموعد",
+            "late": "متأخر",
+            "absent": "غائب",
+            "partial": "جزئي",
+            "excused": "بعذر",
+            "pending": "بانتظار المراجعة"
+        },
+        "filters": {
+            "date": "التاريخ",
+            "team": "الفريق",
+            "role": "الدور",
+            "status": "الحالة",
+            "allRoles": "كل الأدوار",
+            "allStatus": "كل الحالات"
+        },
+        "roles": {
+            "mentor": "مشرف",
+            "student": "طالب"
+        },
+        "columns": {
+            "member": "العضو",
+            "team": "الفريق",
+            "scheduled": "الموعد المحدد",
+            "firstJoin": "أول انضمام",
+            "lateness": "التأخير\nالمحتسب",
+            "connected": "الاتصال",
+            "disconnects": "الانقطاعات",
+            "status": "الحالة"
+        },
+        "adjust": "تعديل",
+        "tableEmpty": "لا يوجد أعضاء يطابقون هذه المرشحات.",
+        "statuses": {
+            "ontime": "في الموعد",
+            "late": "متأخر",
+            "pending": "بانتظار المراجعة",
+            "excused": "بعذر",
+            "absent": "غائب",
+            "partial": "جزئي"
+        },
+        "csv": {
+            "title": "ملف CSV جاهز",
+            "subtitle": "انسخه إلى جدول بيانات. يحترم دورك ومنطقتك الزمنية.",
+            "close": "إغلاق",
+            "copy": "نسخ CV",
+            "preview": "معاينة ملف CSV",
+            "copied": "تم نسخ ملف CSV إلى الحافظة.",
+            "copyFailed": "تعذر النسخ إلى الحافظة.",
+            "scrollUp": "تمرير المعاينة لأعلى",
+            "scrollDown": "تمرير المعاينة لأسفل",
+            "closeLabel": "إغلاق نافذة تصدير CSV"
+        }
+    },
+    "punctuality": {
+        "title": "الالتزام بالمواعيد، آخر 14 يومًا",
+        "legend": {
+            "onTime": "في الموعد",
+            "late": "متأخر",
+            "absent": "غائب"
+        }
+    },
+    "schedules": {
+        "page": {
+            "title": "الجداول",
+            "subtitle": "جلسات أسبوعية متكررة بتوقيت Africa/Cairo. تسري التغييرات إلى الأمام، وتحتفظ التقارير السابقة بسياساتها الأصلية."
+        },
+        "filter": {
+            "label": "جمهور الجدول",
+            "everyone": "الجميع",
+            "mentors": "الموجهون",
+            "students": "الطلاب"
+        },
+        "newSchedule": "جدول جديد",
+        "grid": {
+            "label": "الجدول الأسبوعي",
+            "grace": "مهلة 10 دقائق",
+            "holiday": "عطلة رسمية"
+        },
+        "events": {
+            "frontend": "مجموعة الفرونت إند",
+            "backend": "مجموعة الباك إند",
+            "uiux": "استوديو الواجهات",
+            "evening": "المسار المسائي",
+            "extra": "جلسة إضافية",
+            "omarOffice": "ساعات عمل عمر",
+            "hanyOffice": "ساعات عمل هاني",
+            "laylaReview": "مراجعة ليلى"
+        },
+        "dialog": {
+            "title": "جدول جديد",
+            "subtitle": "يتكرر أسبوعيًا حتى تغيّره.",
+            "membersLabel": "الأعضاء أو الفريق",
+            "startLabel": "البداية",
+            "endLabel": "النهاية",
+            "graceLabel": "المهلة (دقيقة)",
+            "graceDecrease": "إنقاص المهلة",
+            "graceIncrease": "زيادة المهلة",
+            "timezoneLabel": "المنطقة الزمنية",
+            "cancel": "إلغاء",
+            "create": "إنشاء الجدول",
+            "created": "تم إنشاء الجدول.",
+            "errors": {
+                "members": "اختر عضوًا أو فريقًا لهذا الجدول.",
+                "timeRequired": "أدخل وقت البداية والنهاية.",
+                "timeOrder": "يجب أن يكون وقت النهاية بعد البداية.",
+                "days": "اختر يومًا واحدًا على الأقل.",
+                "grace": "يجب أن تكون المهلة بين 0 و180 دقيقة."
+            }
+        }
+    },
+    "reports": {
+        "page": {
+            "title": "التقارير",
+            "subtitle": "المواعيد مقابل الحضور، الالتزام بالمواعيد، وساعات الاتصال."
+        },
+        "range": {
+            "label": "نطاق التقارير",
+            "daily": "يومي",
+            "weekly": "أسبوعي",
+            "monthly": "شهري"
+        },
+        "email": {
+            "schedule": "جدولة البريد",
+            "queued": "تمت جدولة رسالة الجدول."
+        },
+        "charts": {
+            "hours": "الساعات المجدولة مقابل ساعات الاتصال المؤكدة",
+            "punctuality": "اتجاه الالتزام بالمواعيد",
+            "percent": "%",
+            "scheduled": "المجدول",
+            "connected": "المتصل"
+        },
+        "table": {
+            "title": "حسب العضو",
+            "empty": "لا يوجد أعضاء لعرضهم حاليًا.",
+            "columns": {
+                "member": "العضو",
+                "role": "الدور",
+                "sessions": "الجلسات",
+                "punctuality": "الالتزام",
+                "avgLateness": "متوسط التأخير",
+                "connectedScheduled": "المتصل / المجدول",
+                "leftEarly": "غادر مبكرًا"
+            }
+        }
+    },
+    "review": {
+        "title": "بحاجة إلى مراجعتك",
+        "openAll": "فتح الكل",
+        "status": {
+            "pendingReview": "بانتظار المراجعة",
+            "partial": "جزئي",
+            "late": "متأخر",
+            "absent": "غائب"
+        },
+        "details": {
+            "laila": "أعاد الاتصال 4 مرات · تم تأكيد 2س 30د",
+            "dina": "غادرت مبكرًا بعد 1س 40د",
+            "karim": "انضم متأخرًا 15 دقيقة وطلب تصحيحًا",
+            "salma": "لم تنضم بعد · تنتهي النافذة 10:30 مساءً"
+        }
+    },
+    "live": {
+        "title": "مقيمون في المكتب الآن",
+        "enterOffice": "دخول المكتب",
+        "status": {
+            "available": "متاح",
+            "inConversation": "في محادثة"
+        }
+    },
+    "teams": {
+        "title": "مقارنة الفرق",
+        "thisWeek": "هذا الأسبوع",
+        "punctual": "ملتزمون",
+        "note": "وقت الاتصال يعني الوقت المتصل بالمكتب وليس العمل المنتج."
+    },
+    "members": {
+        "page": {
+            "title": "الأعضاء",
+            "subtitle": "46 عضوًا عبر 3 فرق"
+        },
+        "invite": "دعوة عضو",
+        "filters": {
+            "label": "تصفية الأعضاء",
+            "all": "الكل",
+            "mentors": "الموجهون",
+            "students": "الطلاب",
+            "pendingInvites": "الدعوات المعلقة"
+        },
+        "columns": {
+            "member": "العضو",
+            "mobile": "الجوال",
+            "role": "الدور",
+            "team": "الفريق",
+            "presence": "الحالة",
+            "membership": "العضوية"
+        },
+        "presence": {
+            "online": "متصل",
+            "away": "بعيد",
+            "offline": "غير متصل",
+            "inMeeting": "في اجتماع"
+        },
+        "membership": {
+            "active": "نشط",
+            "invitePending": "دعوة معلقة"
+        },
+        "revokeSessions": "إلغاء الجلسات",
+        "revoked": "تم إلغاء جلسات {name}.",
+        "tableEmpty": "لا يوجد أعضاء يطابقون هذه التصفية.",
+        "dialog": {
+            "title": "دعوة أعضاء",
+            "subtitle": "ستصلهم دعوة عبر رسالة نصية للانضمام إلى معسكر مسار.",
+            "label": "أرقام الهواتف، رقم في كل سطر",
+            "placeholder": "+20 10 5555 0101\n+20 11 5555 0202",
+            "close": "إغلاق",
+            "send": "إرسال الدعوة",
+            "sent": "تم إرسال الدعوة.",
+            "errors": {
+                "phones": "أدخل رقم هاتف واحدًا على الأقل.",
+                "invalid": "أدخل رقم هاتف صحيحًا في كل سطر."
+            }
+        }
+    },
+    "recordings": {
+        "page": {
+            "title": "التسجيلات",
+            "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا."
+        },
+        "drive": {
+            "title": "Google Drive، متصل",
+            "connected": "متصل",
+            "changeFolder": "تغيير المجلد",
+            "disconnect": "قطع الاتصال"
+        },
+        "columns": {
+            "session": "الجلسة",
+            "host": "المضيف",
+            "duration": "المدة",
+            "size": "الحجم",
+            "upload": "الرفع"
+        },
+        "status": {
+            "uploaded": "تم الرفع",
+            "uploading": "جارٍ الرفع",
+            "retrying": "إعادة المحاولة",
+            "failed": "فشل",
+            "queued": "في الانتظار"
+        },
+        "actions": {
+            "openInDrive": "فتح في Drive",
+            "retryUpload": "إعادة الرفع"
+        },
+        "table": {
+            "progressPct": "{pct}%",
+            "retryNote": "المحاولة {attempt} من {max}، التالية خلال {seconds} ث",
+            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة."
+        }
+    },
+    "messages": {
+        "page": {
+            "title": "الرسائل",
+            "subtitle": "القنوات والرسائل المباشرة"
+        },
+        "channels": "القنوات",
+        "directMessages": "الرسائل المباشرة",
+        "inputPlaceholder": "اكتب رسالة...",
+        "send": "إرسال",
+        "empty": "لا توجد رسائل حتى الآن. ابدأ المحادثة.",
+        "mock": {
+            "channels": {
+                "general": "عام",
+                "frontend": "فرونت إند",
+                "mentors": "المنتورز"
+            },
+            "messages": {
+                "general1": "مساء الخير يا جماعة، Studio A جاهز لاجتماع المتابعة.",
+                "general2": "أنا في الطريق، جاي حالًا 🚶🏻",
+                "general3": "تم نقل ساعات دعم الباك إند إلى الـ Lounge اليوم.",
+                "general4": "تمام، هجيلك بعد السيشن."
+            }
+        }
+    }
+}

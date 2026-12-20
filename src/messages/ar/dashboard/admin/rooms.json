@@ -1,0 +1,18 @@
+{
+    "page": {
+        "title": "الغرف",
+        "subtitle": "مساحة عمل Masar HQ · صلاحيات الدخول للغرف مفروضة من الخادم"
+    },
+    "newRoom": "غرفة جديدة",
+    "status": {
+        "public": "عامة",
+        "private": "خاصة، بدعوة فقط",
+        "membersOnly": "للأعضاء فقط",
+        "guestsAllowed": "الضيوف مسموحون"
+    },
+    "inside": "{count} بالداخل",
+    "actions": {
+        "goToRoom": "الذهاب إلى الغرفة",
+        "accessRules": "قواعد الوصول"
+    }
+}

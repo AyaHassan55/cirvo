@@ -22,9 +22,13 @@ export default getRequestConfig(async ({ locale }) => {
         about: (await import(`../messages/${resolvedLocale}/about.json`)).default,
         pricing: (await import(`../messages/${resolvedLocale}/pricing.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
-        members: (await import(`../messages/${resolvedLocale}/members.json`)).default,
-        attendance: (await import(`../messages/${resolvedLocale}/attendance.json`)).default,
-        workspace: (await import(`../messages/${resolvedLocale}/workspace.json`)).default,
+        dashboardAdminStudent: (await import(`../messages/${resolvedLocale}/dashboard/admin/student.json`)).default,
+        dashboardAdminRooms: (await import(`../messages/${resolvedLocale}/dashboard/admin/rooms.json`)).default,
+        dashboardAdminAccessLink: (await import(`../messages/${resolvedLocale}/dashboard/admin/access-link.json`)).default,
+        dashboardAdminPlanBilling: (await import(`../messages/${resolvedLocale}/dashboard/admin/plan-billing.json`)).default,
+        dashboardPreferences: (await import(`../messages/${resolvedLocale}/dashboard/preferences.json`)).default,
+        dashboardCommon: (await import(`../messages/${resolvedLocale}/dashboard/common.json`)).default
+
     };
 
     return {

@@ -1,1 +1,375 @@
-{}
+{
+    "meta": {
+        "title": "Dashboard · Cirvo"
+    },
+    "nav": {
+        "overview": "Overview",
+        "office": "Virtual office",
+        "message": "Message",
+        "attendance": "Today’s attendance",
+        "schedules": "Schedules",
+        "reports": "Reports",
+        "members": "Members",
+        "student": "Student",
+        "rooms": "Rooms",
+        "recording": "Recording",
+        "accessLinks": "Access Link",
+        "auditLog": "Audit log",
+        "billing": "Plan & Billing",
+        "preferences": "Preferences",
+        "groups": {
+            "attendance": "Attendance",
+            "workspace": "Workspace",
+            "organization": "Organization"
+        }
+    },
+    "a11y": {
+        "mainNav": "Main navigation",
+        "sidebar": "Sidebar"
+    },
+    "org": {
+        "switchLabel": "Switch organization",
+        "role": "Admin"
+    },
+    "roleCard": {
+        "title": "Google Drive connected",
+        "body": "Recordings upload automatically to Cirvo Recordings / Mentorship HQ."
+    },
+    "profile": {
+        "role": "Admin",
+        "signOut": "Sign out",
+        "menuLabel": "Account menu"
+    },
+    "header": {
+        "title": "Dashboard",
+        "subtitle": "{date}",
+        "searchLabel": "Search",
+        "searchPlaceholder": "Search members, sessions…",
+        "searchShortcut": "⌘K",
+        "themeToggle": "Toggle dark mode",
+        "notifications": "Notifications",
+        "enterOffice": "Enter office",
+        "openMenu": "Open navigation menu"
+    },
+    "greeting": {
+        "evening": "Good evening, {name}",
+        "meta": "{date} · {count} members expected today"
+    },
+    "filter": {
+        "label": "Filter by team",
+        "allTeams": "All teams",
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "uiux": "UI/UX"
+    },
+    "stats": {
+        "presentNow": "Present now",
+        "ofExpected": "of {count} expected",
+        "onTime": "On time",
+        "onTimeDelta": "▲ {value}%",
+        "late": "Late",
+        "lateDelta": "▲ {value}",
+        "absent": "Absent",
+        "absentNote": "final after window",
+        "pending": "Pending review",
+        "pendingNote": "needs a decision"
+    },
+    "attendance": {
+        "title": "Attendance by date",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "pickDate": "Pick a date",
+        "late": "Late",
+        "absent": "Absent",
+        "mobile": "Mobile",
+        "empty": "No records for this date.",
+        "sampleNote": "Sample phone numbers shown.",
+        "page": {
+            "title": "Today’s attendance",
+            "subtitle": "Statuses are final only after each session and its verification window end.",
+            "exportCv": "Export CV"
+        },
+        "stats": {
+            "onTime": "On time",
+            "late": "Late",
+            "absent": "Absent",
+            "partial": "Partial",
+            "excused": "Excused",
+            "pending": "Pending review"
+        },
+        "filters": {
+            "date": "Date",
+            "team": "Team",
+            "role": "Role",
+            "status": "Status",
+            "allRoles": "All roles",
+            "allStatus": "All status"
+        },
+        "roles": {
+            "mentor": "Mentor",
+            "student": "Student"
+        },
+        "columns": {
+            "member": "Member",
+            "team": "Team",
+            "scheduled": "Scheduled",
+            "firstJoin": "First join",
+            "lateness": "Counted\nlateness",
+            "connected": "Connected",
+            "disconnects": "Disconnects",
+            "status": "Status"
+        },
+        "adjust": "Adjust",
+        "tableEmpty": "No members match these filters.",
+        "statuses": {
+            "ontime": "On time",
+            "late": "Late",
+            "pending": "Pending review",
+            "excused": "Excused",
+            "absent": "Absent",
+            "partial": "Partial"
+        },
+        "csv": {
+            "title": "CSV ready",
+            "subtitle": "Copy it into a spreadsheet. Respects your role and timezone.",
+            "close": "Close",
+            "copy": "Copy CV",
+            "preview": "CSV preview",
+            "copied": "CSV copied to clipboard.",
+            "copyFailed": "Could not copy to the clipboard.",
+            "scrollUp": "Scroll preview up",
+            "scrollDown": "Scroll preview down",
+            "closeLabel": "Close CSV export dialog"
+        }
+    },
+    "punctuality": {
+        "title": "Punctuality, last 14 days",
+        "legend": {
+            "onTime": "On time",
+            "late": "Late",
+            "absent": "Absent"
+        }
+    },
+    "schedules": {
+        "page": {
+            "title": "Schedules",
+            "subtitle": "Recurring weekly sessions in Africa/Cairo. Changes apply forward; past reports keep their original policy."
+        },
+        "filter": {
+            "label": "Schedule audience",
+            "everyone": "Everyone",
+            "mentors": "Mentors",
+            "students": "Students"
+        },
+        "newSchedule": "New schedule",
+        "grid": {
+            "label": "Weekly schedule",
+            "grace": "10 min grace",
+            "holiday": "Public holiday"
+        },
+        "events": {
+            "frontend": "Frontend cohort",
+            "backend": "Backend cohort",
+            "uiux": "UI/UX studio",
+            "evening": "Evening track",
+            "extra": "Extra session",
+            "omarOffice": "Omar, office hours",
+            "hanyOffice": "Hany, office hours",
+            "laylaReview": "Layla, review"
+        },
+        "dialog": {
+            "title": "New schedule",
+            "subtitle": "Repeats every week until you change it.",
+            "membersLabel": "Members or team",
+            "startLabel": "Start",
+            "endLabel": "End",
+            "graceLabel": "Grace period (min)",
+            "graceDecrease": "Decrease grace period",
+            "graceIncrease": "Increase grace period",
+            "timezoneLabel": "Timezone",
+            "cancel": "Cancel",
+            "create": "Create Schedule",
+            "created": "Schedule created.",
+            "errors": {
+                "members": "Choose a member or team for this schedule.",
+                "timeRequired": "Enter a start and end time.",
+                "timeOrder": "End time must be after the start time.",
+                "days": "Select at least one day.",
+                "grace": "Grace period must be between 0 and 180 minutes."
+            }
+        }
+    },
+    "reports": {
+        "page": {
+            "title": "Reports",
+            "subtitle": "Scheduled vs attended, punctuality and connected time."
+        },
+        "range": {
+            "label": "Reporting range",
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly"
+        },
+        "email": {
+            "schedule": "Email schedule",
+            "queued": "Schedule email queued."
+        },
+        "charts": {
+            "hours": "Scheduled hours vs verified connected hours",
+            "punctuality": "Punctuality trend",
+            "percent": "%",
+            "scheduled": "Scheduled",
+            "connected": "Connected"
+        },
+        "table": {
+            "title": "By member",
+            "empty": "No members to report yet.",
+            "columns": {
+                "member": "Member",
+                "role": "Role",
+                "sessions": "Sessions",
+                "punctuality": "Punctuality",
+                "avgLateness": "Avg. lateness",
+                "connectedScheduled": "Connected / scheduled",
+                "leftEarly": "Left early"
+            }
+        }
+    },
+    "review": {
+        "title": "Needs your review",
+        "openAll": "Open All",
+        "status": {
+            "pendingReview": "Pending review",
+            "partial": "Partial",
+            "late": "Late",
+            "absent": "Absent"
+        },
+        "details": {
+            "laila": "Reconnected 4 times · 2h 30m confirmed",
+            "dina": "Left 1h 40m early",
+            "karim": "Joined 15 min late, asked for correction",
+            "salma": "No join yet · window ends 10:30 PM"
+        }
+    },
+    "live": {
+        "title": "Live in the office now",
+        "enterOffice": "Enter office",
+        "status": {
+            "available": "Available",
+            "inConversation": "In a conversation"
+        }
+    },
+    "teams": {
+        "title": "Teams compared",
+        "thisWeek": "this week",
+        "punctual": "punctual",
+        "note": "Connected time shows time connected to the office, not productive work."
+    },
+    "members": {
+        "page": {
+            "title": "Members",
+            "subtitle": "46 members across 3 teams"
+        },
+        "invite": "Invite member",
+        "filters": {
+            "label": "Filter members",
+            "all": "All",
+            "mentors": "Mentors",
+            "students": "Students",
+            "pendingInvites": "Pending invites"
+        },
+        "columns": {
+            "member": "Member",
+            "mobile": "Mobile",
+            "role": "Role",
+            "team": "The team",
+            "presence": "Presence",
+            "membership": "Membership"
+        },
+        "presence": {
+            "online": "Online",
+            "away": "Away",
+            "offline": "Offline",
+            "inMeeting": "In a meeting"
+        },
+        "membership": {
+            "active": "Active",
+            "invitePending": "Invite pending"
+        },
+        "revokeSessions": "Revoke sessions",
+        "revoked": "Sessions revoked for {name}.",
+        "tableEmpty": "No members match these filters.",
+        "dialog": {
+            "title": "Invite members",
+            "subtitle": "They’ll get an SMS invite to join Masar Bootcamp.",
+            "label": "Phone numbers, one per line",
+            "placeholder": "+20 10 5555 0101\n+20 11 5555 0202",
+            "close": "Close",
+            "send": "Send invitation",
+            "sent": "Invitation sent.",
+            "errors": {
+                "phones": "Enter at least one phone number.",
+                "invalid": "Enter a valid phone number on each line."
+            }
+        }
+    },
+    "recordings": {
+        "page": {
+            "title": "Recordings",
+            "subtitle": "Finished recordings upload to Google Drive automatically."
+        },
+        "drive": {
+            "title": "Google Drive, connected",
+            "connected": "Connected",
+            "changeFolder": "Change folder",
+            "disconnect": "Disconnect"
+        },
+        "columns": {
+            "session": "Session",
+            "host": "Host",
+            "duration": "Duration",
+            "size": "Size",
+            "upload": "Upload"
+        },
+        "status": {
+            "uploaded": "Uploaded",
+            "uploading": "Uploading",
+            "retrying": "Retrying",
+            "failed": "Failed",
+            "queued": "Queued"
+        },
+        "actions": {
+            "openInDrive": "Open in Drive",
+            "retryUpload": "Retry upload"
+        },
+        "table": {
+            "progressPct": "{pct}%",
+            "retryNote": "Attempt {attempt} of {max}, next in {seconds}s",
+            "storageFull": "Drive storage is full. Free up space, then retry."
+        }
+    },
+    "messages": {
+        "page": {
+            "title": "Messages",
+            "subtitle": "Channels and direct messages"
+        },
+        "channels": "Channels",
+        "directMessages": "Direct messages",
+        "inputPlaceholder": "Write a message...",
+        "send": "Send",
+        "empty": "No messages yet. Start the conversation.",
+        "mock": {
+            "channels": {
+                "general": "general",
+                "frontend": "Frontend",
+                "mentors": "Mentors"
+            },
+            "messages": {
+                "general1": "Good evening everyone, Studio A is open for the standup.",
+                "general2": "On my way, walking over now 🚶🏻",
+                "general3": "Backend office hours moved to the Lounge today.",
+                "general4": "Okay, I'll come to you after the session."
+            }
+        }
+    }
+}
