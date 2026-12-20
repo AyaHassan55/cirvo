@@ -1,0 +1,66 @@
+{
+    "page": {
+        "title": "Preferences",
+        "subtitle": "Organization rules that shape attendance and access.",
+        "save": "Save change"
+    },
+    "sections": {
+        "attendance": {
+            "title": "Attendance policy",
+            "fields": {
+                "timeZone": "Time zone",
+                "gracePeriod": "Grace period (min)",
+                "heartbeat": "Heartbeat every (sec)",
+                "minimumAttendance": "Minimum attendance"
+            },
+            "values": {
+                "timeZone": "Africa/Cairo (UTC+2)",
+                "gracePeriod": "10",
+                "heartbeat": "30",
+                "minimumAttendance": "80%"
+            },
+            "toggles": {
+                "trackIdle": {
+                    "label": "Track idle time separately",
+                    "description": "Shown as idle, not absent"
+                },
+                "allowBreaks": {
+                    "label": "Allow breaks",
+                    "description": "Members can start and end a break"
+                },
+                "latenessAlerts": {
+                    "label": "Lateness alerts for mentors"
+                }
+            }
+        },
+        "appearance": {
+            "title": "Appearance & security",
+            "toggles": {
+                "darkMode": {
+                    "label": "Dark mode"
+                },
+                "arabicInterface": {
+                    "label": "Arabic interface"
+                },
+                "recordingConsent": {
+                    "label": "Recording consent notice",
+                    "description": "Shown to everyone when a recording starts"
+                },
+                "dailySummary": {
+                    "label": "Daily email summary",
+                    "description": "8:00 AM to 3 recipients"
+                },
+                "twoStep": {
+                    "label": "Two-step verification",
+                    "description": "Soon"
+                }
+            }
+        }
+    },
+    "dangerZone": {
+        "title": "Danger zone",
+        "message": "Delete attendance data older than one year",
+        "note": "This can’t be undone, and it’s recorded in the audit log.",
+        "action": "Delete data"
+    }
+}

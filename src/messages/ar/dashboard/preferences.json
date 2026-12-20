@@ -1,0 +1,66 @@
+{
+    "page": {
+        "title": "التفضيلات",
+        "subtitle": "قواعد المؤسسة التي تُشكّل الحضور والوصول.",
+        "save": "حفظ التغييرات"
+    },
+    "sections": {
+        "attendance": {
+            "title": "سياسة الحضور",
+            "fields": {
+                "timeZone": "المنطقة الزمنية",
+                "gracePeriod": "فترة السماح (دقيقة)",
+                "heartbeat": "نبض النشاط كل (ثانية)",
+                "minimumAttendance": "الحد الأدنى للحضور"
+            },
+            "values": {
+                "timeZone": "Africa/Cairo (UTC+2)",
+                "gracePeriod": "10",
+                "heartbeat": "30",
+                "minimumAttendance": "80%"
+            },
+            "toggles": {
+                "trackIdle": {
+                    "label": "تتبع وقت الخمول بشكل منفصل",
+                    "description": "يُعرض كخمول وليس غيابًا"
+                },
+                "allowBreaks": {
+                    "label": "السماح بالاستراحات",
+                    "description": "يمكن للأعضاء بدء الاستراحة وإنهائها"
+                },
+                "latenessAlerts": {
+                    "label": "تنبيهات التأخر للموجهين"
+                }
+            }
+        },
+        "appearance": {
+            "title": "المظهر والأمان",
+            "toggles": {
+                "darkMode": {
+                    "label": "الوضع الداكن"
+                },
+                "arabicInterface": {
+                    "label": "الواجهة العربية"
+                },
+                "recordingConsent": {
+                    "label": "إشعار موافقة التسجيل",
+                    "description": "يُعرض للجميع عند بدء التسجيل"
+                },
+                "dailySummary": {
+                    "label": "ملخص البريد اليومي",
+                    "description": "8:00 صباحًا إلى 3 مستلمين"
+                },
+                "twoStep": {
+                    "label": "التحقق بخطوتين",
+                    "description": "قريبًا"
+                }
+            }
+        }
+    },
+    "dangerZone": {
+        "title": "منطقة الخطر",
+        "message": "حذف بيانات الحضور الأقدم من سنة واحدة",
+        "note": "لا يمكن التراجع عن ذلك، ويُسجَّل في سجل التدقيق.",
+        "action": "حذف البيانات"
+    }
+}
