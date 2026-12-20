@@ -1,15 +1,17 @@
+
+import { AttendanceContent } from "@/features/dashboard/mentor/students-attendance/components/students-attendance-content";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { PlaceholderPage } from "../_placeholder";
 
 export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations("dashboardMentor");
-    return { title: t("meta.placeholder", { page: t("nav.attendance") }) };
+    const t = await getTranslations("dashboardMentor.studentsAttendance");
+
+    return {
+        title: t("meta.title"),
+    };
 }
 
-export default async function MentorAttendancePage() {
-    const t = await getTranslations("dashboardMentor");
-
-    return <PlaceholderPage title={t("nav.attendance")} />;
+export default function AttendancePage() {
+    return <AttendanceContent />;
 }

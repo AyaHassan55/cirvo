@@ -229,7 +229,13 @@ export const statusOptions: AttendanceFilterOption[] = [
     { value: "excused", labelKey: "attendance.statuses.excused" },
     { value: "pending", labelKey: "attendance.statuses.pending" },
 ];
-
+export const STUDENTS_ATTENDANCE_STATS = {
+    present: 5,
+    total: 8,
+    late: 2,
+    absent: 1,
+    averageConnected: "3h 12m",
+};
 /**
  * The designed CSV export payload (Figma node 360:19469): header + all 14
  * members of the day — the two members missing from the table are included

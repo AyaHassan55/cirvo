@@ -106,5 +106,40 @@
                 "meta": "4 days ago · 42m"
             }
         }
+    },
+    "studentsAttendance": {
+        "meta": {
+            "title": "Students' Attendance · Cirvo"
+        },
+        "page": {
+            "title": "Students’ attendance",
+            "description": "Frontend cohort, today. Admins can make changes; you can request one with a reason."
+        },
+        "export": "Export CSV",
+        "stats": {
+            "present": "Present",
+            "late": "Late",
+            "absent": "Absent",
+            "averageConnected": "Avg. connected",
+            "of": "of"
+        },
+        "table": {
+            "student": "Student",
+            "role": "Student",
+            "schedule": "Schedule",
+            "firstJoin": "First join",
+            "lateness": "Lateness",
+            "connected": "Connected",
+            "status": "Status",
+            "requestEdit": "Request edit",
+            "empty": "No attendance records found."
+        },
+        "status": {
+            "onTime": "On time",
+            "excused": "Excused",
+            "late": "Late",
+            "absent": "Absent",
+            "partial": "Partial"
+        }
     }
 }
