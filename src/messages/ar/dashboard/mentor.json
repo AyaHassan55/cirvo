@@ -24,6 +24,45 @@
         "myAttendance": "حضوري",
         "preferences": "التفضيلات"
     },
+    "home": {
+        "greeting": {
+            "title": "مساء الخير، {name}",
+            "meta": "لديك {sessions} جلسات اليوم و{students} طلاب في مجموعة {cohort}."
+        },
+        "hero": {
+            "eyebrow": "جلستك القادمة بعد {minutes} دقيقة",
+            "title": "{cohort}، {start} – {end}",
+            "meta": "{room}، {students} طلاب متوقعون، {grace} دقيقة سماح",
+            "join": "انضمام للجلسة",
+            "students": "عرض الطلاب"
+        },
+        "kpi": {
+            "studentsPresent": "الطلاب الحاضرون الآن",
+            "studentsPresentNote": "من {total}",
+            "lateToday": "متأخرون اليوم",
+            "lateNote": "بعد فترة السماح",
+            "attendance": "حضورك هذا الشهر",
+            "attendanceNote": "الحد الأدنى {minimum}%",
+            "recordings": "تسجيلات هذا الأسبوع",
+            "recordingsNote": "تم رفعها إلى Drive"
+        },
+        "sessions": {
+            "title": "جلسات اليوم",
+            "status": {
+                "done": "مكتملة",
+                "next": "التالية"
+            }
+        },
+        "followUp": {
+            "title": "طلاب يحتاجون متابعة",
+            "viewAll": "عرض الكل",
+            "status": {
+                "late": "متأخر",
+                "belowMinimum": "أقل من الحد الأدنى",
+                "underReview": "قيد المراجعة"
+            }
+        }
+    },
     "greeting": {
         "eyebrow": "مساحة عمل المنتور",
         "title": "مساء الخير،",

@@ -24,6 +24,45 @@
         "myAttendance": "My attendance",
         "preferences": "Preferences"
     },
+    "home": {
+        "greeting": {
+            "title": "Good evening, {name}",
+            "meta": "You have {sessions} sessions today and {students} students in the {cohort} cohort."
+        },
+        "hero": {
+            "eyebrow": "Your next session, in {minutes} min",
+            "title": "{cohort}, {start} – {end}",
+            "meta": "{room}, {students} students expected, {grace} min grace",
+            "join": "Join session",
+            "students": "view students"
+        },
+        "kpi": {
+            "studentsPresent": "Your students present now",
+            "studentsPresentNote": "of {total}",
+            "lateToday": "Late today",
+            "lateNote": "After grace",
+            "attendance": "Your attendance this month",
+            "attendanceNote": "Minimum {minimum}%",
+            "recordings": "This week’s recordings",
+            "recordingsNote": "Uploaded to Drive"
+        },
+        "sessions": {
+            "title": "Today’s sessions",
+            "status": {
+                "done": "Done",
+                "next": "Next"
+            }
+        },
+        "followUp": {
+            "title": "Students needing follow-up",
+            "viewAll": "View all",
+            "status": {
+                "late": "Late",
+                "belowMinimum": "Below minimum",
+                "underReview": "Under review"
+            }
+        }
+    },
     "greeting": {
         "eyebrow": "Mentor workspace",
         "title": "Good evening,",
