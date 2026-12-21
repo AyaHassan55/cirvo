@@ -11,6 +11,7 @@ import { PasswordInput } from "@/features/auth/components/password-input";
 import { useLogin } from "@/features/auth/hooks/use-login";
 import {
     createSignInSchema,
+    type SignInFormInput,
     type SignInFormValues,
 } from "@/features/auth/schemas/sign-in.schema";
 import { AuthFormField } from "./auth-form-field";
@@ -42,7 +43,7 @@ export function LoginForm() {
         setValue,
         watch,
         formState: { errors, isSubmitting },
-    } = useForm<SignInFormValues>({
+    } = useForm<SignInFormInput, unknown, SignInFormValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
             countryCode: "EG",

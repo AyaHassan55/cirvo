@@ -1,42 +1,23 @@
 import "server-only";
 import { formatPhoneForBackend } from "@/features/auth/utils/phone";
+import { AuthError, SessionRecord } from "./auth.types";
+import { User } from "next-auth";
 
-/**
- * Centralized server-side API client for authentication-related requests.
- *
- * All requests use the API base URL from environment variables.
- * NextAuth session cookies authenticate this app, not the external API.
- * Protected backend requests need an explicit backend credential; this client
- * does not currently forward one.
- *
- * Important: This module runs entirely on the server (imported via server-side
- * components or API routes). It should never be imported in client-side components.
- */
 
-// API base URL from environment
-const API_BASE = process.env.API || "https://web-production-80f2e45c.up.railway.app/api/v1";
+
+
+const API_BASE = process.env.API 
 
 if (!process.env.API) {
-    console.warn("[API Client] API environment variable is not set. Using default URL.");
+    console.warn(" API environment variable is not set. Using default URL.");
 }
 
-/**
- * Performs a fetch request with consistent error handling,
- * headers, and authentication forwarding.
- *
- * @param endpoint - The API endpoint path (relative to API_BASE)
- * @param options - Fetch options (method, body, etc.)
- * @returns Parsed JSON response
- * @throws AuthError on authentication/authorization errors
- * @throws ValidationError on validation errors
- * @throws RateLimitError on rate limit errors
- */
+
 async function fetchAuth(
     endpoint: string,
     options: RequestInit = {},
 ): Promise<Response> {
     const url = `${API_BASE}${endpoint}`;
-
     const defaultOptions: RequestInit = {
         headers: {
             "Content-Type": "application/json",
@@ -47,7 +28,6 @@ async function fetchAuth(
     };
 
     const response = await fetch(url, defaultOptions);
-
     // Handle rate limiting
     if (response.status === 429) {
         const rateLimitData = await response.json().catch(() => ({}));
@@ -59,7 +39,7 @@ async function fetchAuth(
             code: "RATE_LIMIT" as const,
             message: rateLimitData.message || "Too many requests. Please try again later.",
             retryAfter,
-        } as RateLimitError;
+        } ;
     }
 
     // Handle validation errors (422)
@@ -69,52 +49,47 @@ async function fetchAuth(
             code: "VALIDATION" as const,
             message: errorData.message || "Validation failed",
             errors: errorData.errors || {},
-        } as ValidationError;
+        } ;
     }
 
     // Handle unauthorized (401)
     if (response.status === 401) {
-        const errorData = await response.json().catch(() => ({}));
+        const errorData = await response.json().catch((e) => ({message: "Session expired. Please log in again."}));
         throw {
             code: "UNAUTHORIZED" as const,
             message: errorData.message || "Session expired. Please log in again.",
-        } as AuthError;
+        } ;
     }
 
     // Handle general errors
     if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
+        const errorData = await response.json().catch(() => ({message: "An unexpected error occurred."}));
         throw {
             code: "SERVER_ERROR" as const,
             message: errorData.message || "An unexpected error occurred.",
-        } as AuthError;
+        } ;
     }
 
     return response;
 }
 
-/**
- * Login with phone and password.
- * Handles both 200 (success) and 202 (2FA required) responses.
- *
- * @param phone - Local or international number; sent in E.164 format
- * @param country - Two-letter country code, e.g. EG
- * @param password - User password
- * @returns Promise resolving to login result
- */
+
 export async function login(
     phone: string,
-    country: string,
+    country?: string,
     password: string,
 ) {
+    const body = {
+        phone: formatPhoneForBackend(phone, country),
+        country,
+        password,
+    };
+
+
     const response = await fetchAuth("/auth/login", {
         method: "POST",
-        body: JSON.stringify({
-            phone: formatPhoneForBackend(phone, country),
-            password,
-        }),
+        body: JSON.stringify(body),
     });
-
     const data = await response.json();
 
     if (response.status === 200) {
@@ -135,9 +110,7 @@ export async function login(
 /**
  * Verify the OTP code sent to the user's phone.
  * Only after successful verification should the NextAuth session be established.
- *
- * @param code - 6-digit OTP code
- * @returns Promise resolving to verified user data
+ 
  */
 export async function verifyLoginOtp(code: string) {
     const response = await fetchAuth("/auth/login/verify", {
@@ -173,8 +146,7 @@ export async function verifyLoginOtp(code: string) {
 
 /**
  * Resend the login OTP code.
- *
- * @returns Promise resolving to resend result
+ 
  */
 export async function resendLoginOtp() {
     const response = await fetchAuth("/auth/login/code", {
@@ -466,7 +438,8 @@ export async function logoutFromSession(
 
     if (response.status === 401 || response.status === 404) {
         // Session already invalid
-        return { status: "session_not_found" };
+        // return { "errrrrrrrrrrrrr" };
+        console.log('eeerrrrrrrrrrrrrorrrrrrrrrrrrr')
     }
 
     throw {
