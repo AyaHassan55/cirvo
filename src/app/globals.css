@@ -677,6 +677,7 @@
   --dashboard-students-dark-label: #A7C8D3;
   --dashboard-students-dark-text: #F5F7FA;
   --dashboard-recordings-tile: #1A2233;
+  --text-muted: #98A2B5;
 
   /*
    * The UI was authored against the light palette, so the gray scale is

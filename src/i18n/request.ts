@@ -21,6 +21,7 @@ export default getRequestConfig(async ({ locale }) => {
         footer: (await import(`../messages/${resolvedLocale}/footer.json`)).default,
         about: (await import(`../messages/${resolvedLocale}/about.json`)).default,
         pricing: (await import(`../messages/${resolvedLocale}/pricing.json`)).default,
+        security: (await import(`../messages/${resolvedLocale}/security.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
         dashboardAdminStudent: (await import(`../messages/${resolvedLocale}/dashboard/admin/student.json`)).default,
         dashboardAdminRooms: (await import(`../messages/${resolvedLocale}/dashboard/admin/rooms.json`)).default,
