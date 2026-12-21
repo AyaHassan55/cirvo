@@ -18,7 +18,7 @@ export async function RoomCard({ room }: RoomCardProps) {
     const t = await getTranslations("dashboardAdminRooms");
 
     return (
-        <article className="flex min-h-[296px] flex-col gap-3 overflow-hidden rounded-[24px] border border-dashboard-students-border bg-card pb-[18px]">
+        <article className="flex min-h-74 flex-col gap-3 overflow-hidden rounded-24 border border-dashboard-students-border bg-card pb-4.5">
             <RoomVisual tone={room.visualTone} />
 
             <div className="flex flex-col gap-3 p-4">
