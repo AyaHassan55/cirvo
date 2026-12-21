@@ -76,7 +76,7 @@ async function fetchAuth(
 
 export async function login(
     phone: string,
-    country?: string,
+    country: string,
     password: string,
 ) {
     const body = {
