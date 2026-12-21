@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { PlaceholderPage } from "../_placeholder";
+import { MyAttendancePage } from "@/features/dashboard/my-attendance/components/my-attendance-page";
 
 export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations("dashboardStudent");
-    return { title: t("meta.placeholder", { page: t("nav.attendance") }) };
+    const t = await getTranslations("dashboardMyAttendance");
+    return { title: t("meta.title") };
 }
 
-export default async function StudentAttendancePage() {
-    const t = await getTranslations("dashboardStudent");
-
-    return <PlaceholderPage title={t("nav.attendance")} />;
+export default function StudentAttendancePage() {
+    return <MyAttendancePage role="student" />;
 }
