@@ -1,23 +1,24 @@
+import { getTranslations } from "next-intl/server";
+import { AuthPageHeader } from "@/features/auth/components/auth-page-header";
+import { ResetPasswordForm } from "@/features/auth/components/reset-password-form";
 
-import { AuthPageHeader } from "@/features/auth/components/auth-page-header"
-import { ResetPasswordForm } from "@/features/auth/components/reset-password-form"
+const ResetPasswordPage = async () => {
+  const t = await getTranslations("auth.resetPassword");
 
-interface IProps {
-}
+  return (
+    <main className="w-full">
+      <div className="w-full max-w-[640px]">
+        <AuthPageHeader
+          title={t("title")}
+          description={t("description")}
+          backHref="/forgot-password"
+          backLabel={t("backToForgotPassword")}
+        />
 
-const page = ({ }: IProps) => {
-    return (
-        <main className="flex  min-h-full w-full px-4 py-10">
-            <div className="w-full ">
-                <AuthPageHeader
-                    title="Reset your password"
-                    description="Enter the phone number on your account. We'll text you a 4-digit code."
-                    backHref="/forgot-password" />
+        <ResetPasswordForm />
+      </div>
+    </main>
+  );
+};
 
-                <ResetPasswordForm />
-            </div>
-        </main>
-    )
-}
-
-export default page
+export default ResetPasswordPage;

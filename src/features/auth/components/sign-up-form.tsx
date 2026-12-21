@@ -36,10 +36,7 @@ export function SignUpForm() {
         },
     });
 
-    const onSubmit = async (values: SignUpFormValues) => {
-        // TODO: Connect the registration API.
-        console.log("Sign up values:", values);
-    };
+    const onSubmit = async () => {};
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-4">

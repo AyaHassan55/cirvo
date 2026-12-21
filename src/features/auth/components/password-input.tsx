@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 
@@ -15,6 +16,9 @@ interface PasswordInputProps {
     placeholder?: string;
     disabled?: boolean;
     invalid?: boolean;
+    className?: string;
+    hideStartIcon?: boolean;
+    hideEndIcon?: boolean;
 }
 
 export function PasswordInput({
@@ -23,10 +27,14 @@ export function PasswordInput({
     value,
     onChange,
     onBlur,
-    placeholder = "Enter your password",
+    placeholder,
     disabled,
     invalid,
+    className,
+    hideStartIcon = false,
+    hideEndIcon = false,
 }: PasswordInputProps) {
+    const t = useTranslations("auth.passwordInput");
     const [showPassword, setShowPassword] = useState(false);
 
     return (
@@ -37,24 +45,27 @@ export function PasswordInput({
             value={value}
             onChange={(event) => onChange(event.target.value)}
             onBlur={onBlur}
-            placeholder={placeholder}
+            placeholder={placeholder ?? t("placeholder")}
             disabled={disabled}
             aria-invalid={invalid}
-            startIcon={<Lock className="size-4" />}
+            className={className}
+            startIcon={hideStartIcon ? undefined : <Lock className="size-4" />}
             endIcon={
-                <button
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => setShowPassword((current) => !current)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                    {showPassword ? (
-                        <EyeOff className="size-4" />
-                    ) : (
-                        <Eye className="size-4" />
-                    )}
-                </button>
+                hideEndIcon ? undefined : (
+                    <button
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => setShowPassword((current) => !current)}
+                        aria-label={showPassword ? t("hidePassword") : t("showPassword")}
+                        className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                        {showPassword ? (
+                            <EyeOff className="size-4" />
+                        ) : (
+                            <Eye className="size-4" />
+                        )}
+                    </button>
+                )
             }
         />
     );

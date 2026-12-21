@@ -1,27 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import panelImage from "@/assets/images/art-panel.svg";
 
 export function AuthVisualPanel() {
-    const isSignUp = usePathname().split("/").includes("sign-up");
+    const t = useTranslations("auth.shared");
 
     return (
-        <aside className="relative hidden min-h-screen flex-col justify-between overflow-hidden  lg:flex">
+        <aside className="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#0E1530] md:flex">
             <Image
                 src={panelImage}
-                alt="Cirvo authentication illustration"
-                fill={isSignUp}
-
+                alt={t("illustrationAlt")}
+                fill
                 priority
-                className={
-                    isSignUp
-                        ? "object-cover"
-                        : "object-contain"
-                }
+                className="object-contain"
             />
-
         </aside>
     );
 }

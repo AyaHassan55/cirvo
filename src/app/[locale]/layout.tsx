@@ -6,6 +6,8 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { QueryProvider } from "@/providers/query-provider";
+import { Toaster } from "@/components/ui/sonner";
 
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
@@ -49,7 +51,8 @@ export default async function LocaleLayout({
           disableTransitionOnChange
         >
           <NextIntlClientProvider>
-            {children}
+            <QueryProvider>{children}</QueryProvider>
+            <Toaster position="top-right" richColors />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

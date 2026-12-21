@@ -25,10 +25,7 @@ export function SignInForm() {
         },
     });
 
-    const onSubmit = async (values: SignInFormValues) => {
-
-        console.log("Sign in values:", values);
-    };
+    const onSubmit = async () => {};
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="w-full! space-y-5">

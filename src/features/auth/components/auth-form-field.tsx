@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 import { cn } from "cn";
 
@@ -8,6 +7,7 @@ interface AuthFormFieldProps {
     error?: string;
     children: ReactNode;
     className?: string;
+    labelClassName?: string;
 }
 
 export function AuthFormField({
@@ -16,12 +16,16 @@ export function AuthFormField({
     error,
     children,
     className,
+    labelClassName,
 }: AuthFormFieldProps) {
     return (
-        <div className={cn("flex w-full flex-col gap-2", className)}>
+        <div className={cn("flex w-full flex-col gap-1.5", className)}>
             <label
                 htmlFor={id}
-                className="text-sm font-medium text-gray-900"
+                className={cn(
+                    "text-xs font-semibold text-[#121214] dark:text-[#E6E9F0]",
+                    labelClassName,
+                )}
             >
                 {label}
             </label>

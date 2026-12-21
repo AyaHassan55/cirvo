@@ -5,7 +5,8 @@ import {
     Plus_Jakarta_Sans,
     Readex_Pro,
 } from "next/font/google";
-import { Toaster } from "sonner";
+import { redirect } from "next/navigation";
+import { returnToken } from "@/lib/auth/return-token";
 
 const inter = Inter({ subsets: ["latin"], variable: "--nj-inter" });
 const pjs = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--nj-pjs" });
@@ -14,16 +15,21 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--nj-manrope" });
 
 interface IProps {
     children: ReactNode;
+    params: Promise<{ locale: string }>;
 }
 
-export default function DashboardGroupLayout({ children }: IProps) {
+export default async function DashboardGroupLayout({ children, params }: IProps) {
+    const { locale } = await params;
+    const user = await returnToken();
+    if (!user) {
+        redirect(`/${locale}/login`);
+    }
+
     return (
         <div
             className={`${inter.variable} ${pjs.variable} ${readex.variable} ${manrope.variable} font-inter`}
         >
             {children}
-
-            <Toaster position="top-right" rich-colors />
         </div>
     );
 }
