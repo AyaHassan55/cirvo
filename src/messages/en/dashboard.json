@@ -49,7 +49,8 @@
         "themeToggle": "Toggle dark mode",
         "notifications": "Notifications",
         "enterOffice": "Enter office",
-        "openMenu": "Open navigation menu"
+        "openMenu": "Open navigation menu",
+        "closeMenu": "Close navigation menu"
     },
     "greeting": {
         "evening": "Good evening, {name}",

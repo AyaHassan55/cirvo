@@ -23,7 +23,7 @@ const navLinks = [
     { label: "about", href: "/about" },
     { label: "pricing", href: "/pricing" },
     { label: "security", href: "/security" },
-    { label: "help", href: "/faq" },
+    { label: "help", href: "/help" },
 ];
 
 export function Navbar() {

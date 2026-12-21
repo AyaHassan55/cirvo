@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+    createContext,
+    useCallback,
+    useContext,
+    useMemo,
+    useState,
+    type ReactNode,
+} from "react";
 
 interface MobileNavContextValue {
     isOpen: boolean;
@@ -14,13 +21,14 @@ const MobileNavContext = createContext<MobileNavContextValue | null>(null);
 export function MobileNavProvider({ children }: { children: ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
 
+    // Stable identities: the drawer's route-change effect depends on `close`,
+    // so recreating it on every render would close the drawer as soon as it opens.
+    const open = useCallback(() => setIsOpen(true), []);
+    const close = useCallback(() => setIsOpen(false), []);
+
     const value = useMemo<MobileNavContextValue>(
-        () => ({
-            isOpen,
-            open: () => setIsOpen(true),
-            close: () => setIsOpen(false),
-        }),
-        [isOpen],
+        () => ({ isOpen, open, close }),
+        [isOpen, open, close],
     );
 
     return (

@@ -18,8 +18,8 @@ const footerGroups = [
         title: "company",
         links: [
             { label: "aboutUs", href: "/about" },
-            { label: "contact", href: "mailto:hello@cirvo.com" },
-            { label: "helpCenter", href: "/faq" },
+            { label: "contact", href: "/contact" },
+            { label: "helpCenter", href: "/help" },
         ],
     },
     {
