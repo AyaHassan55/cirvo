@@ -23,7 +23,7 @@ export function ForgotPasswordForm() {
     } = useForm<ForgotPasswordFormValues>({
         resolver: zodResolver(forgotPasswordSchema),
         defaultValues: {
-            countryCode: "+20",
+            countryCode: "EG",
             phone: "",
         },
     });
@@ -59,7 +59,7 @@ export function ForgotPasswordForm() {
                                 })
                             }
                             disabled={isSubmitting}
-                            invalid={!!errors.phone}
+                            invalid={!!errors.phone || !!errors.countryCode}
                         />
                     )}
                 />
