@@ -46,12 +46,21 @@ export const authOptions: NextAuthOptions = {
                     credentials.country || "EG",
                     credentials.password,
                 );
+                console.log("Login result:", result);
+                if (result.status === "otp_required") {
+                    throw new Error("OTP_REQUIRED");
+                }
 
                 if (result.status !== "success") {
                     return null;
                 }
 
-                return toNextAuthUser(result.data?.data);
+                const user = toNextAuthUser(result.data?.data);
+                if (!user) {
+                    throw new Error("LOGIN_RESPONSE_INVALID");
+                }
+
+                return user;
             },
         }),
         CredentialsProvider({

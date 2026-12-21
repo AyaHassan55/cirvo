@@ -38,12 +38,6 @@ export interface ApiResponse<T> {
     code?: "VALIDATION" | "RATE_LIMIT" | "UNAUTHORIZED" | "SERVER_ERROR";
 }
 
-export interface LoginResponse {
-    authenticated: boolean;
-    otpRequired: boolean;
-    message: string;
-}
-
 export interface RegisterResponse {
     success: boolean;
     pendingApproval: boolean;

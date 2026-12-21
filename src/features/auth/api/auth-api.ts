@@ -1,7 +1,6 @@
 "use server";
 
 import type {
-    LoginResponse,
     PasswordResetResponse,
     RegisterResponse,
     User,
@@ -11,82 +10,6 @@ import { formatPhoneForBackend } from "../utils/phone";
 
 // API base URL
 const API_BASE = process.env.API;
-
-export async function loginUser(
-    phone: string,
-    country: string,
-    password: string,
-): Promise<LoginResponse> {
-    try {
-        const formattedPhone = formatPhoneForBackend(
-            phone,
-            country,
-        );
-
-        const body = {
-            phone: formattedPhone,
-            country,
-            password,
-        };
-
-        console.log("LOGIN REQUEST BODY:", body);
-
-        const result = await fetch(`${API_BASE}/auth/login`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            cache: "no-store",
-            body: JSON.stringify(body),
-        });
-        
-       
-        const data = await result.json();
-        console.log("LOGIN API STATUS:", result.status);
-        console.log("LOGIN API RESPONSE:", data);
-
-        if (result.status === 200) {
-            const user = data?.data;
-
-            if (!user || typeof user.id !== "string") {
-                return {
-                    authenticated: false,
-                    otpRequired: false,
-                    message: "The login response was invalid. Please try again.",
-                };
-            }
-
-            return {
-                authenticated: true,
-                otpRequired: false,
-                message: "Login successful",
-            };
-        }
-
-        if (result.status === 202) {
-            return {
-                authenticated: false,
-                otpRequired: true,
-                message: "OTP verification required. Check your phone for the code.",
-            };
-        }
-
-        return {
-            authenticated: false,
-            otpRequired: false,
-            message: data.message || "Login failed. Please check your credentials.",
-        };
-    } catch (error) {
-        console.error("[loginUser] API error:", error);
-
-        return {
-            authenticated: false,
-            otpRequired: false,
-            message: "Network error. Please try again later.",
-        };
-    }
-}
 
 /**
  * Resend login OTP code.

@@ -9,8 +9,6 @@ import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 
 import type { SignInFormValues } from "../schemas/sign-in.schema";
-import { loginUser } from "../api/auth-api";
-import { formatPhoneForBackend } from "../utils/phone";
 import { authKeys } from "./queryKeys";
 
 export function useLogin() {
@@ -26,17 +24,30 @@ export function useLogin() {
   } = useMutation({
     mutationKey: authKeys.login(),
     mutationFn: async (values: SignInFormValues) => {
-      const result = await loginUser(
-        values.phone,
-        values.countryCode,
-        values.password,
-      );
+      const session = await signIn("credentials", {
+        phone: values.phone,
+        country: values.countryCode,
+        password: values.password,
+        redirect: false,
+      });
 
-      if (!result.otpRequired && !result.authenticated) {
-        throw new Error(result.message || t("loginFailed"));
+      if (session?.error === "OTP_REQUIRED") {
+        return { otpRequired: true };
       }
 
-      return result;
+      if (!session?.ok) {
+        if (session?.error === "LOGIN_RESPONSE_INVALID") {
+          throw new Error(t("unexpectedError"));
+        }
+
+        throw new Error(
+          session?.error && session.error !== "CredentialsSignin"
+            ? session.error
+            : t("loginFailed"),
+        );
+      }
+
+      return { otpRequired: false };
     },
   });
 
@@ -48,22 +59,6 @@ export function useLogin() {
         toast.info(t("otpSent"));
         router.push("/verify-otp");
         return true;
-      }
-
-      const formattedPhone = formatPhoneForBackend(
-        values.phone,
-        values.countryCode,
-      );
-
-      const session = await signIn("credentials", {
-        phone: formattedPhone,
-        country: values.countryCode,
-        password: values.password,
-        redirect: false,
-      });
-
-      if (!session?.ok) {
-        throw new Error(t("loginFailed"));
       }
 
       await queryClient.invalidateQueries({
