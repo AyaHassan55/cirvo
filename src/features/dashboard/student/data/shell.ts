@@ -19,8 +19,8 @@ export const studentShellUser: DashboardUserSeed = {
 export const studentShellOrgs: OrganizationSummarySeed[] = [
     {
         id: "1",
-        name: "Cirvo Academy",
-        initials: "CA",
+        name: "Mentorship HQ",
+        initials: "MH",
         roleKey: "org.role",
         timezone: "Asia/Riyadh",
     },

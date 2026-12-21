@@ -95,7 +95,7 @@ export function InvoicesCard() {
                 columnGap={26}
                 headerBodyGap={0}
                 className="w-full"
-                headerClassName="bg-[#F2F2F3]"
+                headerClassName="bg-[#F2F2F3] dark:bg-muted"
                 rowClassName="rounded-none border-b border-dashboard-members-border !bg-transparent"
                 emptyMessage={t("invoices.table.empty")}
             />

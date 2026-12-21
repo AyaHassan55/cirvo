@@ -7,21 +7,71 @@
         "role": "Student"
     },
     "header": {
-        "title": "Dashboard",
-        "subtitle": "{date}",
-        "status": "In cohort",
+        "title": "My day",
+        "subtitle": "Good evening, {name}",
+        "status": "Session starts in 12 min",
         "enterOffice": "Enter office"
     },
     "nav": {
         "overview": "Overview",
-        "office": "Virtual office",
-        "messages": "Messages",
-        "groupStudies": "Studies",
-        "schedules": "Schedules",
-        "attendance": "Attendance",
+        "office": "Office",
+        "messages": "Message",
+        "groupStudies": "My studies",
+        "schedules": "My schedules",
+        "attendance": "My attendance",
         "recording": "Recording",
-        "groupAccount": "Account",
+        "groupAccount": "My account",
         "preferences": "Preferences"
+    },
+    "overview": {
+        "greeting": {
+            "title": "Hi {name}",
+            "meta": "{cohort} cohort. Your mentor is {mentor}."
+        },
+        "hero": {
+            "eyebrow": "Your next session, in {minutes} min",
+            "title": "{cohort}, {start} – {end}",
+            "meta": "{room} with {mentor}, {grace} min grace",
+            "action": "Enter the office"
+        },
+        "kpi": {
+            "attendanceRate": "My attendance rate",
+            "attendanceNote": "Above the {minimum}% minimum",
+            "timesLate": "Times late",
+            "timesLateNote": "This month",
+            "connectedHours": "Connected hours",
+            "connectedNote": "of {scheduled}h scheduled",
+            "sessionsLeft": "Sessions left this week"
+        },
+        "schedule": {
+            "title": "My schedule today",
+            "fullSchedule": "Full schedule",
+            "statusNext": "Next",
+            "note": "Attendance counts from your first verified join. If your connection drops, just rejoin — time won't be counted twice."
+        },
+        "mentor": {
+            "title": "From your mentor",
+            "hoursAgo": "{hours, plural, one {# hour ago} other {# hours ago}}"
+        },
+        "recordings": {
+            "title": "New recordings",
+            "allRecordings": "All recordings",
+            "watch": "watch"
+        }
+    },
+    "schedules": {
+        "meta": {
+            "title": "My schedule · Cirvo"
+        },
+        "page": {
+            "title": "My schedule",
+            "subtitle": "Your weekly times in Cairo time. You’ll get a notification if anything changes."
+        },
+        "period": {
+            "label": "Schedule period",
+            "thisWeek": "This week",
+            "nextWeek": "Next week"
+        }
     },
     "kpi": {
         "thisWeek": "Sessions this week",

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { getStudentOverviewModel } from "@/features/dashboard/student/data/overview";
-import { OverviewView } from "@/features/dashboard/overview/components/overview-view";
+import { StudentOverviewView } from "@/features/dashboard/student/overview/components/student-overview-view";
+import { getStudentOverviewData } from "@/features/dashboard/student/overview/data/overview-data";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("dashboardStudent");
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StudentOverviewPage() {
-    const model = await getStudentOverviewModel();
+    const data = await getStudentOverviewData();
 
-    return <OverviewView model={model} />;
+    return <StudentOverviewView data={data} />;
 }

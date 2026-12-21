@@ -175,7 +175,9 @@
             "extra": "جلسة إضافية",
             "omarOffice": "ساعات عمل عمر",
             "hanyOffice": "ساعات عمل هاني",
-            "laylaReview": "مراجعة ليلى"
+            "laylaReview": "مراجعة ليلى",
+            "officeHoursOptional": "ساعات مكتبية (اختياري)",
+            "projectReview": "مراجعة المشروع"
         },
         "dialog": {
             "title": "جدول جديد",

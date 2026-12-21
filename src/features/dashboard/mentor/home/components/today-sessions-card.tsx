@@ -18,7 +18,7 @@ export async function TodaySessionsCard({ sessions }: TodaySessionsCardProps) {
     const t = await getTranslations("dashboardMentor.home");
 
     return (
-        <section className="flex min-w-0 flex-col rounded-[14px] border border-[#DDE3F2] bg-white p-5">
+        <section className="flex min-w-0 flex-col rounded-[14px] border border-[#DDE3F2] dark:border-dashboard-border bg-white p-5">
             <header className="flex items-center justify-between">
                 <h3 className="font-pjs text-16 font-bold leading-5 text-gray-950">
                     {t("sessions.title")}

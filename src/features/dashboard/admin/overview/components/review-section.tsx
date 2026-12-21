@@ -64,7 +64,7 @@ async function ReviewCardContent({ items }: ReviewCardProps) {
                         <li key={item.id} className="flex items-start gap-2">
                             <span
                                 aria-hidden
-                                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-14 font-bold text-gray-50"
+                                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-14 font-bold text-white"
                                 style={{ backgroundColor: item.avatarBg }}
                             >
                                 {item.initials}

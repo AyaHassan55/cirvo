@@ -15,7 +15,7 @@ export const studentNavigation: NavConfig = {
                     id: "overview",
                     href: "/student",
                     labelKey: "nav.overview",
-                    icon: "LayoutDashboard",
+                    icon: "Home",
                     end: true,
                 },
                 {
