@@ -1,12 +1,12 @@
 
 
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 interface AuthPageHeaderProps {
     title: string;
     description: string;
-    backHref?: string;
+    backHref?: "/login" | "/register" | "/forgot-password";
     backLabel?: string;
 }
 
@@ -18,14 +18,15 @@ export function AuthPageHeader({
 }: AuthPageHeaderProps) {
     return (
         <header className="mb-6 space-y-3">
-            {backHref && <Link
-                href={backHref as never}
-                className="mb-5 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-                <ArrowLeft className="size-3" />
-                <span>{backLabel}</span>
-            </Link>}
-
+            {backHref && (
+                <Link
+                    href={backHref}
+                    className="mb-5 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                    <ArrowLeft className="size-3" />
+                    <span>{backLabel}</span>
+                </Link>
+            )}
 
             <h1 className="text-3xl font-bold tracking-tight text-gray-950">
                 {title}

@@ -1,23 +1,34 @@
+import { getTranslations } from "next-intl/server";
+import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
+import { Link } from "@/i18n/navigation";
+import { AuthPageHeader } from "@/features/auth/components/auth-page-header";
 
-import { AuthPageHeader } from "@/features/auth/components/auth-page-header"
-import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form"
-
-interface IProps {
+interface ForgotPasswordPageProps {
 }
 
-const page = ({ }: IProps) => {
-    return (
-        <main className="flex  min-h-full w-full px-4 py-10">
-            <div className="w-full ">
-                <AuthPageHeader
-                    title="Reset your password"
-                    description="Enter the phone number on your account. We'll text you a 4-digit code."
-                    backHref="/login" />
+export default async function ForgotPasswordPage({ }: ForgotPasswordPageProps) {
+  const t = await getTranslations("auth.forgotPassword");
 
-                <ForgotPasswordForm />
-            </div>
-        </main>
-    )
+  return (
+    <main className="flex min-h-full w-full px-4 py-10">
+      <div className="w-full max-w-md mx-auto">
+        <AuthPageHeader
+          title={t("title")}
+          description={t("description")}
+          backHref="/login"
+        />
+
+        <ForgotPasswordForm />
+
+        <div className="mt-6 text-center">
+          <Link
+            href="/login"
+            className="text-sm font-medium text-primary hover:underline"
+          >
+            {t("backToLogin")}
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }
-
-export default page

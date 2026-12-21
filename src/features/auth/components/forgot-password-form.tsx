@@ -1,79 +1,98 @@
-
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
-import { AuthFormField } from "./auth-form-field";
-import { PhoneInput } from "./phone-input";
-
+import { Link } from "@/i18n/navigation";
+import { PhoneInput } from "@/features/auth/components/phone-input";
+import { AuthFormField } from "@/features/auth/components/auth-form-field";
+import { useSendPasswordResetCode } from "@/features/auth/hooks/use-password-reset";
 import {
-    forgotPasswordSchema,
-    type ForgotPasswordFormValues,
-} from "../schemas/forgot-password.schema";
+  forgotPasswordSchema,
+  type ForgotPasswordFormValues,
+} from "@/features/auth/schemas/forgot-password.schema";
 
 export function ForgotPasswordForm() {
-    const {
-        control,
-        handleSubmit,
-        watch,
-        setValue,
-        formState: { errors, isSubmitting },
-    } = useForm<ForgotPasswordFormValues>({
-        resolver: zodResolver(forgotPasswordSchema),
-        defaultValues: {
-            countryCode: "EG",
-            phone: "",
-        },
-    });
+  const t = useTranslations("auth.forgotPassword");
 
-    const onSubmit = async (values: ForgotPasswordFormValues) => {
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<ForgotPasswordFormValues>({
+    resolver: zodResolver(forgotPasswordSchema),
+    defaultValues: {
+      countryCode: "EG",
+      phone: "",
+    },
+  });
 
-        console.log("Forgot password:", values);
+  const { isPending, isError, error, sendCode } = useSendPasswordResetCode();
 
+  const onSubmit = (values: ForgotPasswordFormValues) =>
+    sendCode({ phone: values.phone, country: values.countryCode });
 
-    };
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
+      <AuthFormField
+        id="phone"
+        label={t("phoneNumber")}
+        error={errors.phone?.message || errors.countryCode?.message}
+      >
+        <Controller
+          name="phone"
+          control={control}
+          render={({ field }) => (
+            <PhoneInput
+              name={field.name}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              countryCode={watch("countryCode")}
+              onCountryCodeChange={(value) =>
+                setValue("countryCode", value, {
+                  shouldValidate: true,
+                  shouldDirty: true,
+                })
+              }
+              disabled={isSubmitting || isPending}
+              invalid={!!errors.phone || !!errors.countryCode}
+            />
+          )}
+        />
+      </AuthFormField>
 
-    return (
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-5">
-            <AuthFormField
-                id="phone"
-                label="Phone number"
-                error={errors.phone?.message || errors.countryCode?.message}
-            >
-                <Controller
-                    name="phone"
-                    control={control}
-                    render={({ field }) => (
-                        <PhoneInput
-                            name={field.name}
-                            value={field.value}
-                            onChange={field.onChange}
-                            onBlur={field.onBlur}
-                            countryCode={watch("countryCode")}
-                            onCountryCodeChange={(value) =>
-                                setValue("countryCode", value, {
-                                    shouldValidate: true,
-                                    shouldDirty: true,
-                                })
-                            }
-                            disabled={isSubmitting}
-                            invalid={!!errors.phone || !!errors.countryCode}
-                        />
-                    )}
-                />
-            </AuthFormField>
+      <Button
+        type="submit"
+        variant="gradient"
+        size="xl"
+        className="w-full"
+        disabled={isSubmitting || isPending}
+      >
+        {isPending ? "Sending code..." : t("sendCode")}
+      </Button>
 
-            <Button
-                type="submit"
-                variant="gradient"
-                size="xl"
-                className="w-full"
-                disabled={isSubmitting}
-            >
-                {isSubmitting ? "Sending code..." : "Send code"}
-            </Button>
-        </form>
-    );
+      {isError && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error || "Failed to send code. Please try again."}
+        </p>
+      )}
+
+      <div className="mt-4">
+        <p className="text-sm text-muted-foreground">
+          {t("phoneMustBeRegistered")}
+        </p>
+        <Link
+          href="/login"
+          className="font-medium text-primary hover:underline"
+        >
+          {t("backToLogin")}
+        </Link>
+      </div>
+    </form>
+  );
 }
