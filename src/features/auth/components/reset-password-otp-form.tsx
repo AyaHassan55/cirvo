@@ -9,7 +9,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useSendPasswordResetCode } from "@/features/auth/hooks/use-password-reset";
 import {
   readPasswordResetContext,
@@ -17,6 +17,7 @@ import {
   type PasswordResetContext,
 } from "@/features/auth/utils/password-reset-context";
 import { resetPasswordOtpSchema } from "@/features/auth/schemas/reset-password.schema";
+import { authLinkClass, authOtpSlotClass } from "./auth-styles";
 
 export function ResetPasswordOtpForm() {
   const t = useTranslations("auth.resetPasswordOtp");
@@ -92,19 +93,22 @@ export function ResetPasswordOtpForm() {
 
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-md">
-        <h1 className="mb-4 text-3xl font-bold tracking-tight text-gray-950">
-          {t("title")}
-        </h1>
+      {visibleError && (
+        <p role="alert" className="mb-6 text-sm text-destructive">
+          {visibleError}
+        </p>
+      )}
 
-        {visibleError && (
-          <p role="alert" className="mb-6 text-sm text-destructive">
-            {visibleError}
-          </p>
-        )}
-
-        <form onSubmit={onSubmit} className="mt-8 space-y-4">
+      <form onSubmit={onSubmit} className="space-y-6">
+        <div className="space-y-2">
+          <label
+            htmlFor="reset-otp"
+            className="text-xs font-semibold text-[#121214] dark:text-[#E6E9F0]"
+          >
+            {t("otpVerification")}
+          </label>
           <InputOTP
+            id="reset-otp"
             maxLength={4}
             value={otpCode}
             onChange={(value) => {
@@ -112,7 +116,7 @@ export function ResetPasswordOtpForm() {
               setError(null);
             }}
             disabled={!context || isPending || isResending}
-            containerClassName="justify-center"
+            containerClassName="justify-start"
             aria-label={t("otpVerification")}
           >
             <InputOTPGroup className="gap-2">
@@ -120,49 +124,39 @@ export function ResetPasswordOtpForm() {
                 <InputOTPSlot
                   key={index}
                   index={index}
-                  size={48}
-                  className="size-10 rounded-lg border border-input text-2xl font-semibold text-gray-950 data-[active=true]:border-primary data-[active=true]:ring-2 data-[active=true]:ring-primary/20"
+                  className={authOtpSlotClass}
                 />
               ))}
             </InputOTPGroup>
           </InputOTP>
+        </div>
 
-          <Button
-            type="submit"
-            variant="gradient"
-            size="xl"
-            className="w-full"
-            disabled={!context || isPending || isResending}
-          >
-            {t("resetPassword")}
-          </Button>
+        <Button
+          type="submit"
+          variant="gradient"
+          size="xl"
+          className="h-11 w-full rounded-lg text-sm font-medium"
+          disabled={!context || isPending || isResending}
+        >
+          {t("resetPassword")}
+        </Button>
 
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            {t("didntReceiveCode")}{" "}
-            {resendCountdown > 0 ? (
-              <span>{t("resendCountdown", { seconds: resendCountdown })}</span>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResend}
-                disabled={!context || isPending || isResending}
-                className="font-medium text-primary hover:underline disabled:opacity-50"
-              >
-                {isResending ? t("sending") : t("resendCode")}
-              </button>
-            )}
-          </p>
-
-          <div className="mt-6 text-center">
-            <Link
-              href="/forgot-password"
-              className="text-sm font-medium text-primary hover:underline"
+        <p className="text-center text-xs text-[#75767A] dark:text-[#9AA2B4]">
+          {t("didntReceiveCode")}{" "}
+          {resendCountdown > 0 ? (
+            <span>{t("resendCountdown", { seconds: resendCountdown })}</span>
+          ) : (
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={!context || isPending || isResending}
+              className={`${authLinkClass} disabled:opacity-50`}
             >
-              {t("requestNewCode")}
-            </Link>
-          </div>
-        </form>
-      </div>
+              {isResending ? t("sending") : t("resendCode")}
+            </button>
+          )}
+        </p>
+      </form>
     </div>
   );
 }

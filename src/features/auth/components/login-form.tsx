@@ -14,6 +14,11 @@ import {
     type SignInFormValues,
 } from "@/features/auth/schemas/sign-in.schema";
 import { AuthFormField } from "./auth-form-field";
+import {
+    authCountryButtonClass,
+    authInputClass,
+    authLinkClass,
+} from "./auth-styles";
 
 export function LoginForm() {
     const t = useTranslations("auth.login");
@@ -54,17 +59,13 @@ export function LoginForm() {
     } = useLogin();
 
     const onSubmit = async (values: SignInFormValues) => {
-        try {
-            await login(values);
-        } catch (err) {
-            // Login hook handles its own error state
-        }
+        await login(values);
     };
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="mt-6 space-y-5"
+            className="mt-8 space-y-6"
         >
             <AuthFormField
                 id="phone"
@@ -87,8 +88,11 @@ export function LoginForm() {
                                     shouldDirty: true,
                                 })
                             }
+                            placeholder={t("phonePlaceholder")}
                             disabled={isSubmitting}
                             invalid={!!errors.phone || !!errors.countryCode}
+                            inputClassName={authInputClass}
+                            countryButtonClassName={authCountryButtonClass}
                         />
                     )}
                 />
@@ -112,38 +116,38 @@ export function LoginForm() {
                             placeholder={t("passwordPlaceholder")}
                             disabled={isSubmitting}
                             invalid={!!errors.password}
+                            hideStartIcon
+                            hideEndIcon
+                            className={authInputClass}
                         />
                     )}
                 />
             </AuthFormField>
 
             {isSubmitting && (
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="text-sm text-[#75767A] dark:text-[#9AA2B4]">
                     {t("signingIn")}
                 </p>
             )}
+
+            <div className="flex justify-end">
+                <Link href="/forgot-password" className={authLinkClass}>
+                    {t("forgotPassword")}
+                </Link>
+            </div>
 
             <Button
                 type="submit"
                 variant="gradient"
                 size="xl"
-                className="w-full"
+                className="h-11 w-full rounded-lg text-sm font-medium"
                 disabled={isSubmitting || isPending}
             >
                 {isPending ? t("signingIn") : t("signIn")}
             </Button>
 
-            <div className="flex justify-end">
-                <Link
-                    href="/forgot-password"
-                    className="text-xs font-medium text-primary hover:underline"
-                >
-                    {t("forgotPassword")}
-                </Link>
-            </div>
-
             {isError && (
-                <p className="mt-2 text-sm text-destructive">
+                <p className="text-sm text-destructive">
                     {error || feedback("loginFailed")}
                 </p>
             )}

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { signIn } from "next-auth/react";
@@ -9,6 +10,7 @@ import { toast } from "sonner";
 
 import type { SignInFormValues } from "../schemas/sign-in.schema";
 import { loginUser } from "../api/auth-api";
+import { formatPhoneForBackend } from "../utils/phone";
 import { authKeys } from "./queryKeys";
 
 export function useLogin() {
@@ -31,7 +33,7 @@ export function useLogin() {
       );
 
       if (!result.otpRequired && !result.authenticated) {
-        throw new Error(t("loginFailed"));
+        throw new Error(result.message || t("loginFailed"));
       }
 
       return result;
@@ -48,8 +50,13 @@ export function useLogin() {
         return true;
       }
 
+      const formattedPhone = formatPhoneForBackend(
+        values.phone,
+        values.countryCode,
+      );
+
       const session = await signIn("credentials", {
-        phone: values.phone,
+        phone: formattedPhone,
         country: values.countryCode,
         password: values.password,
         redirect: false,
@@ -59,9 +66,13 @@ export function useLogin() {
         throw new Error(t("loginFailed"));
       }
 
-      await queryClient.invalidateQueries({ queryKey: authKeys.me() });
+      await queryClient.invalidateQueries({
+        queryKey: authKeys.me(),
+      });
+
       toast.success(t("loginSuccess"));
       router.push("/dashboard");
+
       return true;
     } catch (error) {
       toast.error(
@@ -69,6 +80,7 @@ export function useLogin() {
           ? error.message
           : t("unexpectedError"),
       );
+
       return false;
     }
   };

@@ -6,9 +6,12 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
 import { PhoneInput } from "@/features/auth/components/phone-input";
 import { AuthFormField } from "@/features/auth/components/auth-form-field";
+import {
+  authCountryButtonClass,
+  authInputClass,
+} from "@/features/auth/components/auth-styles";
 import { useSendPasswordResetCode } from "@/features/auth/hooks/use-password-reset";
 import {
   createForgotPasswordSchema,
@@ -49,7 +52,7 @@ export function ForgotPasswordForm() {
     sendCode({ phone: values.phone, country: values.countryCode });
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-6">
       <AuthFormField
         id="phone"
         label={t("phoneNumber")}
@@ -73,6 +76,8 @@ export function ForgotPasswordForm() {
               }
               disabled={isSubmitting || isPending}
               invalid={!!errors.phone || !!errors.countryCode}
+              inputClassName={authInputClass}
+              countryButtonClassName={authCountryButtonClass}
             />
           )}
         />
@@ -82,7 +87,7 @@ export function ForgotPasswordForm() {
         type="submit"
         variant="gradient"
         size="xl"
-        className="w-full"
+        className="h-11 w-full rounded-lg text-sm font-medium"
         disabled={isSubmitting || isPending}
       >
         {isPending ? t("sendingCode") : t("sendCode")}
@@ -94,17 +99,9 @@ export function ForgotPasswordForm() {
         </p>
       )}
 
-      <div className="mt-4">
-        <p className="text-sm text-muted-foreground">
-          {t("phoneMustBeRegistered")}
-        </p>
-        <Link
-          href="/login"
-          className="font-medium text-primary hover:underline"
-        >
-          {t("backToLogin")}
-        </Link>
-      </div>
+      <p className="text-center text-xs leading-5 text-[#9A9AA0] dark:text-[#7C849A]">
+        {t("phoneMustBeRegistered")}
+      </p>
     </form>
   );
 }

@@ -4,12 +4,13 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useResetPassword } from "@/features/auth/hooks/use-password-reset";
 import { readPasswordResetContext } from "@/features/auth/utils/password-reset-context";
 
 import { resetPasswordConfirmSchema } from "../schemas/reset-password-confirm.schema";
+import { AuthFormField } from "./auth-form-field";
+import { authInputClass } from "./auth-styles";
 
 export function ResetPasswordConfirmForm() {
   const t = useTranslations("auth.resetPasswordConfirm");
@@ -56,59 +57,50 @@ export function ResetPasswordConfirmForm() {
   };
 
   return (
-    <main className="flex min-h-full w-full px-4 py-10">
-      <div className="mx-auto w-full max-w-md">
-        <h1 className="mb-4 text-3xl font-bold tracking-tight text-gray-950">
-          {t("title")}
-        </h1>
+    <>
+      {(error || requestError) && (
+        <p role="alert" className="mb-6 text-sm text-destructive">
+          {error || requestError}
+        </p>
+      )}
 
-        {(error || requestError) && (
-          <p role="alert" className="mb-6 text-sm text-destructive">
-            {error || requestError}
-          </p>
-        )}
-
-        <form onSubmit={onSubmit} className="mt-8 space-y-4">
-          <Input
+      <form onSubmit={onSubmit} className="space-y-6">
+        <AuthFormField id="newPassword" label={t("newPassword")}>
+          <input
+            id="newPassword"
             type="password"
             placeholder={t("newPasswordPlaceholder")}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             disabled={isPending}
-            className="h-11 rounded-lg border border-input bg-background px-3 text-sm text-gray-950 outline-none focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500/20 dark:border-[#263147] dark:bg-[#1A2233] dark:text-white"
+            className={authInputClass}
             autoComplete="new-password"
           />
+        </AuthFormField>
 
-          <Input
+        <AuthFormField id="confirmPassword" label={t("confirmPassword")}>
+          <input
+            id="confirmPassword"
             type="password"
             placeholder={t("confirmPasswordPlaceholder")}
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
             disabled={isPending}
-            className="h-11 rounded-lg border border-input bg-background px-3 text-sm text-gray-950 outline-none focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500/20 dark:border-[#263147] dark:bg-[#1A2233] dark:text-white"
+            className={authInputClass}
             autoComplete="new-password"
           />
+        </AuthFormField>
 
-          <Button
-            type="submit"
-            variant="gradient"
-            size="xl"
-            className="w-full"
-            disabled={isPending}
-          >
-            {isPending ? t("updating") : t("resetPassword")}
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          <Link
-            href="/login"
-            className="font-medium text-primary hover:underline"
-          >
-            {t("backToLogin")}
-          </Link>
-        </p>
-      </div>
-    </main>
+        <Button
+          type="submit"
+          variant="gradient"
+          size="xl"
+          className="h-11 w-full rounded-lg text-sm font-medium"
+          disabled={isPending}
+        >
+          {isPending ? t("updating") : t("resetPassword")}
+        </Button>
+      </form>
+    </>
   );
 }

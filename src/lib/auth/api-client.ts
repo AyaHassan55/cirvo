@@ -1,4 +1,5 @@
 import "server-only";
+import { formatPhoneForBackend } from "@/features/auth/utils/phone";
 
 /**
  * Centralized server-side API client for authentication-related requests.
@@ -96,7 +97,7 @@ async function fetchAuth(
  * Login with phone and password.
  * Handles both 200 (success) and 202 (2FA required) responses.
  *
- * @param phone - International phone format, e.g. +201000000000
+ * @param phone - Local or international number; sent in E.164 format
  * @param country - Two-letter country code, e.g. EG
  * @param password - User password
  * @returns Promise resolving to login result
@@ -108,7 +109,10 @@ export async function login(
 ) {
     const response = await fetchAuth("/auth/login", {
         method: "POST",
-        body: JSON.stringify({ phone, country, password }),
+        body: JSON.stringify({
+            phone: formatPhoneForBackend(phone, country),
+            password,
+        }),
     });
 
     const data = await response.json();
@@ -240,7 +244,9 @@ export async function sendPasswordCode(
 ) {
     const response = await fetchAuth("/auth/password/code", {
         method: "POST",
-        body: JSON.stringify({ phone, country }),
+        body: JSON.stringify({
+            phone: formatPhoneForBackend(phone, country),
+        }),
     });
 
     const data = await response.json();
@@ -280,7 +286,12 @@ export async function resetPassword(
 ) {
     const response = await fetchAuth("/auth/password/reset", {
         method: "POST",
-        body: JSON.stringify({ code, phone, country, password, password_confirmation: passwordConfirmation }),
+        body: JSON.stringify({
+            code,
+            phone: formatPhoneForBackend(phone, country),
+            password,
+            password_confirmation: passwordConfirmation,
+        }),
     });
 
     const data = await response.json();
@@ -329,9 +340,13 @@ export async function registerCompany(
         terms: string;
     },
 ) {
+    const { country, ...registrationValues } = values;
     const response = await fetchAuth("/auth/register", {
         method: "POST",
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+            ...registrationValues,
+            phone: formatPhoneForBackend(values.phone, country),
+        }),
     });
 
     const data = await response.json();

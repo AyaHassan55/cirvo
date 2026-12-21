@@ -16,6 +16,10 @@ import {
     type SignUpFormValues,
 } from "@/features/auth/schemas/sign-up.schema";
 import { AuthFormField } from "./auth-form-field";
+import {
+    authCountryButtonClass,
+    authInputClass,
+} from "./auth-styles";
 import { toast } from "sonner";
 
 export function RegisterForm() {
@@ -81,7 +85,7 @@ export function RegisterForm() {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="mt-6 space-y-5"
+            className="mt-8 space-y-5"
         >
             <AuthFormField
                 id="companyName"
@@ -91,6 +95,7 @@ export function RegisterForm() {
                 <Input
                     id="companyName"
                     placeholder={t("companyNamePlaceholder")}
+                    className={authInputClass}
                     {...register("companyName")}
                     aria-invalid={!!errors.companyName}
                     disabled={isSubmitting}
@@ -105,6 +110,7 @@ export function RegisterForm() {
                 <Input
                     id="fullName"
                     placeholder={t("fullNamePlaceholder")}
+                    className={authInputClass}
                     {...register("fullName")}
                     aria-invalid={!!errors.fullName}
                     disabled={isSubmitting}
@@ -134,6 +140,8 @@ export function RegisterForm() {
                             }
                             disabled={isSubmitting}
                             invalid={!!errors.phone || !!errors.countryCode}
+                            inputClassName={authInputClass}
+                            countryButtonClassName={authCountryButtonClass}
                         />
                     )}
                 />
@@ -157,6 +165,7 @@ export function RegisterForm() {
                             placeholder={t("passwordPlaceholder")}
                             disabled={isSubmitting}
                             invalid={!!errors.password}
+                            className={authInputClass}
                         />
                     )}
                 />
@@ -180,6 +189,7 @@ export function RegisterForm() {
                             placeholder={t("confirmPasswordPlaceholder")}
                             disabled={isSubmitting}
                             invalid={!!errors.confirmPassword}
+                            className={authInputClass}
                         />
                     )}
                 />
@@ -195,7 +205,7 @@ export function RegisterForm() {
                     {...register("studentCount")}
                     aria-invalid={!!errors.studentCount}
                     disabled={isSubmitting}
-                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50"
+                    className={authInputClass}
                 >
                     <option value="" disabled>
                         {t("studentCountPlaceholder")}
@@ -211,7 +221,7 @@ export function RegisterForm() {
             </AuthFormField>
 
             <div className="space-y-1">
-                <label className="flex cursor-pointer items-start gap-2 text-xs text-muted-foreground">
+                <label className="flex cursor-pointer items-start gap-2 text-xs text-[#75767A] dark:text-[#9AA2B4]">
                     <input
                         type="checkbox"
                         {...register("acceptTerms")}
@@ -244,7 +254,7 @@ export function RegisterForm() {
                 type="submit"
                 variant="gradient"
                 size="xl"
-                className="w-full"
+                className="h-11 w-full rounded-lg text-sm font-medium"
                 disabled={isSubmitting || isPending}
             >
                 {isPending ? t("creatingRequest") : t("submit")}
@@ -256,14 +266,6 @@ export function RegisterForm() {
                 </p>
             )}
 
-            <div className="mt-4 text-center">
-                <Link
-                    href="/login"
-                    className="text-sm font-medium text-primary hover:underline"
-                >
-                    {t("backToSignIn")}
-                </Link>
-            </div>
         </form>
     );
 }

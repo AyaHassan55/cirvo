@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { AsYouType, type CountryCode } from "libphonenumber-js";
+import type { ClipboardEvent } from "react";
+import type { CountryCode } from "libphonenumber-js";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, ChevronDown } from "lucide-react";
 
@@ -19,7 +20,12 @@ import {
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
-import { getSupportedCountries } from "../utils/phone";
+import {
+    getSupportedCountries,
+    limitPhoneInputLength,
+    normalizePhoneDigits,
+    normalizePastedPhone,
+} from "../utils/phone";
 
 interface PhoneInputProps {
     value: string;
@@ -32,6 +38,8 @@ interface PhoneInputProps {
     placeholder?: string;
     disabled?: boolean;
     invalid?: boolean;
+    inputClassName?: string;
+    countryButtonClassName?: string;
 }
 
 function CountryFlag({ countryCode }: { countryCode: CountryCode }) {
@@ -61,20 +69,6 @@ function CountryFlag({ countryCode }: { countryCode: CountryCode }) {
     );
 }
 
-function caretAfterDigits(value: string, digits: number) {
-    if (digits === 0) return 0;
-
-    let seenDigits = 0;
-    for (let index = 0; index < value.length; index += 1) {
-        if (/\d/.test(value[index])) {
-            seenDigits += 1;
-            if (seenDigits === digits) return index + 1;
-        }
-    }
-
-    return value.length;
-}
-
 export function PhoneInput({
     value,
     onChange,
@@ -86,6 +80,8 @@ export function PhoneInput({
     placeholder,
     disabled = false,
     invalid = false,
+    inputClassName,
+    countryButtonClassName,
 }: PhoneInputProps) {
     const locale = useLocale();
     const t = useTranslations("auth.phoneInput");
@@ -98,17 +94,31 @@ export function PhoneInput({
         countries.find((country) => country.countryCode === "EG") ??
         countries[0];
 
-    const handlePhoneChange = (nextValue: string, caret: number | null) => {
-        const digitCount = nextValue.slice(0, caret ?? nextValue.length).replace(/\D/g, "").length;
-        const formattedValue = new AsYouType(selectedCountry.countryCode).input(nextValue);
-        onChange(formattedValue);
+    const handlePhoneChange = (nextValue: string) => {
+        onChange(limitPhoneInputLength(nextValue, countryCode));
+    };
 
+    const handlePaste = (event: ClipboardEvent<HTMLInputElement>) => {
+        event.preventDefault();
+
+        const input = event.currentTarget;
+        const currentValue = normalizePhoneDigits(value);
+        const start = input.selectionStart ?? currentValue.length;
+        const end = input.selectionEnd ?? start;
+        const pastedValue = normalizePastedPhone(
+            event.clipboardData.getData("text"),
+            countryCode,
+        );
+        const nextValue = limitPhoneInputLength(
+            `${currentValue.slice(0, start)}${pastedValue}${currentValue.slice(end)}`,
+            countryCode,
+        );
+
+        onChange(nextValue);
         window.requestAnimationFrame(() => {
-            const input = inputRef.current;
-            if (!input || document.activeElement !== input) return;
-
-            const nextCaret = caretAfterDigits(formattedValue, digitCount);
-            input.setSelectionRange(nextCaret, nextCaret);
+            if (!inputRef.current || document.activeElement !== inputRef.current) return;
+            const caret = Math.min(start + pastedValue.length, nextValue.length);
+            inputRef.current.setSelectionRange(caret, caret);
         });
     };
 
@@ -133,6 +143,7 @@ export function PhoneInput({
                             "hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30",
                             "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
                             invalid && "border-destructive ring-2 ring-destructive/20",
+                            countryButtonClassName,
                         )}
                     >
                         {selectedCountry && (
@@ -164,10 +175,11 @@ export function PhoneInput({
                                     key={country.countryCode}
                                     value={`${country.name} ${country.countryCode} +${country.callingCode}`}
                                     onSelect={() => {
-                                        const formattedPhone = value
-                                            ? new AsYouType(country.countryCode).input(value)
-                                            : value;
-                                        if (formattedPhone !== value) onChange(formattedPhone);
+                                        const limitedPhone = limitPhoneInputLength(
+                                            value,
+                                            country.countryCode,
+                                        );
+                                        if (limitedPhone !== value) onChange(limitedPhone);
                                         onCountryCodeChange(country.countryCode);
                                         setIsOpen(false);
                                     }}
@@ -200,20 +212,19 @@ export function PhoneInput({
                 ref={inputRef}
                 id={id}
                 type="tel"
-                inputMode="tel"
+                inputMode="numeric"
                 autoComplete="tel-national"
                 dir="ltr"
                 name={name}
                 value={value}
-                onChange={(event) =>
-                    handlePhoneChange(event.target.value, event.target.selectionStart)
-                }
+                onChange={(event) => handlePhoneChange(event.currentTarget.value)}
+                onPaste={handlePaste}
                 onBlur={onBlur}
                 placeholder={placeholder ?? t("phonePlaceholder")}
                 disabled={disabled}
                 aria-invalid={invalid}
                 aria-describedby={invalid ? `${id}-error` : undefined}
-                className="h-10 min-w-0 flex-1 bg-background"
+                className={cn("h-10 min-w-0 flex-1 bg-background", inputClassName)}
             />
         </div>
     );

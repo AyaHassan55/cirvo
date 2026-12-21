@@ -16,6 +16,9 @@ interface PasswordInputProps {
     placeholder?: string;
     disabled?: boolean;
     invalid?: boolean;
+    className?: string;
+    hideStartIcon?: boolean;
+    hideEndIcon?: boolean;
 }
 
 export function PasswordInput({
@@ -27,6 +30,9 @@ export function PasswordInput({
     placeholder,
     disabled,
     invalid,
+    className,
+    hideStartIcon = false,
+    hideEndIcon = false,
 }: PasswordInputProps) {
     const t = useTranslations("auth.passwordInput");
     const [showPassword, setShowPassword] = useState(false);
@@ -42,21 +48,24 @@ export function PasswordInput({
             placeholder={placeholder ?? t("placeholder")}
             disabled={disabled}
             aria-invalid={invalid}
-            startIcon={<Lock className="size-4" />}
+            className={className}
+            startIcon={hideStartIcon ? undefined : <Lock className="size-4" />}
             endIcon={
-                <button
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => setShowPassword((current) => !current)}
-                    aria-label={showPassword ? t("hidePassword") : t("showPassword")}
-                    className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                    {showPassword ? (
-                        <EyeOff className="size-4" />
-                    ) : (
-                        <Eye className="size-4" />
-                    )}
-                </button>
+                hideEndIcon ? undefined : (
+                    <button
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => setShowPassword((current) => !current)}
+                        aria-label={showPassword ? t("hidePassword") : t("showPassword")}
+                        className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                        {showPassword ? (
+                            <EyeOff className="size-4" />
+                        ) : (
+                            <Eye className="size-4" />
+                        )}
+                    </button>
+                )
             }
         />
     );

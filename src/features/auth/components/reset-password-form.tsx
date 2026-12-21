@@ -24,6 +24,7 @@ import {
 } from "../schemas/reset-password.schema";
 import { AuthFormField } from "./auth-form-field";
 import { PasswordInput } from "./password-input";
+import { authInputClass, authOtpSlotClass } from "./auth-styles";
 
 export function ResetPasswordForm() {
   const t = useTranslations("auth.resetPassword");
@@ -69,7 +70,7 @@ export function ResetPasswordForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
       {!context && (
         <p role="alert" className="text-sm text-destructive">
           {t("contextMissing")}
@@ -94,7 +95,7 @@ export function ResetPasswordForm() {
                   <InputOTPSlot
                     key={index}
                     index={index}
-                    className="size-11 rounded-lg border border-input text-base font-semibold data-[active=true]:border-primary data-[active=true]:ring-2 data-[active=true]:ring-primary/20"
+                    className={authOtpSlotClass}
                   />
                 ))}
               </InputOTPGroup>
@@ -126,6 +127,7 @@ export function ResetPasswordForm() {
               placeholder={t("newPasswordPlaceholder")}
               disabled={!context || isPending}
               invalid={!!errors.newPassword}
+              className={authInputClass}
             />
           )}
         />
@@ -141,7 +143,7 @@ export function ResetPasswordForm() {
         type="submit"
         variant="gradient"
         size="xl"
-        className="w-full"
+        className="h-11 w-full rounded-lg text-sm font-medium"
         disabled={!context || isPending}
       >
         {isPending ? (

@@ -7,33 +7,48 @@ import type {
     User,
 } from "./auth.types";
 import { returnToken } from "@/lib/auth/return-token";
+import { formatPhoneForBackend } from "../utils/phone";
 
 // API base URL
 const API_BASE = process.env.API;
 
-/**
- * Login with phone and password.
- * Handles both 200 (success) and 202 (OTP required) responses.
- */
 export async function loginUser(
     phone: string,
     country: string,
     password: string,
 ): Promise<LoginResponse> {
     try {
+        const formattedPhone = formatPhoneForBackend(
+            phone,
+            country,
+        );
+
+        const body = {
+            phone: formattedPhone,
+            country,
+            password,
+        };
+
+        console.log("LOGIN REQUEST BODY:", body);
+
         const result = await fetch(`${API_BASE}/auth/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
+                "Accept": "application/json",
             },
             cache: "no-store",
-            body: JSON.stringify({ phone, country, password }),
+            body: JSON.stringify(body),
         });
-
+        
+       
         const data = await result.json();
+        console.log("LOGIN API STATUS:", result.status);
+        console.log("LOGIN API RESPONSE:", data);
 
         if (result.status === 200) {
             const user = data?.data;
+
             if (!user || typeof user.id !== "string") {
                 return {
                     authenticated: false,
@@ -50,7 +65,6 @@ export async function loginUser(
         }
 
         if (result.status === 202) {
-            // OTP verification required
             return {
                 authenticated: false,
                 otpRequired: true,
@@ -58,7 +72,6 @@ export async function loginUser(
             };
         }
 
-        // Error response
         return {
             authenticated: false,
             otpRequired: false,
@@ -66,6 +79,7 @@ export async function loginUser(
         };
     } catch (error) {
         console.error("[loginUser] API error:", error);
+
         return {
             authenticated: false,
             otpRequired: false,
@@ -138,8 +152,10 @@ export async function registerUser(
             body: JSON.stringify({
                 company_name: values.companyName,
                 name: values.fullName,
-                phone: values.phone,
-                country: values.countryCode,
+                phone: formatPhoneForBackend(
+                    values.phone,
+                    values.countryCode,
+                ),
                 password: values.password,
                 password_confirmation: values.confirmPassword,
                 student_count: values.studentCount,
@@ -200,7 +216,9 @@ export async function sendPasswordResetCode(
                 "Content-Type": "application/json",
             },
             cache: "no-store",
-            body: JSON.stringify({ phone, country }),
+            body: JSON.stringify({
+                phone: formatPhoneForBackend(phone, country),
+            }),
         });
 
         if (result.status === 202 || result.status === 200) {
@@ -248,7 +266,12 @@ export async function resetPassword(
                 "Content-Type": "application/json",
             },
             cache: "no-store",
-            body: JSON.stringify({ code, phone, country, password, password_confirmation: passwordConfirmation }),
+            body: JSON.stringify({
+                code,
+                phone: formatPhoneForBackend(phone, country),
+                password,
+                password_confirmation: passwordConfirmation,
+            }),
         });
 
         const data = await result.json();
