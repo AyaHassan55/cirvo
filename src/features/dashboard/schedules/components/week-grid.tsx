@@ -2,6 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 
+import { cn } from "@/lib/utils";
+
 import {
     GRID_SLOTS,
     GRID_START_HOUR,
@@ -37,6 +39,8 @@ const EVENT_TITLE_KEYS: Record<ScheduleEventTitle, string> = {
     omarOffice: "schedules.events.omarOffice",
     hanyOffice: "schedules.events.hanyOffice",
     laylaReview: "schedules.events.laylaReview",
+    officeHoursOptional: "schedules.events.officeHoursOptional",
+    projectReview: "schedules.events.projectReview",
 };
 
 const GRID_START_MINUTES = GRID_START_HOUR * 60;
@@ -59,6 +63,12 @@ const HOURS = Array.from({ length: GRID_SLOTS }, (_, index) => GRID_START_HOUR +
 interface WeekGridProps {
     events: ScheduleEvent[];
     holidays: ScheduleHoliday[];
+    /** Day index (0 = Sat) highlighted as today. */
+    todayIndex?: number;
+    /** Week start used by the day headers. Defaults to the design week. */
+    weekStart?: Date;
+    /** Hide the grace-period line under each event. */
+    showGrace?: boolean;
 }
 
 /**
@@ -67,7 +77,13 @@ interface WeekGridProps {
  * full-column holiday blocks. Scrolls horizontally on narrow screens instead
  * of overflowing the page.
  */
-export function WeekGrid({ events, holidays }: WeekGridProps) {
+export function WeekGrid({
+    events,
+    holidays,
+    todayIndex,
+    weekStart,
+    showGrace = true,
+}: WeekGridProps) {
     const t = useTranslations("dashboard");
     const locale = useLocale();
 
@@ -80,9 +96,13 @@ export function WeekGrid({ events, holidays }: WeekGridProps) {
                     {WEEK_DAY_INDICES.map((day) => (
                         <div
                             key={day}
-                            className="flex h-11 items-center justify-center border-s border-gray-200 text-14 leading-5 font-medium whitespace-nowrap text-gray-950"
+                            className={cn(
+                                "flex h-11 items-center justify-center border-s border-gray-200 text-14 leading-5 font-medium whitespace-nowrap text-gray-950",
+                                day === todayIndex &&
+                                    "bg-[#F7F9FE] text-[#2F8BFF] dark:bg-[#1A2233] dark:text-[#4D9BFF]",
+                            )}
                         >
-                            {formatDayLabel(day, locale)}
+                            {formatDayLabel(day, locale, weekStart)}
                         </div>
                     ))}
                 </div>
@@ -115,7 +135,14 @@ export function WeekGrid({ events, holidays }: WeekGridProps) {
 
                     {/* Day columns */}
                     {WEEK_DAY_INDICES.map((day) => (
-                        <div key={day} className="relative border-s border-gray-200">
+                        <div
+                            key={day}
+                            className={cn(
+                                "relative border-s border-gray-200",
+                                day === todayIndex &&
+                                    "bg-[#F7F9FE] dark:bg-[#1A2233]",
+                            )}
+                        >
                             {events
                                 .filter((event) => event.day === day)
                                 .map((event) => (
@@ -135,9 +162,11 @@ export function WeekGrid({ events, holidays }: WeekGridProps) {
                                         <span className="text-12 leading-4 opacity-85">
                                             {formatTimeRange(event.start, event.end, locale)}
                                         </span>
-                                        <span className="text-12 leading-4 opacity-75">
-                                            {t("schedules.grid.grace")}
-                                        </span>
+                                        {showGrace && (
+                                            <span className="text-12 leading-4 opacity-75">
+                                                {t("schedules.grid.grace")}
+                                            </span>
+                                        )}
                                     </article>
                                 ))}
 

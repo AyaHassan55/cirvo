@@ -59,6 +59,20 @@
             "watch": "watch"
         }
     },
+    "schedules": {
+        "meta": {
+            "title": "My schedule · Cirvo"
+        },
+        "page": {
+            "title": "My schedule",
+            "subtitle": "Your weekly times in Cairo time. You’ll get a notification if anything changes."
+        },
+        "period": {
+            "label": "Schedule period",
+            "thisWeek": "This week",
+            "nextWeek": "Next week"
+        }
+    },
     "kpi": {
         "thisWeek": "Sessions this week",
         "upcoming": "Upcoming sessions",

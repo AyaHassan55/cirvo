@@ -186,12 +186,16 @@ export function fromTimeInputValue(value: string): number {
     return hours * 60 + mins;
 }
 
-/** "Sat 28" / "السبت 28" — weekday + day number of the design week. */
-export function formatDayLabel(dayIndex: number, locale: string): string {
+/** "Sat 28" / "السبت 28" — weekday + day number of the week. */
+export function formatDayLabel(
+    dayIndex: number,
+    locale: string,
+    weekStart: Date = WEEK_START,
+): string {
     const date = new Date(
-        WEEK_START.getFullYear(),
-        WEEK_START.getMonth(),
-        WEEK_START.getDate() + dayIndex,
+        weekStart.getFullYear(),
+        weekStart.getMonth(),
+        weekStart.getDate() + dayIndex,
     );
     const tag = intlLocale(locale);
     const weekday = new Intl.DateTimeFormat(tag, { weekday: "short" }).format(date);

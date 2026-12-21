@@ -175,7 +175,9 @@
             "extra": "Extra session",
             "omarOffice": "Omar, office hours",
             "hanyOffice": "Hany, office hours",
-            "laylaReview": "Layla, review"
+            "laylaReview": "Layla, review",
+            "officeHoursOptional": "Office hours (optional)",
+            "projectReview": "Project review"
         },
         "dialog": {
             "title": "New schedule",
