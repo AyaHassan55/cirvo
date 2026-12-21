@@ -1,0 +1,58 @@
+{
+    "meta": {
+        "title": "Contact · Cirvo",
+        "description": "Talk to the Cirvo team about bringing your organization onboard."
+    },
+    "hero": {
+        "badge": "Contact",
+        "title": "Want to try Cirvo with your team? Talk to us",
+        "description": "We reply within one business day. Need a live demo? We will book a time with you."
+    },
+    "form": {
+        "title": "Send us a message",
+        "name": "Name",
+        "organization": "Organization",
+        "phone": "Phone number",
+        "phoneCode": "Country code",
+        "email": "Email",
+        "teamSize": "Team size",
+        "message": "Your message",
+        "submit": "Send message",
+        "teamSizeOptions": {
+            "small": "1-15",
+            "medium": "16-50",
+            "large": "51-200",
+            "enterprise": "200+"
+        },
+        "errors": {
+            "nameRequired": "Enter your name.",
+            "emailRequired": "Enter your email.",
+            "emailInvalid": "Enter a valid email address.",
+            "messageRequired": "Tell us how we can help."
+        },
+        "notice": {
+            "title": "Your message is ready.",
+            "description": "This form isn't connected to a contact API yet. Open it in your email app and send it to hello@cirvo.app.",
+            "action": "Open email app",
+            "mailSubject": "New contact request"
+        }
+    },
+    "info": {
+        "email": {
+            "label": "Email",
+            "value": "hello@cirvo.app"
+        },
+        "phone": {
+            "label": "Phone & WhatsApp",
+            "value": "+20 10 0000 1234"
+        },
+        "hours": {
+            "label": "Reply hours",
+            "value": "Sun – Thu, 9 AM – 6 PM"
+        },
+        "office": {
+            "label": "Office",
+            "value": "Cairo, Egypt"
+        }
+    }
+}
