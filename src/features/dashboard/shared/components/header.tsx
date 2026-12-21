@@ -72,7 +72,7 @@ export async function Header({ header, user }: HeaderProps) {
                     <Link
                         href={header.primaryAction.href}
                         className={[
-                            "flex h-10 items-center gap-2 rounded-lg bg-dashboard-header px-4 text-14 font-semibold text-dashboard-on-color transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
+                            "flex h-10 items-center gap-2 rounded-lg bg-[linear-gradient(90deg,#7E68FF_0%,#1AA5D3_49.52%,#2F8BFF_100%)] px-4 text-14 font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500",
                             header.primaryAction.className,
                         ].join(" ")}
                     >

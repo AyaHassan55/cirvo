@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { studentNavigation } from "@/features/dashboard/student/config/student-navigation";
 import {
     studentShellOrgs,
     studentShellUser,
 } from "@/features/dashboard/student/data/shell";
-import { formatHeaderDate } from "@/features/dashboard/shared/config/dates";
 import { DashboardShell } from "@/features/dashboard/shared/components/dashboard-shell";
 
 interface IProps {
@@ -14,10 +13,8 @@ interface IProps {
 }
 
 export default async function StudentDashboardLayout({ children }: IProps) {
-    const [t, locale] = await Promise.all([
-        getTranslations("dashboardStudent"),
-        getLocale(),
-    ]);
+    const t = await getTranslations("dashboardStudent");
+    const firstName = studentShellUser.name.split(" ")[0];
 
     return (
         <DashboardShell
@@ -35,13 +32,11 @@ export default async function StudentDashboardLayout({ children }: IProps) {
             }}
             header={{
                 title: t("header.title"),
-                subtitle: t("header.subtitle", {
-                    date: formatHeaderDate(new Date(), locale),
-                }),
+                subtitle: t("header.subtitle", { name: firstName }),
                 titleClassName:
-                    "truncate font-pjs text-22 font-extrabold leading-6 text-gray-950",
+                    "truncate font-pjs text-18 font-bold leading-6 text-gray-950",
                 subtitleClassName:
-                    "truncate font-pjs text-13 leading-4 text-gray-400",
+                    "truncate font-pjs text-12 leading-4 text-gray-400",
                 chip: { text: t("header.status"), tone: "warning" },
                 primaryAction: {
                     label: t("header.enterOffice"),

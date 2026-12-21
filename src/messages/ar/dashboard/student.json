@@ -7,21 +7,57 @@
         "role": "طالب"
     },
     "header": {
-        "title": "لوحة التحكم",
-        "subtitle": "{date}",
-        "status": "ضمن المجموعة",
+        "title": "يومي",
+        "subtitle": "مساء الخير، {name}",
+        "status": "تبدأ الجلسة خلال 12 دقيقة",
         "enterOffice": "دخول المكتب"
     },
     "nav": {
         "overview": "نظرة عامة",
-        "office": "المكتب الافتراضي",
-        "messages": "الرسائل",
-        "groupStudies": "الدراسة",
-        "schedules": "الجداول",
-        "attendance": "الحضور",
+        "office": "المكتب",
+        "messages": "الرسالة",
+        "groupStudies": "دراستي",
+        "schedules": "جداولي",
+        "attendance": "حضوري",
         "recording": "التسجيلات",
-        "groupAccount": "الحساب",
+        "groupAccount": "حسابي",
         "preferences": "التفضيلات"
+    },
+    "overview": {
+        "greeting": {
+            "title": "أهلًا {name}",
+            "meta": "مجموعة {cohort}. منتورك هو {mentor}."
+        },
+        "hero": {
+            "eyebrow": "جلستك القادمة بعد {minutes} دقيقة",
+            "title": "{cohort}، {start} – {end}",
+            "meta": "{room} مع {mentor}، {grace} دقيقة سماح",
+            "action": "دخول المكتب"
+        },
+        "kpi": {
+            "attendanceRate": "نسبة حضوري",
+            "attendanceNote": "أعلى من الحد الأدنى {minimum}%",
+            "timesLate": "مرات التأخير",
+            "timesLateNote": "هذا الشهر",
+            "connectedHours": "ساعات الاتصال",
+            "connectedNote": "من {scheduled} ساعة مجدولة",
+            "sessionsLeft": "الجلسات المتبقية هذا الأسبوع"
+        },
+        "schedule": {
+            "title": "جدولي اليوم",
+            "fullSchedule": "الجدول الكامل",
+            "statusNext": "التالية",
+            "note": "يُحتسب الحضور من أول انضمام مؤكد. إذا انقطع الاتصال، أعد الانضمام فقط — لن يُحتسب الوقت مرتين."
+        },
+        "mentor": {
+            "title": "من منتورك",
+            "hoursAgo": "{hours, plural, one {منذ ساعة} two {منذ ساعتين} few {منذ {hours} ساعات} many {منذ {hours} ساعة} other {منذ {hours} ساعة}}"
+        },
+        "recordings": {
+            "title": "تسجيلات جديدة",
+            "allRecordings": "كل التسجيلات",
+            "watch": "مشاهدة"
+        }
     },
     "kpi": {
         "thisWeek": "جلسات هذا الأسبوع",
