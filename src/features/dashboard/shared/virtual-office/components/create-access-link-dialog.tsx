@@ -27,7 +27,7 @@ export function CreateAccessLinkDialog({
     open,
     onClose,
 }: CreateAccessLinkDialogProps) {
-    const t = useTranslations("virtualOffice.dialog");
+    const t = useTranslations("dashboardCommon.virtualOffice.dialog");
 
     const [settings, setSettings] = useState(initialSettings);
     const [generatedLink, setGeneratedLink] = useState("");

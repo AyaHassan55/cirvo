@@ -1,15 +1,14 @@
-
 "use client";
 
 import { useState } from "react";
 import {
-    Camera,
     CameraOff,
     Hand,
+    LogOut,
     Mic,
     MicOff,
     MonitorUp,
-    PhoneOff,
+    Square,
     Video,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -19,25 +18,26 @@ interface OfficeToolbarProps {
 }
 
 export function OfficeToolbar({ onLeave }: OfficeToolbarProps) {
-    const t = useTranslations("virtualOffice.toolbar");
+    const t = useTranslations("dashboardCommon.virtualOffice.toolbar");
 
-    const [micEnabled, setMicEnabled] = useState(true);
+    const [micEnabled, setMicEnabled] = useState(false);
     const [cameraEnabled, setCameraEnabled] = useState(true);
     const [screenSharing, setScreenSharing] = useState(false);
     const [handRaised, setHandRaised] = useState(false);
+    const [recording, setRecording] = useState(false);
 
     const buttonClass =
-        "flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white sm:h-10 sm:w-10";
+        "flex size-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white sm:size-10";
 
     return (
-        <div className="absolute bottom-4 start-1/2 z-20 flex max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-1.5 rounded-2xl border border-white/10 bg-[#15182b]/95 p-2 shadow-2xl backdrop-blur-xl sm:bottom-6 sm:gap-2 sm:p-2.5">
+        <div className="absolute inset-x-0 bottom-4 z-20 mx-auto flex w-fit max-w-[calc(100%-24px)] items-center gap-1.5 rounded-2xl border border-white/10 bg-[#101633]/95 p-2 shadow-2xl backdrop-blur-xl sm:bottom-6 sm:gap-2 sm:p-2.5">
             <button
                 type="button"
                 onClick={onLeave}
                 aria-label={t("leave")}
                 className="flex h-9 items-center gap-1.5 rounded-lg bg-red-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-red-700 sm:h-10 sm:px-3"
             >
-                <PhoneOff size={15} />
+                <LogOut size={15} />
                 <span>{t("leave")}</span>
             </button>
 
@@ -46,11 +46,15 @@ export function OfficeToolbar({ onLeave }: OfficeToolbarProps) {
             <button
                 type="button"
                 onClick={() => setCameraEnabled((value) => !value)}
-                aria-label={cameraEnabled ? t("cameraOff") : t("cameraOn")}
+                aria-label={cameraEnabled ? t("cameraOn") : t("cameraOff")}
                 aria-pressed={cameraEnabled}
                 className={buttonClass}
             >
-                {cameraEnabled ? <Video size={18} /> : <CameraOff size={18} />}
+                {cameraEnabled ? (
+                    <Video size={18} />
+                ) : (
+                    <CameraOff size={18} />
+                )}
             </button>
 
             <button
@@ -71,6 +75,16 @@ export function OfficeToolbar({ onLeave }: OfficeToolbarProps) {
                 className={`${buttonClass} ${screenSharing ? "bg-primary-500" : ""}`}
             >
                 <MonitorUp size={18} />
+            </button>
+
+            <button
+                type="button"
+                onClick={() => setRecording((value) => !value)}
+                aria-label={recording ? t("stopRecording") : t("record")}
+                aria-pressed={recording}
+                className="flex size-9 items-center justify-center rounded-lg bg-red-600 text-white transition-colors hover:bg-red-700 sm:size-10"
+            >
+                {recording ? <Square size={15} /> : <Video size={18} />}
             </button>
 
             <button

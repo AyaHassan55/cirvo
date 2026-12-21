@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { PlaceholderPage } from "../_placeholder";
+import { VirtualOfficePage } from "@/features/dashboard/shared/virtual-office/components/virtual-office-page";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("dashboardMentor");
@@ -11,5 +12,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MentorOfficePage() {
     const t = await getTranslations("dashboardMentor");
 
-    return <PlaceholderPage title={t("nav.office")} />;
+    return <VirtualOfficePage />;
 }
