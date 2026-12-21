@@ -45,4 +45,5 @@ export const signInSchema = createSignInSchema({
     passwordMinLength: "Password must be at least 8 characters",
 });
 
-export type SignInFormValues = z.infer<typeof signInSchema>;
+export type SignInFormInput = z.input<typeof signInSchema>;
+export type SignInFormValues = z.output<typeof signInSchema>;

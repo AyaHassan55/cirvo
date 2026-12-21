@@ -6,7 +6,26 @@ import type { NextAuthOptions, User as NextAuthUser } from "next-auth";
 import type { User } from "./auth.types";
 import { login, verifyLoginOtp } from "./api-client";
 
-function toNextAuthUser(user: User | null | undefined): NextAuthUser | null {
+type BackendLoginUser = {
+    id?: unknown;
+    name?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    is_platform_admin?: boolean;
+    isPlatformAdmin?: boolean;
+    two_factor_enabled?: boolean;
+    twoFactorEnabled?: boolean;
+    two_factor_required?: boolean;
+    twoFactorRequired?: boolean;
+    avatar?: User["avatar"];
+    memberships?: User["memberships"];
+    support_access?: User["supportAccess"];
+    supportAccess?: User["supportAccess"];
+};
+
+function toNextAuthUser(
+    user: BackendLoginUser | null | undefined,
+): NextAuthUser | null {
     if (!user || typeof user.id !== "string" || user.id.length === 0) {
         return null;
     }
@@ -17,12 +36,19 @@ function toNextAuthUser(user: User | null | undefined): NextAuthUser | null {
         email: user.email ?? null,
         image: user.avatar?.face ?? null,
         phone: user.phone ?? null,
-        isPlatformAdmin: user.isPlatformAdmin === true,
-        twoFactorEnabled: user.twoFactorEnabled === true,
-        twoFactorRequired: user.twoFactorRequired === true,
+        isPlatformAdmin:
+            user.is_platform_admin === true || user.isPlatformAdmin === true,
+        twoFactorEnabled:
+            user.two_factor_enabled === true || user.twoFactorEnabled === true,
+        twoFactorRequired:
+            user.two_factor_required === true || user.twoFactorRequired === true,
         avatar: user.avatar ?? null,
         memberships: Array.isArray(user.memberships) ? user.memberships : [],
-        supportAccess: Array.isArray(user.supportAccess) ? user.supportAccess : [],
+        supportAccess: Array.isArray(user.support_access)
+            ? user.support_access
+            : Array.isArray(user.supportAccess)
+              ? user.supportAccess
+              : [],
     };
 }
 
@@ -46,7 +72,15 @@ export const authOptions: NextAuthOptions = {
                     credentials.country || "EG",
                     credentials.password,
                 );
-                console.log("Login result:", result);
+                if (process.env.NODE_ENV === "development") {
+                    console.debug("[NextAuth] Login response", {
+                        status: result.status,
+                        responseKeys: Object.keys(result.data ?? {}),
+                        userKeys: Object.keys(result.data?.data ?? {}),
+                        userIdType: typeof result.data?.data?.id,
+                    });
+                }
+
                 if (result.status === "otp_required") {
                     throw new Error("OTP_REQUIRED");
                 }
