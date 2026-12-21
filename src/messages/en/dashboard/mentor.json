@@ -13,16 +13,55 @@
         "enterOffice": "Enter office"
     },
     "nav": {
-        "overview": "Overview",
+        "home": "Home",
         "office": "Virtual office",
         "messages": "Messages",
-        "groupWork": "Work",
-        "sessions": "Sessions",
-        "attendance": "Attendance",
+        "myWork": "My work",
+        "mySessions": "My sessions",
+        "studentAttendance": "Student attendance",
         "recording": "Recording",
-        "groupAccount": "Account",
+        "myAccount": "My account",
         "myAttendance": "My attendance",
         "preferences": "Preferences"
+    },
+    "home": {
+        "greeting": {
+            "title": "Good evening, {name}",
+            "meta": "You have {sessions} sessions today and {students} students in the {cohort} cohort."
+        },
+        "hero": {
+            "eyebrow": "Your next session, in {minutes} min",
+            "title": "{cohort}, {start} – {end}",
+            "meta": "{room}, {students} students expected, {grace} min grace",
+            "join": "Join session",
+            "students": "view students"
+        },
+        "kpi": {
+            "studentsPresent": "Your students present now",
+            "studentsPresentNote": "of {total}",
+            "lateToday": "Late today",
+            "lateNote": "After grace",
+            "attendance": "Your attendance this month",
+            "attendanceNote": "Minimum {minimum}%",
+            "recordings": "This week’s recordings",
+            "recordingsNote": "Uploaded to Drive"
+        },
+        "sessions": {
+            "title": "Today’s sessions",
+            "status": {
+                "done": "Done",
+                "next": "Next"
+            }
+        },
+        "followUp": {
+            "title": "Students needing follow-up",
+            "viewAll": "View all",
+            "status": {
+                "late": "Late",
+                "belowMinimum": "Below minimum",
+                "underReview": "Under review"
+            }
+        }
     },
     "greeting": {
         "eyebrow": "Mentor workspace",
@@ -40,11 +79,30 @@
         "totalHours": "Total hours"
     },
     "session": {
+        "page": {
+            "title": "My Sessions",
+            "subtitle": "Keep track of your upcoming and past sessions, including their schedules and details."
+        },
+        "filters": {
+            "label": "Filter sessions",
+            "thisWeek": "This Week",
+            "nextWeek": "Next Week",
+            "past": "Past"
+        },
         "status": {
             "upcoming": "Upcoming",
             "inProgress": "In progress",
             "completed": "Completed",
             "canceled": "Canceled"
+        },
+        "actions": {
+            "recording": "Recording",
+            "join": "Join",
+            "details": "Details"
+        },
+        "empty": {
+            "title": "No sessions found",
+            "description": "There are no sessions to display for this period."
         }
     },
     "panels": {
@@ -86,6 +144,41 @@
                 "title": "Design systems Q&A",
                 "meta": "4 days ago · 42m"
             }
+        }
+    },
+    "studentsAttendance": {
+        "meta": {
+            "title": "Students' Attendance · Cirvo"
+        },
+        "page": {
+            "title": "Students’ attendance",
+            "description": "Frontend cohort, today. Admins can make changes; you can request one with a reason."
+        },
+        "export": "Export CSV",
+        "stats": {
+            "present": "Present",
+            "late": "Late",
+            "absent": "Absent",
+            "averageConnected": "Avg. connected",
+            "of": "of"
+        },
+        "table": {
+            "student": "Student",
+            "role": "Student",
+            "schedule": "Schedule",
+            "firstJoin": "First join",
+            "lateness": "Lateness",
+            "connected": "Connected",
+            "status": "Status",
+            "requestEdit": "Request edit",
+            "empty": "No attendance records found."
+        },
+        "status": {
+            "onTime": "On time",
+            "excused": "Excused",
+            "late": "Late",
+            "absent": "Absent",
+            "partial": "Partial"
         }
     }
 }

@@ -1,9 +1,5 @@
 import type { NavConfig } from "@/features/dashboard/shared/config/types";
 
-/**
- * Mentor navigation (Figma 360-29242 sidebar). Labels resolve from the
- * `dashboardMentor` namespace via `labelNs`.
- */
 export const mentorNavigation: NavConfig = {
     role: "mentor",
     labelNs: "dashboardMentor",
@@ -12,10 +8,10 @@ export const mentorNavigation: NavConfig = {
             id: "main",
             items: [
                 {
-                    id: "overview",
+                    id: "home",
                     href: "/mentor",
-                    labelKey: "nav.overview",
-                    icon: "LayoutDashboard",
+                    labelKey: "nav.home",
+                    icon: "Home",
                     end: true,
                 },
                 {
@@ -35,18 +31,18 @@ export const mentorNavigation: NavConfig = {
         },
         {
             id: "work",
-            labelKey: "nav.groupWork",
+            labelKey: "nav.myWork",
             items: [
                 {
                     id: "sessions",
                     href: "/mentor/sessions",
-                    labelKey: "nav.sessions",
+                    labelKey: "nav.mySessions",
                     icon: "CalendarDays",
                 },
                 {
                     id: "attendance",
-                    href: "/mentor/attendance",
-                    labelKey: "nav.attendance",
+                    href: "/mentor/student-attendance",
+                    labelKey: "nav.studentAttendance",
                     icon: "ListChecks",
                     badge: 2,
                 },
@@ -60,7 +56,7 @@ export const mentorNavigation: NavConfig = {
         },
         {
             id: "account",
-            labelKey: "nav.groupAccount",
+            labelKey: "nav.myAccount",
             items: [
                 {
                     id: "my-attendance",

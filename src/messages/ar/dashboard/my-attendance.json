@@ -1,0 +1,43 @@
+{
+    "meta": {
+        "title": "حضوري · سيرفو"
+    },
+    "page": {
+        "title": "حضوري",
+        "description": "نظرة سريعة على التزامك بالمواعيد والجلسات التي حضرتها وساعات الاتصال."
+    },
+    "kpis": {
+        "punctuality": "نسبة الالتزام",
+        "sessionsAttended": "الجلسات المحضورة",
+        "avgLateness": "متوسط التأخير",
+        "connectedHours": "ساعات الاتصال",
+        "delta": "تغيّر بنسبة {value}%",
+        "units": {
+            "minutes": "{value, plural, one {دقيقة واحدة} two {دقيقتين} few {{value} دقائق} many {{value} دقيقة} other {{value} دقيقة}}",
+            "hours": "{value, plural, one {ساعة واحدة} two {ساعتين} few {{value} ساعات} many {{value} ساعة} other {{value} ساعة}}"
+        }
+    },
+    "calendar": {
+        "weekdays": {
+            "sat": "السبت",
+            "sun": "الأحد",
+            "mon": "الاثنين",
+            "tue": "الثلاثاء",
+            "wed": "الأربعاء",
+            "thu": "الخميس",
+            "fri": "الجمعة"
+        }
+    },
+    "recentSessions": {
+        "title": "أحدث الجلسات",
+        "empty": "لا توجد جلسات بعد."
+    },
+    "statuses": {
+        "onTime": "في الموعد",
+        "late": "متأخر",
+        "lateWithMinutes": "{minutes, plural, one {متأخر دقيقة واحدة} two {متأخر دقيقتين} few {متأخر {minutes} دقائق} many {متأخر {minutes} دقيقة} other {متأخر {minutes} دقيقة}}",
+        "absent": "غائب",
+        "excused": "بعذر",
+        "partial": "حضور جزئي"
+    }
+}
