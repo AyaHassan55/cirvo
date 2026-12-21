@@ -12,7 +12,7 @@ export async function TodayScheduleCard({ item }: TodayScheduleCardProps) {
     const t = await getTranslations("dashboardStudent.overview");
 
     return (
-        <section className="flex min-w-0 flex-col rounded-[14px] border border-[#DDE3F2] bg-white p-5">
+        <section className="flex min-w-0 flex-col rounded-[14px] border border-[#DDE3F2] dark:border-dashboard-border bg-white p-5">
             <header className="flex items-center justify-between gap-3">
                 <h2 className="font-pjs text-16 font-bold leading-5 text-gray-950">
                     {t("schedule.title")}
@@ -26,7 +26,7 @@ export async function TodayScheduleCard({ item }: TodayScheduleCardProps) {
                 </Link>
             </header>
 
-            <div className="mt-3 flex items-center gap-3 border-b border-[#DDE3F2] pb-3">
+            <div className="mt-3 flex items-center gap-3 border-b border-[#DDE3F2] dark:border-dashboard-border pb-3">
                 <span
                     aria-hidden
                     className="h-10 w-1 shrink-0 rounded-full bg-dashboard-avatar-violet"
@@ -52,7 +52,7 @@ export async function TodayScheduleCard({ item }: TodayScheduleCardProps) {
                 </span>
             </div>
 
-            <p className="mt-3 rounded-lg bg-[#F2F2F3] p-3 font-pjs text-12 leading-5 text-gray-400">
+            <p className="mt-3 rounded-lg bg-[#F2F2F3] dark:bg-muted p-3 font-pjs text-12 leading-5 text-gray-400">
                 {t("schedule.note")}
             </p>
         </section>

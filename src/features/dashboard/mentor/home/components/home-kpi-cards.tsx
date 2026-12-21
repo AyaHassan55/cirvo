@@ -15,7 +15,7 @@ interface KpiCardProps {
 
 function KpiCard({ label, value, note, noteClassName }: KpiCardProps) {
     return (
-        <article className="flex min-h-[104px] flex-col justify-center gap-1.5 rounded-[14px] border border-[#DDE3F2] bg-white px-4 py-3">
+        <article className="flex min-h-[104px] flex-col justify-center gap-1.5 rounded-[14px] border border-[#DDE3F2] dark:border-dashboard-border bg-white px-4 py-3">
             <p className="font-pjs text-13 leading-4 text-gray-400">{label}</p>
             <p className="font-pjs text-20 font-bold leading-6 text-gray-950">
                 {value}

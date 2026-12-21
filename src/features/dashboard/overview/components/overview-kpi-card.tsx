@@ -2,7 +2,7 @@ import type { OverviewKpi, OverviewVariant } from "../config/types";
 
 /** Card geometry from the Figma frames (radius/border differ per role). */
 const VARIANT_CARD_CLASS: Record<OverviewVariant, string> = {
-    mentor: "h-26 rounded-[14px] border border-[#DDE3F2] bg-white",
+    mentor: "h-26 rounded-[14px] border border-[#DDE3F2] dark:border-dashboard-border bg-white",
     student: "h-[106px] rounded-24",
 };
 

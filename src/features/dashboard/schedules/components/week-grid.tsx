@@ -121,7 +121,7 @@ export function WeekGrid({ events, holidays }: WeekGridProps) {
                                 .map((event) => (
                                     <article
                                         key={event.id}
-                                        className={`absolute flex flex-col gap-0.5 overflow-hidden rounded-[9px] px-2 py-1.5 text-gray-50 ${EVENT_COLOR_CLASSES[event.color]}`}
+                                        className={`absolute flex flex-col gap-0.5 overflow-hidden rounded-[9px] px-2 py-1.5 text-white ${EVENT_COLOR_CLASSES[event.color]}`}
                                         style={{
                                             top: eventTop(event.start),
                                             height: eventHeight(event.start, event.end),

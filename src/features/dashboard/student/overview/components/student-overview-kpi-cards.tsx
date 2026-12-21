@@ -32,7 +32,7 @@ function KpiCard({
                 "flex min-h-[98px] flex-col justify-center gap-1.5 rounded-[14px] border px-4 py-3",
                 highlighted
                     ? HIGHLIGHTED_CARD
-                    : "border-[#DDE3F2] bg-white",
+                    : "border-[#DDE3F2] dark:border-dashboard-border bg-white",
             )}
         >
             <p

@@ -12,7 +12,7 @@ import {
 /** Panel shell geometry (radius/border/padding differ per Figma frame). */
 const VARIANT_PANEL_CLASS = {
     mentor: "rounded-2xl border border-gray-300 bg-white",
-    student: "rounded-24 border border-[#DDE3F2] bg-white",
+    student: "rounded-24 border border-[#DDE3F2] dark:border-dashboard-border bg-white",
 } as const;
 
 interface OverviewPanelProps {

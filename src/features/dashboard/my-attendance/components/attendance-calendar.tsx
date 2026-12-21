@@ -18,7 +18,7 @@ interface AttendanceCalendarProps {
     month: AttendanceCalendarMonth;
 }
 
-const EMPTY_CELL = "min-h-10 rounded-8 bg-[#F2F2F3]";
+const EMPTY_CELL = "min-h-10 rounded-8 bg-[#F2F2F3] dark:bg-muted";
 
 export async function AttendanceCalendar({ month }: AttendanceCalendarProps) {
     const [t, locale] = await Promise.all([
@@ -80,7 +80,7 @@ export async function AttendanceCalendar({ month }: AttendanceCalendarProps) {
                                     "flex min-h-10 flex-col items-center justify-center gap-1 rounded-8 px-1 py-1 text-12 leading-4 text-gray-950",
                                     styles.cell,
                                     day.isToday &&
-                                        "border-2 border-[#2F8BFF] bg-[#F5FAFF]",
+                                        "border-2 border-[#2F8BFF] bg-[#F5FAFF] dark:bg-[#142A3A]",
                                 )}
                             >
                                 <span aria-hidden>{day.day}</span>

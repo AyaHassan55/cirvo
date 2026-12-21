@@ -75,7 +75,7 @@ export function CreateAccessLinkDialog({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/30 p-3 backdrop-blur-[3px] sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/40 p-3 backdrop-blur-[3px] sm:p-6"
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) onClose();
             }}
@@ -90,12 +90,12 @@ export function CreateAccessLinkDialog({
                     <div>
                         <h2
                             id="access-link-title"
-                            className="text-lg font-bold text-slate-900"
+                            className="text-lg font-bold text-gray-950"
                         >
                             {t("title")}
                         </h2>
 
-                        <p className="mt-1 text-xs leading-5 text-slate-500">
+                        <p className="mt-1 text-xs leading-5 text-gray-400">
                             {t("description")}
                         </p>
                     </div>
@@ -104,7 +104,7 @@ export function CreateAccessLinkDialog({
                         type="button"
                         onClick={onClose}
                         aria-label={t("close")}
-                        className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                        className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                     >
                         <X size={19} />
                     </button>
@@ -112,12 +112,12 @@ export function CreateAccessLinkDialog({
 
                 {generatedLink ? (
                     <div className="space-y-4">
-                        <div className="rounded-xl bg-emerald-50 p-4">
-                            <p className="text-sm font-semibold text-emerald-800">
+                        <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950 p-4">
+                            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
                                 {t("linkCreated")}
                             </p>
 
-                            <p className="mt-2 break-all text-xs text-emerald-700">
+                            <p className="mt-2 break-all text-xs text-emerald-700 dark:text-emerald-300">
                                 {generatedLink}
                             </p>
                         </div>
@@ -131,14 +131,14 @@ export function CreateAccessLinkDialog({
                             {copied ? t("copied") : t("copyLink")}
                         </button>
 
-                        <p className="text-xs text-amber-700">
+                        <p className="text-xs text-amber-700 dark:text-amber-300">
                             {t("demoNotice")}
                         </p>
 
                         <button
                             type="button"
                             onClick={onClose}
-                            className="w-full rounded-lg border border-slate-200 py-2.5 text-sm font-medium text-slate-600"
+                            className="w-full rounded-lg border border-gray-200 py-2.5 text-sm font-medium text-gray-500"
                         >
                             {t("close")}
                         </button>
@@ -147,7 +147,7 @@ export function CreateAccessLinkDialog({
                     <form onSubmit={handleCreateLink} className="space-y-4">
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <label className="min-w-0 space-y-1.5">
-                                <span className="text-xs font-medium text-slate-800">
+                                <span className="text-xs font-medium text-gray-950">
                                     {t("type")}
                                 </span>
 
@@ -156,7 +156,7 @@ export function CreateAccessLinkDialog({
                                     onChange={(event) =>
                                         updateSetting("type", event.target.value)
                                     }
-                                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
+                                    className="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
                                 >
                                     <option value="guest">{t("guest")}</option>
                                     <option value="student">{t("student")}</option>
@@ -165,7 +165,7 @@ export function CreateAccessLinkDialog({
                             </label>
 
                             <label className="min-w-0 space-y-1.5">
-                                <span className="text-xs font-medium text-slate-800">
+                                <span className="text-xs font-medium text-gray-950">
                                     {t("room")}
                                 </span>
 
@@ -174,7 +174,7 @@ export function CreateAccessLinkDialog({
                                     onChange={(event) =>
                                         updateSetting("room", event.target.value)
                                     }
-                                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
+                                    className="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
                                 >
                                     <option value="lobby">{t("lobby")}</option>
                                     <option value="studio-a">Studio A</option>
@@ -185,14 +185,14 @@ export function CreateAccessLinkDialog({
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <label className="space-y-1.5">
-                                <span className="text-xs font-medium text-slate-800">
+                                <span className="text-xs font-medium text-gray-950">
                                     {t("expires")}
                                 </span>
 
                                 <div className="relative">
                                     <CalendarDays
                                         size={16}
-                                        className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-400"
+                                        className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"
                                     />
 
                                     <input
@@ -203,17 +203,17 @@ export function CreateAccessLinkDialog({
                                         onChange={(event) =>
                                             updateSetting("expiresAt", event.target.value)
                                         }
-                                        className="h-10 w-full rounded-lg border border-slate-200 bg-white ps-9 pe-2 text-xs outline-none focus:border-primary-500"
+                                        className="h-10 w-full rounded-lg border border-gray-200 bg-white ps-9 pe-2 text-xs outline-none focus:border-primary-500"
                                     />
                                 </div>
                             </label>
 
                             <div className="space-y-1.5">
-                                <span className="text-xs font-medium text-slate-800">
+                                <span className="text-xs font-medium text-gray-950">
                                     {t("participantCap")}
                                 </span>
 
-                                <div className="flex h-10 items-center justify-between rounded-lg border border-slate-200 px-2">
+                                <div className="flex h-10 items-center justify-between rounded-lg border border-gray-200 px-2">
                                     <button
                                         type="button"
                                         disabled={settings.participantCap <= 1}
@@ -223,7 +223,7 @@ export function CreateAccessLinkDialog({
                                                 settings.participantCap - 1,
                                             )
                                         }
-                                        className="rounded p-1 hover:bg-slate-100 disabled:opacity-30"
+                                        className="rounded p-1 hover:bg-gray-100 disabled:opacity-30"
                                     >
                                         <Minus size={15} />
                                     </button>
@@ -241,7 +241,7 @@ export function CreateAccessLinkDialog({
                                                 settings.participantCap + 1,
                                             )
                                         }
-                                        className="rounded p-1 hover:bg-slate-100 disabled:opacity-30"
+                                        className="rounded p-1 hover:bg-gray-100 disabled:opacity-30"
                                     >
                                         <Plus size={15} />
                                     </button>
@@ -249,13 +249,13 @@ export function CreateAccessLinkDialog({
                             </div>
                         </div>
 
-                        <div className="divide-y divide-slate-100">
+                        <div className="divide-y divide-gray-100">
                             {toggleItems.map(({ key, label }) => (
                                 <label
                                     key={key}
                                     className="flex min-h-10 cursor-pointer items-center justify-between gap-3 py-2"
                                 >
-                                    <span className="text-sm font-medium text-slate-800">
+                                    <span className="text-sm font-medium text-gray-950">
                                         {label}
                                     </span>
 
@@ -268,16 +268,16 @@ export function CreateAccessLinkDialog({
                                         className="peer sr-only"
                                     />
 
-                                    <span className="relative h-5 w-9 shrink-0 rounded-full bg-slate-300 transition-colors peer-checked:bg-primary-500 after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-500 rtl:peer-checked:after:-translate-x-4" />
+                                    <span className="relative h-5 w-9 shrink-0 rounded-full bg-gray-300 transition-colors peer-checked:bg-primary-500 after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-500 rtl:peer-checked:after:-translate-x-4" />
                                 </label>
                             ))}
                         </div>
 
-                        <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+                        <div className="flex flex-col-reverse gap-2 border-t border-gray-100 pt-4 sm:flex-row sm:justify-end">
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                                className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-50"
                             >
                                 {t("cancel")}
                             </button>

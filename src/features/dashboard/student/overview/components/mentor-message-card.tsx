@@ -12,7 +12,7 @@ export async function MentorMessageCard({ message }: MentorMessageCardProps) {
     const t = await getTranslations("dashboardStudent.overview");
 
     return (
-        <section className="flex min-w-0 flex-col rounded-[14px] border border-[#DDE3F2] bg-white p-5">
+        <section className="flex min-w-0 flex-col rounded-[14px] border border-[#DDE3F2] dark:border-dashboard-border bg-white p-5">
             <h2 className="font-pjs text-16 font-bold leading-5 text-gray-950">
                 {t("mentor.title")}
             </h2>

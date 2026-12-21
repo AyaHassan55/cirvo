@@ -1,6 +1,7 @@
 import { Bell, LogIn } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
 
 import type { DashboardHeader, DashboardUser } from "../config/types";
 import { MobileNavTrigger } from "./mobile-nav-trigger";
@@ -83,6 +84,7 @@ export async function Header({ header, user }: HeaderProps) {
             </div>
 
             <div className="flex shrink-0 items-center gap-3 ">
+                <LanguageSwitcher />
                 <ThemeToggle />
                 <button
                     type="button"
