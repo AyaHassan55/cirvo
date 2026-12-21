@@ -2,16 +2,17 @@
 
 import { signIn } from "next-auth/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "sonner"
-
+import { toast } from "sonner";
 
 import type { SignInFormValues } from "../schemas/sign-in.schema";
 import { loginUser } from "../api/auth-api";
 import { authKeys } from "./queryKeys";
 
 export function useLogin() {
+  const t = useTranslations("auth.feedback");
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -30,7 +31,7 @@ export function useLogin() {
       );
 
       if (!result.otpRequired && !result.authenticated) {
-        throw new Error(result.message);
+        throw new Error(t("loginFailed"));
       }
 
       return result;
@@ -42,7 +43,7 @@ export function useLogin() {
       const result = await login(values);
 
       if (result.otpRequired) {
-        toast.info("An OTP code has been sent to your phone. Please verify.");
+        toast.info(t("otpSent"));
         router.push("/verify-otp");
         return true;
       }
@@ -55,18 +56,18 @@ export function useLogin() {
       });
 
       if (!session?.ok) {
-        throw new Error("Login failed. Please check your credentials and try again.");
+        throw new Error(t("loginFailed"));
       }
 
       await queryClient.invalidateQueries({ queryKey: authKeys.me() });
-      toast.success("Login successful. Welcome back!");
+      toast.success(t("loginSuccess"));
       router.push("/dashboard");
       return true;
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred. Please try again.",
+          : t("unexpectedError"),
       );
       return false;
     }

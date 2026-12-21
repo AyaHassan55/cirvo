@@ -4,27 +4,45 @@ import { isSupportedCountry } from "libphonenumber-js";
 
 import { isValidPhoneForCountry } from "../utils/phone";
 
-export const signInSchema = z.object({
-    countryCode: z
-        .string()
-        .refine(isSupportedCountry, "Select a valid country"),
+export interface SignInValidationMessages {
+    countryRequired: string;
+    phoneRequired: string;
+    phoneInvalid: string;
+    passwordRequired: string;
+    passwordMinLength: string;
+}
 
-    phone: z
-        .string()
-        .trim()
-        .min(1, "Phone number is required")
-        .max(30, "Enter a valid phone number"),
+export function createSignInSchema(messages: SignInValidationMessages) {
+    return z.object({
+        countryCode: z
+            .string()
+            .refine(isSupportedCountry, messages.countryRequired),
 
-    password: z
-        .string()
-        .min(1, "Password is required")
-        .min(8, "Password must be at least 8 characters"),
-}).refine(
-    (values) => isValidPhoneForCountry(values.phone, values.countryCode),
-    {
-        message: "Enter a valid phone number",
-        path: ["phone"],
-    },
-);
+        phone: z
+            .string()
+            .trim()
+            .min(1, messages.phoneRequired)
+            .max(30, messages.phoneInvalid),
+
+        password: z
+            .string()
+            .min(1, messages.passwordRequired)
+            .min(8, messages.passwordMinLength),
+    }).refine(
+        (values) => isValidPhoneForCountry(values.phone, values.countryCode),
+        {
+            message: messages.phoneInvalid,
+            path: ["phone"],
+        },
+    );
+}
+
+export const signInSchema = createSignInSchema({
+    countryRequired: "Select a valid country",
+    phoneRequired: "Phone number is required",
+    phoneInvalid: "Enter a valid phone number",
+    passwordRequired: "Password is required",
+    passwordMinLength: "Password must be at least 8 characters",
+});
 
 export type SignInFormValues = z.infer<typeof signInSchema>;

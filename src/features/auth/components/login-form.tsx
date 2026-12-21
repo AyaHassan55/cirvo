@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,14 +9,27 @@ import { Link } from "@/i18n/navigation";
 import { PhoneInput } from "@/features/auth/components/phone-input";
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { useLogin } from "@/features/auth/hooks/use-login";
-import { signInSchema, type SignInFormValues } from "@/features/auth/schemas/sign-in.schema";
+import {
+    createSignInSchema,
+    type SignInFormValues,
+} from "@/features/auth/schemas/sign-in.schema";
 import { AuthFormField } from "./auth-form-field";
 
-interface LoginFormProps {
-}
-
-export function LoginForm({ }: LoginFormProps = {}) {
+export function LoginForm() {
     const t = useTranslations("auth.login");
+    const feedback = useTranslations("auth.feedback");
+    const validation = useTranslations("auth.validation");
+    const signInSchema = useMemo(
+        () =>
+            createSignInSchema({
+                countryRequired: validation("countryRequired"),
+                phoneRequired: validation("phoneRequired"),
+                phoneInvalid: validation("phoneInvalid"),
+                passwordRequired: validation("passwordRequired"),
+                passwordMinLength: validation("passwordMinLength"),
+            }),
+        [validation],
+    );
 
     const {
         control,
@@ -116,7 +130,7 @@ export function LoginForm({ }: LoginFormProps = {}) {
                 className="w-full"
                 disabled={isSubmitting || isPending}
             >
-                {isPending ? "Signing in..." : t("signIn")}
+                {isPending ? t("signingIn") : t("signIn")}
             </Button>
 
             <div className="flex justify-end">
@@ -130,7 +144,7 @@ export function LoginForm({ }: LoginFormProps = {}) {
 
             {isError && (
                 <p className="mt-2 text-sm text-destructive">
-                    {error || "Login failed. Please check your credentials and try again."}
+                    {error || feedback("loginFailed")}
                 </p>
             )}
         </form>

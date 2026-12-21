@@ -64,7 +64,7 @@ export function ResetPasswordOtpForm() {
     }
 
     if (!context) {
-      setError("Your reset session has expired. Request a new code.");
+      setError(t("resetSessionExpired"));
       return;
     }
 
@@ -140,7 +140,7 @@ export function ResetPasswordOtpForm() {
           <p className="mt-4 text-center text-sm text-muted-foreground">
             {t("didntReceiveCode")}{" "}
             {resendCountdown > 0 ? (
-              <span>{`Resend in ${resendCountdown}s`}</span>
+              <span>{t("resendCountdown", { seconds: resendCountdown })}</span>
             ) : (
               <button
                 type="button"
@@ -148,7 +148,7 @@ export function ResetPasswordOtpForm() {
                 disabled={!context || isPending || isResending}
                 className="font-medium text-primary hover:underline disabled:opacity-50"
               >
-                {isResending ? "Sending..." : t("resendCode")}
+                {isResending ? t("sending") : t("resendCode")}
               </button>
             )}
           </p>

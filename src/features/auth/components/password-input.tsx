@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 
@@ -23,10 +24,11 @@ export function PasswordInput({
     value,
     onChange,
     onBlur,
-    placeholder = "Enter your password",
+    placeholder,
     disabled,
     invalid,
 }: PasswordInputProps) {
+    const t = useTranslations("auth.passwordInput");
     const [showPassword, setShowPassword] = useState(false);
 
     return (
@@ -37,7 +39,7 @@ export function PasswordInput({
             value={value}
             onChange={(event) => onChange(event.target.value)}
             onBlur={onBlur}
-            placeholder={placeholder}
+            placeholder={placeholder ?? t("placeholder")}
             disabled={disabled}
             aria-invalid={invalid}
             startIcon={<Lock className="size-4" />}
@@ -46,7 +48,7 @@ export function PasswordInput({
                     type="button"
                     disabled={disabled}
                     onClick={() => setShowPassword((current) => !current)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? t("hidePassword") : t("showPassword")}
                     className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     {showPassword ? (

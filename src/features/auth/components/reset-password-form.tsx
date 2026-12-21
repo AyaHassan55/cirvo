@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,13 +19,24 @@ import {
 } from "@/features/auth/utils/password-reset-context";
 
 import {
-  resetPasswordSchema,
+  createResetPasswordSchema,
   type ResetPasswordFormValues,
 } from "../schemas/reset-password.schema";
 import { AuthFormField } from "./auth-form-field";
 import { PasswordInput } from "./password-input";
 
 export function ResetPasswordForm() {
+  const t = useTranslations("auth.resetPassword");
+  const validation = useTranslations("auth.validation");
+  const resetPasswordSchema = useMemo(
+    () =>
+      createResetPasswordSchema({
+        otpLength: validation("otpLengthError"),
+        otpInvalid: validation("otpInvalid"),
+        passwordMinLength: validation("passwordMinLength"),
+      }),
+    [validation],
+  );
   const [context, setContext] = useState<PasswordResetContext | null>(null);
   const {
     resetPassword,
@@ -60,7 +72,7 @@ export function ResetPasswordForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-5">
       {!context && (
         <p role="alert" className="text-sm text-destructive">
-          Request a password reset code before submitting this form.
+          {t("contextMissing")}
         </p>
       )}
 
@@ -75,6 +87,7 @@ export function ResetPasswordForm() {
               onChange={field.onChange}
               disabled={!context || isPending}
               containerClassName="justify-center"
+              aria-label={t("otpVerification")}
             >
               <InputOTPGroup className="gap-3">
                 {[0, 1, 2, 3].map((index) => (
@@ -97,7 +110,7 @@ export function ResetPasswordForm() {
 
       <AuthFormField
         id="newPassword"
-        label="New password"
+        label={t("newPassword")}
         error={errors.newPassword?.message}
       >
         <Controller
@@ -110,7 +123,7 @@ export function ResetPasswordForm() {
               value={field.value}
               onChange={field.onChange}
               onBlur={field.onBlur}
-              placeholder="At least 8 characters"
+              placeholder={t("newPasswordPlaceholder")}
               disabled={!context || isPending}
               invalid={!!errors.newPassword}
             />
@@ -134,10 +147,10 @@ export function ResetPasswordForm() {
         {isPending ? (
           <>
             <LoaderCircle className="size-4 animate-spin" />
-            Verifying...
+            {t("verifying")}
           </>
         ) : (
-          "Reset password"
+          t("resetPassword")
         )}
       </Button>
     </form>

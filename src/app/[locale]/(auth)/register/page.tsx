@@ -16,15 +16,10 @@ export default async function RegisterPage({ }: RegisterPageProps) {
           title={t("title")}
           description={t("description")}
           backHref="/login"
+          backLabel={t("backToSignIn")}
         />
 
-        <RegisterForm
-          translations={{
-            companyName: t("companyName"),
-            fullName: t("fullName"),
-            submit: t("submit"),
-          }}
-        />
+        <RegisterForm />
 
         <div className="mt-6 text-center">
           <Link

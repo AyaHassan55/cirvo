@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { authKeys } from "../hooks/queryKeys";
 import { registerUser } from "../api/auth-api";
 
@@ -21,6 +22,7 @@ import { registerUser } from "../api/auth-api";
  * - Does NOT automatically authenticate the user
  */
 export function useRegister() {
+  const t = useTranslations("auth.feedback");
   const {
     mutateAsync,
     isPending,
@@ -41,7 +43,7 @@ export function useRegister() {
     }) => {
       const result = await registerUser(values);
       if (!result.success) {
-        throw new Error(result.message);
+        throw new Error(t("registrationFailed"));
       }
       return result;
     },

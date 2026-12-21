@@ -16,6 +16,7 @@ export default async function ForgotPasswordPage({ }: ForgotPasswordPageProps) {
           title={t("title")}
           description={t("description")}
           backHref="/login"
+          backLabel={t("backToLogin")}
         />
 
         <ForgotPasswordForm />

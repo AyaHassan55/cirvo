@@ -16,6 +16,7 @@ export default async function LoginPage({ }: LoginPageProps) {
           title={t("title")}
           description={t("description")}
           backHref="/register"
+          backLabel={t("createAccount")}
         />
 
         <LoginForm />

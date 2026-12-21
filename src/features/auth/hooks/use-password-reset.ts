@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
 
@@ -20,6 +21,7 @@ interface PasswordResetValues {
 }
 
 export function useSendPasswordResetCode() {
+  const t = useTranslations("auth.feedback");
   const router = useRouter();
 
   const {
@@ -32,7 +34,7 @@ export function useSendPasswordResetCode() {
     mutationFn: async (values: { phone: string; country: string }) => {
       const result = await sendPasswordResetCode(values.phone, values.country);
       if (!result.success) {
-        throw new Error(result.message);
+        throw new Error(t("resetCodeFailed"));
       }
       return result;
     },
@@ -47,16 +49,14 @@ export function useSendPasswordResetCode() {
   const handleSendCode = async (values: { phone: string; country: string }) => {
     try {
       await requestCode(values);
-      toast.info(
-        "If an account with this phone number exists, a code has been sent.",
-      );
+      toast.info(t("resetCodeSent"));
       router.push("/reset-password-otp");
       return true;
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Network error. Please try again.",
+          : t("networkError"),
       );
       return false;
     }
@@ -65,15 +65,13 @@ export function useSendPasswordResetCode() {
   const handleResendCode = async (values: { phone: string; country: string }) => {
     try {
       await requestCode(values);
-      toast.info(
-        "If an account with this phone number exists, a code has been sent.",
-      );
+      toast.info(t("resetCodeSent"));
       return true;
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Network error. Please try again.",
+          : t("networkError"),
       );
       return false;
     }
@@ -89,6 +87,7 @@ export function useSendPasswordResetCode() {
 }
 
 export function useResetPassword() {
+  const feedback = useTranslations("auth.feedback");
   const router = useRouter();
 
   const {
@@ -101,7 +100,7 @@ export function useResetPassword() {
     mutationFn: async (values: PasswordResetValues) => {
       const context = readPasswordResetContext();
       if (!context) {
-        throw new Error("Your password reset session has expired. Request a new code.");
+        throw new Error(feedback("passwordResetSessionExpired"));
       }
 
       const result = await resetPassword(
@@ -113,7 +112,7 @@ export function useResetPassword() {
       );
 
       if (!result.success) {
-        throw new Error(result.message);
+        throw new Error(feedback("passwordResetFailed"));
       }
 
       return result;
@@ -122,16 +121,16 @@ export function useResetPassword() {
 
   const handleResetPassword = async (values: PasswordResetValues) => {
     try {
-      const result = await submitReset(values);
+      await submitReset(values);
       clearPasswordResetContext();
-      toast.success(result.message);
+      toast.success(feedback("passwordResetSuccess"));
       router.push("/login");
       return true;
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to reset password. Please try again.",
+          : feedback("passwordResetFailed"),
       );
       return false;
     }

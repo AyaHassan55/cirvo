@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,12 +11,23 @@ import { PhoneInput } from "@/features/auth/components/phone-input";
 import { AuthFormField } from "@/features/auth/components/auth-form-field";
 import { useSendPasswordResetCode } from "@/features/auth/hooks/use-password-reset";
 import {
-  forgotPasswordSchema,
+  createForgotPasswordSchema,
   type ForgotPasswordFormValues,
 } from "@/features/auth/schemas/forgot-password.schema";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth.forgotPassword");
+  const validation = useTranslations("auth.validation");
+  const feedback = useTranslations("auth.feedback");
+  const forgotPasswordSchema = useMemo(
+    () =>
+      createForgotPasswordSchema({
+        countryRequired: validation("countryRequired"),
+        phoneRequired: validation("phoneRequired"),
+        phoneInvalid: validation("phoneInvalid"),
+      }),
+    [validation],
+  );
 
   const {
     control,
@@ -73,12 +85,12 @@ export function ForgotPasswordForm() {
         className="w-full"
         disabled={isSubmitting || isPending}
       >
-        {isPending ? "Sending code..." : t("sendCode")}
+        {isPending ? t("sendingCode") : t("sendCode")}
       </Button>
 
       {isError && (
         <p role="alert" className="mt-2 text-sm text-destructive">
-          {error || "Failed to send code. Please try again."}
+          {error || feedback("resetCodeFailed")}
         </p>
       )}
 

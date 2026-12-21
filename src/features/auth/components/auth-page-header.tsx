@@ -1,6 +1,7 @@
 
 
 import { ArrowLeft } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 interface AuthPageHeaderProps {
@@ -14,8 +15,10 @@ export function AuthPageHeader({
     title,
     description,
     backHref,
-    backLabel = "Back to sign in",
+    backLabel,
 }: AuthPageHeaderProps) {
+    const t = useTranslations("auth.shared");
+
     return (
         <header className="mb-6 space-y-3">
             {backHref && (
@@ -24,7 +27,7 @@ export function AuthPageHeader({
                     className="mb-5 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
                 >
                     <ArrowLeft className="size-3" />
-                    <span>{backLabel}</span>
+                    <span>{backLabel ?? t("backToSignIn")}</span>
                 </Link>
             )}
 

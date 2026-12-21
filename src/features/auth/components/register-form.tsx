@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,21 +11,34 @@ import { PhoneInput } from "@/features/auth/components/phone-input";
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { useRegister } from "@/features/auth/hooks/use-register";
 import { studentCountOptions } from "@/features/auth/constants/auth-options";
-import { signUpSchema, type SignUpFormValues } from "@/features/auth/schemas/sign-up.schema";
+import {
+    createSignUpSchema,
+    type SignUpFormValues,
+} from "@/features/auth/schemas/sign-up.schema";
 import { AuthFormField } from "./auth-form-field";
 import { toast } from "sonner";
 
-interface RegisterFormProps {
-    translations?: {
-        companyName: string;
-        fullName: string;
-        submit: string;
-    };
-}
-
-export function RegisterForm({ translations }: RegisterFormProps = {}) {
+export function RegisterForm() {
     const t = useTranslations("auth.register");
+    const validation = useTranslations("auth.validation");
+    const feedback = useTranslations("auth.feedback");
     const router = useRouter();
+    const signUpSchema = useMemo(
+        () =>
+            createSignUpSchema({
+                companyNameRequired: validation("companyNameRequired"),
+                fullNameRequired: validation("fullNameRequired"),
+                countryRequired: validation("countryRequired"),
+                phoneRequired: validation("phoneRequired"),
+                phoneInvalid: validation("phoneInvalid"),
+                passwordMinLength: validation("passwordMinLength"),
+                confirmPasswordRequired: validation("confirmPasswordRequired"),
+                studentCountRequired: validation("studentCountRequired"),
+                termsRequired: validation("termsRequired"),
+                passwordsDontMatch: validation("passwordsDontMatch"),
+            }),
+        [validation],
+    );
 
     const {
         register,
@@ -56,8 +70,8 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
 
     const onSubmit = async (values: SignUpFormValues) => {
         try {
-            const result = await registerCompany(values);
-            toast.success(result.message);
+            await registerCompany(values);
+            toast.success(feedback("registrationSuccess"));
             router.push("/login");
         } catch {
             // The mutation error is rendered below.
@@ -76,7 +90,7 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
             >
                 <Input
                     id="companyName"
-                    placeholder="Enter company name"
+                    placeholder={t("companyNamePlaceholder")}
                     {...register("companyName")}
                     aria-invalid={!!errors.companyName}
                     disabled={isSubmitting}
@@ -90,7 +104,7 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
             >
                 <Input
                     id="fullName"
-                    placeholder="Enter your full name"
+                    placeholder={t("fullNamePlaceholder")}
                     {...register("fullName")}
                     aria-invalid={!!errors.fullName}
                     disabled={isSubmitting}
@@ -140,7 +154,7 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
                             value={field.value}
                             onChange={field.onChange}
                             onBlur={field.onBlur}
-                            placeholder="At least 8 characters"
+                            placeholder={t("passwordPlaceholder")}
                             disabled={isSubmitting}
                             invalid={!!errors.password}
                         />
@@ -163,7 +177,7 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
                             value={field.value}
                             onChange={field.onChange}
                             onBlur={field.onBlur}
-                            placeholder="Confirm your password"
+                            placeholder={t("confirmPasswordPlaceholder")}
                             disabled={isSubmitting}
                             invalid={!!errors.confirmPassword}
                         />
@@ -184,11 +198,13 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
                     className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50"
                 >
                     <option value="" disabled>
-                        Select number of students
+                        {t("studentCountPlaceholder")}
                     </option>
                     {studentCountOptions.map((option) => (
                         <option key={option.value} value={option.value}>
-                            {option.label}
+                            {option.value === "100+"
+                                ? t("studentCountMoreThan100")
+                                : option.label}
                         </option>
                     ))}
                 </select>
@@ -204,15 +220,15 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
                         className="mt-0.5 size-3.5 accent-primary"
                     />
                     <span>
-                        I agree to the{" "}
+                        {t("termsPrefix")}{" "}
                         <Link href="/terms" className="font-medium text-primary hover:underline">
-                            Terms
-                        </Link>{" "}and{" "}
+                            {t("terms")}
+                        </Link>{" "}{t("termsJoiner")}{" "}
                         <Link
                             href="/privacy"
                             className="font-medium text-primary hover:underline"
                         >
-                            Privacy Policy
+                            {t("privacyPolicy")}
                         </Link>
                     </span>
                 </label>
@@ -231,12 +247,12 @@ export function RegisterForm({ translations }: RegisterFormProps = {}) {
                 className="w-full"
                 disabled={isSubmitting || isPending}
             >
-                {isPending ? "Creating request..." : translations?.submit || t("submit")}
+                {isPending ? t("creatingRequest") : t("submit")}
             </Button>
 
             {isError && (
                 <p className="mt-2 text-sm text-destructive">
-                    {error || "Registration failed. Please try again."}
+                    {error || feedback("registrationFailed")}
                 </p>
             )}
 

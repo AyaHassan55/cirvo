@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { authKeys } from "../hooks/queryKeys";
 import { resendLoginOtp } from "../api/auth-api";
 
@@ -22,6 +23,7 @@ import { resendLoginOtp } from "../api/auth-api";
  * - Shows rate limit error if exceeded
  */
 export function useResendOtp() {
+  const t = useTranslations("auth.feedback");
   const {
     mutateAsync: resend,
     isPending,
@@ -32,7 +34,7 @@ export function useResendOtp() {
     mutationFn: async () => {
       const result = await resendLoginOtp();
       if (!result.success) {
-        throw new Error(result.message);
+        throw new Error(t("otpResendFailed"));
       }
       return result;
     },
@@ -42,11 +44,11 @@ export function useResendOtp() {
     try {
       const result = await resend();
 
-      toast.success(result.message);
+      toast.success(t("otpResent"));
       return true;
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Network error. Please try again.",
+        error instanceof Error ? error.message : t("networkError"),
       );
       return false;
     }

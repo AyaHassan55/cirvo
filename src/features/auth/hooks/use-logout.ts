@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { authKeys } from "../hooks/queryKeys";
 import { logoutUser } from "../api/auth-api";
@@ -28,6 +29,7 @@ import { useRouter } from "@/i18n/navigation";
  * - Still navigates to login (ensures user can always log in)
  */
 export function useLogout() {
+  const t = useTranslations("auth.feedback");
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -41,7 +43,7 @@ export function useLogout() {
     mutationFn: async () => {
       const result = await logoutUser();
       if (!result.success) {
-        throw new Error(result.message);
+        throw new Error(t("logoutFailed"));
       }
       return result;
     },
@@ -51,23 +53,19 @@ export function useLogout() {
     let success = false;
 
     try {
-      const result = await logout();
+      await logout();
 
       success = true;
-      toast.success(result.message);
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Network error during logout.",
-      );
+      toast.success(t("logoutSuccess"));
+    } catch {
+      toast.error(t("logoutFailed"));
     }
 
     try {
       await signOut({ redirect: false });
-    } catch (error) {
+    } catch {
       success = false;
-      toast.error(
-        error instanceof Error ? error.message : "Failed to clear the local session.",
-      );
+      toast.error(t("localSessionFailed"));
     }
 
     queryClient.clear();

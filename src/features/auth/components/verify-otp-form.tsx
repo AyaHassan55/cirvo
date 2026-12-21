@@ -82,7 +82,7 @@ export function VerifyOtpForm() {
             className="w-full"
             disabled={isPending}
           >
-            {isPending ? "Verifying..." : t("verifyOtp")}
+            {isPending ? t("verifying") : t("verifyOtp")}
           </Button>
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
@@ -93,7 +93,7 @@ export function VerifyOtpForm() {
               disabled={isResending || isPending}
               className="font-medium text-primary hover:underline"
             >
-              {isResending ? "Sending..." : t("resendCode")}
+              {isResending ? t("sending") : t("resendCode")}
             </button>
           </p>
 

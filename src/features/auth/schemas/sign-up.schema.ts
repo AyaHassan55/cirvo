@@ -4,46 +4,74 @@ import { isSupportedCountry } from "libphonenumber-js";
 
 import { isValidPhoneForCountry } from "../utils/phone";
 
-export const signUpSchema = z
-    .object({
-        companyName: z.string().trim().min(2, "Company name is required"),
+export interface SignUpValidationMessages {
+    companyNameRequired: string;
+    fullNameRequired: string;
+    countryRequired: string;
+    phoneRequired: string;
+    phoneInvalid: string;
+    passwordMinLength: string;
+    confirmPasswordRequired: string;
+    studentCountRequired: string;
+    termsRequired: string;
+    passwordsDontMatch: string;
+}
 
-        fullName: z.string().trim().min(2, "Full name is required"),
+export function createSignUpSchema(messages: SignUpValidationMessages) {
+    return z
+        .object({
+            companyName: z.string().trim().min(2, messages.companyNameRequired),
 
-        countryCode: z
-            .string()
-            .refine(isSupportedCountry, "Select a valid country"),
+            fullName: z.string().trim().min(2, messages.fullNameRequired),
 
-        phone: z
-            .string()
-            .trim()
-            .min(1, "Phone number is required")
-            .max(30, "Enter a valid phone number"),
+            countryCode: z
+                .string()
+                .refine(isSupportedCountry, messages.countryRequired),
 
-        password: z
-            .string()
-            .min(8, "Password must be at least 8 characters"),
+            phone: z
+                .string()
+                .trim()
+                .min(1, messages.phoneRequired)
+                .max(30, messages.phoneInvalid),
 
-        confirmPassword: z
-            .string()
-            .min(1, "Please confirm your password"),
+            password: z
+                .string()
+                .min(8, messages.passwordMinLength),
 
-        studentCount: z.string().min(1, "Select number of students"),
+            confirmPassword: z
+                .string()
+                .min(1, messages.confirmPasswordRequired),
 
-        acceptTerms: z.boolean().refine((value) => value, {
-            message: "You must agree to the Terms and Privacy Policy",
-        }),
-    })
-    .refine(
-        (data) => isValidPhoneForCountry(data.phone, data.countryCode),
-        {
-            message: "Enter a valid phone number",
-            path: ["phone"],
-        },
-    )
-    .refine((data) => data.password === data.confirmPassword, {
-        message: "Passwords do not match",
-        path: ["confirmPassword"],
-    });
+            studentCount: z.string().min(1, messages.studentCountRequired),
+
+            acceptTerms: z.boolean().refine((value) => value, {
+                message: messages.termsRequired,
+            }),
+        })
+        .refine(
+            (data) => isValidPhoneForCountry(data.phone, data.countryCode),
+            {
+                message: messages.phoneInvalid,
+                path: ["phone"],
+            },
+        )
+        .refine((data) => data.password === data.confirmPassword, {
+            message: messages.passwordsDontMatch,
+            path: ["confirmPassword"],
+        });
+}
+
+export const signUpSchema = createSignUpSchema({
+    companyNameRequired: "Company name is required",
+    fullNameRequired: "Full name is required",
+    countryRequired: "Select a valid country",
+    phoneRequired: "Phone number is required",
+    phoneInvalid: "Enter a valid phone number",
+    passwordMinLength: "Password must be at least 8 characters",
+    confirmPasswordRequired: "Please confirm your password",
+    studentCountRequired: "Select number of students",
+    termsRequired: "You must agree to the Terms and Privacy Policy",
+    passwordsDontMatch: "Passwords do not match",
+});
 
 export type SignUpFormValues = z.infer<typeof signUpSchema>;

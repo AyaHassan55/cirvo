@@ -42,7 +42,7 @@ export function ResetPasswordConfirmForm() {
 
     const context = readPasswordResetContext();
     if (!context?.code) {
-      setError("Your reset code has expired. Request a new code.");
+      setError(t("codeExpired"));
       router.replace("/forgot-password");
       return;
     }
@@ -96,7 +96,7 @@ export function ResetPasswordConfirmForm() {
             className="w-full"
             disabled={isPending}
           >
-            {isPending ? "Updating..." : t("resetPassword")}
+            {isPending ? t("updating") : t("resetPassword")}
           </Button>
         </form>
 
