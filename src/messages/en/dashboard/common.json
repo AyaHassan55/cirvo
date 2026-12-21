@@ -11,6 +11,7 @@
     "fullscreen": "Toggle fullscreen",
     "you": "You",
     "guest": "Guest",
+    "instructions": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
     "cancel": "Cancel",
     "leaveTitle": "Leave virtual office?",
     "leaveDescription": "Are you sure you want to leave this office?",
@@ -24,6 +25,8 @@
       "cameraOff": "Turn camera on",
       "raiseHand": "Raise hand",
       "screenShare": "Share screen",
+      "record": "Start recording",
+      "stopRecording": "Stop recording",
       "mute": "Mute microphone",
       "unmute": "Unmute microphone"
     },

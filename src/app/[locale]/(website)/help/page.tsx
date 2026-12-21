@@ -1,17 +1,13 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
-interface IProps {
+import { HelpPageContent } from "@/features/website/help/components/help-page-content";
 
-
-
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("help.meta");
+    return { title: t("title"), description: t("description") };
 }
 
-const page = ({ }: IProps) => {
-    return (
-        <div>
-            help
-
-        </div>
-    )
+export default function HelpPage() {
+    return <HelpPageContent />;
 }
-
-export default page

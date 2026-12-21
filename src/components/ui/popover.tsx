@@ -73,9 +73,9 @@ function PopoverHeader({
 function PopoverTitle({
   className,
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.PopoverTitle>) {
+}: React.ComponentProps<"h2">) {
   return (
-    <PopoverPrimitive.PopoverTitle
+    <h2
       data-slot="popover-title"
       className={cn("font-medium", className)}
       {...props}
@@ -86,9 +86,9 @@ function PopoverTitle({
 function PopoverDescription({
   className,
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.PopoverDescription>) {
+}: React.ComponentProps<"p">) {
   return (
-    <PopoverPrimitive.PopoverDescription
+    <p
       data-slot="popover-description"
       className={cn("text-muted-foreground", className)}
       {...props}

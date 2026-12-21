@@ -18,8 +18,8 @@ const footerGroups = [
         title: "company",
         links: [
             { label: "aboutUs", href: "/about" },
-            { label: "contact", href: "mailto:hello@cirvo.com" },
-            { label: "helpCenter", href: "/faq" },
+            { label: "contact", href: "/contact" },
+            { label: "helpCenter", href: "/help" },
         ],
     },
     {
@@ -47,7 +47,7 @@ export async function Footer() {
                             alt="Cirvo"
                             width={120}
                             height={40}
-                            className="h-auto w-[120px] object-contain"
+                            className="h-auto w-[120px] object-contain dark:brightness-0 dark:invert"
                         />
 
                         <p className="mt-5 text-sm leading-7 text-text-muted">

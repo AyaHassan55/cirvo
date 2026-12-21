@@ -21,6 +21,9 @@ export default getRequestConfig(async ({ locale }) => {
         footer: (await import(`../messages/${resolvedLocale}/footer.json`)).default,
         about: (await import(`../messages/${resolvedLocale}/about.json`)).default,
         pricing: (await import(`../messages/${resolvedLocale}/pricing.json`)).default,
+        security: (await import(`../messages/${resolvedLocale}/security.json`)).default,
+        help: (await import(`../messages/${resolvedLocale}/help.json`)).default,
+        contact: (await import(`../messages/${resolvedLocale}/contact.json`)).default,
         dashboard: (await import(`../messages/${resolvedLocale}/dashboard.json`)).default,
         dashboardAdminStudent: (await import(`../messages/${resolvedLocale}/dashboard/admin/student.json`)).default,
         dashboardAdminRooms: (await import(`../messages/${resolvedLocale}/dashboard/admin/rooms.json`)).default,
@@ -30,7 +33,8 @@ export default getRequestConfig(async ({ locale }) => {
         dashboardCommon: (await import(`../messages/${resolvedLocale}/dashboard/common.json`)).default,
         dashboardMentor: (await import(`../messages/${resolvedLocale}/dashboard/mentor.json`)).default,
         dashboardStudent: (await import(`../messages/${resolvedLocale}/dashboard/student.json`)).default,
-        dashboardOverview: (await import(`../messages/${resolvedLocale}/dashboard/overview.json`)).default
+        dashboardOverview: (await import(`../messages/${resolvedLocale}/dashboard/overview.json`)).default,
+        dashboardMyAttendance: (await import(`../messages/${resolvedLocale}/dashboard/my-attendance.json`)).default
 
     };
 

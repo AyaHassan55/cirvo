@@ -1,5 +1,5 @@
-
 import { useTranslations } from "next-intl";
+
 import type { OfficeParticipant } from "../types/virtual-office.types";
 
 interface OnlineParticipantsProps {
@@ -9,21 +9,19 @@ interface OnlineParticipantsProps {
 export function OnlineParticipants({
     participants,
 }: OnlineParticipantsProps) {
-    const t = useTranslations("virtualOffice");
+    const t = useTranslations("dashboardCommon.virtualOffice");
 
     return (
-        <aside className="absolute start-3 top-3 z-10 w-44 max-w-[45%] overflow-hidden rounded-xl border border-white/10 bg-[#101633]/95 p-3 text-white shadow-xl backdrop-blur-md sm:start-5 sm:top-5 sm:w-52">
+        <aside className="absolute start-3 top-3 z-10 w-44 max-w-[45%] overflow-hidden rounded-xl border border-white/10 bg-[#101633]/95 p-3 text-white shadow-xl backdrop-blur-md sm:start-5 sm:top-5 sm:w-56">
             <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="text-xs font-semibold sm:text-sm">
                     {t("participants.online", {
                         count: participants.length,
                     })}
                 </h2>
-
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
             </div>
 
-            <div className="max-h-52 space-y-2.5 overflow-y-auto sm:max-h-64">
+            <div className="max-h-52 space-y-2.5 overflow-y-auto pe-1 sm:max-h-[330px]">
                 {participants.map((participant) => (
                     <div
                         key={participant.id}

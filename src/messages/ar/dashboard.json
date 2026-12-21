@@ -49,7 +49,8 @@
         "themeToggle": "تبديل الوضع الداكن",
         "notifications": "الإشعارات",
         "enterOffice": "دخول المكتب",
-        "openMenu": "فتح قائمة التنقل"
+        "openMenu": "فتح قائمة التنقل",
+        "closeMenu": "إغلاق قائمة التنقل"
     },
     "greeting": {
         "evening": "مساء الخير، {name}",
@@ -175,7 +176,9 @@
             "extra": "جلسة إضافية",
             "omarOffice": "ساعات عمل عمر",
             "hanyOffice": "ساعات عمل هاني",
-            "laylaReview": "مراجعة ليلى"
+            "laylaReview": "مراجعة ليلى",
+            "officeHoursOptional": "ساعات مكتبية (اختياري)",
+            "projectReview": "مراجعة المشروع"
         },
         "dialog": {
             "title": "جدول جديد",

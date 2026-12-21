@@ -1,0 +1,43 @@
+{
+    "meta": {
+        "title": "My attendance · Cirvo"
+    },
+    "page": {
+        "title": "My attendance",
+        "description": "Your punctuality, attended sessions and connected hours at a glance."
+    },
+    "kpis": {
+        "punctuality": "Punctuality rate",
+        "sessionsAttended": "Sessions attended",
+        "avgLateness": "Avg. lateness",
+        "connectedHours": "Connected hours",
+        "delta": "Change of {value}%",
+        "units": {
+            "minutes": "{value} min",
+            "hours": "{value}h"
+        }
+    },
+    "calendar": {
+        "weekdays": {
+            "sat": "Sat",
+            "sun": "Sun",
+            "mon": "Mon",
+            "tue": "Tue",
+            "wed": "Wed",
+            "thu": "Thu",
+            "fri": "Fri"
+        }
+    },
+    "recentSessions": {
+        "title": "Recent sessions",
+        "empty": "No sessions yet."
+    },
+    "statuses": {
+        "onTime": "On time",
+        "late": "Late",
+        "lateWithMinutes": "Late {minutes} min",
+        "absent": "Absent",
+        "excused": "Excused",
+        "partial": "Partial"
+    }
+}

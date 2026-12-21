@@ -1,0 +1,58 @@
+{
+    "meta": {
+        "title": "Help · Cirvo",
+        "description": "Guides and answers for using Cirvo."
+    },
+    "hero": {
+        "badge": "Help center",
+        "title": "How can we help?",
+        "description": "Search the guides or pick a topic below.",
+        "searchPlaceholder": "How do I change the grace period?",
+        "searchLabel": "Search help articles"
+    },
+    "topics": {
+        "articles": "{count, plural, one {# article} other {# articles}}",
+        "items": {
+            "gettingStarted": {
+                "title": "Getting started",
+                "description": "Create your organization and invite your team"
+            },
+            "virtualOffice": {
+                "title": "Virtual office",
+                "description": "Rooms, audio, video and screen sharing"
+            },
+            "attendance": {
+                "title": "Attendance & lateness",
+                "description": "Statuses, grace period and corrections"
+            },
+            "reports": {
+                "title": "Reports",
+                "description": "Reading reports and exporting"
+            },
+            "recordings": {
+                "title": "Recordings & Drive",
+                "description": "Connecting and fixing uploads"
+            },
+            "billing": {
+                "title": "Account & billing",
+                "description": "Plans, payment and seats"
+            }
+        }
+    },
+    "mostRead": {
+        "title": "Most read",
+        "items": {
+            "countedLateness": "How is counted lateness calculated?",
+            "pendingReview": "Why does a student show “Pending review”?",
+            "driveFolder": "Connecting Google Drive and picking a folder",
+            "guestLink": "Creating a guest link for an outside speaker",
+            "forgotPassword": "A student forgot their password"
+        }
+    },
+    "empty": "No matching articles yet. Try another search or contact support.",
+    "support": {
+        "title": "Still need help?",
+        "description": "Support replies during business hours.",
+        "action": "Contact support"
+    }
+}

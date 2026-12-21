@@ -44,13 +44,13 @@ export function PlanOverview() {
             </section>
 
             <section className="flex min-w-0 flex-1 flex-col gap-3.5 rounded-3xl bg-dashboard-plan-card p-6">
-                <p className="font-inter text-14 leading-5 text-gray-50 opacity-75">
+                <p className="font-inter text-14 leading-5 text-white opacity-75">
                     {t("plan.label")}
                 </p>
-                <p className="font-inter text-24 font-bold leading-[30px] text-gray-50">
+                <p className="font-inter text-24 font-bold leading-[30px] text-white">
                     {t("plan.name")}
                 </p>
-                <p className="font-inter text-14 leading-5 text-gray-50 opacity-80">
+                <p className="font-inter text-14 leading-5 text-white opacity-80">
                     {t("plan.detail")}
                 </p>
 

@@ -29,7 +29,7 @@ export async function SidebarContent({ navConfig, orgs, user }: SidebarContentPr
                         alt="Cirvo"
                         width={130}
                         height={49}
-                        className="h-12.25 w-32.5 self-start object-contain object-start"
+                        className="h-12.25 w-32.5 self-start object-contain object-start dark:brightness-0 dark:invert"
                     />
                     <OrgSwitcher orgs={orgs} />
                     <Navigation navConfig={navConfig} />
@@ -80,7 +80,7 @@ export async function SidebarContent({ navConfig, orgs, user }: SidebarContentPr
     );
 }
 
-interface SidebarProps extends SidebarContentProps { }
+type SidebarProps = SidebarContentProps;
 
 /** Desktop sidebar (≥ lg). Hidden below lg — the mobile drawer takes over. */
 export async function Sidebar(props: SidebarProps) {

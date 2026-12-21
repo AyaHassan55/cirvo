@@ -21,7 +21,9 @@ export type ScheduleEventTitle =
     | "extra"
     | "omarOffice"
     | "hanyOffice"
-    | "laylaReview";
+    | "laylaReview"
+    | "officeHoursOptional"
+    | "projectReview";
 
 /** One recurring block on the week grid (Figma "Event"). */
 export interface ScheduleEvent {
