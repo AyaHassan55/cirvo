@@ -6,71 +6,147 @@ import { User } from "next-auth";
 
 
 
-const API_BASE = process.env.API 
+const API_BASE = process.env.API?.replace(/\/$/, ""); 
 
 if (!process.env.API) {
     console.warn(" API environment variable is not set. Using default URL.");
 }
 
+export type AuthApiErrorCode =
+    | "VALIDATION"
+    | "RATE_LIMIT"
+    | "UNAUTHORIZED"
+    | "FORBIDDEN"
+    | "SERVER_ERROR"
+    | "NETWORK_ERROR";
+
+export class AuthApiError extends Error {
+    code: AuthApiErrorCode;
+    status?: number;
+    errors?: Record<string, string[]>;
+    retryAfter?: number;
+
+    constructor(
+        message: string,
+        options: {
+            code: AuthApiErrorCode;
+            status?: number;
+            errors?: Record<string, string[]>;
+            retryAfter?: number;
+        },
+    ) {
+        super(message);
+        this.name = "AuthApiError";
+        this.code = options.code;
+        this.status = options.status;
+        this.errors = options.errors;
+        this.retryAfter = options.retryAfter;
+    }
+}
+
+async function readErrorBody(response: Response): Promise<{
+    message?: string;
+    errors?: Record<string, string[]>;
+    retryAfter?: number | string;
+}> {
+    return response.json().catch(() => ({}));
+}
 
 async function fetchAuth(
     endpoint: string,
     options: RequestInit = {},
 ): Promise<Response> {
     const url = `${API_BASE}${endpoint}`;
+    const method = options.method ?? "GET";
     const defaultOptions: RequestInit = {
+        ...options,
         headers: {
             "Content-Type": "application/json",
             "Accept": "application/json",
             ...options.headers,
         },
-        ...options,
     };
 
-    const response = await fetch(url, defaultOptions);
-    // Handle rate limiting
-    if (response.status === 429) {
-        const rateLimitData = await response.json().catch(() => ({}));
-        const retryAfter = rateLimitData.retryAfter
-            ? Number(rateLimitData.retryAfter)
-            : undefined;
-
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: rateLimitData.message || "Too many requests. Please try again later.",
-            retryAfter,
-        } ;
+    let response: Response;
+    try {
+        response = await fetch(url, defaultOptions);
+    } catch (error) {
+        console.error(`[auth] ${method} ${endpoint} network error:`, error);
+        throw new AuthApiError("Unable to reach the authentication service.", {
+            code: "NETWORK_ERROR",
+        });
     }
 
-    // Handle validation errors (422)
+    if (response.ok) {
+        return response;
+    }
+
+    const errorData = await readErrorBody(response);
+
+    if (process.env.NODE_ENV === "development") {
+        console.error(`[auth] ${method} ${endpoint} failed`, {
+            status: response.status,
+            message: errorData.message,
+            errors: errorData.errors,
+        });
+    }
+
+    // Handle rate limiting (429)
+    if (response.status === 429) {
+        const retryAfter = errorData.retryAfter
+            ? Number(errorData.retryAfter)
+            : undefined;
+
+        throw new AuthApiError(
+            errorData.message || "Too many requests. Please try again later.",
+            {
+                code: "RATE_LIMIT",
+                status: response.status,
+                retryAfter,
+            },
+        );
+    }
+
+    // Handle validation / invalid credentials (422)
     if (response.status === 422) {
-        const errorData = await response.json().catch(() => ({}));
-        throw {
-            code: "VALIDATION" as const,
-            message: errorData.message || "Validation failed",
+        throw new AuthApiError(errorData.message || "Validation failed", {
+            code: "VALIDATION",
+            status: response.status,
             errors: errorData.errors || {},
-        } ;
+        });
     }
 
     // Handle unauthorized (401)
     if (response.status === 401) {
-        const errorData = await response.json().catch((e) => ({message: "Session expired. Please log in again."}));
-        throw {
-            code: "UNAUTHORIZED" as const,
-            message: errorData.message || "Session expired. Please log in again.",
-        } ;
+        throw new AuthApiError(
+            errorData.message || "Session expired. Please log in again.",
+            {
+                code: "UNAUTHORIZED",
+                status: response.status,
+            },
+        );
     }
 
-    // Handle general errors
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({message: "An unexpected error occurred."}));
-        throw {
-            code: "SERVER_ERROR" as const,
-            message: errorData.message || "An unexpected error occurred.",
-        } ;
+    // Handle forbidden (403)
+    if (response.status === 403) {
+        throw new AuthApiError(
+            errorData.message || "You do not have access to this resource.",
+            {
+                code: "FORBIDDEN",
+                status: response.status,
+            },
+        );
     }
 
-    return response;
+    // Handle general / server errors (5xx, etc.)
+    throw new AuthApiError(
+        errorData.message || "An unexpected error occurred.",
+        {
+            code: "SERVER_ERROR",
+            status: response.status,
+            errors: errorData.errors,
+        },
+    );
 }
 
 
@@ -78,33 +154,38 @@ export async function login(
     phone: string,
     country: string,
     password: string,
-) {
+): Promise<
+    | { status: "success"; user: unknown }
+    | { status: "otp_required" }
+> {
     const body = {
         phone: formatPhoneForBackend(phone, country),
-        country,
         password,
     };
 
-
     const response = await fetchAuth("/auth/login", {
         method: "POST",
+        cache: "no-store",
         body: JSON.stringify(body),
     });
-    const data = await response.json();
-
-    if (response.status === 200) {
-        return { status: "success", data };
-    }
 
     if (response.status === 202) {
-        return { status: "otp_required", data };
+        return { status: "otp_required" };
     }
 
-    // Error response
-    throw {
-        code: "VALIDATION" as const,
-        message: data.message || "Login failed",
-    };
+    const payload: unknown = await response.json().catch(() => null);
+    if (
+        typeof payload !== "object" ||
+        payload === null ||
+        !("data" in payload)
+    ) {
+        throw new AuthApiError("Login response did not include a user.", {
+            code: "SERVER_ERROR",
+            status: response.status,
+        });
+    }
+
+    return { status: "success", user: payload.data };
 }
 
 /**
@@ -118,30 +199,15 @@ export async function verifyLoginOtp(code: string) {
         body: JSON.stringify({ code }),
     });
 
-    const data = await response.json();
-
     if (response.status === 200) {
+        const data = await response.json();
         return { status: "verified", data: data.data };
     }
 
-    if (response.status === 422) {
-        throw {
-            code: "VALIDATION" as const,
-            message: data.message || "Invalid or expired code",
-        };
-    }
-
-    if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Too many attempts. Please try again later.",
-        };
-    }
-
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Verification failed. Please try again.",
-    };
+    throw new AuthApiError("Verification failed. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**
@@ -153,23 +219,15 @@ export async function resendLoginOtp() {
         method: "POST",
     });
 
-    const data = await response.json();
-
     if (response.status === 202) {
+        const data = await response.json();
         return { status: "resent", message: data.message || "New code sent" };
     }
 
-    if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Rate limit exceeded. Please wait before resending.",
-        };
-    }
-
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Failed to resend code. Please try again.",
-    };
+    throw new AuthApiError("Failed to resend code. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**

@@ -47,7 +47,13 @@ export interface SessionRecord {
 export interface AuthError {
     message: string;
     field?: string[];
-    code?: "VALIDATION" | "RATE_LIMIT" | "UNAUTHORIZED" | "SERVER_ERROR";
+    code?:
+        | "VALIDATION"
+        | "RATE_LIMIT"
+        | "UNAUTHORIZED"
+        | "FORBIDDEN"
+        | "SERVER_ERROR"
+        | "NETWORK_ERROR";
 }
 
 export interface LoginResponse {

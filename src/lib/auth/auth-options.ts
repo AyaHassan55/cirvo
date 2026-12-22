@@ -1,13 +1,66 @@
-import "server-only";
+
 
 import CredentialsProvider from "next-auth/providers/credentials";
 import type { NextAuthOptions, User as NextAuthUser } from "next-auth";
 
 import type { User } from "./auth.types";
-import { login, verifyLoginOtp } from "./api-client";
+import { AuthApiError, login, verifyLoginOtp } from "./api-client";
+
+
+export const AUTH_ERROR_CODES = {
+    otpRequired: "OTP_REQUIRED",
+    invalidCredentials: "INVALID_CREDENTIALS",
+    accountForbidden: "ACCOUNT_FORBIDDEN",
+    rateLimited: "RATE_LIMITED",
+    networkError: "NETWORK_ERROR",
+    serverError: "SERVER_ERROR",
+    invalidResponse: "LOGIN_RESPONSE_INVALID",
+} as const;
+
+function mapLoginError(error: unknown): Error {
+    if (
+        error instanceof Error &&
+        (error.message === AUTH_ERROR_CODES.otpRequired ||
+            error.message === AUTH_ERROR_CODES.invalidResponse)
+    ) {
+        return error;
+    }
+
+    if (error instanceof AuthApiError) {
+        if (process.env.NODE_ENV === "development") {
+            console.error("[NextAuth] Login failed", {
+                code: error.code,
+                status: error.status,
+                message: error.message,
+                errors: error.errors,
+            });
+        }
+
+        switch (error.code) {
+            case "VALIDATION":
+            case "UNAUTHORIZED":
+                return new Error(AUTH_ERROR_CODES.invalidCredentials);
+            case "FORBIDDEN":
+                return new Error(AUTH_ERROR_CODES.accountForbidden);
+            case "RATE_LIMIT":
+                return new Error(AUTH_ERROR_CODES.rateLimited);
+            case "NETWORK_ERROR":
+                return new Error(AUTH_ERROR_CODES.networkError);
+            default:
+                return new Error(AUTH_ERROR_CODES.serverError);
+        }
+    }
+
+    if (error instanceof Error && error.message === "Invalid phone number") {
+        return new Error(AUTH_ERROR_CODES.invalidCredentials);
+    }
+
+    console.error("[NextAuth] Unexpected login error", error);
+    return new Error(AUTH_ERROR_CODES.serverError);
+}
 
 type BackendLoginUser = {
-    id?: unknown;
+    id: string;
     name?: string | null;
     phone?: string | null;
     email?: string | null;
@@ -23,12 +76,26 @@ type BackendLoginUser = {
     supportAccess?: User["supportAccess"];
 };
 
-function toNextAuthUser(
-    user: BackendLoginUser | null | undefined,
-): NextAuthUser | null {
-    if (!user || typeof user.id !== "string" || user.id.length === 0) {
+function isBackendLoginUser(value: unknown): value is BackendLoginUser {
+    if (
+        typeof value !== "object" ||
+        value === null ||
+        !("id" in value) ||
+        typeof value.id !== "string" ||
+        value.id.length === 0
+    ) {
+        return false;
+    }
+
+    return true;
+}
+
+function toNextAuthUser(value: unknown): NextAuthUser | null {
+    if (!isBackendLoginUser(value)) {
         return null;
     }
+
+    const user = value;
 
     return {
         id: user.id,
@@ -67,34 +134,26 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                const result = await login(
-                    credentials.phone,
-                    credentials.country || "EG",
-                    credentials.password,
-                );
-                if (process.env.NODE_ENV === "development") {
-                    console.debug("[NextAuth] Login response", {
-                        status: result.status,
-                        responseKeys: Object.keys(result.data ?? {}),
-                        userKeys: Object.keys(result.data?.data ?? {}),
-                        userIdType: typeof result.data?.data?.id,
-                    });
-                }
+                try {
+                    const result = await login(
+                        credentials.phone,
+                        credentials.country || "EG",
+                        credentials.password,
+                    );
 
-                if (result.status === "otp_required") {
-                    throw new Error("OTP_REQUIRED");
-                }
+                    if (result.status === "otp_required") {
+                        throw new Error(AUTH_ERROR_CODES.otpRequired);
+                    }
 
-                if (result.status !== "success") {
-                    return null;
-                }
+                    const user = toNextAuthUser(result.user);
+                    if (!user) {
+                        throw new Error(AUTH_ERROR_CODES.invalidResponse);
+                    }
 
-                const user = toNextAuthUser(result.data?.data);
-                if (!user) {
-                    throw new Error("LOGIN_RESPONSE_INVALID");
+                    return user;
+                } catch (error) {
+                    throw mapLoginError(error);
                 }
-
-                return user;
             },
         }),
         CredentialsProvider({
