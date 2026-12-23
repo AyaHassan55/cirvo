@@ -73,6 +73,26 @@ export type CreateMemberFormOutput = z.output<
 export const memberRoleSchema = z.enum(MEMBER_ROLES);
 export const memberStatusSchema = z.enum(MEMBER_STATUSES);
 
+export const MEMBER_REASON_MAX_LENGTH = 500;
+
+export const updateMemberPayloadSchema = z.object({
+    role: memberRoleSchema.optional(),
+    status: z.enum(["active", "suspended", "deactivated"]).optional(),
+    reason: z
+        .string()
+        .max(MEMBER_REASON_MAX_LENGTH)
+        .nullable()
+        .optional(),
+});
+
+export const revokeMemberSessionsPayloadSchema = z.object({
+    reason: z
+        .string()
+        .max(MEMBER_REASON_MAX_LENGTH)
+        .nullable()
+        .optional(),
+});
+
 /** Server-side validation of the exact POST /orgs/{organization}/members body. */
 export const createMemberPayloadSchema = z.object({
     name: z

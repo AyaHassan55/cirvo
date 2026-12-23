@@ -281,6 +281,8 @@
             "students": "الطلاب",
             "pendingInvites": "الدعوات المعلقة",
             "allTeams": "كل الفرق",
+            "allStatus": "كل الحالات",
+            "statusLabel": "تصفية حسب الحالة",
             "searchLabel": "البحث في الأعضاء",
             "searchPlaceholder": "ابحث بالاسم أو رقم الهاتف...",
             "clearSearch": "مسح البحث"
@@ -305,9 +307,11 @@
         "status": {
             "active": "نشط",
             "invited": "دعوة معلقة",
+            "suspended": "معلّق",
             "deactivated": "معطل"
         },
         "noTeam": "بدون فريق",
+        "editMember": "تعديل",
         "revokeSessions": "إلغاء الجلسات",
         "revokeUnavailable": "التحكم في الجلسات غير متاح حاليًا.",
         "tableEmpty": "لا يوجد أعضاء يطابقون هذه التصفية.",
@@ -330,7 +334,12 @@
             "forbidden": "ليس لديك إذن لإدارة الأعضاء.",
             "rateLimited": "طلبات كثيرة جدًا. يرجى الانتظار لحظة والمحاولة مرة أخرى.",
             "validation": "يرجى التحقق من بيانات العضو والمحاولة مرة أخرى.",
-            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك."
+            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+            "updated": "تم تحديث العضو بنجاح.",
+            "updateFailed": "تعذر تحديث العضو. يرجى المحاولة مرة أخرى.",
+            "sessionsRevoked": "تم تسجيل خروج الجلسات من جميع الأجهزة.",
+            "revokeFailed": "تعذر إلغاء جلسات العضو. يرجى المحاولة مرة أخرى.",
+            "mentorshipFailed": "تعذر تحميل بيانات الإرشاد. يرجى المحاولة مرة أخرى."
         },
         "dialog": {
             "title": "دعوة عضو",
@@ -351,6 +360,31 @@
                 "countryInvalid": "اختر دولة صحيحة.",
                 "roleRequired": "اختر الدور."
             }
+        },
+        "edit": {
+            "title": "تعديل العضو",
+            "subtitle": "تحديث دور العضو {name} أو حالة عضويته.",
+            "role": "الدور",
+            "status": "الحالة",
+            "reason": "السبب",
+            "reasonPlaceholder": "سبب اختياري لسجل التدقيق",
+            "save": "حفظ التغييرات"
+        },
+        "revoke": {
+            "title": "تسجيل الخروج من جميع الأجهزة",
+            "description": "سيؤدي هذا إلى تسجيل خروج {name} من المؤسسة على كل جهاز.",
+            "reason": "السبب",
+            "reasonPlaceholder": "سبب اختياري",
+            "cancel": "إلغاء",
+            "confirm": "تسجيل الخروج من كل مكان"
+        },
+        "mentorship": {
+            "teams": "الفرق",
+            "mentors": "الموجهون",
+            "students": "الطلاب",
+            "teamsEmpty": "لا توجد فرق مسندة.",
+            "mentorsEmpty": "لا يوجد موجهون مسندون.",
+            "studentsEmpty": "لا يوجد طلاب مسندون."
         }
     },
     "recordings": {

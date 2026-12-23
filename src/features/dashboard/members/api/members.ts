@@ -4,6 +4,10 @@ import {
     AuthApiError,
     createOrganizationMember as createOrganizationMemberRequest,
     getOrganizationMembers as getOrganizationMembersRequest,
+    getOrganizationMember as getOrganizationMemberRequest,
+    updateOrganizationMember as updateOrganizationMemberRequest,
+    revokeOrganizationMemberSessions as revokeOrganizationMemberSessionsRequest,
+    getOrganizationMentorship as getOrganizationMentorshipRequest,
     getOrganizationTeams as getOrganizationTeamsRequest,
 } from "@/lib/auth/api-client";
 import { returnToken } from "@/lib/auth/return-token";
@@ -11,6 +15,8 @@ import { returnToken } from "@/lib/auth/return-token";
 import {
     createMemberPayloadSchema,
     membersQuerySchema,
+    revokeMemberSessionsPayloadSchema,
+    updateMemberPayloadSchema,
 } from "../schemas/member.schema";
 import type {
     CreateMemberInput,
@@ -20,6 +26,9 @@ import type {
     MembersListResult,
     MembersQueryParams,
     MemberTeam,
+    MentorshipResponse,
+    RevokeMemberSessionsInput,
+    UpdateMemberInput,
 } from "../types";
 import { resolveOrganizationId } from "../utils/members";
 
@@ -232,6 +241,124 @@ export async function createMember(
                 error,
                 "Unable to create member. Please try again.",
             ),
+        };
+    }
+}
+
+export async function getOrganizationMember(
+    membershipId: string,
+): Promise<MembersActionResult<Member>> {
+    try {
+        const organizationId = await resolveSessionOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+        const member = await getOrganizationMemberRequest(
+            organizationId,
+            membershipId,
+        );
+        return { success: true, data: member };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapAuthError(error, "Unable to load member. Please try again."),
+        };
+    }
+}
+
+export async function updateOrganizationMember(
+    membershipId: string,
+    input: UpdateMemberInput,
+): Promise<MembersActionResult<Member>> {
+    const parsed = updateMemberPayloadSchema.safeParse(input);
+    if (!parsed.success) {
+        const fieldErrors: Record<string, string[]> = {};
+        for (const issue of parsed.error.issues) {
+            const key = issue.path.join(".") || "member";
+            (fieldErrors[key] ??= []).push(issue.message);
+        }
+        return validationError(fieldErrors, "Please check the member details.");
+    }
+    try {
+        const organizationId = await resolveSessionOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: { code: "NO_ORGANIZATION", message: "No organization is linked to this account." },
+            };
+        }
+        const member = await updateOrganizationMemberRequest(
+            organizationId,
+            membershipId,
+            parsed.data,
+        );
+        return { success: true, data: member };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapAuthError(error, "Unable to update member. Please try again."),
+        };
+    }
+}
+
+export async function revokeMemberSessions(
+    membershipId: string,
+    input: RevokeMemberSessionsInput,
+): Promise<MembersActionResult<Member>> {
+    const parsed = revokeMemberSessionsPayloadSchema.safeParse(input);
+    if (!parsed.success) {
+        const fieldErrors: Record<string, string[]> = {};
+        for (const issue of parsed.error.issues) {
+            const key = issue.path.join(".") || "reason";
+            (fieldErrors[key] ??= []).push(issue.message);
+        }
+        return validationError(fieldErrors, "Please check the reason.");
+    }
+    try {
+        const organizationId = await resolveSessionOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: { code: "NO_ORGANIZATION", message: "No organization is linked to this account." },
+            };
+        }
+        const member = await revokeOrganizationMemberSessionsRequest(
+            organizationId,
+            membershipId,
+            parsed.data,
+        );
+        return { success: true, data: member };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapAuthError(error, "Unable to revoke member sessions. Please try again."),
+        };
+    }
+}
+
+export async function getMentorship(): Promise<
+    MembersActionResult<MentorshipResponse>
+> {
+    try {
+        const organizationId = await resolveSessionOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: { code: "NO_ORGANIZATION", message: "No organization is linked to this account." },
+            };
+        }
+        const data = await getOrganizationMentorshipRequest(organizationId);
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapAuthError(error, "Unable to load mentorship data. Please try again."),
         };
     }
 }

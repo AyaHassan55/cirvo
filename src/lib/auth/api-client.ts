@@ -13,6 +13,9 @@ import type {
     MembersQueryParams,
     MemberStatus,
     MemberTeam,
+    MentorshipResponse,
+    RevokeMemberSessionsInput,
+    UpdateMemberInput,
 } from "@/features/dashboard/members/types";
 import {
     AuthError,
@@ -832,6 +835,7 @@ const MEMBER_ROLE_VALUES = new Set<MemberRole>([
 const MEMBER_STATUS_VALUES = new Set<MemberStatus>([
     "active",
     "invited",
+    "suspended",
     "deactivated",
 ]);
 
@@ -1072,6 +1076,96 @@ export async function createOrganizationMember(
     const payload: unknown = await response.json().catch(() => null);
 
     return parseMemberResource(response, payload);
+}
+
+export async function getOrganizationMember(
+    organizationId: string,
+    membershipId: string,
+): Promise<Member> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/members/${encodeURIComponent(membershipId)}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMemberResource(response, payload);
+}
+
+export async function updateOrganizationMember(
+    organizationId: string,
+    membershipId: string,
+    input: UpdateMemberInput,
+): Promise<Member> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/members/${encodeURIComponent(membershipId)}`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(input),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMemberResource(response, payload);
+}
+
+export async function revokeOrganizationMemberSessions(
+    organizationId: string,
+    membershipId: string,
+    input: RevokeMemberSessionsInput,
+): Promise<Member> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/members/${encodeURIComponent(membershipId)}/revoke-sessions`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(input),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMemberResource(response, payload);
+}
+
+export async function getOrganizationMentorship(
+    organizationId: string,
+): Promise<MentorshipResponse> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/mentorship`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidMemberResponse(response.status);
+    }
+
+    const data = payload.data;
+    const teams = Array.isArray(data.teams)
+        ? data.teams
+              .map(parseMemberTeam)
+              .filter((team): team is MemberTeam => team !== null)
+        : [];
+    const mentors = Array.isArray(data.mentors)
+        ? data.mentors
+              .map((item) => {
+                  try {
+                      return parseMember(item, response.status);
+                  } catch {
+                      return null;
+                  }
+              })
+              .filter((item): item is Member => item !== null)
+        : [];
+    const students = Array.isArray(data.students)
+        ? data.students
+              .map((item) => {
+                  try {
+                      return parseMember(item, response.status);
+                  } catch {
+                      return null;
+                  }
+              })
+              .filter((item): item is Member => item !== null)
+        : [];
+
+    return { teams, mentors, students };
 }
 
 /**
