@@ -33,30 +33,37 @@ export function normalizePhoneDigits(value: string): string {
     return normalizePhoneNumerals(value).replace(/\D/g, "");
 }
 
+const MAX_E164_DIGITS = 15;
+
 export function normalizePastedPhone(
     value: string,
     countryCode: string,
 ): string {
     const normalizedValue = normalizePhoneNumerals(value.trim());
     const digits = normalizePhoneDigits(normalizedValue);
-    if (!digits || !isSupportedCountry(countryCode)) {
+    if (!digits) {
+        return digits;
+    }
+
+    if (normalizedValue.startsWith("+") || digits.startsWith("00")) {
+        const internationalDigits = digits.startsWith("00")
+            ? digits.slice(2)
+            : digits;
+        return `+${internationalDigits.slice(0, MAX_E164_DIGITS)}`;
+    }
+
+    if (!isSupportedCountry(countryCode)) {
         return digits;
     }
 
     let parsedPhone;
-    if (normalizedValue.startsWith("+") || digits.startsWith("00")) {
-        parsedPhone = parsePhoneNumberFromString(
-            digits.startsWith("00") ? `+${digits.slice(2)}` : `+${digits}`,
-        );
-    } else {
-        const nationalPhone = parsePhoneNumberFromString(digits, countryCode);
-        if (nationalPhone?.isValid() && nationalPhone.country === countryCode) {
-            return digits;
-        }
+    const nationalPhone = parsePhoneNumberFromString(digits, countryCode);
+    if (nationalPhone?.isValid() && nationalPhone.country === countryCode) {
+        return digits;
+    }
 
-        if (digits.startsWith(getCountryCallingCode(countryCode))) {
-            parsedPhone = parsePhoneNumberFromString(`+${digits}`);
-        }
+    if (digits.startsWith(getCountryCallingCode(countryCode))) {
+        parsedPhone = parsePhoneNumberFromString(`+${digits}`);
     }
 
     if (parsedPhone?.country === countryCode) {
@@ -70,7 +77,21 @@ export function limitPhoneInputLength(
     value: string,
     countryCode: string,
 ): string {
-    let digits = normalizePhoneDigits(value);
+    const normalizedValue = normalizePhoneNumerals(value.trim());
+
+    if (
+        normalizedValue.startsWith("+") ||
+        normalizedValue.startsWith("00")
+    ) {
+        const digits = normalizePhoneDigits(
+            normalizedValue.startsWith("00")
+                ? normalizedValue.slice(2)
+                : normalizedValue,
+        );
+        return `+${digits.slice(0, MAX_E164_DIGITS)}`;
+    }
+
+    let digits = normalizePhoneDigits(normalizedValue);
     if (!isSupportedCountry(countryCode)) {
         return digits;
     }
@@ -83,6 +104,23 @@ export function limitPhoneInputLength(
     }
 
     return digits;
+}
+
+export function getCountryFromInternationalPhone(
+    value: string,
+): CountryCode | undefined {
+    const normalizedValue = normalizePhoneNumerals(value.trim());
+    if (!normalizedValue.startsWith("+")) {
+        return undefined;
+    }
+
+    const digits = normalizePhoneDigits(normalizedValue);
+    if (!digits) {
+        return undefined;
+    }
+
+    const parsedPhone = parsePhoneNumberFromString(`+${digits}`);
+    return parsedPhone?.isValid() ? parsedPhone.country : undefined;
 }
 
 export function formatPhoneForBackend(
