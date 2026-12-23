@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useMembers } from "@/features/dashboard/members/hooks/use-members";
 import { useMemberTeams } from "@/features/dashboard/members/hooks/use-member-teams";
 import type { AppSelectOption } from "@/features/dashboard/shared/components/app-select";
+import { SegmentedTabs } from "@/features/dashboard/shared/components/segmented-tabs";
 
 import { getCurrentWeekStart, getScheduleEvents } from "../data/schedules-data";
 import { useSchedules } from "../hooks/use-schedules";
@@ -17,6 +18,7 @@ import { EditScheduleDialog } from "./edit-schedule-dialog";
 import { NewScheduleDialog } from "./new-schedule-dialog";
 import { ScheduleDetailsDialog } from "./schedule-details-dialog";
 import { ScheduleExceptionsPanel } from "./schedule-exceptions-panel";
+import { SchedulesSkeleton } from "./schedules-skeleton";
 import { ScheduledSessionsPanel } from "./scheduled-sessions-panel";
 import { SchedulesControls } from "./schedules-controls";
 import { WeekGrid } from "./week-grid";
@@ -46,6 +48,8 @@ export function SchedulesDashboard({
     const [membershipId, setMembershipId] = useState("");
     const [teamId, setTeamId] = useState("");
     const [page, setPage] = useState(1);
+    const [activityView, setActivityView] =
+        useState<"exceptions" | "sessions">("exceptions");
     const [weekStart] = useState(getCurrentWeekStart);
 
     useEffect(() => {
@@ -184,11 +188,7 @@ export function SchedulesDashboard({
             ) : null}
 
             {schedulesQuery.isPending ? (
-                <div className="grid gap-3" aria-label={t("loading")}>
-                    <div className="h-14 animate-pulse rounded-[14px] bg-muted" />
-                    <div className="h-[624px] animate-pulse rounded-[14px] bg-muted" />
-                    <div className="h-20 animate-pulse rounded-[14px] bg-muted" />
-                </div>
+                <SchedulesSkeleton label={t("loading")} />
             ) : schedulesQuery.isError && !schedulesQuery.data ? null : (
                 <>
                     <WeekGrid
@@ -310,21 +310,64 @@ export function SchedulesDashboard({
                 </>
             )}
 
-            <ScheduleExceptionsPanel
-                organizationId={organizationId}
-                memberOptions={membersOptions}
-                membersLoading={membersQuery.isPending}
-                membersError={membersQuery.isError}
-            />
-            <ScheduledSessionsPanel
-                organizationId={organizationId}
-                memberOptions={membersOptions}
-                teamOptions={teamsOptions}
-                membersLoading={membersQuery.isPending}
-                membersError={membersQuery.isError}
-                teamsLoading={teamsQuery.isPending}
-                teamsError={teamsQuery.isError}
-            />
+            <section className="overflow-hidden rounded-[14px] border border-gray-200 bg-card">
+                <header className="flex flex-col gap-4 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                    <div className="grid gap-1">
+                        <h2 className="text-base font-semibold text-foreground">
+                            {t("activity.title")}
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            {t("activity.subtitle")}
+                        </p>
+                    </div>
+                    <SegmentedTabs
+                        options={[
+                            {
+                                value: "exceptions",
+                                label: t("exceptions.title"),
+                            },
+                            {
+                                value: "sessions",
+                                label: t("sessions.title"),
+                            },
+                        ]}
+                        value={activityView}
+                        onValueChange={setActivityView}
+                        ariaLabel={t("activity.views")}
+                        className="w-full sm:w-fit"
+                        itemClassName="flex-1 sm:flex-none"
+                    />
+                </header>
+                <div className="p-4 sm:p-5">
+                    <div
+                        className={
+                            activityView === "exceptions" ? "block" : "hidden"
+                        }
+                    >
+                        <ScheduleExceptionsPanel
+                            organizationId={organizationId}
+                            memberOptions={membersOptions}
+                            membersLoading={membersQuery.isPending}
+                            membersError={membersQuery.isError}
+                        />
+                    </div>
+                    <div
+                        className={
+                            activityView === "sessions" ? "block" : "hidden"
+                        }
+                    >
+                        <ScheduledSessionsPanel
+                            organizationId={organizationId}
+                            memberOptions={membersOptions}
+                            teamOptions={teamsOptions}
+                            membersLoading={membersQuery.isPending}
+                            membersError={membersQuery.isError}
+                            teamsLoading={teamsQuery.isPending}
+                            teamsError={teamsQuery.isError}
+                        />
+                    </div>
+                </div>
+            </section>
 
             {dialogOpen ? (
                 <NewScheduleDialog

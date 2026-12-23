@@ -109,15 +109,10 @@ export function ScheduledSessionsPanel({
         : null;
 
     return (
-        <section className="grid gap-4 rounded-[14px] border border-border bg-card p-4 sm:p-5">
-            <header className="grid gap-1">
-                <h2 className="text-base font-semibold text-foreground">
-                    {t("sessions.title")}
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                    {t("sessions.subtitle")}
-                </p>
-            </header>
+        <div className="grid gap-4">
+            <p className="text-sm text-muted-foreground">
+                {t("sessions.subtitle")}
+            </p>
 
             <form
                 className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(2,minmax(0,1fr))_repeat(3,minmax(10rem,1fr))_auto_auto]"
@@ -316,6 +311,6 @@ export function ScheduledSessionsPanel({
                     onClose={() => setSelectedSessionId(null)}
                 />
             ) : null}
-        </section>
+        </div>
     );
 }
