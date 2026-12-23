@@ -93,7 +93,7 @@ export function useLogin() {
       });
 
       toast.success(t("loginSuccess"));
-      router.push("/dashboard");
+      router.push("/admin");
 
       return true;
     } catch (error) {
