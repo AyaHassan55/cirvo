@@ -17,7 +17,6 @@ import {
 import type {
     ScheduleEvent,
     ScheduleEventColor,
-    ScheduleEventTitle,
     ScheduleHoliday,
 } from "../types";
 
@@ -30,20 +29,8 @@ const EVENT_COLOR_CLASSES: Record<ScheduleEventColor, string> = {
     extra: "bg-dashboard-schedule-extra",
 };
 
-const EVENT_TITLE_KEYS: Record<ScheduleEventTitle, string> = {
-    frontend: "schedules.events.frontend",
-    backend: "schedules.events.backend",
-    uiux: "schedules.events.uiux",
-    evening: "schedules.events.evening",
-    extra: "schedules.events.extra",
-    omarOffice: "schedules.events.omarOffice",
-    hanyOffice: "schedules.events.hanyOffice",
-    laylaReview: "schedules.events.laylaReview",
-    officeHoursOptional: "schedules.events.officeHoursOptional",
-    projectReview: "schedules.events.projectReview",
-};
-
 const GRID_START_MINUTES = GRID_START_HOUR * 60;
+const GRID_END_MINUTES = GRID_START_MINUTES + GRID_SLOTS * SLOT_MINUTES;
 
 /** Minutes-from-midnight → px from the top of the hour-row area. */
 function offsetPx(minutes: number): number {
@@ -69,6 +56,7 @@ interface WeekGridProps {
     weekStart?: Date;
     /** Hide the grace-period line under each event. */
     showGrace?: boolean;
+    onSelectSchedule?: (scheduleId: string) => void;
 }
 
 /**
@@ -83,6 +71,7 @@ export function WeekGrid({
     todayIndex,
     weekStart,
     showGrace = true,
+    onSelectSchedule,
 }: WeekGridProps) {
     const t = useTranslations("dashboard");
     const locale = useLocale();
@@ -144,30 +133,47 @@ export function WeekGrid({
                             )}
                         >
                             {events
+                                .filter(
+                                    (event) =>
+                                        event.end > GRID_START_MINUTES &&
+                                        event.start < GRID_END_MINUTES,
+                                )
                                 .filter((event) => event.day === day)
                                 .map((event) => (
-                                    <article
+                                    <button
+                                        type="button"
                                         key={event.id}
-                                        className={`absolute flex flex-col gap-0.5 overflow-hidden rounded-[9px] px-2 py-1.5 text-white ${EVENT_COLOR_CLASSES[event.color]}`}
+                                        onClick={() =>
+                                            onSelectSchedule?.(event.scheduleId)
+                                        }
+                                        aria-label={`${event.title}, ${formatTimeRange(event.start, event.end, locale)}`}
+                                        className={`absolute flex flex-col gap-0.5 overflow-hidden rounded-[9px] px-2 py-1.5 text-start text-white ${EVENT_COLOR_CLASSES[event.color]}`}
                                         style={{
-                                            top: eventTop(event.start),
-                                            height: eventHeight(event.start, event.end),
+                                            top: eventTop(
+                                                Math.max(event.start, GRID_START_MINUTES),
+                                            ),
+                                            height: eventHeight(
+                                                Math.max(event.start, GRID_START_MINUTES),
+                                                Math.min(event.end, GRID_END_MINUTES),
+                                            ),
                                             insetInlineStart: 5,
                                             insetInlineEnd: 4,
                                         }}
                                     >
                                         <span className="text-12 leading-4 font-medium">
-                                            {t(EVENT_TITLE_KEYS[event.title])}
+                                            {event.title}
                                         </span>
                                         <span className="text-12 leading-4 opacity-85">
                                             {formatTimeRange(event.start, event.end, locale)}
                                         </span>
                                         {showGrace && (
                                             <span className="text-12 leading-4 opacity-75">
-                                                {t("schedules.grid.grace")}
+                                                {t("schedules.grid.grace", {
+                                                    minutes: event.graceMinutes,
+                                                })}
                                             </span>
                                         )}
-                                    </article>
+                                    </button>
                                 ))}
 
                             {holidays

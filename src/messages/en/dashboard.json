@@ -154,52 +154,130 @@
     "schedules": {
         "page": {
             "title": "Schedules",
-            "subtitle": "Recurring weekly sessions in Africa/Cairo. Changes apply forward; past reports keep their original policy."
+            "subtitle": "Manage recurring schedules and one-off sessions for your organization."
         },
         "filter": {
             "label": "Schedule audience",
             "everyone": "Everyone",
             "mentors": "Mentors",
-            "students": "Students"
+            "students": "Students",
+            "members": "Filter by member",
+            "teams": "Filter by team",
+            "allMembers": "All members",
+            "allTeams": "All teams"
         },
         "newSchedule": "New schedule",
+        "search": "Search schedules",
+        "clearSearch": "Clear schedule search",
+        "clearFilters": "Clear filters",
+        "loading": "Loading schedules",
+        "retry": "Try again",
+        "empty": "No schedules match these filters.",
         "grid": {
             "label": "Weekly schedule",
-            "grace": "10 min grace",
+            "grace": "{minutes} min grace",
             "holiday": "Public holiday"
         },
-        "events": {
-            "frontend": "Frontend cohort",
-            "backend": "Backend cohort",
-            "uiux": "UI/UX studio",
-            "evening": "Evening track",
-            "extra": "Extra session",
-            "omarOffice": "Omar, office hours",
-            "hanyOffice": "Hany, office hours",
-            "laylaReview": "Layla, review",
-            "officeHoursOptional": "Office hours (optional)",
-            "projectReview": "Project review"
+        "kind": {
+            "weekly": "Weekly",
+            "oneOff": "One-off",
+            "description": "{kind} schedule"
         },
         "dialog": {
             "title": "New schedule",
-            "subtitle": "Repeats every week until you change it.",
-            "membersLabel": "Members or team",
-            "startLabel": "Start",
-            "endLabel": "End",
-            "graceLabel": "Grace period (min)",
-            "graceDecrease": "Decrease grace period",
-            "graceIncrease": "Increase grace period",
-            "timezoneLabel": "Timezone",
             "cancel": "Cancel",
-            "create": "Create Schedule",
+            "create": "Create schedule",
+            "subtitle": "Set the timing, assignment, and attendance rules."
+        },
+        "assignment": {
+            "none": "No assignment",
+            "unassigned": "Unassigned",
+            "member": "Member",
+            "team": "Team",
+            "selectMember": "Select a member",
+            "selectTeam": "Select a team"
+        },
+        "fields": {
+            "name": "Schedule name",
+            "kind": "Schedule type",
+            "assignment": "Assignment",
+            "days": "Weekdays",
+            "startsOn": "Start date",
+            "endsOn": "End date (optional)",
+            "noEndDate": "No end date",
+            "startTime": "Start time",
+            "endTime": "End time",
+            "timezone": "Timezone (IANA)",
+            "organizationTimezone": "Organization timezone",
+            "graceMinutes": "Grace minutes",
+            "minAttendance": "Minimum attendance minutes (optional)",
+            "breakMinutes": "Break duration (minutes)",
+            "room": "Room",
+            "noRoom": "No room assigned",
+            "breaks": "Break intervals",
+            "noBreaks": "No break intervals",
+            "notSet": "Not set"
+        },
+        "days": {
+            "1": "Monday",
+            "2": "Tuesday",
+            "3": "Wednesday",
+            "4": "Thursday",
+            "5": "Friday",
+            "6": "Saturday",
+            "7": "Sunday"
+        },
+        "edit": {
+            "open": "Edit",
+            "title": "Edit schedule",
+            "subtitle": "Update this schedule. Its assignment and type cannot be changed here.",
+            "reason": "Reason (optional)",
+            "save": "Review changes",
+            "confirmTitle": "Update this schedule?",
+            "futureRegeneration": "The backend will regenerate future sessions using these changes. Past sessions will not be regenerated.",
+            "confirm": "Confirm update",
+            "noChanges": "Change at least one schedule field before saving."
+        },
+        "detail": {
+            "open": "Details",
+            "title": "Schedule details",
+            "subtitle": "Loading schedule details."
+        },
+        "pagination": {
+            "summary": "Showing {from}–{to} of {total}",
+            "page": "Page {current} of {total}",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "validation": {
+            "nameRequired": "Schedule name is required.",
+            "nameMax": "Schedule name must be 120 characters or fewer.",
+            "dateInvalid": "Enter a valid date.",
+            "timeInvalid": "Enter a valid 24-hour time.",
+            "timezoneInvalid": "Enter a valid IANA timezone.",
+            "daysRequired": "Select at least one weekday.",
+            "assignmentRequired": "Select the member or team.",
+            "endDateOrder": "End date must be on or after the start date.",
+            "timeOrder": "End time must be after start time.",
+            "graceInvalid": "Grace period must be an integer from 0 to 240 minutes.",
+            "attendanceInvalid": "Minimum attendance must be between 1 and 1440 minutes, or empty.",
+            "breakInvalid": "Break duration must be an integer from 0 to 480 minutes.",
+            "reasonMax": "Reason must be 500 characters or fewer."
+        },
+        "feedback": {
             "created": "Schedule created.",
-            "errors": {
-                "members": "Choose a member or team for this schedule.",
-                "timeRequired": "Enter a start and end time.",
-                "timeOrder": "End time must be after the start time.",
-                "days": "Select at least one day.",
-                "grace": "Grace period must be between 0 and 180 minutes."
-            }
+            "createFailed": "Unable to create the schedule. Please try again.",
+            "updated": "Schedule updated.",
+            "updateFailed": "Unable to update the schedule. Please try again.",
+            "assignmentsFailed": "Unable to load members or teams. Try again later.",
+            "loadFailed": "Unable to load schedules. Please try again.",
+            "notFound": "This schedule or organization could not be found.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You do not have permission to manage schedules.",
+            "networkError": "Network error. Check your connection and try again.",
+            "rateLimited": "Too many requests. Wait a moment and try again.",
+            "noOrganization": "No organization is linked to your account.",
+            "validation": "Please check the schedule details."
         }
     },
     "reports": {

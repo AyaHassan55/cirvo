@@ -1,45 +1,135 @@
-/** Who a recurring session is for (segmented control on the Schedules page). */
+import type { Member, MemberTeam } from "@/features/dashboard/members/types";
+
+export type ScheduleKind = "weekly" | "one_off";
 export type ScheduleAudience = "mentors" | "students";
-
-/** Segmented-control state: everyone, or a single audience. */
 export type ScheduleAudienceFilter = "all" | ScheduleAudience;
+export type ScheduleEventColor = "violet" | "blue" | "teal" | "office" | "extra";
 
-/** Figma event fills — resolved to design tokens in `week-grid.tsx`. */
-export type ScheduleEventColor =
-    | "violet"
-    | "blue"
-    | "teal"
-    | "office"
-    | "extra";
-
-/** i18n key suffixes under `dashboard.schedules.events.*`. */
-export type ScheduleEventTitle =
-    | "frontend"
-    | "backend"
-    | "uiux"
-    | "evening"
-    | "extra"
-    | "omarOffice"
-    | "hanyOffice"
-    | "laylaReview"
-    | "officeHoursOptional"
-    | "projectReview";
-
-/** One recurring block on the week grid (Figma "Event"). */
-export interface ScheduleEvent {
-    id: string;
-    /** 0 = Sat … 6 = Fri — the design week starts on Saturday. */
-    day: number;
-    /** Minutes from midnight. */
-    start: number;
-    /** Minutes from midnight (exclusive end). */
-    end: number;
-    color: ScheduleEventColor;
-    audience: ScheduleAudience;
-    title: ScheduleEventTitle;
+export interface ScheduleBreak {
+    start: string;
+    end: string;
 }
 
-/** Full-width non-bookable day on the grid (Figma "Holiday"). */
+/** Room response shape is not defined by the available backend contract. */
+export type ScheduleRoomResource = Record<string, unknown>;
+
+export interface ScheduleResource {
+    id: string;
+    name: string;
+    kind: ScheduleKind;
+    membership: Member | null;
+    team: MemberTeam | null;
+    room: ScheduleRoomResource | null;
+    days: number[];
+    startsOn: string;
+    endsOn: string | null;
+    startTime: string;
+    endTime: string;
+    timezone: string | null;
+    graceMinutes: number;
+    minAttendanceMinutes: number | null;
+    breakMinutes: number;
+    breaks: ScheduleBreak[];
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface SchedulePaginationLink {
+    url: string | null;
+    label: string;
+    page: number | null;
+    active: boolean;
+}
+
+export interface SchedulePaginationMeta {
+    currentPage: number;
+    from: number | null;
+    lastPage: number;
+    links: SchedulePaginationLink[];
+    path: string;
+    perPage: number;
+    to: number | null;
+    total: number;
+}
+
+export interface ScheduleListResult {
+    items: ScheduleResource[];
+    meta: SchedulePaginationMeta;
+}
+
+export interface ScheduleFilters {
+    membershipId?: string;
+    teamId?: string;
+    search?: string;
+    page: number;
+}
+
+export interface CreateScheduleInput {
+    kind: ScheduleKind;
+    membershipId?: string;
+    teamId?: string;
+    name: string;
+    days?: number[];
+    startsOn: string;
+    endsOn?: string | null;
+    startTime: string;
+    endTime: string;
+    timezone?: string | null;
+    graceMinutes?: number;
+    minAttendanceMinutes?: number | null;
+    breakMinutes?: number;
+    roomId?: string | null;
+}
+
+export interface UpdateScheduleInput {
+    name?: string;
+    days?: number[];
+    startsOn?: string;
+    endsOn?: string | null;
+    startTime?: string;
+    endTime?: string;
+    timezone?: string | null;
+    graceMinutes?: number;
+    minAttendanceMinutes?: number | null;
+    breakMinutes?: number;
+    roomId?: string | null;
+    reason?: string | null;
+}
+
+export type ScheduleErrorCode =
+    | "VALIDATION"
+    | "UNAUTHORIZED"
+    | "FORBIDDEN"
+    | "RATE_LIMIT"
+    | "NETWORK_ERROR"
+    | "SERVER_ERROR"
+    | "INVALID_RESPONSE"
+    | "NOT_FOUND"
+    | "NO_ORGANIZATION";
+
+export interface ScheduleActionError {
+    code: ScheduleErrorCode;
+    message: string;
+    errors?: Record<string, string[]>;
+}
+
+export type ScheduleActionResult<T> =
+    | { success: true; data: T }
+    | { success: false; error: ScheduleActionError };
+
+/** Calendar event derived from a real API schedule. */
+export interface ScheduleEvent {
+    id: string;
+    day: number;
+    start: number;
+    end: number;
+    color: ScheduleEventColor;
+    title: string;
+    scheduleId: string;
+    graceMinutes: number;
+    audience?: ScheduleAudience;
+}
+
 export interface ScheduleHoliday {
     id: string;
     day: number;

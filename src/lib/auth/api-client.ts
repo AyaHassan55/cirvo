@@ -17,6 +17,16 @@ import type {
     RevokeMemberSessionsInput,
     UpdateMemberInput,
 } from "@/features/dashboard/members/types";
+import type {
+    CreateScheduleInput,
+    ScheduleBreak,
+    ScheduleFilters,
+    ScheduleKind,
+    ScheduleListResult,
+    SchedulePaginationLink,
+    ScheduleResource,
+    UpdateScheduleInput,
+} from "@/features/dashboard/schedules/types";
 import {
     AuthError,
     type BackendCookieJar,
@@ -995,6 +1005,187 @@ function parseMemberTeamsResponse(
         .filter((team): team is MemberTeam => team !== null);
 }
 
+const SCHEDULE_KIND_VALUES = new Set<ScheduleKind>(["weekly", "one_off"]);
+
+function invalidScheduleResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid schedule response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function parseScheduleBreak(value: unknown, status: number): ScheduleBreak {
+    if (
+        !isRecord(value) ||
+        typeof value.start !== "string" ||
+        typeof value.end !== "string"
+    ) {
+        throw invalidScheduleResponse(status);
+    }
+    return { start: value.start, end: value.end };
+}
+
+function isScheduleWeekdayArray(value: unknown): value is number[] {
+    return (
+        Array.isArray(value) &&
+        value.every(
+            (day: unknown) =>
+                typeof day === "number" &&
+                Number.isInteger(day) &&
+                day >= 1 &&
+                day <= 7,
+        )
+    );
+}
+
+function parseSchedule(value: unknown, status: number): ScheduleResource {
+    const days =
+        isRecord(value) && isScheduleWeekdayArray(value.days)
+            ? value.days
+            : null;
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.name !== "string" ||
+        typeof value.kind !== "string" ||
+        !SCHEDULE_KIND_VALUES.has(value.kind as ScheduleKind) ||
+        !days ||
+        typeof value.starts_on !== "string" ||
+        !(typeof value.ends_on === "string" || value.ends_on === null) ||
+        typeof value.start_time !== "string" ||
+        typeof value.end_time !== "string" ||
+        !(typeof value.timezone === "string" || value.timezone === null) ||
+        typeof value.grace_minutes !== "number" ||
+        !(
+            typeof value.min_attendance_minutes === "number" ||
+            value.min_attendance_minutes === null
+        ) ||
+        typeof value.break_minutes !== "number" ||
+        !Array.isArray(value.breaks) ||
+        typeof value.created_at !== "string" ||
+        typeof value.updated_at !== "string"
+    ) {
+        throw invalidScheduleResponse(status);
+    }
+
+    const membership =
+        value.membership === null
+            ? null
+            : parseMember(value.membership, status);
+    const team =
+        value.team === null ? null : parseMemberTeam(value.team);
+    if (value.team !== null && team === null) {
+        throw invalidScheduleResponse(status);
+    }
+    const room =
+        value.room === null
+            ? null
+            : isRecord(value.room)
+              ? value.room
+              : null;
+    if (value.room !== null && room === null) {
+        throw invalidScheduleResponse(status);
+    }
+
+    return {
+        id: value.id,
+        name: value.name,
+        kind: value.kind as ScheduleKind,
+        membership,
+        team,
+        room,
+        days: value.days,
+        startsOn: value.starts_on,
+        endsOn: value.ends_on,
+        startTime: value.start_time,
+        endTime: value.end_time,
+        timezone: value.timezone,
+        graceMinutes: value.grace_minutes,
+        minAttendanceMinutes: value.min_attendance_minutes,
+        breakMinutes: value.break_minutes,
+        breaks: value.breaks.map((item: unknown) =>
+            parseScheduleBreak(item, status),
+        ),
+        createdAt: value.created_at,
+        updatedAt: value.updated_at,
+    };
+}
+
+function parseScheduleResource(
+    response: Response,
+    payload: unknown,
+): ScheduleResource {
+    if (!isRecord(payload)) {
+        throw invalidScheduleResponse(response.status);
+    }
+    return parseSchedule(payload.data, response.status);
+}
+
+function parseScheduleList(
+    response: Response,
+    payload: unknown,
+): ScheduleListResult {
+    if (
+        !isRecord(payload) ||
+        !Array.isArray(payload.data) ||
+        !isRecord(payload.meta)
+    ) {
+        throw invalidScheduleResponse(response.status);
+    }
+
+    const meta = payload.meta;
+    if (
+        typeof meta.current_page !== "number" ||
+        typeof meta.last_page !== "number" ||
+        typeof meta.per_page !== "number" ||
+        typeof meta.total !== "number" ||
+        !(typeof meta.from === "number" || meta.from === null) ||
+        !(typeof meta.to === "number" || meta.to === null)
+    ) {
+        throw invalidScheduleResponse(response.status);
+    }
+
+    const linksValue: unknown[] = Array.isArray(meta.links)
+        ? meta.links
+        : Array.isArray(payload.links)
+          ? payload.links
+          : [];
+    const links: SchedulePaginationLink[] = linksValue.map((link: unknown) => {
+        if (
+            !isRecord(link) ||
+            !(typeof link.url === "string" || link.url === null) ||
+            typeof link.label !== "string" ||
+            !(typeof link.page === "number" || link.page === null) ||
+            typeof link.active !== "boolean"
+        ) {
+            throw invalidScheduleResponse(response.status);
+        }
+        return {
+            url: link.url,
+            label: link.label,
+            page: link.page,
+            active: link.active,
+        };
+    });
+
+    const rawSchedules: unknown[] = payload.data;
+    return {
+        items: rawSchedules.map((item) =>
+            parseSchedule(item, response.status),
+        ),
+        meta: {
+            currentPage: meta.current_page,
+            from: meta.from,
+            lastPage: meta.last_page,
+            links,
+            path: typeof meta.path === "string" ? meta.path : "",
+            perPage: meta.per_page,
+            to: meta.to,
+            total: meta.total,
+        },
+    };
+}
+
 /**
  * List organization members (GET /orgs/{organization}/members).
  * Filtering and pagination are handled by the backend.
@@ -1052,6 +1243,117 @@ export async function getOrganizationTeams(
     const payload: unknown = await response.json().catch(() => null);
 
     return parseMemberTeamsResponse(response, payload);
+}
+
+export async function getOrganizationSchedules(
+    organizationId: string,
+    params: ScheduleFilters,
+): Promise<ScheduleListResult> {
+    const query = new URLSearchParams({ page: String(params.page) });
+    if (params.membershipId) {
+        query.set("membership_id", params.membershipId);
+    }
+    if (params.teamId) {
+        query.set("team_id", params.teamId);
+    }
+    if (params.search) {
+        query.set("search", params.search);
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules?${query.toString()}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleList(response, payload);
+}
+
+export async function getOrganizationSchedule(
+    organizationId: string,
+    scheduleId: string,
+): Promise<ScheduleResource> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules/${encodeURIComponent(scheduleId)}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleResource(response, payload);
+}
+
+export async function createOrganizationSchedule(
+    organizationId: string,
+    input: CreateScheduleInput,
+): Promise<ScheduleResource> {
+    const body: Record<string, unknown> = {
+        kind: input.kind,
+        name: input.name,
+        starts_on: input.startsOn,
+        start_time: input.startTime,
+        end_time: input.endTime,
+    };
+    if (input.membershipId) body.membership_id = input.membershipId;
+    if (input.teamId) body.team_id = input.teamId;
+    if (input.kind === "weekly" && input.days) body.days = input.days;
+    if (input.endsOn !== undefined) body.ends_on = input.endsOn;
+    if (input.timezone !== undefined) body.timezone = input.timezone;
+    if (input.graceMinutes !== undefined) {
+        body.grace_minutes = input.graceMinutes;
+    }
+    if (input.minAttendanceMinutes !== undefined) {
+        body.min_attendance_minutes = input.minAttendanceMinutes;
+    }
+    if (input.breakMinutes !== undefined) {
+        body.break_minutes = input.breakMinutes;
+    }
+    if (input.roomId !== undefined) body.room_id = input.roomId;
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleResource(response, payload);
+}
+
+export async function updateOrganizationSchedule(
+    organizationId: string,
+    scheduleId: string,
+    input: UpdateScheduleInput,
+): Promise<ScheduleResource> {
+    const body: Record<string, unknown> = {};
+    if (input.name !== undefined) body.name = input.name;
+    if (input.days !== undefined) body.days = input.days;
+    if (input.startsOn !== undefined) body.starts_on = input.startsOn;
+    if (input.endsOn !== undefined) body.ends_on = input.endsOn;
+    if (input.startTime !== undefined) body.start_time = input.startTime;
+    if (input.endTime !== undefined) body.end_time = input.endTime;
+    if (input.timezone !== undefined) body.timezone = input.timezone;
+    if (input.graceMinutes !== undefined) {
+        body.grace_minutes = input.graceMinutes;
+    }
+    if (input.minAttendanceMinutes !== undefined) {
+        body.min_attendance_minutes = input.minAttendanceMinutes;
+    }
+    if (input.breakMinutes !== undefined) {
+        body.break_minutes = input.breakMinutes;
+    }
+    if (input.roomId !== undefined) body.room_id = input.roomId;
+    if (input.reason !== undefined) body.reason = input.reason;
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules/${encodeURIComponent(scheduleId)}`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleResource(response, payload);
 }
 
 /**
