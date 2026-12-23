@@ -197,6 +197,12 @@
             "selectMember": "اختر عضوًا",
             "selectTeam": "اختر فريقًا"
         },
+        "sections": {
+            "basic": "المعلومات الأساسية",
+            "assignment": "التعيين",
+            "timing": "مواعيد الجدول",
+            "attendance": "قواعد الحضور"
+        },
         "fields": {
             "name": "اسم الجدول",
             "kind": "نوع الجدول",

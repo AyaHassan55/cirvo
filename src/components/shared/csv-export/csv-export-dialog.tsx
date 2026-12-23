@@ -1,7 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogBody,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 
 export interface CsvExportLabels {
    
@@ -57,7 +67,6 @@ function Chevron({ up = false }: { up?: boolean }) {
     );
 }
 
-const COPY_GRADIENT = "linear-gradient(90deg, #7e68ff 0%, #1aa5d3 50%, #2f8bff 100%)";
 const SCROLL_STEP_PX = 60;
 
 export function CsvExportDialog({
@@ -69,17 +78,8 @@ export function CsvExportDialog({
     onCopied,
     onCopyError,
 }: CsvExportDialogProps) {
-    const titleId = useId();
-    const subtitleId = useId();
-    const dialogRef = useRef<HTMLDivElement>(null);
     const previewRef = useRef<HTMLDivElement>(null);
-    const openerRef = useRef<HTMLElement | null>(null);
-    const onCloseRef = useRef(onClose);
     const [thumb, setThumb] = useState({ height: 87, top: 0 });
-
-    useEffect(() => {
-        onCloseRef.current = onClose;
-    }, [onClose]);
 
     const updateThumb = useCallback(() => {
         const el = previewRef.current;
@@ -95,23 +95,7 @@ export function CsvExportDialog({
     }, []);
 
     useEffect(() => {
-        if (!open) return undefined;
-        openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        dialogRef.current?.focus();
-
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") onCloseRef.current();
-        };
-        document.addEventListener("keydown", onKeyDown);
-        updateThumb();
-
-        return () => {
-            document.body.style.overflow = previousOverflow;
-            document.removeEventListener("keydown", onKeyDown);
-            openerRef.current?.focus();
-        };
+        if (open) updateThumb();
     }, [open, updateThumb]);
 
     const scrollBy = (delta: number) => {
@@ -127,105 +111,71 @@ export function CsvExportDialog({
         }
     };
 
-    if (!open) return null;
-
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#f2f2f3]/75 p-4"
-            onMouseDown={(event) => {
-                if (event.target === event.currentTarget) onClose();
-            }}
-        >
-            <div
-                ref={dialogRef}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                aria-describedby={subtitleId}
-                tabIndex={-1}
-                className="flex h-142 max-h-[calc(100dvh-32px)] w-160 max-w-full flex-col gap-6 rounded-24 bg-white p-6 outline-none"
-            >
-                {/* Header */}
-                <div className="flex shrink-0 flex-col gap-3">
-                    <h2 id={titleId} className="font-inter text-24 font-bold leading-7.5 text-gray-950">
-                        {labels.title}
-                    </h2>
-                    <p id={subtitleId} className="font-inter text-16 leading-5.5 text-gray-400">
-                        {labels.subtitle}
-                    </p>
-                </div>
-
-                {/* CSV preview */}
-                <div className="flex min-h-0 flex-1 flex-col rounded-[18px] bg-[#f2f2f3] p-6">
-                    <div className="flex h-full min-h-0 gap-8">
-                        <div
-                            ref={previewRef}
-                            role="region"
-                            aria-label={labels.previewLabel}
-                            tabIndex={0}
-                            onScroll={updateThumb}
-                            className="min-w-0 flex-1 overflow-y-auto font-inter text-14 leading-5 wrap-break-word text-black outline-none [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
-                        >
-                            {csv}
-                        </div>
-
-                        {/* Custom scrollbar rail: 15px white, chevrons + thumb */}
-                        <div className="flex w-3.75 shrink-0 flex-col items-center gap-0.5 bg-white px-px py-0.5">
-                            <button
-                                type="button"
-                                aria-label={labels.scrollUpLabel}
-                                tabIndex={-1}
-                                onMouseDown={(event) => event.preventDefault()}
-                                onClick={() => scrollBy(-SCROLL_STEP_PX)}
-                                className="grid h-3.25 w-3.25 shrink-0 place-items-center text-[#9fa3ad] transition-colors hover:text-gray-950"
+        <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+            <DialogContent size="lg" className="h-[min(38rem,88dvh)] gap-0">
+                <DialogHeader>
+                    <DialogTitle>{labels.title}</DialogTitle>
+                    <DialogDescription>{labels.subtitle}</DialogDescription>
+                </DialogHeader>
+                <DialogBody className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                    <div className="flex min-h-0 flex-1 flex-col rounded-xl bg-muted p-4 sm:p-5">
+                        <div className="flex min-h-0 flex-1 gap-4 sm:gap-6">
+                            <div
+                                ref={previewRef}
+                                role="region"
+                                aria-label={labels.previewLabel}
+                                tabIndex={0}
+                                onScroll={updateThumb}
+                                className="min-w-0 flex-1 overflow-y-auto text-sm leading-5 wrap-break-word text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
                             >
-                                <Chevron up />
-                            </button>
-                            <div className="relative min-h-0 w-3.25 flex-1">
-                                <div
-                                    className="absolute left-0 w-3.25 rounded-full bg-[#c3c6ca]"
-                                    style={{ height: `${thumb.height}px`, top: `${thumb.top}px` }}
-                                />
+                                {csv}
                             </div>
-                            <button
-                                type="button"
-                                aria-label={labels.scrollDownLabel}
-                                tabIndex={-1}
-                                onMouseDown={(event) => event.preventDefault()}
-                                onClick={() => scrollBy(SCROLL_STEP_PX)}
-                                className="grid h-3.25 w-3.25 shrink-0 place-items-center text-[#9fa3ad] transition-colors hover:text-gray-950"
-                            >
-                                <Chevron />
-                            </button>
+
+                            <div className="flex w-4 shrink-0 flex-col items-center gap-0.5 bg-background px-px py-0.5">
+                                <button
+                                    type="button"
+                                    aria-label={labels.scrollUpLabel}
+                                    onClick={() => scrollBy(-SCROLL_STEP_PX)}
+                                    className="grid size-4 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                                >
+                                    <Chevron up />
+                                </button>
+                                <div className="relative min-h-0 w-3.25 flex-1">
+                                    <div
+                                        className="absolute start-0 w-3.25 rounded-full bg-muted-foreground/50"
+                                        style={{ height: `${thumb.height}px`, top: `${thumb.top}px` }}
+                                    />
+                                </div>
+                                <button
+                                    type="button"
+                                    aria-label={labels.scrollDownLabel}
+                                    onClick={() => scrollBy(SCROLL_STEP_PX)}
+                                    className="grid size-4 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                                >
+                                    <Chevron />
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                {/* Footer */}
-                <div className="flex shrink-0 items-center justify-end gap-6">
-                    <button
+                </DialogBody>
+                <DialogFooter>
+                    <Button
                         type="button"
+                        variant="outline"
                         onClick={onClose}
                         aria-label={labels.closeLabel}
-                        className="h-10 rounded-lg border border-[#9fa3ad] px-4 font-pjs text-14 font-semibold leading-none text-gray-400 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
                     >
                         {labels.close}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={handleCopy}
-                        className="h-10 rounded-lg px-4 font-pjs text-14 font-semibold leading-none text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                        style={{ backgroundImage: COPY_GRADIENT }}
-                    >
+                    </Button>
+                    <Button type="button" onClick={() => void handleCopy()}>
                         {labels.copy}
-                    </button>
-                </div>
-
-                {/* Copy feedback — announced, never visually invented. */}
-                <div aria-live="polite" className="sr-only">
-                    {status}
-                </div>
-            </div>
-        </div>
+                    </Button>
+                    <div aria-live="polite" className="sr-only">
+                        {status}
+                    </div>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     );
 }

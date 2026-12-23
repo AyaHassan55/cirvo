@@ -13,8 +13,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
+    DialogBody,
     DialogContent,
     DialogDescription,
+    DialogFooter,
+    DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -34,7 +37,7 @@ import {
 } from "../utils/schedules";
 
 const FIELD_CLASS =
-    "h-10.5 rounded-[10px] border-gray-300 bg-card font-inter text-14 text-gray-950";
+    "h-11 rounded-lg border-gray-300 bg-card font-inter text-14 text-gray-950";
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 interface NewScheduleDialogProps {
@@ -182,17 +185,30 @@ export function NewScheduleDialog({
 
     return (
         <Dialog open onOpenChange={(open) => !open && !isPending && onClose()}>
-            <DialogContent className="my-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-[680px] overflow-y-auto rounded-24 bg-card p-6">
-                <form onSubmit={onSubmit} noValidate className="grid gap-5">
-                    <div className="grid gap-2">
-                        <DialogTitle className="font-inter text-24 font-bold">
+            <DialogContent
+                size="lg"
+                className="gap-0"
+                showCloseButton={!isPending}
+            >
+                <form
+                    onSubmit={onSubmit}
+                    noValidate
+                    className="flex min-h-0 flex-1 flex-col"
+                >
+                    <DialogHeader>
+                        <DialogTitle>
                             {t("dialog.title")}
                         </DialogTitle>
-                        <DialogDescription className="font-inter text-14 text-gray-400">
+                        <DialogDescription>
                             {t("dialog.subtitle")}
                         </DialogDescription>
-                    </div>
+                    </DialogHeader>
 
+                    <DialogBody className="grid gap-6">
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.basic")}
+                    </h3>
                     <div className="grid gap-2">
                         <label htmlFor="schedule-name" className="text-14 font-semibold">
                             {t("fields.name")}
@@ -212,60 +228,62 @@ export function NewScheduleDialog({
                         ) : null}
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="grid gap-2">
-                            <label className="text-14 font-semibold">{t("fields.kind")}</label>
-                            <Controller
-                                control={control}
-                                name="kind"
-                                render={({ field }) => (
-                                    <AppSelect
-                                        value={field.value}
-                                        onValueChange={(value) =>
-                                            field.onChange(
-                                                value === "one_off"
-                                                    ? "one_off"
-                                                    : "weekly",
-                                            )
-                                        }
-                                        ariaLabel={t("fields.kind")}
-                                        options={kindOptions}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </div>
-                        <div className="grid gap-2">
-                            <label className="text-14 font-semibold">
-                                {t("fields.assignment")}
-                            </label>
-                            <Controller
-                                control={control}
-                                name="assignmentType"
-                                render={({ field }) => (
-                                    <AppSelect
-                                        value={field.value}
-                                        onValueChange={(value) => {
-                                            field.onChange(
-                                                value === "member" ||
-                                                    value === "team"
-                                                    ? value
-                                                    : "none",
-                                            );
-                                            setValue("assignmentId", "", {
-                                                shouldDirty: true,
-                                                shouldValidate: true,
-                                            });
-                                        }}
-                                        ariaLabel={t("fields.assignment")}
-                                        options={assignmentOptions}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </div>
+                    <div className="grid gap-2 sm:max-w-sm">
+                        <label className="text-14 font-semibold">{t("fields.kind")}</label>
+                        <Controller
+                            control={control}
+                            name="kind"
+                            render={({ field }) => (
+                                <AppSelect
+                                    value={field.value}
+                                    onValueChange={(value) =>
+                                        field.onChange(
+                                            value === "one_off"
+                                                ? "one_off"
+                                                : "weekly",
+                                        )
+                                    }
+                                    ariaLabel={t("fields.kind")}
+                                    options={kindOptions}
+                                    disabled={isPending}
+                                />
+                            )}
+                        />
                     </div>
+                    </section>
 
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.assignment")}
+                    </h3>
+                    <div className="grid gap-2 sm:max-w-sm">
+                        <label className="text-14 font-semibold">
+                            {t("fields.assignment")}
+                        </label>
+                        <Controller
+                            control={control}
+                            name="assignmentType"
+                            render={({ field }) => (
+                                <AppSelect
+                                    value={field.value}
+                                    onValueChange={(value) => {
+                                        field.onChange(
+                                            value === "member" || value === "team"
+                                                ? value
+                                                : "none",
+                                        );
+                                        setValue("assignmentId", "", {
+                                            shouldDirty: true,
+                                            shouldValidate: true,
+                                        });
+                                    }}
+                                    ariaLabel={t("fields.assignment")}
+                                    options={assignmentOptions}
+                                    disabled={isPending}
+                                />
+                            )}
+                        />
+                    </div>
                     {assignmentType !== "none" ? (
                         <div className="grid gap-2">
                             <label className="text-14 font-semibold">
@@ -318,7 +336,12 @@ export function NewScheduleDialog({
                             ) : null}
                         </div>
                     ) : null}
+                    </section>
 
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.timing")}
+                    </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <Field
                             id="schedule-starts-on"
@@ -381,15 +404,21 @@ export function NewScheduleDialog({
                         </fieldset>
                     ) : null}
 
+                    <Field
+                        id="schedule-timezone"
+                        label={t("fields.timezone")}
+                        disabled={isPending}
+                        error={errors.timezone?.message}
+                        register={register("timezone")}
+                        placeholder="Africa/Cairo"
+                    />
+                    </section>
+
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.attendance")}
+                    </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <Field
-                            id="schedule-timezone"
-                            label={t("fields.timezone")}
-                            disabled={isPending}
-                            error={errors.timezone?.message}
-                            register={register("timezone")}
-                            placeholder="Africa/Cairo"
-                        />
                         <NumberField
                             id="schedule-grace"
                             label={t("fields.graceMinutes")}
@@ -445,6 +474,7 @@ export function NewScheduleDialog({
                             })}
                         />
                     </div>
+                    </section>
 
                     {formError ? (
                         <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-14 text-destructive">
@@ -452,7 +482,8 @@ export function NewScheduleDialog({
                         </p>
                     ) : null}
 
-                    <div className="flex justify-end gap-3">
+                    </DialogBody>
+                    <DialogFooter>
                         <Button
                             type="button"
                             variant="outline"
@@ -468,7 +499,7 @@ export function NewScheduleDialog({
                         >
                             {t("dialog.create")}
                         </Button>
-                    </div>
+                    </DialogFooter>
                 </form>
             </DialogContent>
         </Dialog>

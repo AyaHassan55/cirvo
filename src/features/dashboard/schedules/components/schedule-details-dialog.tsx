@@ -5,8 +5,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
+    DialogBody,
     DialogContent,
     DialogDescription,
+    DialogFooter,
+    DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
 
@@ -45,21 +48,24 @@ export function ScheduleDetailsDialog({
 
     return (
         <Dialog open onOpenChange={(open) => !open && onClose()}>
-            <DialogContent className="my-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-[620px] overflow-y-auto rounded-24 bg-card p-6">
-                <DialogTitle className="font-inter text-22 font-bold">
-                    {schedule?.name ?? t("detail.title")}
-                </DialogTitle>
-                <DialogDescription>
-                    {schedule
-                        ? t("kind.description", {
-                              kind:
-                                  schedule.kind === "weekly"
-                                      ? t("kind.weekly")
-                                      : t("kind.oneOff"),
-                          })
-                        : t("detail.subtitle")}
-                </DialogDescription>
+            <DialogContent size="lg" className="gap-0">
+                <DialogHeader>
+                    <DialogTitle>
+                        {schedule?.name ?? t("detail.title")}
+                    </DialogTitle>
+                    <DialogDescription>
+                        {schedule
+                            ? t("kind.description", {
+                                  kind:
+                                      schedule.kind === "weekly"
+                                          ? t("kind.weekly")
+                                          : t("kind.oneOff"),
+                              })
+                            : t("detail.subtitle")}
+                    </DialogDescription>
+                </DialogHeader>
 
+                <DialogBody className="grid gap-4">
                 {query.isPending ? (
                     <div className="grid gap-3" aria-label={t("loading")}>
                         <div className="h-10 animate-pulse rounded-lg bg-muted" />
@@ -89,7 +95,7 @@ export function ScheduleDetailsDialog({
                 ) : null}
 
                 {schedule ? (
-                    <dl className="grid gap-3 sm:grid-cols-2">
+                    <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                         <Detail label={t("fields.kind")}>
                             {schedule.kind === "weekly"
                                 ? t("kind.weekly")
@@ -148,7 +154,8 @@ export function ScheduleDetailsDialog({
                     </dl>
                 ) : null}
 
-                <div className="flex justify-end gap-3">
+                </DialogBody>
+                <DialogFooter>
                     <Button type="button" variant="outline" onClick={onClose}>
                         {t("dialog.cancel")}
                     </Button>
@@ -161,7 +168,7 @@ export function ScheduleDetailsDialog({
                             {t("edit.open")}
                         </Button>
                     ) : null}
-                </div>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     );
@@ -169,9 +176,9 @@ export function ScheduleDetailsDialog({
 
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
     return (
-        <div className="rounded-lg border border-gray-200 p-3">
-            <dt className="mb-1 text-12 text-gray-400">{label}</dt>
-            <dd className="break-words text-14 font-medium text-gray-950">
+        <div className="min-w-0 border-b border-border/70 pb-3">
+            <dt className="mb-1 text-xs text-muted-foreground">{label}</dt>
+            <dd className="wrap-break-word text-sm font-medium text-foreground">
                 {children}
             </dd>
         </div>

@@ -13,6 +13,10 @@
     "guest": "ضيف",
     "instructions": "تحرك باستخدام WASD أو انقر على الأرضية. اسحب للتدوير، ومرر للتكبير.",
     "cancel": "إلغاء",
+    "dialog": {
+      "close": "إغلاق",
+      "closeLabel": "إغلاق النافذة"
+    },
     "leaveTitle": "مغادرة المكتب الافتراضي؟",
     "leaveDescription": "هل أنت متأكد أنك تريد مغادرة هذا المكتب؟",
     "confirmLeave": "مغادرة",
@@ -42,6 +46,8 @@
       "lobby": "الردهة",
       "expires": "تاريخ الانتهاء",
       "participantCap": "الحد الأقصى للمشاركين",
+      "decreaseParticipantCap": "تقليل الحد الأقصى للمشاركين",
+      "increaseParticipantCap": "زيادة الحد الأقصى للمشاركين",
       "hostApproval": "موافقة المضيف",
       "microphone": "الميكروفون",
       "camera": "الكاميرا",

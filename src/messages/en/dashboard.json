@@ -197,6 +197,12 @@
             "selectMember": "Select a member",
             "selectTeam": "Select a team"
         },
+        "sections": {
+            "basic": "Basic information",
+            "assignment": "Assignment",
+            "timing": "Schedule timing",
+            "attendance": "Attendance rules"
+        },
         "fields": {
             "name": "Schedule name",
             "kind": "Schedule type",

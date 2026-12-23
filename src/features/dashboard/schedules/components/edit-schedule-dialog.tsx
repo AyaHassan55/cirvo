@@ -8,8 +8,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
+    DialogBody,
     DialogContent,
     DialogDescription,
+    DialogFooter,
+    DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -29,7 +32,7 @@ import {
 } from "../utils/schedules";
 
 const FIELD_CLASS =
-    "h-10.5 rounded-[10px] border-gray-300 bg-card font-inter text-14 text-gray-950";
+    "h-11 rounded-lg border-gray-300 bg-card font-inter text-14 text-gray-950";
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 interface EditScheduleDialogProps {
@@ -176,17 +179,30 @@ export function EditScheduleDialog({
     return (
         <>
             <Dialog open onOpenChange={(open) => !open && !isPending && onClose()}>
-                <DialogContent className="my-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-[680px] overflow-y-auto rounded-24 bg-card p-6">
-                    <form onSubmit={submit} noValidate className="grid gap-5">
-                        <div className="grid gap-2">
-                            <DialogTitle className="font-inter text-24 font-bold">
+                <DialogContent
+                    size="lg"
+                    className="gap-0"
+                    showCloseButton={!isPending}
+                >
+                    <form
+                        onSubmit={submit}
+                        noValidate
+                        className="flex min-h-0 flex-1 flex-col"
+                    >
+                        <DialogHeader>
+                            <DialogTitle>
                                 {t("edit.title")}
                             </DialogTitle>
                             <DialogDescription>
                                 {t("edit.subtitle")}
                             </DialogDescription>
-                        </div>
+                        </DialogHeader>
 
+                        <DialogBody className="grid gap-6">
+                        <section className="grid gap-4">
+                        <h3 className="text-sm font-semibold text-foreground">
+                            {t("sections.basic")}
+                        </h3>
                         <div className="grid gap-2">
                             <label htmlFor="edit-schedule-name" className="text-14 font-semibold">
                                 {t("fields.name")}
@@ -204,35 +220,42 @@ export function EditScheduleDialog({
                             ) : null}
                         </div>
 
-                        <div className="grid gap-2 sm:grid-cols-2">
-                            <div className="grid gap-2">
-                                <label className="text-14 font-semibold">{t("fields.kind")}</label>
-                                <Input
-                                    value={
-                                        schedule.kind === "weekly"
-                                            ? t("kind.weekly")
-                                            : t("kind.oneOff")
-                                    }
-                                    readOnly
-                                    className={FIELD_CLASS}
-                                />
-                            </div>
-                            <div className="grid gap-2">
-                                <label className="text-14 font-semibold">
-                                    {t("fields.assignment")}
-                                </label>
-                                <Input
-                                    value={
-                                        schedule.membership?.user.name ??
-                                        schedule.team?.name ??
-                                        t("assignment.unassigned")
-                                    }
-                                    readOnly
-                                    className={FIELD_CLASS}
-                                />
-                            </div>
+                        <div className="grid gap-2 sm:max-w-sm">
+                            <label className="text-14 font-semibold">{t("fields.kind")}</label>
+                            <Input
+                                value={
+                                    schedule.kind === "weekly"
+                                        ? t("kind.weekly")
+                                        : t("kind.oneOff")
+                                }
+                                readOnly
+                                className={FIELD_CLASS}
+                            />
                         </div>
-
+                        </section>
+                        <section className="grid gap-4">
+                        <h3 className="text-sm font-semibold text-foreground">
+                            {t("sections.assignment")}
+                        </h3>
+                        <div className="grid gap-2 sm:max-w-sm">
+                            <label className="text-14 font-semibold">
+                                {t("fields.assignment")}
+                            </label>
+                            <Input
+                                value={
+                                    schedule.membership?.user.name ??
+                                    schedule.team?.name ??
+                                    t("assignment.unassigned")
+                                }
+                                readOnly
+                                className={FIELD_CLASS}
+                            />
+                        </div>
+                        </section>
+                        <section className="grid gap-4">
+                        <h3 className="text-sm font-semibold text-foreground">
+                            {t("sections.timing")}
+                        </h3>
                         <div className="grid gap-4 sm:grid-cols-2">
                             <EditField
                                 id="edit-starts-on"
@@ -293,15 +316,21 @@ export function EditScheduleDialog({
                             </fieldset>
                         ) : null}
 
+                        <EditField
+                            id="edit-timezone"
+                            label={t("fields.timezone")}
+                            disabled={isPending}
+                            error={errors.timezone?.message}
+                            placeholder="Africa/Cairo"
+                            register={register("timezone")}
+                        />
+                        </section>
+
+                        <section className="grid gap-4">
+                        <h3 className="text-sm font-semibold text-foreground">
+                            {t("sections.attendance")}
+                        </h3>
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <EditField
-                                id="edit-timezone"
-                                label={t("fields.timezone")}
-                                disabled={isPending}
-                                error={errors.timezone?.message}
-                                placeholder="Africa/Cairo"
-                                register={register("timezone")}
-                            />
                             <EditNumberField
                                 id="edit-grace"
                                 label={t("fields.graceMinutes")}
@@ -357,6 +386,7 @@ export function EditScheduleDialog({
                                 })}
                             />
                         </div>
+                        </section>
 
                         <div className="grid gap-2">
                             <label htmlFor="edit-schedule-reason" className="text-14 font-semibold">
@@ -387,7 +417,8 @@ export function EditScheduleDialog({
                                 {formError}
                             </p>
                         ) : null}
-                        <div className="flex justify-end gap-3">
+                        </DialogBody>
+                        <DialogFooter>
                             <Button
                                 type="button"
                                 variant="outline"
@@ -403,7 +434,7 @@ export function EditScheduleDialog({
                             >
                                 {t("edit.save")}
                             </Button>
-                        </div>
+                        </DialogFooter>
                     </form>
                 </DialogContent>
             </Dialog>
@@ -414,12 +445,18 @@ export function EditScheduleDialog({
                     !isPending && setConfirmationOpen(open)
                 }
             >
-                <DialogContent className="max-w-[520px] rounded-24 p-6">
-                    <DialogTitle>{t("edit.confirmTitle")}</DialogTitle>
-                    <DialogDescription>
-                        {t("edit.futureRegeneration")}
-                    </DialogDescription>
-                    <div className="flex justify-end gap-3">
+                <DialogContent
+                    size="sm"
+                    className="gap-0"
+                    showCloseButton={!isPending}
+                >
+                    <DialogHeader>
+                        <DialogTitle>{t("edit.confirmTitle")}</DialogTitle>
+                        <DialogDescription>
+                            {t("edit.futureRegeneration")}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
                         <Button
                             type="button"
                             variant="outline"
@@ -436,7 +473,7 @@ export function EditScheduleDialog({
                         >
                             {t("edit.confirm")}
                         </Button>
-                    </div>
+                    </DialogFooter>
                 </DialogContent>
             </Dialog>
         </>
