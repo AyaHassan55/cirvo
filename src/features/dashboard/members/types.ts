@@ -1,7 +1,12 @@
 export const MEMBER_ROLES = ["admin", "mentor", "student"] as const;
 export type MemberRole = (typeof MEMBER_ROLES)[number];
 
-export const MEMBER_STATUSES = ["active", "invited", "deactivated"] as const;
+export const MEMBER_STATUSES = [
+    "active",
+    "invited",
+    "suspended",
+    "deactivated",
+] as const;
 export type MemberStatus = (typeof MEMBER_STATUSES)[number];
 
 export const MEMBER_FILTERS = [
@@ -70,6 +75,22 @@ export interface CreateMemberInput {
     phone: string;
     country?: string;
     role: MemberRole;
+}
+
+export interface UpdateMemberInput {
+    role?: MemberRole;
+    status?: MemberStatus;
+    reason?: string | null;
+}
+
+export interface RevokeMemberSessionsInput {
+    reason?: string | null;
+}
+
+export interface MentorshipResponse {
+    teams: MemberTeam[];
+    mentors: Member[];
+    students: Member[];
 }
 
 export interface CreateMemberFormValues {

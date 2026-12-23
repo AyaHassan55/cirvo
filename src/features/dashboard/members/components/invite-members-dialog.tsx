@@ -164,7 +164,7 @@ export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
         >
             <DialogContent
                 showCloseButton={false}
-                className="my-auto flex max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-[635px] flex-col gap-6 overflow-y-auto rounded-24 bg-card p-6 text-foreground sm:max-w-[635px]"
+                className="my-auto flex max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-158.75 flex-col  gap-6 overflow-y-auto rounded-24 bg-card p-6 text-foreground sm:max-w-158.75"
             >
                 <form
                     onSubmit={onSubmit}

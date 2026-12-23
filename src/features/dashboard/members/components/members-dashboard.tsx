@@ -21,6 +21,7 @@ import {
 import type { AppSelectOption } from "../../shared/components/app-select";
 import { MembersControls } from "./members-controls";
 import { MembersTable } from "./members-table";
+import { MentorshipSection } from "./mentorship-section";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const EMPTY_MEMBERS: Member[] = [];
@@ -32,6 +33,7 @@ export function MembersDashboard() {
     const isRtl = locale === "ar";
 
     const [filter, setFilter] = useState<MemberFilter>("all");
+    const [status, setStatus] = useState<"all" | "active" | "invited" | "suspended" | "deactivated">("all");
     const [teamId, setTeamId] = useState("all");
     const [page, setPage] = useState(1);
     const [searchInput, setSearchInput] = useState("");
@@ -48,11 +50,12 @@ export function MembersDashboard() {
     const queryParams = useMemo<MembersQueryParams>(
         () => ({
             ...MEMBER_FILTER_TO_PARAMS[filter],
+            ...(status !== "all" ? { status } : {}),
             ...(teamId !== "all" ? { teamId } : {}),
             ...(debouncedSearch ? { search: debouncedSearch } : {}),
             page,
         }),
-        [filter, teamId, debouncedSearch, page],
+        [filter, status, teamId, debouncedSearch, page],
     );
 
     const {
@@ -100,6 +103,13 @@ export function MembersDashboard() {
         setPage(1);
     };
 
+    const handleStatusChange = (
+        nextStatus: "all" | "active" | "invited" | "suspended" | "deactivated",
+    ) => {
+        setStatus(nextStatus);
+        setPage(1);
+    };
+
     const handleSearchChange = (nextSearch: string) => {
         setSearchInput(nextSearch);
         setPage(1);
@@ -120,12 +130,14 @@ export function MembersDashboard() {
         >
             <MembersControls
                 filter={filter}
+                status={status}
                 teamId={teamId}
                 search={searchInput}
                 teamOptions={teamOptions}
                 onFilterChange={handleFilterChange}
                 onTeamChange={handleTeamChange}
                 onSearchChange={handleSearchChange}
+                onStatusChange={handleStatusChange}
             />
 
             {isError && !data ? (
@@ -262,6 +274,7 @@ export function MembersDashboard() {
                     ) : null}
                 </>
             )}
+            <MentorshipSection />
         </section>
     );
 }

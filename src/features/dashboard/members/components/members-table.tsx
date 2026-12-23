@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -13,6 +14,8 @@ import {
     getMemberTeamNames,
 } from "../utils/members";
 import { MemberAvatar } from "./member-avatar";
+import { EditMemberDialog } from "./edit-member-dialog";
+import { RevokeMemberSessionsDialog } from "./revoke-member-sessions-dialog";
 
 const PRESENCE_DOT_CLASS = {
     online: "bg-success-500",
@@ -22,6 +25,7 @@ const PRESENCE_DOT_CLASS = {
 const STATUS_PILL_CLASS: Record<MemberStatus, string> = {
     active: "bg-dashboard-members-active/15 text-dashboard-members-active",
     invited: "bg-dashboard-members-pending/15 text-dashboard-members-pending",
+    suspended: "bg-warning-500/15 text-warning-500",
     deactivated: "bg-muted text-muted-foreground",
 };
 
@@ -43,6 +47,9 @@ export function MembersTable({
     emptyMessage,
 }: MembersTableProps) {
     const t = useTranslations("dashboard");
+    const tMembers = useTranslations("dashboard.members");
+    const [editingMember, setEditingMember] = useState<Member | null>(null);
+    const [revokingMember, setRevokingMember] = useState<Member | null>(null);
 
     const header = (label: string) => (
         <span className="font-inter whitespace-nowrap">{label}</span>
@@ -155,31 +162,53 @@ export function MembersTable({
             header: <span aria-hidden className="block h-4 w-px" />,
             width: 140,
             cell: (member) => (
-                <button
-                    type="button"
-                    disabled
-                    title={t("members.revokeUnavailable")}
-                    aria-label={`${t("members.revokeSessions")}: ${member.user.name}`}
-                    className="h-10 w-full cursor-not-allowed rounded-8 border border-gray-300 bg-transparent px-4 font-pjs text-14 leading-none font-semibold text-gray-400 opacity-60"
-                >
-                    {t("members.revokeSessions")}
-                </button>
+                <span className="flex gap-1">
+                    <button
+                        type="button"
+                        onClick={() => setEditingMember(member)}
+                        className="h-10 rounded-8 border border-gray-300 bg-transparent px-3 font-pjs text-14 font-semibold text-gray-600"
+                    >
+                        {tMembers("editMember")}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setRevokingMember(member)}
+                        aria-label={`${t("members.revokeSessions")}: ${member.user.name}`}
+                        className="h-10 rounded-8 border border-gray-300 bg-transparent px-3 font-pjs text-14 font-semibold text-destructive"
+                    >
+                        {t("members.revokeSessions")}
+                    </button>
+                </span>
             ),
         },
     ];
 
     return (
-        <DataTable
-            columns={columns}
-            rows={members}
-            rowKey={(member) => member.id}
-            rowHeight={65}
-            headerHeight={39}
-            columnGap={12}
-            headerBodyGap={0}
-            rowClassName="rounded-none bg-transparent"
-            loading={loading}
-            emptyMessage={emptyMessage}
-        />
+        <>
+            <DataTable
+                columns={columns}
+                rows={members}
+                rowKey={(member) => member.id}
+                rowHeight={65}
+                headerHeight={39}
+                columnGap={12}
+                headerBodyGap={0}
+                rowClassName="rounded-none bg-transparent"
+                loading={loading}
+                emptyMessage={emptyMessage}
+            />
+            {editingMember ? (
+                <EditMemberDialog
+                    member={editingMember}
+                    onClose={() => setEditingMember(null)}
+                />
+            ) : null}
+            {revokingMember ? (
+                <RevokeMemberSessionsDialog
+                    member={revokingMember}
+                    onClose={() => setRevokingMember(null)}
+                />
+            ) : null}
+        </>
     );
 }

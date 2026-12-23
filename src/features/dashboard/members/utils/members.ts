@@ -26,6 +26,7 @@ export const MEMBER_ROLE_OPTIONS = ["admin", "mentor", "student"] as const;
 export const MEMBER_STATUS_TRANSLATION_KEYS: Record<MemberStatus, string> = {
     active: "members.status.active",
     invited: "members.status.invited",
+    suspended: "members.status.suspended",
     deactivated: "members.status.deactivated",
 };
 
@@ -33,6 +34,7 @@ export function isMemberStatus(value: string): value is MemberStatus {
     return (
         value === "active" ||
         value === "invited" ||
+        value === "suspended" ||
         value === "deactivated"
     );
 }
@@ -318,7 +320,14 @@ export function getFirstFieldError(
 /** Maps backend validation field names to the create-member form fields. */
 export function mapBackendFieldToFormField(
     field: string,
-): "name" | "phone" | "countryCode" | "role" | null {
+):
+    | "name"
+    | "phone"
+    | "countryCode"
+    | "role"
+    | "status"
+    | "reason"
+    | null {
     switch (field) {
         case "name":
         case "user.name":
@@ -331,6 +340,10 @@ export function mapBackendFieldToFormField(
             return "countryCode";
         case "role":
             return "role";
+        case "status":
+            return "status";
+        case "reason":
+            return "reason";
         default:
             return null;
     }

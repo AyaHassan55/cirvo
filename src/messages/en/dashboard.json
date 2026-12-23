@@ -281,6 +281,8 @@
             "students": "Students",
             "pendingInvites": "Pending invites",
             "allTeams": "All teams",
+            "allStatus": "All statuses",
+            "statusLabel": "Filter by status",
             "searchLabel": "Search members",
             "searchPlaceholder": "Search by name or phone...",
             "clearSearch": "Clear search"
@@ -305,9 +307,11 @@
         "status": {
             "active": "Active",
             "invited": "Invite pending",
+            "suspended": "Suspended",
             "deactivated": "Deactivated"
         },
         "noTeam": "No team",
+        "editMember": "Edit",
         "revokeSessions": "Revoke sessions",
         "revokeUnavailable": "Session controls are not available yet.",
         "tableEmpty": "No members match these filters.",
@@ -330,7 +334,12 @@
             "forbidden": "You don't have permission to manage members.",
             "rateLimited": "Too many requests. Please wait a moment and try again.",
             "validation": "Please check the member details and try again.",
-            "noOrganization": "No organization is linked to your account."
+            "noOrganization": "No organization is linked to your account.",
+            "updated": "Member updated successfully.",
+            "updateFailed": "Unable to update member. Please try again.",
+            "sessionsRevoked": "Member sessions were signed out from all devices.",
+            "revokeFailed": "Unable to revoke member sessions. Please try again.",
+            "mentorshipFailed": "Unable to load mentorship data. Please try again."
         },
         "dialog": {
             "title": "Invite member",
@@ -351,6 +360,31 @@
                 "countryInvalid": "Select a valid country.",
                 "roleRequired": "Select a role."
             }
+        },
+        "edit": {
+            "title": "Edit member",
+            "subtitle": "Update {name}'s role or membership status.",
+            "role": "Role",
+            "status": "Status",
+            "reason": "Reason",
+            "reasonPlaceholder": "Optional reason for the audit log",
+            "save": "Save changes"
+        },
+        "revoke": {
+            "title": "Sign out from all devices",
+            "description": "This signs {name} out of the organization on every device.",
+            "reason": "Reason",
+            "reasonPlaceholder": "Optional reason",
+            "cancel": "Cancel",
+            "confirm": "Sign out everywhere"
+        },
+        "mentorship": {
+            "teams": "Teams",
+            "mentors": "Mentors",
+            "students": "Students",
+            "teamsEmpty": "No teams are assigned.",
+            "mentorsEmpty": "No mentors are assigned.",
+            "studentsEmpty": "No students are assigned."
         }
     },
     "recordings": {

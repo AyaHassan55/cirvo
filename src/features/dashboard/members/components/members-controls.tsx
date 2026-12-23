@@ -21,22 +21,26 @@ const FILTER_LABEL_KEYS: Record<MemberFilter, string> = {
 
 interface MembersControlsProps {
     filter: MemberFilter;
+    status: "all" | "active" | "invited" | "suspended" | "deactivated";
     teamId: string;
     search: string;
     teamOptions: AppSelectOption[];
     onFilterChange: (filter: MemberFilter) => void;
     onTeamChange: (teamId: string) => void;
     onSearchChange: (search: string) => void;
+    onStatusChange: (status: "all" | "active" | "invited" | "suspended" | "deactivated") => void;
 }
 
 export function MembersControls({
     filter,
+    status,
     teamId,
     search,
     teamOptions,
     onFilterChange,
     onTeamChange,
     onSearchChange,
+    onStatusChange,
 }: MembersControlsProps) {
     const t = useTranslations("dashboard");
 
@@ -59,6 +63,22 @@ export function MembersControls({
                 options={teamOptions}
                 ariaLabel={t("filter.label")}
                 triggerClassName="h-11! min-w-29 rounded-[10px] border-gray-200 px-3 font-inter text-14 font-medium leading-5 text-gray-950"
+            />
+
+            <AppSelect
+                value={status}
+                onValueChange={(value) =>
+                    onStatusChange(value as "all" | "active" | "invited" | "suspended" | "deactivated")
+                }
+                options={[
+                    { value: "all", label: t("members.filters.allStatus") },
+                    { value: "active", label: t("members.status.active") },
+                    { value: "invited", label: t("members.status.invited") },
+                    { value: "suspended", label: t("members.status.suspended") },
+                    { value: "deactivated", label: t("members.status.deactivated") },
+                ]}
+                ariaLabel={t("members.filters.statusLabel")}
+                triggerClassName="h-11! min-w-32 rounded-[10px] border-gray-200 px-3"
             />
 
             <Input
