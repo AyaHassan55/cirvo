@@ -36,7 +36,7 @@ export async function Header({ header, user }: HeaderProps) {
         "truncate text-12 leading-4 text-gray-400";
 
     return (
-        <header className="sticky top-0 z-30 flex h-18 items-center gap-3 border-b border-dashboard-border bg-card/90 px-4 backdrop-blur-sm sm:px-5 lg:px-7">
+        <header className="sticky top-0 z-30 flex h-18 items-center gap-3 border-b border-dashboard-border bg-white px-4 backdrop-blur-sm sm:px-5 lg:px-7">
             <MobileNavTrigger />
 
             <div className="flex min-w-0 flex-1 flex-col gap-1 ">
