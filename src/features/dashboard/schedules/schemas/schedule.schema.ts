@@ -4,6 +4,7 @@ import type {
     ScheduleExceptionFilters,
     ScheduleFilters,
     ScheduleKind,
+    ScheduledSessionFilters,
 } from "../types";
 
 export const SCHEDULE_NAME_MAX_LENGTH = 120;
@@ -63,6 +64,24 @@ export const scheduleExceptionFiltersSchema = z
         }
     });
 
+export const scheduledSessionFiltersSchema = z
+    .object({
+        from: dateSchema,
+        to: dateSchema,
+        membershipId: z.string().trim().min(1).optional(),
+        teamId: z.string().trim().min(1).optional(),
+        state: z.enum(["scheduled", "excused", "cancelled"]).optional(),
+    })
+    .superRefine((filters, context) => {
+        if (filters.from > filters.to) {
+            context.addIssue({
+                code: "custom",
+                path: ["to"],
+                message: "End date must be on or after the start date.",
+            });
+        }
+    });
+
 export function normalizeScheduleExceptionFilters(
     filters: ScheduleExceptionFilters,
 ): ScheduleExceptionFilters {
@@ -73,6 +92,95 @@ export function normalizeScheduleExceptionFilters(
         ...(membershipId ? { membershipId } : {}),
         page: filters.page,
     };
+}
+
+export function normalizeScheduledSessionFilters(
+    filters: ScheduledSessionFilters,
+): ScheduledSessionFilters {
+    const membershipId = filters.membershipId?.trim();
+    const teamId = filters.teamId?.trim();
+    return {
+        from: filters.from,
+        to: filters.to,
+        ...(membershipId ? { membershipId } : {}),
+        ...(teamId ? { teamId } : {}),
+        ...(filters.state ? { state: filters.state } : {}),
+    };
+}
+
+export const createScheduleExceptionPayloadSchema = z
+    .object({
+        kind: z.enum(["holiday", "leave", "absence"]),
+        membershipId: z.string().trim().min(1).nullable().optional(),
+        startsOn: dateSchema,
+        endsOn: dateSchema,
+        reason: z.string().trim().max(500).nullable().optional(),
+    })
+    .superRefine((input, context) => {
+        if (input.endsOn < input.startsOn) {
+            context.addIssue({
+                code: "custom",
+                path: ["endsOn"],
+                message: "End date is before start date.",
+            });
+        }
+        if (
+            input.kind !== "holiday" &&
+            (typeof input.membershipId !== "string" ||
+                input.membershipId.length === 0)
+        ) {
+            context.addIssue({
+                code: "custom",
+                path: ["membershipId"],
+                message: "Select a member for leave or absence.",
+            });
+        }
+        if (
+            input.kind === "holiday" &&
+            typeof input.membershipId === "string"
+        ) {
+            context.addIssue({
+                code: "custom",
+                path: ["membershipId"],
+                message: "A holiday cannot be assigned to a member.",
+            });
+        }
+    });
+
+export function scheduleExceptionFormSchema(messages: {
+    dateInvalid: string;
+    endDateOrder: string;
+    memberRequired: string;
+    reasonMax: string;
+}) {
+    const formDateSchema = z
+        .string()
+        .refine(isCalendarDate, messages.dateInvalid);
+
+    return z
+        .object({
+            kind: z.enum(["holiday", "leave", "absence"]),
+            membershipId: z.string(),
+            startsOn: formDateSchema,
+            endsOn: formDateSchema,
+            reason: z.string().max(500, messages.reasonMax),
+        })
+        .superRefine((input, context) => {
+            if (input.endsOn < input.startsOn) {
+                context.addIssue({
+                    code: "custom",
+                    path: ["endsOn"],
+                    message: messages.endDateOrder,
+                });
+            }
+            if (input.kind !== "holiday" && !input.membershipId.trim()) {
+                context.addIssue({
+                    code: "custom",
+                    path: ["membershipId"],
+                    message: messages.memberRequired,
+                });
+            }
+        });
 }
 
 export const createSchedulePayloadSchema = z

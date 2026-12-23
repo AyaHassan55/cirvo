@@ -2,30 +2,41 @@
 
 import {
     AuthApiError,
+    createOrganizationScheduleException as createOrganizationScheduleExceptionRequest,
     createOrganizationSchedule as createOrganizationScheduleRequest,
+    deleteOrganizationScheduleException as deleteOrganizationScheduleExceptionRequest,
     endOrganizationSchedule as endOrganizationScheduleRequest,
     getOrganizationSchedule as getOrganizationScheduleRequest,
     getOrganizationScheduleExceptions as getOrganizationScheduleExceptionsRequest,
     getOrganizationSchedules as getOrganizationSchedulesRequest,
+    getOrganizationScheduledSession as getOrganizationScheduledSessionRequest,
+    getOrganizationScheduledSessions as getOrganizationScheduledSessionsRequest,
     updateOrganizationSchedule as updateOrganizationScheduleRequest,
 } from "@/lib/auth/api-client";
 import { returnToken } from "@/lib/auth/return-token";
 
 import {
+    createScheduleExceptionPayloadSchema,
     createSchedulePayloadSchema,
     scheduleExceptionFiltersSchema,
     scheduleFiltersSchema,
+    scheduledSessionFiltersSchema,
     updateSchedulePayloadSchema,
 } from "../schemas/schedule.schema";
 import type {
+    CreateScheduleExceptionInput,
     CreateScheduleInput,
     ScheduleActionError,
     ScheduleActionResult,
     ScheduleExceptionFilters,
     ScheduleExceptionListResult,
+    ScheduleExceptionResource,
     ScheduleFilters,
     ScheduleListResult,
     ScheduleResource,
+    ScheduledSessionFilters,
+    ScheduledSessionListResult,
+    ScheduledSessionResource,
     UpdateScheduleInput,
 } from "../types";
 
@@ -150,6 +161,148 @@ export async function getScheduleExceptions(
             error: mapScheduleError(
                 error,
                 "Unable to load schedule exceptions.",
+            ),
+        };
+    }
+}
+
+export async function createScheduleException(
+    input: CreateScheduleExceptionInput,
+): Promise<ScheduleActionResult<ScheduleExceptionResource>> {
+    const parsed = createScheduleExceptionPayloadSchema.safeParse(input);
+    if (!parsed.success) {
+        return validationResult(collectValidationErrors(parsed.error.issues));
+    }
+
+    try {
+        const organizationId = await getOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+        const data = await createOrganizationScheduleExceptionRequest(
+            organizationId,
+            parsed.data,
+        );
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapScheduleError(
+                error,
+                "Unable to create the schedule exception.",
+            ),
+        };
+    }
+}
+
+export async function deleteScheduleException(
+    exceptionId: string,
+): Promise<ScheduleActionResult<void>> {
+    if (!exceptionId.trim()) {
+        return validationResult({
+            exceptionId: ["Schedule exception ID is required."],
+        });
+    }
+
+    try {
+        const organizationId = await getOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+        await deleteOrganizationScheduleExceptionRequest(
+            organizationId,
+            exceptionId,
+        );
+        return { success: true, data: undefined };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapScheduleError(
+                error,
+                "Unable to delete the schedule exception.",
+            ),
+        };
+    }
+}
+
+export async function getScheduledSessions(
+    filters: ScheduledSessionFilters,
+): Promise<ScheduleActionResult<ScheduledSessionListResult>> {
+    const parsed = scheduledSessionFiltersSchema.safeParse(filters);
+    if (!parsed.success) {
+        return validationResult(collectValidationErrors(parsed.error.issues));
+    }
+
+    try {
+        const organizationId = await getOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+        const data = await getOrganizationScheduledSessionsRequest(
+            organizationId,
+            parsed.data,
+        );
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapScheduleError(
+                error,
+                "Unable to load scheduled sessions.",
+            ),
+        };
+    }
+}
+
+export async function getScheduledSession(
+    sessionId: string,
+): Promise<ScheduleActionResult<ScheduledSessionResource>> {
+    if (!sessionId.trim()) {
+        return validationResult({
+            sessionId: ["Scheduled session ID is required."],
+        });
+    }
+
+    try {
+        const organizationId = await getOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+        const data = await getOrganizationScheduledSessionRequest(
+            organizationId,
+            sessionId,
+        );
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapScheduleError(
+                error,
+                "Unable to load this scheduled session.",
             ),
         };
     }

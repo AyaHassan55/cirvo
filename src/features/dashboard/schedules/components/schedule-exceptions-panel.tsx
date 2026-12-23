@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import {
+    ChevronLeft,
+    ChevronRight,
+    Plus,
+    RefreshCw,
+    Trash2,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -12,19 +18,26 @@ import {
 } from "@/features/dashboard/shared/components/app-select";
 
 import { useScheduleExceptions } from "../hooks/use-schedule-exceptions";
-import type { ScheduleExceptionFilters } from "../types";
+import type {
+    ScheduleExceptionFilters,
+    ScheduleExceptionResource,
+} from "../types";
 import { getScheduleErrorMessage } from "../utils/schedules";
+import { CreateScheduleExceptionDialog } from "./create-schedule-exception-dialog";
+import { DeleteScheduleExceptionDialog } from "./delete-schedule-exception-dialog";
 
 interface ScheduleExceptionsPanelProps {
     organizationId: string;
     memberOptions: AppSelectOption[];
     membersLoading: boolean;
+    membersError: boolean;
 }
 
 export function ScheduleExceptionsPanel({
     organizationId,
     memberOptions,
     membersLoading,
+    membersError,
 }: ScheduleExceptionsPanelProps) {
     const t = useTranslations("dashboard.schedules");
     const tFeedback = useTranslations("dashboard.schedules.feedback");
@@ -33,6 +46,9 @@ export function ScheduleExceptionsPanel({
     const [from, setFrom] = useState("");
     const [to, setTo] = useState("");
     const [membershipId, setMembershipId] = useState("");
+    const [createOpen, setCreateOpen] = useState(false);
+    const [deletingException, setDeletingException] =
+        useState<ScheduleExceptionResource | null>(null);
     const [filters, setFilters] = useState<ScheduleExceptionFilters>({
         page: 1,
     });
@@ -69,13 +85,23 @@ export function ScheduleExceptionsPanel({
 
     return (
         <section className="grid gap-4 rounded-[14px] border border-border bg-card p-4 sm:p-5">
-            <header className="grid gap-1">
-                <h2 className="text-base font-semibold text-foreground">
-                    {t("exceptions.title")}
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                    {t("exceptions.subtitle")}
-                </p>
+            <header className="flex flex-wrap items-start justify-between gap-3">
+                <div className="grid gap-1">
+                    <h2 className="text-base font-semibold text-foreground">
+                        {t("exceptions.title")}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                        {t("exceptions.subtitle")}
+                    </p>
+                </div>
+                <Button
+                    type="button"
+                    variant="gradient"
+                    onClick={() => setCreateOpen(true)}
+                >
+                    <Plus aria-hidden className="size-4" />
+                    {t("exceptions.create")}
+                </Button>
             </header>
 
             <form
@@ -111,7 +137,7 @@ export function ScheduleExceptionsPanel({
                         }
                         options={memberOptions}
                         ariaLabel={t("exceptions.member")}
-                        disabled={membersLoading}
+                        disabled={membersLoading || membersError}
                         triggerClassName="h-10 w-full rounded-lg"
                     />
                 </label>
@@ -136,6 +162,11 @@ export function ScheduleExceptionsPanel({
             {isInvalidRange ? (
                 <p role="alert" className="text-sm text-destructive">
                     {t("exceptions.invalidRange")}
+                </p>
+            ) : null}
+            {membersError ? (
+                <p role="alert" className="text-sm text-destructive">
+                    {t("feedback.assignmentsFailed")}
                 </p>
             ) : null}
 
@@ -168,7 +199,7 @@ export function ScheduleExceptionsPanel({
                     {query.data.items.map((exception) => (
                         <li
                             key={exception.id}
-                            className="grid gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                            className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center"
                         >
                             <div className="grid min-w-0 gap-1">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -197,6 +228,22 @@ export function ScheduleExceptionsPanel({
                                     ? ` – ${exception.endsOn}`
                                     : ""}
                             </p>
+                            <Button
+                                type="button"
+                                variant="destructive"
+                                size="sm"
+                                aria-label={t("exceptions.deleteItem", {
+                                    kind: t(
+                                        `exceptions.kinds.${exception.kind}`,
+                                    ),
+                                })}
+                                onClick={() =>
+                                    setDeletingException(exception)
+                                }
+                            >
+                                <Trash2 aria-hidden className="size-4" />
+                                {t("exceptions.delete")}
+                            </Button>
                         </li>
                     ))}
                 </ul>
@@ -271,6 +318,23 @@ export function ScheduleExceptionsPanel({
                         </Button>
                     </div>
                 </div>
+            ) : null}
+
+            {createOpen ? (
+                <CreateScheduleExceptionDialog
+                    organizationId={organizationId}
+                    memberOptions={memberOptions}
+                    membersLoading={membersLoading}
+                    membersError={membersError}
+                    onClose={() => setCreateOpen(false)}
+                />
+            ) : null}
+            {deletingException ? (
+                <DeleteScheduleExceptionDialog
+                    organizationId={organizationId}
+                    exception={deletingException}
+                    onClose={() => setDeletingException(null)}
+                />
             ) : null}
         </section>
     );

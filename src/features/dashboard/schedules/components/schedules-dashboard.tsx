@@ -17,6 +17,7 @@ import { EditScheduleDialog } from "./edit-schedule-dialog";
 import { NewScheduleDialog } from "./new-schedule-dialog";
 import { ScheduleDetailsDialog } from "./schedule-details-dialog";
 import { ScheduleExceptionsPanel } from "./schedule-exceptions-panel";
+import { ScheduledSessionsPanel } from "./scheduled-sessions-panel";
 import { SchedulesControls } from "./schedules-controls";
 import { WeekGrid } from "./week-grid";
 
@@ -313,6 +314,16 @@ export function SchedulesDashboard({
                 organizationId={organizationId}
                 memberOptions={membersOptions}
                 membersLoading={membersQuery.isPending}
+                membersError={membersQuery.isError}
+            />
+            <ScheduledSessionsPanel
+                organizationId={organizationId}
+                memberOptions={membersOptions}
+                teamOptions={teamsOptions}
+                membersLoading={membersQuery.isPending}
+                membersError={membersQuery.isError}
+                teamsLoading={teamsQuery.isPending}
+                teamsError={teamsQuery.isError}
             />
 
             {dialogOpen ? (

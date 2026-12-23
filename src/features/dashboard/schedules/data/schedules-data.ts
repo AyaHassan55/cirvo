@@ -4,6 +4,7 @@ import type {
     ScheduleAudienceFilter,
     ScheduleEvent,
     ScheduleResource,
+    ScheduledSessionResource,
 } from "../types";
 import {
     getScheduleWeekday,
@@ -154,4 +155,28 @@ export function formatTimeRange(
         }).format(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60));
 
     return `${format(start)} – ${format(end)}`;
+}
+
+export function formatScheduledSessionTimeRange(
+    session: ScheduledSessionResource,
+    locale: string,
+): string {
+    const start = new Date(session.startsAt);
+    const end = new Date(session.endsAt);
+    if (Number.isNaN(start.valueOf()) || Number.isNaN(end.valueOf())) {
+        return `${session.startsAt} – ${session.endsAt}`;
+    }
+
+    const options: Intl.DateTimeFormatOptions = {
+        hour: "numeric",
+        minute: "2-digit",
+    };
+    if (session.timezone) options.timeZone = session.timezone;
+
+    try {
+        const formatter = new Intl.DateTimeFormat(intlLocale(locale), options);
+        return `${formatter.format(start)} – ${formatter.format(end)}`;
+    } catch {
+        return `${session.startsAt} – ${session.endsAt}`;
+    }
 }
