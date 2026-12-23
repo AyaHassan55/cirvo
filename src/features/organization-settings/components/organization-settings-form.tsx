@@ -1,8 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useTheme } from "next-themes";
+import { useLocale, useTranslations } from "next-intl";
+import { useMemo, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { DashboardPageHeader } from "@/features/dashboard/shared/components/dash
 import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
 import { PreferencesView } from "@/features/preferences/components/preferences-view";
 import type { PreferencesSection } from "@/features/preferences/types";
+import { usePathname, useRouter } from "@/i18n/navigation";
 
 import { useUpdateOrganizationSettings } from "../hooks/use-update-organization-settings";
 import { createOrganizationSettingsSchema } from "../schemas/organization-settings.schema";
@@ -36,6 +38,30 @@ export function OrganizationSettingsForm({
     const tValidation = useTranslations("dashboardPreferences.validation");
     const { saveOrganizationSettings, isPending } =
         useUpdateOrganizationSettings();
+
+    const { resolvedTheme, setTheme } = useTheme();
+    const locale = useLocale();
+    const pathname = usePathname();
+    const router = useRouter();
+    const [isLocalePending, startLocaleTransition] = useTransition();
+
+    const isDarkMode = resolvedTheme === "dark";
+    const isArabicInterface = locale === "ar";
+
+    const handleDarkModeChange = (checked: boolean) => {
+        setTheme(checked ? "dark" : "light");
+    };
+
+    const handleArabicInterfaceChange = (checked: boolean) => {
+        const nextLocale = checked ? "ar" : "en";
+        if (nextLocale === locale) {
+            return;
+        }
+
+        startLocaleTransition(() => {
+            router.replace(pathname, { locale: nextLocale });
+        });
+    };
 
     const schema = useMemo(
         () =>
@@ -218,6 +244,21 @@ export function OrganizationSettingsForm({
             id: "appearance",
             title: t("sections.appearance.title"),
             toggles: [
+                {
+                    id: "dark-mode",
+                    label: t("sections.appearance.toggles.darkMode.label"),
+                    checked: isDarkMode,
+                    onCheckedChange: handleDarkModeChange,
+                },
+                {
+                    id: "arabic-interface",
+                    label: t(
+                        "sections.appearance.toggles.arabicInterface.label",
+                    ),
+                    checked: isArabicInterface,
+                    onCheckedChange: handleArabicInterfaceChange,
+                    disabled: isLocalePending,
+                },
                 {
                     id: "recording-consent",
                     label: t(
