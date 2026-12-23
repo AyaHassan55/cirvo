@@ -1,177 +1,334 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/features/auth/components/phone-input";
+import { formatPhoneForBackend } from "@/features/auth/utils/phone";
 
-const PHONE_LINE_PATTERN = /^\+?[0-9\s()-]+$/;
-
-function isValidPhoneLine(line: string): boolean {
-    if (!PHONE_LINE_PATTERN.test(line)) return false;
-    const digits = line.replace(/\D/g, "").length;
-    return digits >= 7 && digits <= 15;
-}
+import { useCreateMember } from "../hooks/use-create-member";
+import {
+    createMemberFormSchema,
+    toCreateMemberInput,
+    type CreateMemberFormInput,
+    type CreateMemberFormOutput,
+} from "../schemas/member.schema";
+import { MEMBER_ROLES, type MemberRole } from "../types";
+import {
+    getMembersErrorMessage,
+    mapBackendFieldToFormField,
+    MembersRequestError,
+} from "../utils/members";
+import { AppSelect } from "../../shared/components/app-select";
 
 interface InviteMembersDialogProps {
     onClose: () => void;
 }
 
+const FIELD_CLASS =
+    "h-11 rounded-[12px] border-gray-400 bg-card px-3.5 font-inter text-14 leading-5 font-semibold text-gray-950";
+
 /**
- * "Invite members" dialog (Figma 360:21042): one phone number per line and
- * the SMS invite note. Follows the `NewScheduleDialog` / `CsvExportDialog`
- * pattern for overlay, focus, Escape, scroll lock and focus restore.
+ * Create-member dialog matching the existing Figma modal style. Uses the real
+ * POST /orgs/{organization}/members flow with client-side validation and maps
+ * backend field validation errors back onto the form fields.
  */
 export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
-    const t = useTranslations("dashboard");
-    const titleId = useId();
-    const subtitleId = useId();
-    const phonesId = useId();
-    const errorId = useId();
-    const dialogRef = useRef<HTMLDivElement>(null);
-    const openerRef = useRef<HTMLElement | null>(null);
-    const onCloseRef = useRef(onClose);
-    const [phones, setPhones] = useState("");
-    const [error, setError] = useState<string | null>(null);
+    const t = useTranslations("dashboard.members.dialog");
+    const tValidation = useTranslations("dashboard.members.dialog.errors");
+    const tRoles = useTranslations("dashboard.members.roles");
+    const tFeedback = useTranslations("dashboard.members.feedback");
 
-    useEffect(() => {
-        onCloseRef.current = onClose;
-    }, [onClose]);
+    const { createMember, isPending } = useCreateMember();
+    const [formError, setFormError] = useState<string | null>(null);
 
-    useEffect(() => {
-        openerRef.current =
-            document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        dialogRef.current?.focus();
+    const schema = useMemo(
+        () =>
+            createMemberFormSchema({
+                nameRequired: tValidation("nameRequired"),
+                nameMax: tValidation("nameMax"),
+                phoneRequired: tValidation("phoneRequired"),
+                phoneInvalid: tValidation("phoneInvalid"),
+                countryInvalid: tValidation("countryInvalid"),
+                roleRequired: tValidation("roleRequired"),
+            }),
+        [tValidation],
+    );
 
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") onCloseRef.current();
-        };
-        document.addEventListener("keydown", onKeyDown);
+    const {
+        control,
+        register,
+        handleSubmit,
+        setError,
+        setValue,
+        formState: { errors },
+    } = useForm<CreateMemberFormInput, unknown, CreateMemberFormOutput>({
+        resolver: zodResolver(schema),
+        defaultValues: {
+            name: "",
+            phone: "",
+            countryCode: "EG",
+            role: "student",
+        },
+        mode: "onSubmit",
+    });
 
-        return () => {
-            document.body.style.overflow = previousOverflow;
-            document.removeEventListener("keydown", onKeyDown);
-            openerRef.current?.focus();
-        };
-    }, []);
+    const countryCode = useWatch({ control, name: "countryCode" });
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const lines = phones
-            .split(/\r?\n/)
-            .map((line) => line.trim())
-            .filter(Boolean);
+    const roleOptions = useMemo(
+        () =>
+            MEMBER_ROLES.map((role) => ({
+                value: role,
+                label: tRoles(role),
+            })),
+        [tRoles],
+    );
 
-        if (lines.length === 0) {
-            setError(t("members.dialog.errors.phones"));
+    const onSubmit = handleSubmit(async (values) => {
+        setFormError(null);
+
+        let internationalPhone: string;
+        try {
+            internationalPhone = formatPhoneForBackend(
+                values.phone,
+                values.countryCode,
+            );
+        } catch {
+            setError("phone", {
+                type: "server",
+                message: tValidation("phoneInvalid"),
+            });
             return;
         }
-        if (lines.some((line) => !isValidPhoneLine(line))) {
-            setError(t("members.dialog.errors.invalid"));
-            return;
-        }
 
-        setError(null);
-        toast.success(t("members.dialog.sent"));
-        onClose();
-    };
+        const payload = toCreateMemberInput({
+            ...values,
+            phone: internationalPhone,
+        });
+
+        try {
+            await createMember(payload);
+            onClose();
+        } catch (error) {
+            if (error instanceof MembersRequestError) {
+                let mappedFieldError = false;
+
+                if (error.code === "VALIDATION" && error.errors) {
+                    for (const [field, messages] of Object.entries(
+                        error.errors,
+                    )) {
+                        const formField = mapBackendFieldToFormField(field);
+                        const message = messages.find(Boolean);
+
+                        if (formField && message) {
+                            setError(formField, {
+                                type: "server",
+                                message,
+                            });
+                            mappedFieldError = true;
+                        }
+                    }
+                }
+
+                if (!mappedFieldError) {
+                    setFormError(
+                        getMembersErrorMessage(
+                            error,
+                            tFeedback,
+                            "createFailed",
+                        ),
+                    );
+                }
+            } else {
+                setFormError(tFeedback("createFailed"));
+            }
+        }
+    });
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-gray-50/75 p-4"
-            onMouseDown={(event) => {
-                if (event.target === event.currentTarget) onClose();
+        <Dialog
+            open
+            onOpenChange={(open) => {
+                if (!open && !isPending) onClose();
             }}
         >
-            <div
-                ref={dialogRef}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                aria-describedby={subtitleId}
-                tabIndex={-1}
-                className="my-auto flex min-h-[399px] w-full max-w-[635px] flex-col justify-center rounded-24 bg-card p-6 outline-none"
+            <DialogContent
+                showCloseButton={false}
+                className="my-auto flex max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-[635px] flex-col gap-6 overflow-y-auto rounded-24 bg-card p-6 text-foreground sm:max-w-[635px]"
             >
                 <form
-                    onSubmit={handleSubmit}
+                    onSubmit={onSubmit}
                     noValidate
                     className="flex w-full flex-col gap-6"
                 >
-                    {/* Header */}
                     <div className="flex w-full flex-col gap-3">
-                        <h2
-                            id={titleId}
-                            className="font-inter text-24 leading-7.5 font-bold text-gray-950"
-                        >
-                            {t("members.dialog.title")}
-                        </h2>
-                        <p
-                            id={subtitleId}
-                            className="font-inter text-16 leading-5.5 text-gray-400"
-                        >
-                            {t("members.dialog.subtitle")}
-                        </p>
+                        <DialogTitle className="font-inter text-24 leading-7.5 font-bold text-gray-950">
+                            {t("title")}
+                        </DialogTitle>
+                        <DialogDescription className="font-inter text-16 leading-5.5 text-gray-400">
+                            {t("subtitle")}
+                        </DialogDescription>
                     </div>
 
-                    {/* Phone numbers */}
                     <div className="flex w-full flex-col gap-2">
                         <label
-                            htmlFor={phonesId}
+                            htmlFor="member-name"
                             className="font-pjs text-14 leading-5 font-semibold text-gray-950"
                         >
-                            {t("members.dialog.label")}
+                            {t("nameLabel")}
                         </label>
-                        <textarea
-                            id={phonesId}
-                            value={phones}
-                            onChange={(event) => {
-                                setPhones(event.target.value);
-                                if (error) setError(null);
-                            }}
-                            placeholder={t("members.dialog.placeholder")}
-                            aria-invalid={Boolean(error)}
-                            aria-describedby={error ? errorId : undefined}
-                            className={`h-[113px] w-full resize-none rounded-[12px] border bg-card p-3.5 font-inter text-14 leading-5 font-semibold text-gray-950 outline-none transition-colors placeholder:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
-                                error
-                                    ? "border-error-500"
-                                    : "border-gray-400"
-                            }`}
+                        <Input
+                            id="member-name"
+                            autoComplete="name"
+                            placeholder={t("namePlaceholder")}
+                            disabled={isPending}
+                            aria-invalid={Boolean(errors.name)}
+                            aria-describedby={
+                                errors.name ? "member-name-error" : undefined
+                            }
+                            className={FIELD_CLASS}
+                            {...register("name")}
                         />
-                        {error && (
+                        {errors.name ? (
                             <p
-                                id={errorId}
+                                id="member-name-error"
                                 role="alert"
                                 className="text-12 leading-4 text-error-500"
                             >
-                                {error}
+                                {errors.name.message}
                             </p>
-                        )}
+                        ) : null}
                     </div>
 
-                    {/* Footer */}
-                    <div className="flex w-full flex-wrap items-center justify-end gap-4 sm:gap-6">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="h-10 min-w-[81px] rounded-8 border border-gray-300 px-4 font-pjs text-14 leading-none font-semibold text-gray-400 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                    <div className="flex w-full flex-col gap-2">
+                        <label
+                            htmlFor="member-phone"
+                            className="font-pjs text-14 leading-5 font-semibold text-gray-950"
                         >
-                            {t("members.dialog.close")}
-                        </button>
+                            {t("phoneLabel")}
+                        </label>
+                        <Controller
+                            name="phone"
+                            control={control}
+                            render={({ field }) => (
+                                <PhoneInput
+                                    id="member-phone"
+                                    name={field.name}
+                                    value={field.value}
+                                    onChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    countryCode={countryCode}
+                                    onCountryCodeChange={(value) =>
+                                        setValue("countryCode", value, {
+                                            shouldValidate: true,
+                                            shouldDirty: true,
+                                        })
+                                    }
+                                    disabled={isPending}
+                                    invalid={
+                                        Boolean(errors.phone) ||
+                                        Boolean(errors.countryCode)
+                                    }
+                                    inputClassName={FIELD_CLASS}
+                                    countryButtonClassName="h-11 rounded-[12px] border-gray-400 bg-card font-inter text-14 leading-5 font-semibold text-gray-950"
+                                />
+                            )}
+                        />
+                        {errors.phone || errors.countryCode ? (
+                            <p
+                                id="member-phone-error"
+                                role="alert"
+                                className="text-12 leading-4 text-error-500"
+                            >
+                                {errors.phone?.message ??
+                                    errors.countryCode?.message}
+                            </p>
+                        ) : null}
+                    </div>
+
+                    <div className="flex w-full flex-col gap-2">
+                        <label
+                            htmlFor="member-role"
+                            className="font-pjs text-14 leading-5 font-semibold text-gray-950"
+                        >
+                            {t("roleLabel")}
+                        </label>
+                        <Controller
+                            name="role"
+                            control={control}
+                            render={({ field }) => (
+                                <AppSelect
+                                    id="member-role"
+                                    value={field.value}
+                                    onValueChange={(value) =>
+                                        field.onChange(value as MemberRole)
+                                    }
+                                    ariaLabel={t("roleLabel")}
+                                    ariaDescribedBy={
+                                        errors.role
+                                            ? "member-role-error"
+                                            : undefined
+                                    }
+                                    placeholder={t("rolePlaceholder")}
+                                    options={roleOptions}
+                                    invalid={Boolean(errors.role)}
+                                    disabled={isPending}
+                                    triggerClassName="h-11! w-full justify-between rounded-[12px] border-gray-400 bg-card px-3.5 font-inter text-14 leading-5 font-semibold text-gray-950"
+                                />
+                            )}
+                        />
+                        {errors.role ? (
+                            <p
+                                id="member-role-error"
+                                role="alert"
+                                className="text-12 leading-4 text-error-500"
+                            >
+                                {errors.role.message}
+                            </p>
+                        ) : null}
+                    </div>
+
+                    {formError ? (
+                        <p
+                            role="alert"
+                            className="rounded-[10px] border border-destructive/30 bg-destructive/10 px-3.5 py-3 font-inter text-14 leading-5 text-destructive"
+                        >
+                            {formError}
+                        </p>
+                    ) : null}
+
+                    <div className="flex w-full flex-wrap items-center justify-end gap-4 sm:gap-6">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={onClose}
+                            disabled={isPending}
+                            className="h-10 min-w-[81px] rounded-8 border-gray-300 px-4 font-pjs text-14 leading-none font-semibold text-gray-400 hover:bg-gray-50"
+                        >
+                            {t("close")}
+                        </Button>
                         <Button
                             type="submit"
                             variant="gradient"
-                            className="h-10 min-w-[160px] rounded-[8px] px-4 font-pjs text-14 leading-none font-semibold"
+                            isLoading={isPending}
+                            loadingText={t("submitting")}
+                            className="h-10 min-w-[160px] rounded-[8px] px-4 font-pjs text-14 text-white leading-none font-semibold"
                         >
-                            {t("members.dialog.send")}
+                            {t("submit")}
                         </Button>
                     </div>
                 </form>
-            </div>
-        </div>
+            </DialogContent>
+        </Dialog>
     );
 }

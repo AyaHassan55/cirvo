@@ -271,7 +271,7 @@
     "members": {
         "page": {
             "title": "Members",
-            "subtitle": "46 members across 3 teams"
+            "subtitle": "Manage your organization's members, roles, and teams."
         },
         "invite": "Invite member",
         "filters": {
@@ -279,7 +279,16 @@
             "all": "All",
             "mentors": "Mentors",
             "students": "Students",
-            "pendingInvites": "Pending invites"
+            "pendingInvites": "Pending invites",
+            "allTeams": "All teams",
+            "searchLabel": "Search members",
+            "searchPlaceholder": "Search by name or phone...",
+            "clearSearch": "Clear search"
+        },
+        "roles": {
+            "admin": "Admin",
+            "mentor": "Mentor",
+            "student": "Student"
         },
         "columns": {
             "member": "Member",
@@ -291,28 +300,56 @@
         },
         "presence": {
             "online": "Online",
-            "away": "Away",
-            "offline": "Offline",
-            "inMeeting": "In a meeting"
+            "offline": "Offline"
         },
-        "membership": {
+        "status": {
             "active": "Active",
-            "invitePending": "Invite pending"
+            "invited": "Invite pending",
+            "deactivated": "Deactivated"
         },
+        "noTeam": "No team",
         "revokeSessions": "Revoke sessions",
-        "revoked": "Sessions revoked for {name}.",
+        "revokeUnavailable": "Session controls are not available yet.",
         "tableEmpty": "No members match these filters.",
+        "errorTitle": "Couldn't load members",
+        "pagination": {
+            "summary": "Showing {from}–{to} of {total}",
+            "page": "Page {current} of {total}",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "feedback": {
+            "created": "{name} was added to the organization.",
+            "createFailed": "Unable to create member. Please try again.",
+            "loadFailed": "Unable to load members. Please try again.",
+            "loadErrorTitle": "Couldn't load members",
+            "retry": "Try again",
+            "retrying": "Retrying...",
+            "networkError": "Network error. Check your connection and try again.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You don't have permission to manage members.",
+            "rateLimited": "Too many requests. Please wait a moment and try again.",
+            "validation": "Please check the member details and try again.",
+            "noOrganization": "No organization is linked to your account."
+        },
         "dialog": {
-            "title": "Invite members",
-            "subtitle": "They’ll get an SMS invite to join Masar Bootcamp.",
-            "label": "Phone numbers, one per line",
-            "placeholder": "+20 10 5555 0101\n+20 11 5555 0202",
+            "title": "Invite member",
+            "subtitle": "Create a member account and assign their role.",
+            "nameLabel": "Full name",
+            "namePlaceholder": "Enter full name",
+            "phoneLabel": "Phone number",
+            "roleLabel": "Role",
+            "rolePlaceholder": "Select a role",
             "close": "Close",
-            "send": "Send invitation",
-            "sent": "Invitation sent.",
+            "submit": "Create member",
+            "submitting": "Creating member...",
             "errors": {
-                "phones": "Enter at least one phone number.",
-                "invalid": "Enter a valid phone number on each line."
+                "nameRequired": "Full name is required.",
+                "nameMax": "Full name must be 120 characters or fewer.",
+                "phoneRequired": "Phone number is required.",
+                "phoneInvalid": "Enter a valid phone number for the selected country.",
+                "countryInvalid": "Select a valid country.",
+                "roleRequired": "Select a role."
             }
         }
     },

@@ -271,7 +271,7 @@
     "members": {
         "page": {
             "title": "الأعضاء",
-            "subtitle": "46 عضوًا عبر 3 فرق"
+            "subtitle": "إدارة أعضاء مؤسستك وأدوارهم وفرقهم."
         },
         "invite": "دعوة عضو",
         "filters": {
@@ -279,7 +279,16 @@
             "all": "الكل",
             "mentors": "الموجهون",
             "students": "الطلاب",
-            "pendingInvites": "الدعوات المعلقة"
+            "pendingInvites": "الدعوات المعلقة",
+            "allTeams": "كل الفرق",
+            "searchLabel": "البحث في الأعضاء",
+            "searchPlaceholder": "ابحث بالاسم أو رقم الهاتف...",
+            "clearSearch": "مسح البحث"
+        },
+        "roles": {
+            "admin": "مسؤول",
+            "mentor": "مشرف",
+            "student": "طالب"
         },
         "columns": {
             "member": "العضو",
@@ -291,28 +300,56 @@
         },
         "presence": {
             "online": "متصل",
-            "away": "بعيد",
-            "offline": "غير متصل",
-            "inMeeting": "في اجتماع"
+            "offline": "غير متصل"
         },
-        "membership": {
+        "status": {
             "active": "نشط",
-            "invitePending": "دعوة معلقة"
+            "invited": "دعوة معلقة",
+            "deactivated": "معطل"
         },
+        "noTeam": "بدون فريق",
         "revokeSessions": "إلغاء الجلسات",
-        "revoked": "تم إلغاء جلسات {name}.",
+        "revokeUnavailable": "التحكم في الجلسات غير متاح حاليًا.",
         "tableEmpty": "لا يوجد أعضاء يطابقون هذه التصفية.",
+        "errorTitle": "تعذر تحميل الأعضاء",
+        "pagination": {
+            "summary": "عرض {from}–{to} من {total}",
+            "page": "الصفحة {current} من {total}",
+            "previous": "السابق",
+            "next": "التالي"
+        },
+        "feedback": {
+            "created": "تمت إضافة {name} إلى المؤسسة.",
+            "createFailed": "تعذر إنشاء العضو. يرجى المحاولة مرة أخرى.",
+            "loadFailed": "تعذر تحميل الأعضاء. يرجى المحاولة مرة أخرى.",
+            "loadErrorTitle": "تعذر تحميل الأعضاء",
+            "retry": "إعادة المحاولة",
+            "retrying": "جارٍ إعادة المحاولة...",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك إذن لإدارة الأعضاء.",
+            "rateLimited": "طلبات كثيرة جدًا. يرجى الانتظار لحظة والمحاولة مرة أخرى.",
+            "validation": "يرجى التحقق من بيانات العضو والمحاولة مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك."
+        },
         "dialog": {
-            "title": "دعوة أعضاء",
-            "subtitle": "ستصلهم دعوة عبر رسالة نصية للانضمام إلى معسكر مسار.",
-            "label": "أرقام الهواتف، رقم في كل سطر",
-            "placeholder": "+20 10 5555 0101\n+20 11 5555 0202",
+            "title": "دعوة عضو",
+            "subtitle": "أنشئ حساب عضو وعيّن دوره.",
+            "nameLabel": "الاسم الكامل",
+            "namePlaceholder": "أدخل الاسم الكامل",
+            "phoneLabel": "رقم الهاتف",
+            "roleLabel": "الدور",
+            "rolePlaceholder": "اختر الدور",
             "close": "إغلاق",
-            "send": "إرسال الدعوة",
-            "sent": "تم إرسال الدعوة.",
+            "submit": "إنشاء عضو",
+            "submitting": "جارٍ إنشاء العضو...",
             "errors": {
-                "phones": "أدخل رقم هاتف واحدًا على الأقل.",
-                "invalid": "أدخل رقم هاتف صحيحًا في كل سطر."
+                "nameRequired": "الاسم الكامل مطلوب.",
+                "nameMax": "يجب ألا يتجاوز الاسم الكامل 120 حرفًا.",
+                "phoneRequired": "رقم الهاتف مطلوب.",
+                "phoneInvalid": "أدخل رقم هاتف صحيحًا للدولة المختارة.",
+                "countryInvalid": "اختر دولة صحيحة.",
+                "roleRequired": "اختر الدور."
             }
         }
     },

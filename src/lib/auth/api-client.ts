@@ -4,6 +4,16 @@ import type {
     Organization,
     OrganizationUpdateInput,
 } from "@/features/organization-settings/types";
+import type {
+    CreateMemberInput,
+    Member,
+    MemberAvatar,
+    MemberRole,
+    MembersListResult,
+    MembersQueryParams,
+    MemberStatus,
+    MemberTeam,
+} from "@/features/dashboard/members/types";
 import {
     AuthError,
     type BackendCookieJar,
@@ -101,7 +111,8 @@ export type AuthApiErrorCode =
     | "UNAUTHORIZED"
     | "FORBIDDEN"
     | "SERVER_ERROR"
-    | "NETWORK_ERROR";
+    | "NETWORK_ERROR"
+    | "INVALID_RESPONSE";
 
 export class AuthApiError extends Error {
     code: AuthApiErrorCode;
@@ -811,6 +822,256 @@ export async function updateOrganization(
     );
 
     return parseOrganizationResponse(response);
+}
+
+const MEMBER_ROLE_VALUES = new Set<MemberRole>([
+    "admin",
+    "mentor",
+    "student",
+]);
+const MEMBER_STATUS_VALUES = new Set<MemberStatus>([
+    "active",
+    "invited",
+    "deactivated",
+]);
+
+function invalidMemberResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid member response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function parseMemberAvatar(value: unknown): MemberAvatar | null {
+    if (!isRecord(value)) {
+        return null;
+    }
+
+    return {
+        color: typeof value.color === "string" ? value.color : null,
+        face: typeof value.face === "string" ? value.face : null,
+        skin: typeof value.skin === "string" ? value.skin : null,
+        hair: typeof value.hair === "string" ? value.hair : null,
+        hair_color:
+            typeof value.hair_color === "string"
+                ? value.hair_color
+                : typeof value.hairColor === "string"
+                  ? value.hairColor
+                  : null,
+    };
+}
+
+function parseMemberTeam(value: unknown): MemberTeam | null {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.name !== "string"
+    ) {
+        return null;
+    }
+
+    return { id: value.id, name: value.name };
+}
+
+function parseMember(value: unknown, status?: number): Member {
+    if (!isRecord(value) || typeof value.id !== "string") {
+        throw invalidMemberResponse(status);
+    }
+
+    const user = isRecord(value.user) ? value.user : null;
+    if (!user || typeof user.id !== "string") {
+        throw invalidMemberResponse(status);
+    }
+
+    if (
+        typeof value.role !== "string" ||
+        !MEMBER_ROLE_VALUES.has(value.role as MemberRole)
+    ) {
+        throw invalidMemberResponse(status);
+    }
+
+    if (
+        typeof value.status !== "string" ||
+        !MEMBER_STATUS_VALUES.has(value.status as MemberStatus)
+    ) {
+        throw invalidMemberResponse(status);
+    }
+
+    const teams = Array.isArray(value.teams)
+        ? value.teams
+              .map(parseMemberTeam)
+              .filter((team): team is MemberTeam => team !== null)
+        : [];
+
+    return {
+        id: value.id,
+        role: value.role as MemberRole,
+        status: value.status as MemberStatus,
+        user: {
+            id: user.id,
+            name: typeof user.name === "string" ? user.name : "",
+            phone: typeof user.phone === "string" ? user.phone : null,
+            avatar: parseMemberAvatar(user.avatar),
+        },
+        teams,
+        lastSeenAt:
+            typeof value.last_seen_at === "string"
+                ? value.last_seen_at
+                : null,
+        sessionsRevokedAt:
+            typeof value.sessions_revoked_at === "string"
+                ? value.sessions_revoked_at
+                : null,
+        createdAt:
+            typeof value.created_at === "string" ? value.created_at : "",
+    };
+}
+
+function parseMembersListResponse(
+    response: Response,
+    payload: unknown,
+): MembersListResult {
+    if (
+        !isRecord(payload) ||
+        !Array.isArray(payload.data) ||
+        !isRecord(payload.meta)
+    ) {
+        throw invalidMemberResponse(response.status);
+    }
+
+    const meta = payload.meta;
+    const items = payload.data.map((item) =>
+        parseMember(item, response.status),
+    );
+
+    return {
+        items,
+        meta: {
+            currentPage:
+                typeof meta.current_page === "number"
+                    ? meta.current_page
+                    : 1,
+            lastPage:
+                typeof meta.last_page === "number" ? meta.last_page : 1,
+            perPage:
+                typeof meta.per_page === "number"
+                    ? meta.per_page
+                    : items.length,
+            total:
+                typeof meta.total === "number"
+                    ? meta.total
+                    : items.length,
+            from: typeof meta.from === "number" ? meta.from : null,
+            to: typeof meta.to === "number" ? meta.to : null,
+        },
+    };
+}
+
+function parseMemberResource(
+    response: Response,
+    payload: unknown,
+): Member {
+    if (!isRecord(payload)) {
+        throw invalidMemberResponse(response.status);
+    }
+
+    return parseMember(payload.data, response.status);
+}
+
+function parseMemberTeamsResponse(
+    response: Response,
+    payload: unknown,
+): MemberTeam[] {
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
+        throw invalidMemberResponse(response.status);
+    }
+
+    return payload.data
+        .map(parseMemberTeam)
+        .filter((team): team is MemberTeam => team !== null);
+}
+
+/**
+ * List organization members (GET /orgs/{organization}/members).
+ * Filtering and pagination are handled by the backend.
+ */
+export async function getOrganizationMembers(
+    organizationId: string,
+    params: MembersQueryParams,
+): Promise<MembersListResult> {
+    const query = new URLSearchParams();
+
+    if (params.role) {
+        query.set("role", params.role);
+    }
+    if (params.status) {
+        query.set("status", params.status);
+    }
+    if (params.search) {
+        query.set("search", params.search);
+    }
+    if (params.teamId) {
+        query.set("team_id", params.teamId);
+    }
+    if (params.page > 1) {
+        query.set("page", String(params.page));
+    }
+
+    const queryString = query.toString();
+    const endpoint = `/orgs/${encodeURIComponent(organizationId)}/members${
+        queryString ? `?${queryString}` : ""
+    }`;
+
+    const { response } = await fetchAuth(endpoint, {
+        method: "GET",
+        cache: "no-store",
+    });
+    const payload: unknown = await response.json().catch(() => null);
+
+    return parseMembersListResponse(response, payload);
+}
+
+/**
+ * List organization teams (GET /orgs/{organization}/teams).
+ * Used to populate the team filter with real backend team ids.
+ */
+export async function getOrganizationTeams(
+    organizationId: string,
+): Promise<MemberTeam[]> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/teams`,
+        {
+            method: "GET",
+            cache: "no-store",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+
+    return parseMemberTeamsResponse(response, payload);
+}
+
+/**
+ * Create an organization member (POST /orgs/{organization}/members).
+ * The returned membership resource may omit list-only fields such as
+ * `teams` and `last_seen_at`; those are normalized to safe defaults.
+ */
+export async function createOrganizationMember(
+    organizationId: string,
+    input: CreateMemberInput,
+): Promise<Member> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/members`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(input),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+
+    return parseMemberResource(response, payload);
 }
 
 /**
