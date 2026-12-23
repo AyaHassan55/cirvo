@@ -1356,6 +1356,23 @@ export async function updateOrganizationSchedule(
     return parseScheduleResource(response, payload);
 }
 
+export async function endOrganizationSchedule(
+    organizationId: string,
+    scheduleId: string,
+): Promise<void> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules/${encodeURIComponent(scheduleId)}`,
+        { method: "DELETE", cache: "no-store" },
+    );
+
+    if (response.status !== 204) {
+        throw new AuthApiError("Invalid schedule termination response.", {
+            code: "INVALID_RESPONSE",
+            status: response.status,
+        });
+    }
+}
+
 /**
  * Create an organization member (POST /orgs/{organization}/members).
  * The returned membership resource may omit list-only fields such as

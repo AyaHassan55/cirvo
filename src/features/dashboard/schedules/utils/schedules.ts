@@ -28,6 +28,7 @@ export type ScheduleFeedbackKey =
     | "loadFailed"
     | "createFailed"
     | "updateFailed"
+    | "endFailed"
     | "notFound"
     | "unauthorized"
     | "forbidden"

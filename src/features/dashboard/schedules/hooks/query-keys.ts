@@ -18,4 +18,8 @@ export const scheduleKeys = {
         [...scheduleKeys.all, "create", organizationId] as const,
     update: (organizationId: string, scheduleId: string) =>
         [...scheduleKeys.all, "update", organizationId, scheduleId] as const,
+    end: (organizationId: string, scheduleId: string) =>
+        [...scheduleKeys.all, "end", organizationId, scheduleId] as const,
+    scheduledSessions: (organizationId: string) =>
+        [...scheduleKeys.all, "scheduled-sessions", organizationId] as const,
 } as const;

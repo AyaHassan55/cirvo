@@ -3,6 +3,7 @@
 import {
     AuthApiError,
     createOrganizationSchedule as createOrganizationScheduleRequest,
+    endOrganizationSchedule as endOrganizationScheduleRequest,
     getOrganizationSchedule as getOrganizationScheduleRequest,
     getOrganizationSchedules as getOrganizationSchedulesRequest,
     updateOrganizationSchedule as updateOrganizationScheduleRequest,
@@ -211,6 +212,35 @@ export async function updateSchedule(
         return {
             success: false,
             error: mapScheduleError(error, "Unable to update the schedule."),
+        };
+    }
+}
+
+export async function endSchedule(
+    scheduleId: string,
+): Promise<ScheduleActionResult<void>> {
+    if (!scheduleId.trim()) {
+        return validationResult({ scheduleId: ["Schedule ID is required."] });
+    }
+
+    try {
+        const organizationId = await getOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+
+        await endOrganizationScheduleRequest(organizationId, scheduleId);
+        return { success: true, data: undefined };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapScheduleError(error, "Unable to end the schedule."),
         };
     }
 }
