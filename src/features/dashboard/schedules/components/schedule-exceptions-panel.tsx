@@ -84,16 +84,11 @@ export function ScheduleExceptionsPanel({
         : null;
 
     return (
-        <section className="grid gap-4 rounded-[14px] border border-border bg-card p-4 sm:p-5">
-            <header className="flex flex-wrap items-start justify-between gap-3">
-                <div className="grid gap-1">
-                    <h2 className="text-base font-semibold text-foreground">
-                        {t("exceptions.title")}
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                        {t("exceptions.subtitle")}
-                    </p>
-                </div>
+        <div className="grid gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-muted-foreground">
+                    {t("exceptions.subtitle")}
+                </p>
                 <Button
                     type="button"
                     variant="gradient"
@@ -102,7 +97,7 @@ export function ScheduleExceptionsPanel({
                     <Plus aria-hidden className="size-4" />
                     {t("exceptions.create")}
                 </Button>
-            </header>
+            </div>
 
             <form
                 className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(12rem,1fr)_auto_auto]"
@@ -336,6 +331,6 @@ export function ScheduleExceptionsPanel({
                     onClose={() => setDeletingException(null)}
                 />
             ) : null}
-        </section>
+        </div>
     );
 }

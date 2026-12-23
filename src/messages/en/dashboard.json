@@ -255,6 +255,11 @@
             "description": "Sessions that have not started will be removed. Past sessions will be kept.",
             "confirm": "End schedule"
         },
+        "activity": {
+            "title": "Schedule activity",
+            "subtitle": "Review schedule exceptions and generated sessions.",
+            "views": "Schedule activity views"
+        },
         "exceptions": {
             "title": "Schedule exceptions",
             "subtitle": "Review leave, absence, and holiday exceptions by date range.",
