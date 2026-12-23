@@ -291,7 +291,6 @@ type BackendUserPayload = {
     support_access?: User["supportAccess"];
     supportAccess?: User["supportAccess"];
 };
-
 function isBackendUserPayload(value: unknown): value is BackendUserPayload {
     if (
         typeof value !== "object" ||
@@ -342,6 +341,7 @@ export async function login(
     phone: string,
     country: string,
     password: string,
+
 ): Promise<
     | {
           status: "success";
@@ -350,7 +350,7 @@ export async function login(
       }
     | { status: "otp_required"; backendCookies: BackendCookieJar }
 > {
-    // Backend expects the international phone (e.g. +201000000001) and password.
+    
     const body = {
         phone: formatPhoneForBackend(phone, country),
         password,
