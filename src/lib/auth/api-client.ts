@@ -1,8 +1,13 @@
 import "server-only";
 import { formatPhoneForBackend } from "@/features/auth/utils/phone";
+import type {
+    Organization,
+    OrganizationUpdateInput,
+} from "@/features/organization-settings/types";
 import {
     AuthError,
     type BackendCookieJar,
+    type Membership,
     type SessionRecord,
     type User,
 } from "./auth.types";
@@ -122,7 +127,7 @@ export class AuthApiError extends Error {
     }
 }
 
-type FetchAuthOptions = RequestInit & {
+export type FetchAuthOptions = RequestInit & {
     /**
      * Explicit backend cookie jar. When omitted, the jar is read from the
      * encrypted NextAuth JWT for the current request.
@@ -130,7 +135,7 @@ type FetchAuthOptions = RequestInit & {
     backendCookies?: BackendCookieJar;
 };
 
-interface AuthFetchResult {
+export interface AuthFetchResult {
     response: Response;
     cookies: BackendCookieJar;
 }
@@ -151,7 +156,7 @@ async function readErrorBody(response: Response): Promise<{
  * and forwarded here via the Cookie header. Cookies captured from responses
  * are returned so callers can persist rotated session cookies server-side.
  */
-async function fetchAuth(
+export async function fetchAuth(
     endpoint: string,
     options: FetchAuthOptions = {},
 ): Promise<AuthFetchResult> {
@@ -199,6 +204,41 @@ async function fetchAuth(
         throw new AuthApiError("Unable to reach the authentication service.", {
             code: "NETWORK_ERROR",
         });
+    }
+
+    // Laravel Sanctum: an expired CSRF token returns 419. Refresh the CSRF
+    // cookie and retry the mutation once, as required by the API contract.
+    if (isMutation && response.status === 419) {
+        cookieJar = await fetchCsrfCookies(cookieJar);
+        const retryCookieHeader = serializeCookieJar(cookieJar);
+        if (retryCookieHeader) {
+            headers.set("Cookie", retryCookieHeader);
+        } else {
+            headers.delete("Cookie");
+        }
+        if (cookieJar["XSRF-TOKEN"]) {
+            headers.set(
+                "X-XSRF-TOKEN",
+                decodeCookieValue(cookieJar["XSRF-TOKEN"]),
+            );
+        } else {
+            headers.delete("X-XSRF-TOKEN");
+        }
+
+        try {
+            response = await fetch(url, { ...defaultOptions, headers });
+        } catch (error) {
+            console.error(
+                `[auth] ${method} ${endpoint} network error on CSRF retry:`,
+                error,
+            );
+            throw new AuthApiError(
+                "Unable to reach the authentication service.",
+                {
+                    code: "NETWORK_ERROR",
+                },
+            );
+        }
     }
 
     const cookies = applyResponseCookies(cookieJar, response);
@@ -305,6 +345,61 @@ function isBackendUserPayload(value: unknown): value is BackendUserPayload {
     return true;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Backend memberships embed the organization as `organization: { id, ... }`.
+ * Normalize them to the shared Membership shape so organization-scoped
+ * requests can resolve the active organization id from the session.
+ */
+function normalizeMembership(value: unknown): Membership | null {
+    if (!isRecord(value)) {
+        return null;
+    }
+
+    const organization = isRecord(value.organization) ? value.organization : null;
+    const organizationId =
+        typeof value.organizationId === "string" && value.organizationId
+            ? value.organizationId
+            : typeof value.organization_id === "string" && value.organization_id
+              ? value.organization_id
+              : organization && typeof organization.id === "string"
+                ? organization.id
+                : null;
+
+    if (
+        typeof value.id !== "string" ||
+        !organizationId ||
+        typeof value.role !== "string"
+    ) {
+        return null;
+    }
+
+    return {
+        id: value.id,
+        role: value.role,
+        organizationId,
+        joinedAt:
+            typeof value.created_at === "string"
+                ? value.created_at
+                : typeof value.joinedAt === "string"
+                  ? value.joinedAt
+                  : "",
+    };
+}
+
+function normalizeMemberships(value: unknown): Membership[] {
+    if (!Array.isArray(value)) {
+        return [];
+    }
+
+    return value
+        .map(normalizeMembership)
+        .filter((membership): membership is Membership => membership !== null);
+}
+
 /**
  * Normalizes a backend user payload into the shared User shape.
  * Supports both snake_case and camelCase payloads from the backend.
@@ -328,7 +423,7 @@ export function normalizeBackendUser(value: unknown): User | null {
         twoFactorRequired:
             user.two_factor_required === true || user.twoFactorRequired === true,
         avatar: user.avatar ?? null,
-        memberships: Array.isArray(user.memberships) ? user.memberships : [],
+        memberships: normalizeMemberships(user.memberships),
         supportAccess: Array.isArray(user.support_access)
             ? user.support_access
             : Array.isArray(user.supportAccess)
@@ -644,6 +739,78 @@ export async function getMe(): Promise<User | null> {
         }
         throw error;
     }
+}
+
+function isOrganizationResource(value: unknown): value is Organization {
+    return (
+        isRecord(value) &&
+        typeof value.id === "string" &&
+        typeof value.name === "string" &&
+        typeof value.slug === "string" &&
+        typeof value.timezone === "string" &&
+        typeof value.status === "string" &&
+        typeof value.min_attendance_percent === "number" &&
+        isRecord(value.rules) &&
+        isRecord(value.settings) &&
+        typeof value.ai_transcripts_available === "boolean" &&
+        typeof value.created_at === "string"
+    );
+}
+
+async function parseOrganizationResponse(
+    response: Response,
+): Promise<Organization> {
+    const payload: unknown = await response.json().catch(() => null);
+
+    if (isRecord(payload) && isOrganizationResource(payload.data)) {
+        return payload.data;
+    }
+
+    throw new AuthApiError("Invalid organization response.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
+}
+
+/**
+ * Get an organization resource (GET /orgs/{organization}).
+ * Requires an authenticated organization member.
+ */
+export async function getOrganization(
+    organizationId: string,
+): Promise<Organization> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}`,
+        {
+            method: "GET",
+            cache: "no-store",
+        },
+    );
+
+    return parseOrganizationResponse(response);
+}
+
+/**
+ * Update an organization resource (PATCH /orgs/{organization}).
+ * Requires an authenticated organization admin. The backend merges the flat
+ * `settings` fields with existing keys such as `settings.reports`.
+ */
+export async function updateOrganization(
+    organizationId: string,
+    input: OrganizationUpdateInput,
+): Promise<Organization> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(input),
+        },
+    );
+
+    return parseOrganizationResponse(response);
 }
 
 /**
