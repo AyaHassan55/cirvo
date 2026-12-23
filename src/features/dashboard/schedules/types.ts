@@ -57,10 +57,34 @@ export interface ScheduleListResult {
     meta: SchedulePaginationMeta;
 }
 
+export type ScheduleExceptionKind = "leave" | "absence" | "holiday";
+
+export interface ScheduleExceptionResource {
+    id: string;
+    kind: ScheduleExceptionKind;
+    membership: Member | null;
+    startsOn: string;
+    endsOn: string;
+    reason: string | null;
+    createdAt: string;
+}
+
+export interface ScheduleExceptionListResult {
+    items: ScheduleExceptionResource[];
+    meta: SchedulePaginationMeta;
+}
+
 export interface ScheduleFilters {
     membershipId?: string;
     teamId?: string;
     search?: string;
+    page: number;
+}
+
+export interface ScheduleExceptionFilters {
+    from?: string;
+    to?: string;
+    membershipId?: string;
     page: number;
 }
 

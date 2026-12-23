@@ -255,6 +255,24 @@
             "description": "Sessions that have not started will be removed. Past sessions will be kept.",
             "confirm": "End schedule"
         },
+        "exceptions": {
+            "title": "Schedule exceptions",
+            "subtitle": "Review leave, absence, and holiday exceptions by date range.",
+            "from": "From",
+            "to": "To",
+            "member": "Member",
+            "apply": "Apply filters",
+            "clear": "Clear",
+            "invalidRange": "The end date must be on or after the start date.",
+            "loading": "Loading schedule exceptions",
+            "empty": "No exceptions found for these filters.",
+            "allMembers": "All members",
+            "kinds": {
+                "leave": "Leave",
+                "absence": "Absence",
+                "holiday": "Holiday"
+            }
+        },
         "pagination": {
             "summary": "Showing {from}–{to} of {total}",
             "page": "Page {current} of {total}",
@@ -283,6 +301,7 @@
             "updateFailed": "Unable to update the schedule. Please try again.",
             "ended": "Schedule ended.",
             "endFailed": "Unable to end the schedule. Please try again.",
+            "exceptionsLoadFailed": "Unable to load schedule exceptions. Please try again.",
             "assignmentsFailed": "Unable to load members or teams. Try again later.",
             "loadFailed": "Unable to load schedules. Please try again.",
             "notFound": "This schedule or organization could not be found.",

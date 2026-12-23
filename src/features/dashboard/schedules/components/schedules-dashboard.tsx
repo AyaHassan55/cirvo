@@ -16,6 +16,7 @@ import { getScheduleErrorMessage } from "../utils/schedules";
 import { EditScheduleDialog } from "./edit-schedule-dialog";
 import { NewScheduleDialog } from "./new-schedule-dialog";
 import { ScheduleDetailsDialog } from "./schedule-details-dialog";
+import { ScheduleExceptionsPanel } from "./schedule-exceptions-panel";
 import { SchedulesControls } from "./schedules-controls";
 import { WeekGrid } from "./week-grid";
 
@@ -307,6 +308,12 @@ export function SchedulesDashboard({
                     ) : null}
                 </>
             )}
+
+            <ScheduleExceptionsPanel
+                organizationId={organizationId}
+                memberOptions={membersOptions}
+                membersLoading={membersQuery.isPending}
+            />
 
             {dialogOpen ? (
                 <NewScheduleDialog

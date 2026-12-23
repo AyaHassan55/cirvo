@@ -5,6 +5,7 @@ import {
     createOrganizationSchedule as createOrganizationScheduleRequest,
     endOrganizationSchedule as endOrganizationScheduleRequest,
     getOrganizationSchedule as getOrganizationScheduleRequest,
+    getOrganizationScheduleExceptions as getOrganizationScheduleExceptionsRequest,
     getOrganizationSchedules as getOrganizationSchedulesRequest,
     updateOrganizationSchedule as updateOrganizationScheduleRequest,
 } from "@/lib/auth/api-client";
@@ -12,6 +13,7 @@ import { returnToken } from "@/lib/auth/return-token";
 
 import {
     createSchedulePayloadSchema,
+    scheduleExceptionFiltersSchema,
     scheduleFiltersSchema,
     updateSchedulePayloadSchema,
 } from "../schemas/schedule.schema";
@@ -19,6 +21,8 @@ import type {
     CreateScheduleInput,
     ScheduleActionError,
     ScheduleActionResult,
+    ScheduleExceptionFilters,
+    ScheduleExceptionListResult,
     ScheduleFilters,
     ScheduleListResult,
     ScheduleResource,
@@ -112,6 +116,41 @@ export async function getSchedules(
         return {
             success: false,
             error: mapScheduleError(error, "Unable to load schedules."),
+        };
+    }
+}
+
+export async function getScheduleExceptions(
+    filters: ScheduleExceptionFilters,
+): Promise<ScheduleActionResult<ScheduleExceptionListResult>> {
+    const parsed = scheduleExceptionFiltersSchema.safeParse(filters);
+    if (!parsed.success) {
+        return validationResult(collectValidationErrors(parsed.error.issues));
+    }
+
+    try {
+        const organizationId = await getOrganizationId();
+        if (!organizationId) {
+            return {
+                success: false,
+                error: {
+                    code: "NO_ORGANIZATION",
+                    message: "No organization is linked to this account.",
+                },
+            };
+        }
+        const data = await getOrganizationScheduleExceptionsRequest(
+            organizationId,
+            parsed.data,
+        );
+        return { success: true, data };
+    } catch (error) {
+        return {
+            success: false,
+            error: mapScheduleError(
+                error,
+                "Unable to load schedule exceptions.",
+            ),
         };
     }
 }

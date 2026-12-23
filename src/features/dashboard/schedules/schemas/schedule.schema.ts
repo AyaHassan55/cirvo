@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type {
+    ScheduleExceptionFilters,
     ScheduleFilters,
     ScheduleKind,
 } from "../types";
@@ -44,6 +45,35 @@ export const scheduleFiltersSchema = z.object({
     search: z.string().trim().max(SCHEDULE_SEARCH_MAX_LENGTH).optional(),
     page: z.number().int().min(1),
 });
+
+export const scheduleExceptionFiltersSchema = z
+    .object({
+        from: dateSchema.optional(),
+        to: dateSchema.optional(),
+        membershipId: z.string().trim().min(1).optional(),
+        page: z.number().int().min(1),
+    })
+    .superRefine((filters, context) => {
+        if (filters.from && filters.to && filters.from > filters.to) {
+            context.addIssue({
+                code: "custom",
+                path: ["to"],
+                message: "End date must be on or after the start date.",
+            });
+        }
+    });
+
+export function normalizeScheduleExceptionFilters(
+    filters: ScheduleExceptionFilters,
+): ScheduleExceptionFilters {
+    const membershipId = filters.membershipId?.trim();
+    return {
+        ...(filters.from ? { from: filters.from } : {}),
+        ...(filters.to ? { to: filters.to } : {}),
+        ...(membershipId ? { membershipId } : {}),
+        page: filters.page,
+    };
+}
 
 export const createSchedulePayloadSchema = z
     .object({

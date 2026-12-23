@@ -20,10 +20,15 @@ import type {
 import type {
     CreateScheduleInput,
     ScheduleBreak,
+    ScheduleExceptionFilters,
+    ScheduleExceptionKind,
+    ScheduleExceptionListResult,
+    ScheduleExceptionResource,
     ScheduleFilters,
     ScheduleKind,
     ScheduleListResult,
     SchedulePaginationLink,
+    SchedulePaginationMeta,
     ScheduleResource,
     UpdateScheduleInput,
 } from "@/features/dashboard/schedules/types";
@@ -1133,6 +1138,22 @@ function parseScheduleList(
         throw invalidScheduleResponse(response.status);
     }
 
+    return {
+        items: payload.data.map((item) =>
+            parseSchedule(item, response.status),
+        ),
+        meta: parseSchedulePaginationMeta(response, payload),
+    };
+}
+
+function parseSchedulePaginationMeta(
+    response: Response,
+    payload: Record<string, unknown>,
+): SchedulePaginationMeta {
+    if (!isRecord(payload.meta)) {
+        throw invalidScheduleResponse(response.status);
+    }
+
     const meta = payload.meta;
     if (
         typeof meta.current_page !== "number" ||
@@ -1168,21 +1189,75 @@ function parseScheduleList(
         };
     });
 
-    const rawSchedules: unknown[] = payload.data;
     return {
-        items: rawSchedules.map((item) =>
-            parseSchedule(item, response.status),
+        currentPage: meta.current_page,
+        from: meta.from,
+        lastPage: meta.last_page,
+        links,
+        path: typeof meta.path === "string" ? meta.path : "",
+        perPage: meta.per_page,
+        to: meta.to,
+        total: meta.total,
+    };
+}
+
+function isScheduleExceptionKind(
+    value: unknown,
+): value is ScheduleExceptionKind {
+    return value === "leave" || value === "absence" || value === "holiday";
+}
+
+function invalidScheduleExceptionResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid schedule exception response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function parseScheduleException(
+    value: unknown,
+    status: number,
+): ScheduleExceptionResource {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        !isScheduleExceptionKind(value.kind) ||
+        !(isRecord(value.membership) || value.membership === null) ||
+        typeof value.starts_on !== "string" ||
+        typeof value.ends_on !== "string" ||
+        !(typeof value.reason === "string" || value.reason === null) ||
+        typeof value.created_at !== "string"
+    ) {
+        throw invalidScheduleExceptionResponse(status);
+    }
+
+    return {
+        id: value.id,
+        kind: value.kind,
+        membership:
+            value.membership === null
+                ? null
+                : parseMember(value.membership, status),
+        startsOn: value.starts_on,
+        endsOn: value.ends_on,
+        reason: value.reason,
+        createdAt: value.created_at,
+    };
+}
+
+function parseScheduleExceptionList(
+    response: Response,
+    payload: unknown,
+): ScheduleExceptionListResult {
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
+        throw invalidScheduleExceptionResponse(response.status);
+    }
+
+    return {
+        items: payload.data.map((item) =>
+            parseScheduleException(item, response.status),
         ),
-        meta: {
-            currentPage: meta.current_page,
-            from: meta.from,
-            lastPage: meta.last_page,
-            links,
-            path: typeof meta.path === "string" ? meta.path : "",
-            perPage: meta.per_page,
-            to: meta.to,
-            total: meta.total,
-        },
+        meta: parseSchedulePaginationMeta(response, payload),
     };
 }
 
@@ -1266,6 +1341,25 @@ export async function getOrganizationSchedules(
     );
     const payload: unknown = await response.json().catch(() => null);
     return parseScheduleList(response, payload);
+}
+
+export async function getOrganizationScheduleExceptions(
+    organizationId: string,
+    params: ScheduleExceptionFilters,
+): Promise<ScheduleExceptionListResult> {
+    const query = new URLSearchParams({ page: String(params.page) });
+    if (params.from) query.set("from", params.from);
+    if (params.to) query.set("to", params.to);
+    if (params.membershipId) {
+        query.set("membership_id", params.membershipId);
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedule-exceptions?${query.toString()}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleExceptionList(response, payload);
 }
 
 export async function getOrganizationSchedule(

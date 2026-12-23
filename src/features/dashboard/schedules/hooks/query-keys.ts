@@ -1,5 +1,11 @@
-import type { ScheduleFilters } from "../types";
-import { normalizeScheduleQuery } from "../utils/schedules";
+import type {
+    ScheduleExceptionFilters,
+    ScheduleFilters,
+} from "../types";
+import { normalizeScheduleExceptionFilters } from "../schemas/schedule.schema";
+import {
+    normalizeScheduleQuery,
+} from "../utils/schedules";
 
 export const scheduleKeys = {
     all: ["schedules"] as const,
@@ -22,4 +28,14 @@ export const scheduleKeys = {
         [...scheduleKeys.all, "end", organizationId, scheduleId] as const,
     scheduledSessions: (organizationId: string) =>
         [...scheduleKeys.all, "scheduled-sessions", organizationId] as const,
+    exceptionLists: (organizationId: string) =>
+        [...scheduleKeys.all, "exceptions", organizationId] as const,
+    exceptionList: (
+        organizationId: string,
+        filters: ScheduleExceptionFilters,
+    ) =>
+        [
+            ...scheduleKeys.exceptionLists(organizationId),
+            normalizeScheduleExceptionFilters(filters),
+        ] as const,
 } as const;
