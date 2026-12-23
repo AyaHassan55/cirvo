@@ -2,8 +2,18 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Minus, Plus, Copy, Check, X } from "lucide-react";
+import { CalendarDays, Minus, Plus, Copy, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogBody,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import type { AccessLinkSettings } from "../types/virtual-office.types";
 
 interface CreateAccessLinkDialogProps {
@@ -32,8 +42,6 @@ export function CreateAccessLinkDialog({
     const [settings, setSettings] = useState(initialSettings);
     const [generatedLink, setGeneratedLink] = useState("");
     const [copied, setCopied] = useState(false);
-
-    if (!open) return null;
 
     const updateSetting = <K extends keyof AccessLinkSettings>(
         key: K,
@@ -74,80 +82,38 @@ export function CreateAccessLinkDialog({
     ] as const;
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/40 p-3 backdrop-blur-[3px] sm:p-6"
-            onMouseDown={(event) => {
-                if (event.target === event.currentTarget) onClose();
-            }}
-        >
-            <section
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="access-link-title"
-                className="my-auto w-full max-w-md animate-in fade-in zoom-in-95 duration-200 rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
-            >
-                <div className="mb-5 flex items-start justify-between gap-3">
-                    <div>
-                        <h2
-                            id="access-link-title"
-                            className="text-lg font-bold text-gray-950"
-                        >
-                            {t("title")}
-                        </h2>
+        <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+            <DialogContent size="md" className="gap-0">
+                <DialogHeader>
+                    <DialogTitle>{t("title")}</DialogTitle>
+                    <DialogDescription>{t("description")}</DialogDescription>
+                </DialogHeader>
 
-                        <p className="mt-1 text-xs leading-5 text-gray-400">
-                            {t("description")}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        aria-label={t("close")}
-                        className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
-                    >
-                        <X size={19} />
-                    </button>
-                </div>
-
+                <DialogBody className="grid gap-4">
                 {generatedLink ? (
-                    <div className="space-y-4">
-                        <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950 p-4">
-                            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                    <div className="grid gap-4">
+                        <div className="rounded-xl border border-success-200 bg-success-50 p-4 dark:border-success-700 dark:bg-success-950">
+                            <p className="text-sm font-semibold text-success-800 dark:text-success-300">
                                 {t("linkCreated")}
                             </p>
 
-                            <p className="mt-2 break-all text-xs text-emerald-700 dark:text-emerald-300">
+                            <p className="mt-2 break-all text-xs text-success-700 dark:text-success-300">
                                 {generatedLink}
                             </p>
                         </div>
-
-                        <button
-                            type="button"
-                            onClick={handleCopy}
-                            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-500 px-4 py-3 text-sm font-semibold text-white hover:bg-primary-600"
-                        >
-                            {copied ? <Check size={16} /> : <Copy size={16} />}
-                            {copied ? t("copied") : t("copyLink")}
-                        </button>
-
-                        <p className="text-xs text-amber-700 dark:text-amber-300">
+                        <p className="text-xs text-warning-700 dark:text-warning-300">
                             {t("demoNotice")}
                         </p>
-
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="w-full rounded-lg border border-gray-200 py-2.5 text-sm font-medium text-gray-500"
-                        >
-                            {t("close")}
-                        </button>
                     </div>
                 ) : (
-                    <form onSubmit={handleCreateLink} className="space-y-4">
+                    <form
+                        id="create-access-link-form"
+                        onSubmit={handleCreateLink}
+                        className="grid gap-4"
+                    >
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <label className="min-w-0 space-y-1.5">
-                                <span className="text-xs font-medium text-gray-950">
+                                <span className="text-sm font-medium text-foreground">
                                     {t("type")}
                                 </span>
 
@@ -156,7 +122,7 @@ export function CreateAccessLinkDialog({
                                     onChange={(event) =>
                                         updateSetting("type", event.target.value)
                                     }
-                                    className="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
+                                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     <option value="guest">{t("guest")}</option>
                                     <option value="student">{t("student")}</option>
@@ -165,7 +131,7 @@ export function CreateAccessLinkDialog({
                             </label>
 
                             <label className="min-w-0 space-y-1.5">
-                                <span className="text-xs font-medium text-gray-950">
+                                <span className="text-sm font-medium text-foreground">
                                     {t("room")}
                                 </span>
 
@@ -174,7 +140,7 @@ export function CreateAccessLinkDialog({
                                     onChange={(event) =>
                                         updateSetting("room", event.target.value)
                                     }
-                                    className="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-primary-500"
+                                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     <option value="lobby">{t("lobby")}</option>
                                     <option value="studio-a">Studio A</option>
@@ -185,14 +151,14 @@ export function CreateAccessLinkDialog({
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <label className="space-y-1.5">
-                                <span className="text-xs font-medium text-gray-950">
+                                <span className="text-sm font-medium text-foreground">
                                     {t("expires")}
                                 </span>
 
                                 <div className="relative">
                                     <CalendarDays
                                         size={16}
-                                        className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                        className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                                     />
 
                                     <input
@@ -203,19 +169,21 @@ export function CreateAccessLinkDialog({
                                         onChange={(event) =>
                                             updateSetting("expiresAt", event.target.value)
                                         }
-                                        className="h-10 w-full rounded-lg border border-gray-200 bg-white ps-9 pe-2 text-xs outline-none focus:border-primary-500"
+                                        className="h-10 w-full rounded-lg border border-input bg-background ps-9 pe-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                     />
                                 </div>
                             </label>
 
                             <div className="space-y-1.5">
-                                <span className="text-xs font-medium text-gray-950">
+                                <span className="text-sm font-medium text-foreground">
                                     {t("participantCap")}
                                 </span>
 
-                                <div className="flex h-10 items-center justify-between rounded-lg border border-gray-200 px-2">
-                                    <button
+                                <div className="flex h-10 items-center justify-between rounded-lg border border-input px-2">
+                                    <Button
                                         type="button"
+                                        variant="ghost"
+                                        size="icon-xs"
                                         disabled={settings.participantCap <= 1}
                                         onClick={() =>
                                             updateSetting(
@@ -223,17 +191,19 @@ export function CreateAccessLinkDialog({
                                                 settings.participantCap - 1,
                                             )
                                         }
-                                        className="rounded p-1 hover:bg-gray-100 disabled:opacity-30"
+                                        aria-label={t("decreaseParticipantCap")}
                                     >
-                                        <Minus size={15} />
-                                    </button>
+                                        <Minus aria-hidden size={15} />
+                                    </Button>
 
                                     <span className="text-sm font-semibold">
                                         {settings.participantCap}
                                     </span>
 
-                                    <button
+                                    <Button
                                         type="button"
+                                        variant="ghost"
+                                        size="icon-xs"
                                         disabled={settings.participantCap >= 100}
                                         onClick={() =>
                                             updateSetting(
@@ -241,21 +211,21 @@ export function CreateAccessLinkDialog({
                                                 settings.participantCap + 1,
                                             )
                                         }
-                                        className="rounded p-1 hover:bg-gray-100 disabled:opacity-30"
+                                        aria-label={t("increaseParticipantCap")}
                                     >
-                                        <Plus size={15} />
-                                    </button>
+                                        <Plus aria-hidden size={15} />
+                                    </Button>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="divide-y divide-gray-100">
+                        <div className="divide-y divide-border">
                             {toggleItems.map(({ key, label }) => (
                                 <label
                                     key={key}
                                     className="flex min-h-10 cursor-pointer items-center justify-between gap-3 py-2"
                                 >
-                                    <span className="text-sm font-medium text-gray-950">
+                                    <span className="text-sm font-medium text-foreground">
                                         {label}
                                     </span>
 
@@ -268,30 +238,36 @@ export function CreateAccessLinkDialog({
                                         className="peer sr-only"
                                     />
 
-                                    <span className="relative h-5 w-9 shrink-0 rounded-full bg-gray-300 transition-colors peer-checked:bg-primary-500 after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-500 rtl:peer-checked:after:-translate-x-4" />
+                                    <span className="relative h-5 w-9 shrink-0 rounded-full bg-muted-foreground/40 transition-colors peer-checked:bg-primary after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-background after:transition-transform peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring rtl:peer-checked:after:-translate-x-4" />
                                 </label>
                             ))}
                         </div>
-
-                        <div className="flex flex-col-reverse gap-2 border-t border-gray-100 pt-4 sm:flex-row sm:justify-end">
-                            <button
-                                type="button"
-                                onClick={onClose}
-                                className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-50"
-                            >
-                                {t("cancel")}
-                            </button>
-
-                            <button
-                                type="submit"
-                                className="rounded-lg bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-600"
-                            >
-                                {t("createLink")}
-                            </button>
-                        </div>
                     </form>
                 )}
-            </section>
-        </div>
+                </DialogBody>
+                <DialogFooter>
+                    {generatedLink ? (
+                        <>
+                            <Button type="button" variant="outline" onClick={onClose}>
+                                {t("close")}
+                            </Button>
+                            <Button type="button" onClick={() => void handleCopy()}>
+                                {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+                                {copied ? t("copied") : t("copyLink")}
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Button type="button" variant="outline" onClick={onClose}>
+                                {t("cancel")}
+                            </Button>
+                            <Button type="submit" form="create-access-link-form">
+                                {t("createLink")}
+                            </Button>
+                        </>
+                    )}
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     );
 }

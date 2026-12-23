@@ -13,6 +13,10 @@
     "guest": "Guest",
     "instructions": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
     "cancel": "Cancel",
+    "dialog": {
+      "close": "Close",
+      "closeLabel": "Close dialog"
+    },
     "leaveTitle": "Leave virtual office?",
     "leaveDescription": "Are you sure you want to leave this office?",
     "confirmLeave": "Leave",
@@ -42,6 +46,8 @@
       "lobby": "Lobby",
       "expires": "Expires",
       "participantCap": "Participant cap",
+      "decreaseParticipantCap": "Decrease participant cap",
+      "increaseParticipantCap": "Increase participant cap",
       "hostApproval": "Host approval",
       "microphone": "Microphone",
       "camera": "Camera",

@@ -8,8 +8,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
+    DialogBody,
     DialogContent,
     DialogDescription,
+    DialogFooter,
+    DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -163,23 +166,25 @@ export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
             }}
         >
             <DialogContent
-                showCloseButton={false}
-                className="my-auto flex max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-158.75 flex-col  gap-6 overflow-y-auto rounded-24 bg-card p-6 text-foreground sm:max-w-158.75"
+                size="md"
+                className="gap-0"
+                showCloseButton={!isPending}
             >
                 <form
                     onSubmit={onSubmit}
                     noValidate
-                    className="flex w-full flex-col gap-6"
+                    className="flex min-h-0 flex-1 flex-col"
                 >
-                    <div className="flex w-full flex-col gap-3">
-                        <DialogTitle className="font-inter text-24 leading-7.5 font-bold text-gray-950">
+                    <DialogHeader>
+                        <DialogTitle>
                             {t("title")}
                         </DialogTitle>
-                        <DialogDescription className="font-inter text-16 leading-5.5 text-gray-400">
+                        <DialogDescription>
                             {t("subtitle")}
                         </DialogDescription>
-                    </div>
+                    </DialogHeader>
 
+                    <DialogBody className="grid gap-5">
                     <div className="flex w-full flex-col gap-2">
                         <label
                             htmlFor="member-name"
@@ -307,13 +312,14 @@ export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
                         </p>
                     ) : null}
 
-                    <div className="flex w-full flex-wrap items-center justify-end gap-4 sm:gap-6">
+                    </DialogBody>
+                    <DialogFooter>
                         <Button
                             type="button"
                             variant="outline"
                             onClick={onClose}
                             disabled={isPending}
-                            className="h-10 min-w-[81px] rounded-8 border-gray-300 px-4 font-pjs text-14 leading-none font-semibold text-gray-400 hover:bg-gray-50"
+                            className="h-10 min-w-20.25 rounded-8 border-gray-300 px-4 font-pjs text-14 leading-none font-semibold text-gray-400 hover:bg-gray-50"
                         >
                             {t("close")}
                         </Button>
@@ -322,11 +328,11 @@ export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
                             variant="gradient"
                             isLoading={isPending}
                             loadingText={t("submitting")}
-                            className="h-10 min-w-[160px] rounded-[8px] px-4 font-pjs text-14 text-white leading-none font-semibold"
+                            className="h-10 min-w-40 rounded-8 px-4 font-pjs text-14 text-white leading-none font-semibold"
                         >
                             {t("submit")}
                         </Button>
-                    </div>
+                    </DialogFooter>
                 </form>
             </DialogContent>
         </Dialog>

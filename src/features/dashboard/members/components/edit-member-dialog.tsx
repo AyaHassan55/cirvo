@@ -4,7 +4,15 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+    Dialog,
+    DialogBody,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 
 import { useUpdateOrganizationMember } from "../hooks/use-update-organization-member";
@@ -47,11 +55,19 @@ export function EditMemberDialog({ member, onClose }: EditMemberDialogProps) {
 
     return (
         <Dialog open onOpenChange={(open) => !open && !isPending && onClose()}>
-            <DialogContent className="max-w-[520px] rounded-24 p-6">
-                <DialogTitle>{t("edit.title")}</DialogTitle>
-                <DialogDescription>{t("edit.subtitle", { name: member.user.name })}</DialogDescription>
+            <DialogContent
+                size="md"
+                className="gap-0"
+                showCloseButton={!isPending}
+            >
+                <DialogHeader>
+                    <DialogTitle>{t("edit.title")}</DialogTitle>
+                    <DialogDescription>
+                        {t("edit.subtitle", { name: member.user.name })}
+                    </DialogDescription>
+                </DialogHeader>
 
-                <div className="grid gap-4">
+                <DialogBody className="grid gap-4">
                     <div className="grid gap-2">
                         <label className="font-pjs text-14 font-semibold">{t("edit.role")}</label>
                         <AppSelect
@@ -98,12 +114,12 @@ export function EditMemberDialog({ member, onClose }: EditMemberDialogProps) {
                         <p className="text-end text-12 text-gray-400">
                             {reason.length}/{MEMBER_REASON_MAX_LENGTH}
                         </p>
-                    </div>
                 </div>
 
                 {formError ? <p role="alert" className="text-14 text-destructive">{formError}</p> : null}
+                </DialogBody>
 
-                <div className="flex justify-end gap-3">
+                <DialogFooter>
                     <Button type="button" variant="outline" onClick={onClose} disabled={isPending}>
                         {t("dialog.close")}
                     </Button>
@@ -123,7 +139,7 @@ export function EditMemberDialog({ member, onClose }: EditMemberDialogProps) {
                     >
                         {t("edit.save")}
                     </Button>
-                </div>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     );

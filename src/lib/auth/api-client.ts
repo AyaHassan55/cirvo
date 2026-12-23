@@ -17,6 +17,30 @@ import type {
     RevokeMemberSessionsInput,
     UpdateMemberInput,
 } from "@/features/dashboard/members/types";
+import type {
+    CreateScheduleInput,
+    CreateScheduleExceptionInput,
+    ScheduleBreak,
+    ScheduleExceptionFilters,
+    ScheduleExceptionKind,
+    ScheduleExceptionListResult,
+    ScheduleExceptionResource,
+    ScheduleFilters,
+    ScheduleKind,
+    ScheduleListResult,
+    SchedulePaginationLink,
+    SchedulePaginationMeta,
+    ScheduleResource,
+    ScheduledSessionFilters,
+    ScheduledSessionListResult,
+    ScheduledSessionMembership,
+    ScheduledSessionPolicy,
+    ScheduledSessionRecording,
+    ScheduledSessionResource,
+    ScheduledSessionRoom,
+    ScheduledSessionState,
+    UpdateScheduleInput,
+} from "@/features/dashboard/schedules/types";
 import {
     AuthError,
     type BackendCookieJar,
@@ -995,6 +1019,616 @@ function parseMemberTeamsResponse(
         .filter((team): team is MemberTeam => team !== null);
 }
 
+const SCHEDULE_KIND_VALUES = new Set<ScheduleKind>(["weekly", "one_off"]);
+
+function invalidScheduleResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid schedule response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function parseScheduleBreak(value: unknown, status: number): ScheduleBreak {
+    if (
+        !isRecord(value) ||
+        typeof value.start !== "string" ||
+        typeof value.end !== "string"
+    ) {
+        throw invalidScheduleResponse(status);
+    }
+    return { start: value.start, end: value.end };
+}
+
+function isScheduleWeekdayArray(value: unknown): value is number[] {
+    return (
+        Array.isArray(value) &&
+        value.every(
+            (day: unknown) =>
+                typeof day === "number" &&
+                Number.isInteger(day) &&
+                day >= 1 &&
+                day <= 7,
+        )
+    );
+}
+
+function parseSchedule(value: unknown, status: number): ScheduleResource {
+    const days =
+        isRecord(value) && isScheduleWeekdayArray(value.days)
+            ? value.days
+            : null;
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.name !== "string" ||
+        typeof value.kind !== "string" ||
+        !SCHEDULE_KIND_VALUES.has(value.kind as ScheduleKind) ||
+        !days ||
+        typeof value.starts_on !== "string" ||
+        !(typeof value.ends_on === "string" || value.ends_on === null) ||
+        typeof value.start_time !== "string" ||
+        typeof value.end_time !== "string" ||
+        !(typeof value.timezone === "string" || value.timezone === null) ||
+        typeof value.grace_minutes !== "number" ||
+        !(
+            typeof value.min_attendance_minutes === "number" ||
+            value.min_attendance_minutes === null
+        ) ||
+        typeof value.break_minutes !== "number" ||
+        !Array.isArray(value.breaks) ||
+        typeof value.created_at !== "string" ||
+        typeof value.updated_at !== "string"
+    ) {
+        throw invalidScheduleResponse(status);
+    }
+
+    const membership =
+        value.membership === null
+            ? null
+            : parseMember(value.membership, status);
+    const team =
+        value.team === null ? null : parseMemberTeam(value.team);
+    if (value.team !== null && team === null) {
+        throw invalidScheduleResponse(status);
+    }
+    const room =
+        value.room === null
+            ? null
+            : isRecord(value.room)
+              ? value.room
+              : null;
+    if (value.room !== null && room === null) {
+        throw invalidScheduleResponse(status);
+    }
+
+    return {
+        id: value.id,
+        name: value.name,
+        kind: value.kind as ScheduleKind,
+        membership,
+        team,
+        room,
+        days: value.days,
+        startsOn: value.starts_on,
+        endsOn: value.ends_on,
+        startTime: value.start_time,
+        endTime: value.end_time,
+        timezone: value.timezone,
+        graceMinutes: value.grace_minutes,
+        minAttendanceMinutes: value.min_attendance_minutes,
+        breakMinutes: value.break_minutes,
+        breaks: value.breaks.map((item: unknown) =>
+            parseScheduleBreak(item, status),
+        ),
+        createdAt: value.created_at,
+        updatedAt: value.updated_at,
+    };
+}
+
+function parseScheduleResource(
+    response: Response,
+    payload: unknown,
+): ScheduleResource {
+    if (!isRecord(payload)) {
+        throw invalidScheduleResponse(response.status);
+    }
+    return parseSchedule(payload.data, response.status);
+}
+
+function parseScheduleList(
+    response: Response,
+    payload: unknown,
+): ScheduleListResult {
+    if (
+        !isRecord(payload) ||
+        !Array.isArray(payload.data) ||
+        !isRecord(payload.meta)
+    ) {
+        throw invalidScheduleResponse(response.status);
+    }
+
+    return {
+        items: payload.data.map((item) =>
+            parseSchedule(item, response.status),
+        ),
+        meta: parseSchedulePaginationMeta(response, payload),
+    };
+}
+
+function parseSchedulePaginationMeta(
+    response: Response,
+    payload: Record<string, unknown>,
+): SchedulePaginationMeta {
+    if (!isRecord(payload.meta)) {
+        throw invalidScheduleResponse(response.status);
+    }
+
+    const meta = payload.meta;
+    if (
+        typeof meta.current_page !== "number" ||
+        typeof meta.last_page !== "number" ||
+        typeof meta.per_page !== "number" ||
+        typeof meta.total !== "number" ||
+        !(typeof meta.from === "number" || meta.from === null) ||
+        !(typeof meta.to === "number" || meta.to === null)
+    ) {
+        throw invalidScheduleResponse(response.status);
+    }
+
+    const linksValue: unknown[] = Array.isArray(meta.links)
+        ? meta.links
+        : Array.isArray(payload.links)
+          ? payload.links
+          : [];
+    const links: SchedulePaginationLink[] = linksValue.map((link: unknown) => {
+        if (
+            !isRecord(link) ||
+            !(typeof link.url === "string" || link.url === null) ||
+            typeof link.label !== "string" ||
+            !(typeof link.page === "number" || link.page === null) ||
+            typeof link.active !== "boolean"
+        ) {
+            throw invalidScheduleResponse(response.status);
+        }
+        return {
+            url: link.url,
+            label: link.label,
+            page: link.page,
+            active: link.active,
+        };
+    });
+
+    return {
+        currentPage: meta.current_page,
+        from: meta.from,
+        lastPage: meta.last_page,
+        links,
+        path: typeof meta.path === "string" ? meta.path : "",
+        perPage: meta.per_page,
+        to: meta.to,
+        total: meta.total,
+    };
+}
+
+function isScheduleExceptionKind(
+    value: unknown,
+): value is ScheduleExceptionKind {
+    return value === "leave" || value === "absence" || value === "holiday";
+}
+
+function invalidScheduleExceptionResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid schedule exception response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function parseScheduleException(
+    value: unknown,
+    status: number,
+): ScheduleExceptionResource {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        !isScheduleExceptionKind(value.kind) ||
+        !(isRecord(value.membership) || value.membership === null) ||
+        typeof value.starts_on !== "string" ||
+        typeof value.ends_on !== "string" ||
+        !(typeof value.reason === "string" || value.reason === null) ||
+        typeof value.created_at !== "string"
+    ) {
+        throw invalidScheduleExceptionResponse(status);
+    }
+
+    return {
+        id: value.id,
+        kind: value.kind,
+        membership:
+            value.membership === null
+                ? null
+                : parseMember(value.membership, status),
+        startsOn: value.starts_on,
+        endsOn: value.ends_on,
+        reason: value.reason,
+        createdAt: value.created_at,
+    };
+}
+
+function parseScheduleExceptionList(
+    response: Response,
+    payload: unknown,
+): ScheduleExceptionListResult {
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
+        throw invalidScheduleExceptionResponse(response.status);
+    }
+
+    return {
+        items: payload.data.map((item) =>
+            parseScheduleException(item, response.status),
+        ),
+        meta: parseSchedulePaginationMeta(response, payload),
+    };
+}
+
+function isScheduledSessionState(
+    value: unknown,
+): value is ScheduledSessionState {
+    return (
+        value === "scheduled" ||
+        value === "excused" ||
+        value === "cancelled"
+    );
+}
+
+function optionalNullableString(
+    record: Record<string, unknown>,
+    key: string,
+): string | null | undefined {
+    const value = record[key];
+    return typeof value === "string" || value === null ? value : undefined;
+}
+
+function optionalNullableNumber(
+    record: Record<string, unknown>,
+    key: string,
+): number | null | undefined {
+    const value = record[key];
+    return typeof value === "number" || value === null ? value : undefined;
+}
+
+function optionalNullableBoolean(
+    record: Record<string, unknown>,
+    key: string,
+): boolean | null | undefined {
+    const value = record[key];
+    return typeof value === "boolean" || value === null ? value : undefined;
+}
+
+function parseScheduledSessionRoom(
+    value: unknown,
+): ScheduledSessionRoom | null | undefined {
+    if (value === undefined) return undefined;
+    if (value === null) return null;
+    if (!isRecord(value)) return undefined;
+
+    return {
+        ...(typeof value.id === "string" ? { id: value.id } : {}),
+        ...(typeof value.name === "string" ? { name: value.name } : {}),
+        ...(optionalNullableString(value, "privacy") !== undefined
+            ? { privacy: optionalNullableString(value, "privacy") }
+            : {}),
+        ...(optionalNullableBoolean(value, "guests_allowed") !== undefined
+            ? { guestsAllowed: optionalNullableBoolean(value, "guests_allowed") }
+            : {}),
+        ...(optionalNullableBoolean(value, "microphone_allowed") !== undefined
+            ? {
+                  microphoneAllowed: optionalNullableBoolean(
+                      value,
+                      "microphone_allowed",
+                  ),
+              }
+            : {}),
+        ...(optionalNullableBoolean(value, "camera_allowed") !== undefined
+            ? {
+                  cameraAllowed: optionalNullableBoolean(
+                      value,
+                      "camera_allowed",
+                  ),
+              }
+            : {}),
+        ...(optionalNullableBoolean(value, "screen_share_allowed") !== undefined
+            ? {
+                  screenShareAllowed: optionalNullableBoolean(
+                      value,
+                      "screen_share_allowed",
+                  ),
+              }
+            : {}),
+        ...(optionalNullableBoolean(value, "recording_allowed") !== undefined
+            ? {
+                  recordingAllowed: optionalNullableBoolean(
+                      value,
+                      "recording_allowed",
+                  ),
+              }
+            : {}),
+        ...("bounds" in value ? { bounds: value.bounds } : {}),
+        ...("floor" in value ? { floor: value.floor } : {}),
+        ...("members" in value ? { members: value.members } : {}),
+        ...(optionalNullableString(value, "created_at") !== undefined
+            ? { createdAt: optionalNullableString(value, "created_at") }
+            : {}),
+    };
+}
+
+function parseScheduledSessionPolicy(
+    value: unknown,
+    status: number,
+): ScheduledSessionPolicy | null | undefined {
+    if (value === undefined) return undefined;
+    if (value === null) return null;
+    if (!isRecord(value)) {
+        throw invalidScheduledSessionResponse(status);
+    }
+
+    let breaks: ScheduleBreak[] | undefined;
+    if (Array.isArray(value.breaks)) {
+        breaks = value.breaks.map((item) =>
+            parseScheduleBreak(item, status),
+        );
+    }
+
+    return {
+        ...(optionalNullableString(value, "name") !== undefined
+            ? { name: optionalNullableString(value, "name") }
+            : {}),
+        ...(breaks ? { breaks } : {}),
+        ...(optionalNullableString(value, "end_time") !== undefined
+            ? { endTime: optionalNullableString(value, "end_time") }
+            : {}),
+        ...(optionalNullableString(value, "timezone") !== undefined
+            ? { timezone: optionalNullableString(value, "timezone") }
+            : {}),
+        ...(optionalNullableString(value, "start_time") !== undefined
+            ? { startTime: optionalNullableString(value, "start_time") }
+            : {}),
+        ...(optionalNullableNumber(value, "break_minutes") !== undefined
+            ? { breakMinutes: optionalNullableNumber(value, "break_minutes") }
+            : {}),
+        ...(optionalNullableNumber(value, "grace_minutes") !== undefined
+            ? { graceMinutes: optionalNullableNumber(value, "grace_minutes") }
+            : {}),
+        ...(optionalNullableNumber(value, "break_window_minutes") !== undefined
+            ? {
+                  breakWindowMinutes: optionalNullableNumber(
+                      value,
+                      "break_window_minutes",
+                  ),
+              }
+            : {}),
+        ...(optionalNullableNumber(
+            value,
+            "min_attendance_minutes",
+        ) !== undefined
+            ? {
+                  minAttendanceMinutes: optionalNullableNumber(
+                      value,
+                      "min_attendance_minutes",
+                  ),
+              }
+            : {}),
+    };
+}
+
+function parseScheduledSessionRecording(
+    value: unknown,
+    status: number,
+): ScheduledSessionRecording {
+    if (!isRecord(value)) {
+        throw invalidScheduledSessionResponse(status);
+    }
+
+    const sizeBytes = value.size_bytes;
+    const durationSeconds = optionalNullableNumber(value, "duration_seconds");
+    const uploadAttempts = optionalNullableNumber(value, "upload_attempts");
+    const uploadProgress = optionalNullableNumber(value, "upload_progress");
+
+    return {
+        ...(typeof value.id === "string" ? { id: value.id } : {}),
+        ...(optionalNullableString(value, "workspace_id") !== undefined
+            ? { workspaceId: optionalNullableString(value, "workspace_id") }
+            : {}),
+        ...(optionalNullableString(value, "room_id") !== undefined
+            ? { roomId: optionalNullableString(value, "room_id") }
+            : {}),
+        ...(optionalNullableString(value, "room_name") !== undefined
+            ? { roomName: optionalNullableString(value, "room_name") }
+            : {}),
+        ...("started_by" in value ? { startedBy: value.started_by } : {}),
+        ...(optionalNullableString(value, "status") !== undefined
+            ? { status: optionalNullableString(value, "status") }
+            : {}),
+        ...(optionalNullableString(value, "started_at") !== undefined
+            ? { startedAt: optionalNullableString(value, "started_at") }
+            : {}),
+        ...(optionalNullableString(value, "ended_at") !== undefined
+            ? { endedAt: optionalNullableString(value, "ended_at") }
+            : {}),
+        ...(typeof sizeBytes === "number" ||
+        typeof sizeBytes === "string" ||
+        sizeBytes === null
+            ? { sizeBytes }
+            : {}),
+        ...(durationSeconds !== undefined ? { durationSeconds } : {}),
+        ...(optionalNullableString(value, "upload_status") !== undefined
+            ? { uploadStatus: optionalNullableString(value, "upload_status") }
+            : {}),
+        ...(uploadAttempts !== undefined ? { uploadAttempts } : {}),
+        ...(uploadProgress !== undefined ? { uploadProgress } : {}),
+        ...(optionalNullableString(value, "next_attempt_at") !== undefined
+            ? { nextAttemptAt: optionalNullableString(value, "next_attempt_at") }
+            : {}),
+        ...(optionalNullableString(value, "last_error") !== undefined
+            ? { lastError: optionalNullableString(value, "last_error") }
+            : {}),
+        ...(optionalNullableString(value, "stop_reason") !== undefined
+            ? { stopReason: optionalNullableString(value, "stop_reason") }
+            : {}),
+        ...(optionalNullableString(value, "drive_file_id") !== undefined
+            ? { driveFileId: optionalNullableString(value, "drive_file_id") }
+            : {}),
+        ...(optionalNullableString(value, "drive_url") !== undefined
+            ? { driveUrl: optionalNullableString(value, "drive_url") }
+            : {}),
+        ...(optionalNullableString(value, "uploaded_at") !== undefined
+            ? { uploadedAt: optionalNullableString(value, "uploaded_at") }
+            : {}),
+        ...(optionalNullableString(value, "transcript_status") !== undefined
+            ? {
+                  transcriptStatus: optionalNullableString(
+                      value,
+                      "transcript_status",
+                  ),
+              }
+            : {}),
+        ...(optionalNullableString(value, "transcript_error") !== undefined
+            ? {
+                  transcriptError: optionalNullableString(
+                      value,
+                      "transcript_error",
+                  ),
+              }
+            : {}),
+        ...(optionalNullableString(value, "transcribed_at") !== undefined
+            ? { transcribedAt: optionalNullableString(value, "transcribed_at") }
+            : {}),
+        ...("transcript" in value ? { transcript: value.transcript } : {}),
+    };
+}
+
+function parseScheduledSession(
+    value: unknown,
+    status: number,
+): ScheduledSessionResource {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.schedule_id !== "string" ||
+        typeof value.local_date !== "string" ||
+        typeof value.starts_at !== "string" ||
+        typeof value.ends_at !== "string" ||
+        !isScheduledSessionState(value.state)
+    ) {
+        throw invalidScheduledSessionResponse(status);
+    }
+
+    let membership: ScheduledSessionMembership | null | undefined;
+    if (value.membership === null) {
+        membership = null;
+    } else if (value.membership !== undefined) {
+        if (!isRecord(value.membership)) {
+            throw invalidScheduledSessionResponse(status);
+        }
+        const parsed = parseMember(value.membership, status);
+        membership = {
+            id: parsed.id,
+            role: parsed.role,
+            status: parsed.status,
+            user: parsed.user,
+            teams: parsed.teams,
+            lastSeenAt: parsed.lastSeenAt,
+            sessionsRevokedAt: parsed.sessionsRevokedAt,
+            createdAt: parsed.createdAt || null,
+            ...("mentors" in value.membership
+                ? { mentors: value.membership.mentors }
+                : {}),
+            ...("organization" in value.membership
+                ? { organization: value.membership.organization }
+                : {}),
+        };
+    }
+
+    const room = parseScheduledSessionRoom(value.room);
+    if (value.room !== undefined && value.room !== null && room === undefined) {
+        throw invalidScheduledSessionResponse(status);
+    }
+
+    const recordingsValue = value.recordings;
+    if (
+        recordingsValue !== undefined &&
+        recordingsValue !== null &&
+        !Array.isArray(recordingsValue)
+    ) {
+        throw invalidScheduledSessionResponse(status);
+    }
+
+    const exceptionId =
+        typeof value.exception_id === "string" || value.exception_id === null
+            ? value.exception_id
+            : undefined;
+    const timezone =
+        typeof value.timezone === "string" || value.timezone === null
+            ? value.timezone
+            : undefined;
+
+    return {
+        id: value.id,
+        scheduleId: value.schedule_id,
+        localDate: value.local_date,
+        startsAt: value.starts_at,
+        endsAt: value.ends_at,
+        state: value.state,
+        ...(membership !== undefined ? { membership } : {}),
+        ...(room !== undefined ? { room } : {}),
+        ...(timezone !== undefined ? { timezone } : {}),
+        ...(exceptionId !== undefined ? { exceptionId } : {}),
+        ...(value.policy !== undefined
+            ? { policy: parseScheduledSessionPolicy(value.policy, status) }
+            : {}),
+        ...(recordingsValue === null
+            ? { recordings: null }
+            : Array.isArray(recordingsValue)
+              ? {
+                    recordings: recordingsValue.map((recording) =>
+                        parseScheduledSessionRecording(recording, status),
+                    ),
+                }
+              : {}),
+    };
+}
+
+function invalidScheduledSessionResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid scheduled session response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function parseScheduledSessionList(
+    response: Response,
+    payload: unknown,
+): ScheduledSessionListResult {
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
+        throw invalidScheduledSessionResponse(response.status);
+    }
+
+    return {
+        items: payload.data.map((item) =>
+            parseScheduledSession(item, response.status),
+        ),
+    };
+}
+
+function parseScheduledSessionResource(
+    response: Response,
+    payload: unknown,
+): ScheduledSessionResource {
+    if (!isRecord(payload)) {
+        throw invalidScheduledSessionResponse(response.status);
+    }
+    return parseScheduledSession(payload.data, response.status);
+}
+
 /**
  * List organization members (GET /orgs/{organization}/members).
  * Filtering and pagination are handled by the backend.
@@ -1052,6 +1686,232 @@ export async function getOrganizationTeams(
     const payload: unknown = await response.json().catch(() => null);
 
     return parseMemberTeamsResponse(response, payload);
+}
+
+export async function getOrganizationSchedules(
+    organizationId: string,
+    params: ScheduleFilters,
+): Promise<ScheduleListResult> {
+    const query = new URLSearchParams({ page: String(params.page) });
+    if (params.membershipId) {
+        query.set("membership_id", params.membershipId);
+    }
+    if (params.teamId) {
+        query.set("team_id", params.teamId);
+    }
+    if (params.search) {
+        query.set("search", params.search);
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules?${query.toString()}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleList(response, payload);
+}
+
+export async function getOrganizationScheduleExceptions(
+    organizationId: string,
+    params: ScheduleExceptionFilters,
+): Promise<ScheduleExceptionListResult> {
+    const query = new URLSearchParams({ page: String(params.page) });
+    if (params.from) query.set("from", params.from);
+    if (params.to) query.set("to", params.to);
+    if (params.membershipId) {
+        query.set("membership_id", params.membershipId);
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedule-exceptions?${query.toString()}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleExceptionList(response, payload);
+}
+
+export async function createOrganizationScheduleException(
+    organizationId: string,
+    input: CreateScheduleExceptionInput,
+): Promise<ScheduleExceptionResource> {
+    const body: Record<string, unknown> = {
+        kind: input.kind,
+        starts_on: input.startsOn,
+        ends_on: input.endsOn,
+        reason: input.reason?.trim() || null,
+    };
+    if (input.kind !== "holiday" && input.membershipId) {
+        body.membership_id = input.membershipId;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedule-exceptions`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload)) {
+        throw invalidScheduleExceptionResponse(response.status);
+    }
+    return parseScheduleException(payload.data, response.status);
+}
+
+export async function deleteOrganizationScheduleException(
+    organizationId: string,
+    exceptionId: string,
+): Promise<void> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedule-exceptions/${encodeURIComponent(exceptionId)}`,
+        { method: "DELETE", cache: "no-store" },
+    );
+
+    if (response.status !== 204) {
+        throw invalidScheduleExceptionResponse(response.status);
+    }
+}
+
+export async function getOrganizationScheduledSessions(
+    organizationId: string,
+    filters: ScheduledSessionFilters,
+): Promise<ScheduledSessionListResult> {
+    const query = new URLSearchParams({
+        from: filters.from,
+        to: filters.to,
+    });
+    if (filters.membershipId) {
+        query.set("membership_id", filters.membershipId);
+    }
+    if (filters.teamId) {
+        query.set("team_id", filters.teamId);
+    }
+    if (filters.state) query.set("state", filters.state);
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/scheduled-sessions?${query.toString()}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduledSessionList(response, payload);
+}
+
+export async function getOrganizationScheduledSession(
+    organizationId: string,
+    sessionId: string,
+): Promise<ScheduledSessionResource> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/scheduled-sessions/${encodeURIComponent(sessionId)}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduledSessionResource(response, payload);
+}
+
+export async function getOrganizationSchedule(
+    organizationId: string,
+    scheduleId: string,
+): Promise<ScheduleResource> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules/${encodeURIComponent(scheduleId)}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleResource(response, payload);
+}
+
+export async function createOrganizationSchedule(
+    organizationId: string,
+    input: CreateScheduleInput,
+): Promise<ScheduleResource> {
+    const body: Record<string, unknown> = {
+        kind: input.kind,
+        name: input.name,
+        starts_on: input.startsOn,
+        start_time: input.startTime,
+        end_time: input.endTime,
+    };
+    if (input.membershipId) body.membership_id = input.membershipId;
+    if (input.teamId) body.team_id = input.teamId;
+    if (input.kind === "weekly" && input.days) body.days = input.days;
+    if (input.endsOn !== undefined) body.ends_on = input.endsOn;
+    if (input.timezone !== undefined) body.timezone = input.timezone;
+    if (input.graceMinutes !== undefined) {
+        body.grace_minutes = input.graceMinutes;
+    }
+    if (input.minAttendanceMinutes !== undefined) {
+        body.min_attendance_minutes = input.minAttendanceMinutes;
+    }
+    if (input.breakMinutes !== undefined) {
+        body.break_minutes = input.breakMinutes;
+    }
+    if (input.roomId !== undefined) body.room_id = input.roomId;
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleResource(response, payload);
+}
+
+export async function updateOrganizationSchedule(
+    organizationId: string,
+    scheduleId: string,
+    input: UpdateScheduleInput,
+): Promise<ScheduleResource> {
+    const body: Record<string, unknown> = {};
+    if (input.name !== undefined) body.name = input.name;
+    if (input.days !== undefined) body.days = input.days;
+    if (input.startsOn !== undefined) body.starts_on = input.startsOn;
+    if (input.endsOn !== undefined) body.ends_on = input.endsOn;
+    if (input.startTime !== undefined) body.start_time = input.startTime;
+    if (input.endTime !== undefined) body.end_time = input.endTime;
+    if (input.timezone !== undefined) body.timezone = input.timezone;
+    if (input.graceMinutes !== undefined) {
+        body.grace_minutes = input.graceMinutes;
+    }
+    if (input.minAttendanceMinutes !== undefined) {
+        body.min_attendance_minutes = input.minAttendanceMinutes;
+    }
+    if (input.breakMinutes !== undefined) {
+        body.break_minutes = input.breakMinutes;
+    }
+    if (input.roomId !== undefined) body.room_id = input.roomId;
+    if (input.reason !== undefined) body.reason = input.reason;
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules/${encodeURIComponent(scheduleId)}`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseScheduleResource(response, payload);
+}
+
+export async function endOrganizationSchedule(
+    organizationId: string,
+    scheduleId: string,
+): Promise<void> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/schedules/${encodeURIComponent(scheduleId)}`,
+        { method: "DELETE", cache: "no-store" },
+    );
+
+    if (response.status !== 204) {
+        throw new AuthApiError("Invalid schedule termination response.", {
+            code: "INVALID_RESPONSE",
+            status: response.status,
+        });
+    }
 }
 
 /**

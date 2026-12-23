@@ -1,416 +1,592 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Check, ChevronDown, Clock, Minus, Plus } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { useMemo, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+    Controller,
+    useForm,
+    useWatch,
+    type UseFormRegisterReturn,
+} from "react-hook-form";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-
 import {
-    AUDIENCE_TEAM_KEYS,
-    DEFAULT_DAYS,
-    TIMEZONES,
-    formatWeekdayShort,
-    fromTimeInputValue,
-} from "../data/schedules-data";
+    Dialog,
+    DialogBody,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { useMembers } from "@/features/dashboard/members/hooks/use-members";
+import { useMemberTeams } from "@/features/dashboard/members/hooks/use-member-teams";
+import { AppSelect } from "@/features/dashboard/shared/components/app-select";
 
-const GRACE_MIN = 0;
-const GRACE_MAX = 180;
-const GRACE_STEP = 5;
+import { useCreateSchedule } from "../hooks/use-create-schedule";
+import {
+    scheduleFormSchema,
+    type ScheduleFormValues,
+} from "../schemas/schedule.schema";
+import type { CreateScheduleInput } from "../types";
+import {
+    mapScheduleFieldToFormField,
+    ScheduleRequestError,
+} from "../utils/schedules";
 
-interface NewScheduleForm {
-    members: string;
-    start: string;
-    end: string;
-    grace: number;
-    timezone: string;
-    days: boolean[];
-}
-
-type NewScheduleErrors = Partial<Record<"members" | "time" | "days" | "grace", string>>;
-
-const INITIAL_FORM: NewScheduleForm = {
-    members: "",
-    start: "18:00",
-    end: "22:00",
-    grace: 10,
-    timezone: "Africa/Cairo",
-    days: [...DEFAULT_DAYS],
-};
+const FIELD_CLASS =
+    "h-11 rounded-lg border-gray-300 bg-card font-inter text-14 text-gray-950";
+const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 interface NewScheduleDialogProps {
+    organizationId: string;
+    organizationTimezone: string | null;
     onClose: () => void;
 }
 
-interface TimeFieldProps {
-    id: string;
-    label: string;
-    value: string;
-    error?: string;
-    onChange: (value: string) => void;
+function getLocalDate(): string {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${now.getFullYear()}-${month}-${day}`;
 }
 
-function TimeField({ id, label, value, error, onChange }: TimeFieldProps) {
+export function NewScheduleDialog({
+    organizationId,
+    organizationTimezone,
+    onClose,
+}: NewScheduleDialogProps) {
+    const t = useTranslations("dashboard.schedules");
+    const tErrors = useTranslations("dashboard.schedules.validation");
+    const [formError, setFormError] = useState<string | null>(null);
+    const schema = useMemo(
+        () =>
+            scheduleFormSchema({
+                nameRequired: tErrors("nameRequired"),
+                nameMax: tErrors("nameMax"),
+                dateInvalid: tErrors("dateInvalid"),
+                timeInvalid: tErrors("timeInvalid"),
+                timezoneInvalid: tErrors("timezoneInvalid"),
+                daysRequired: tErrors("daysRequired"),
+                assignmentRequired: tErrors("assignmentRequired"),
+                endDateOrder: tErrors("endDateOrder"),
+                timeOrder: tErrors("timeOrder"),
+                graceInvalid: tErrors("graceInvalid"),
+                attendanceInvalid: tErrors("attendanceInvalid"),
+                breakInvalid: tErrors("breakInvalid"),
+                reasonMax: tErrors("reasonMax"),
+            }),
+        [tErrors],
+    );
+    const {
+        control,
+        register,
+        handleSubmit,
+        setError,
+        setValue,
+        formState: { errors },
+    } = useForm<ScheduleFormValues>({
+        resolver: zodResolver(schema),
+        defaultValues: {
+            kind: "weekly",
+            assignmentType: "none",
+            assignmentId: "",
+            name: "",
+            days: [],
+            startsOn: getLocalDate(),
+            endsOn: "",
+            startTime: "18:00",
+            endTime: "22:00",
+            timezone: organizationTimezone ?? "",
+            graceMinutes: 10,
+            minAttendanceMinutes: null,
+            breakMinutes: 0,
+            reason: "",
+        },
+    });
+    const kind = useWatch({ control, name: "kind" });
+    const selectedDays = useWatch({ control, name: "days" });
+    const assignmentType = useWatch({ control, name: "assignmentType" });
+    const membersQuery = useMembers({ page: 1 });
+    const teamsQuery = useMemberTeams();
+    const { createSchedule, isPending } = useCreateSchedule(organizationId);
+
+    const memberOptions = [
+        { value: "none", label: t("assignment.unassigned") },
+        ...(membersQuery.data?.items ?? []).map((member) => ({
+            value: member.id,
+            label: member.user.name || member.user.phone || member.id,
+        })),
+    ];
+    const teamOptions = [
+        { value: "none", label: t("assignment.unassigned") },
+        ...(teamsQuery.data ?? []).map((team) => ({
+            value: team.id,
+            label: team.name,
+        })),
+    ];
+
+    const toggleDay = (day: number) => {
+        const nextDays = selectedDays.includes(day)
+            ? selectedDays.filter((current) => current !== day)
+            : [...selectedDays, day].sort((a, b) => a - b);
+        setValue("days", nextDays, { shouldDirty: true, shouldValidate: true });
+    };
+
+    const onSubmit = handleSubmit(async (values) => {
+        setFormError(null);
+        const input: CreateScheduleInput = {
+            kind: values.kind,
+            name: values.name.trim(),
+            startsOn: values.startsOn,
+            endsOn: values.endsOn || null,
+            startTime: values.startTime,
+            endTime: values.endTime,
+            timezone: values.timezone || null,
+            graceMinutes: values.graceMinutes,
+            minAttendanceMinutes: values.minAttendanceMinutes,
+            breakMinutes: values.breakMinutes,
+            ...(values.kind === "weekly" ? { days: values.days } : {}),
+            ...(values.assignmentType === "member"
+                ? { membershipId: values.assignmentId }
+                : {}),
+            ...(values.assignmentType === "team"
+                ? { teamId: values.assignmentId }
+                : {}),
+        };
+        try {
+            await createSchedule(input);
+            onClose();
+        } catch (error) {
+            if (error instanceof ScheduleRequestError && error.errors) {
+                for (const [field, messages] of Object.entries(error.errors)) {
+                    const formField = mapScheduleFieldToFormField(field);
+                    const message = messages.find(Boolean);
+                    if (formField && message) {
+                        setError(formField, { type: "server", message });
+                    }
+                }
+            }
+            setFormError(t("feedback.createFailed"));
+        }
+    });
+
+    const kindOptions = [
+        { value: "weekly", label: t("kind.weekly") },
+        { value: "one_off", label: t("kind.oneOff") },
+    ];
+    const assignmentOptions = [
+        { value: "none", label: t("assignment.none") },
+        { value: "member", label: t("assignment.member") },
+        { value: "team", label: t("assignment.team") },
+    ];
+
     return (
-        <div className="flex w-full flex-col gap-2 sm:w-[283px]">
-            <label
-                htmlFor={id}
-                className="text-14 leading-5 text-dashboard-schedule-field-text"
+        <Dialog open onOpenChange={(open) => !open && !isPending && onClose()}>
+            <DialogContent
+                size="lg"
+                className="gap-0"
+                showCloseButton={!isPending}
             >
+                <form
+                    onSubmit={onSubmit}
+                    noValidate
+                    className="flex min-h-0 flex-1 flex-col"
+                >
+                    <DialogHeader>
+                        <DialogTitle>
+                            {t("dialog.title")}
+                        </DialogTitle>
+                        <DialogDescription>
+                            {t("dialog.subtitle")}
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    <DialogBody className="grid gap-6">
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.basic")}
+                    </h3>
+                    <div className="grid gap-2">
+                        <label htmlFor="schedule-name" className="text-14 font-semibold">
+                            {t("fields.name")}
+                        </label>
+                        <Input
+                            id="schedule-name"
+                            maxLength={120}
+                            disabled={isPending}
+                            className={FIELD_CLASS}
+                            aria-invalid={Boolean(errors.name)}
+                            {...register("name")}
+                        />
+                        {errors.name ? (
+                            <p role="alert" className="text-12 text-error-500">
+                                {errors.name.message}
+                            </p>
+                        ) : null}
+                    </div>
+
+                    <div className="grid gap-2 sm:max-w-sm">
+                        <label className="text-14 font-semibold">{t("fields.kind")}</label>
+                        <Controller
+                            control={control}
+                            name="kind"
+                            render={({ field }) => (
+                                <AppSelect
+                                    value={field.value}
+                                    onValueChange={(value) =>
+                                        field.onChange(
+                                            value === "one_off"
+                                                ? "one_off"
+                                                : "weekly",
+                                        )
+                                    }
+                                    ariaLabel={t("fields.kind")}
+                                    options={kindOptions}
+                                    disabled={isPending}
+                                />
+                            )}
+                        />
+                    </div>
+                    </section>
+
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.assignment")}
+                    </h3>
+                    <div className="grid gap-2 sm:max-w-sm">
+                        <label className="text-14 font-semibold">
+                            {t("fields.assignment")}
+                        </label>
+                        <Controller
+                            control={control}
+                            name="assignmentType"
+                            render={({ field }) => (
+                                <AppSelect
+                                    value={field.value}
+                                    onValueChange={(value) => {
+                                        field.onChange(
+                                            value === "member" || value === "team"
+                                                ? value
+                                                : "none",
+                                        );
+                                        setValue("assignmentId", "", {
+                                            shouldDirty: true,
+                                            shouldValidate: true,
+                                        });
+                                    }}
+                                    ariaLabel={t("fields.assignment")}
+                                    options={assignmentOptions}
+                                    disabled={isPending}
+                                />
+                            )}
+                        />
+                    </div>
+                    {assignmentType !== "none" ? (
+                        <div className="grid gap-2">
+                            <label className="text-14 font-semibold">
+                                {assignmentType === "member"
+                                    ? t("assignment.selectMember")
+                                    : t("assignment.selectTeam")}
+                            </label>
+                            <Controller
+                                control={control}
+                                name="assignmentId"
+                                render={({ field }) => (
+                                    <AppSelect
+                                        value={field.value || "none"}
+                                        onValueChange={(value) =>
+                                            field.onChange(
+                                                value === "none" ? "" : value,
+                                            )
+                                        }
+                                        ariaLabel={
+                                            assignmentType === "member"
+                                                ? t("assignment.selectMember")
+                                                : t("assignment.selectTeam")
+                                        }
+                                        options={
+                                            assignmentType === "member"
+                                                ? memberOptions
+                                                : teamOptions
+                                        }
+                                        disabled={
+                                            isPending ||
+                                            (assignmentType === "member"
+                                                ? membersQuery.isPending ||
+                                                  membersQuery.isError
+                                                : teamsQuery.isPending ||
+                                                  teamsQuery.isError)
+                                        }
+                                    />
+                                )}
+                            />
+                            {errors.assignmentId ? (
+                                <p role="alert" className="text-12 text-error-500">
+                                    {errors.assignmentId.message}
+                                </p>
+                            ) : null}
+                            {(membersQuery.isError && assignmentType === "member") ||
+                            (teamsQuery.isError && assignmentType === "team") ? (
+                                <p role="alert" className="text-12 text-error-500">
+                                    {t("feedback.assignmentsFailed")}
+                                </p>
+                            ) : null}
+                        </div>
+                    ) : null}
+                    </section>
+
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.timing")}
+                    </h3>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <Field
+                            id="schedule-starts-on"
+                            label={t("fields.startsOn")}
+                            type="date"
+                            disabled={isPending}
+                            error={errors.startsOn?.message}
+                            register={register("startsOn")}
+                        />
+                        <Field
+                            id="schedule-ends-on"
+                            label={t("fields.endsOn")}
+                            type="date"
+                            disabled={isPending}
+                            error={errors.endsOn?.message}
+                            register={register("endsOn")}
+                        />
+                        <Field
+                            id="schedule-start-time"
+                            label={t("fields.startTime")}
+                            type="time"
+                            disabled={isPending}
+                            error={errors.startTime?.message}
+                            register={register("startTime")}
+                        />
+                        <Field
+                            id="schedule-end-time"
+                            label={t("fields.endTime")}
+                            type="time"
+                            disabled={isPending}
+                            error={errors.endTime?.message}
+                            register={register("endTime")}
+                        />
+                    </div>
+
+                    {kind === "weekly" ? (
+                        <fieldset className="grid gap-2">
+                            <legend className="text-14 font-semibold">{t("fields.days")}</legend>
+                            <div className="flex flex-wrap gap-3">
+                                {WEEKDAYS.map((day) => (
+                                    <label
+                                        key={day}
+                                        className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-14"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={selectedDays.includes(day)}
+                                            disabled={isPending}
+                                            onChange={() => toggleDay(day)}
+                                        />
+                                        {t(`days.${day}`)}
+                                    </label>
+                                ))}
+                            </div>
+                            {errors.days ? (
+                                <p role="alert" className="text-12 text-error-500">
+                                    {errors.days.message}
+                                </p>
+                            ) : null}
+                        </fieldset>
+                    ) : null}
+
+                    <Field
+                        id="schedule-timezone"
+                        label={t("fields.timezone")}
+                        disabled={isPending}
+                        error={errors.timezone?.message}
+                        register={register("timezone")}
+                        placeholder="Africa/Cairo"
+                    />
+                    </section>
+
+                    <section className="grid gap-4">
+                    <h3 className="text-sm font-semibold text-foreground">
+                        {t("sections.attendance")}
+                    </h3>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <NumberField
+                            id="schedule-grace"
+                            label={t("fields.graceMinutes")}
+                            min={0}
+                            max={240}
+                            disabled={isPending}
+                            error={errors.graceMinutes?.message}
+                            register={register("graceMinutes", {
+                                valueAsNumber: true,
+                            })}
+                        />
+                        <Controller
+                            name="minAttendanceMinutes"
+                            control={control}
+                            render={({ field }) => (
+                                <div className="grid gap-2">
+                                    <label htmlFor="schedule-min-attendance" className="text-14 font-semibold">
+                                        {t("fields.minAttendance")}
+                                    </label>
+                                    <Input
+                                        id="schedule-min-attendance"
+                                        type="number"
+                                        min={1}
+                                        max={1440}
+                                        value={field.value ?? ""}
+                                        disabled={isPending}
+                                        className={FIELD_CLASS}
+                                        onChange={(event) =>
+                                            field.onChange(
+                                                event.target.value === ""
+                                                    ? null
+                                                    : Number(event.target.value),
+                                            )
+                                        }
+                                    />
+                                    {errors.minAttendanceMinutes ? (
+                                        <p role="alert" className="text-12 text-error-500">
+                                            {errors.minAttendanceMinutes.message}
+                                        </p>
+                                    ) : null}
+                                </div>
+                            )}
+                        />
+                        <NumberField
+                            id="schedule-break-minutes"
+                            label={t("fields.breakMinutes")}
+                            min={0}
+                            max={480}
+                            disabled={isPending}
+                            error={errors.breakMinutes?.message}
+                            register={register("breakMinutes", {
+                                valueAsNumber: true,
+                            })}
+                        />
+                    </div>
+                    </section>
+
+                    {formError ? (
+                        <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-14 text-destructive">
+                            {formError}
+                        </p>
+                    ) : null}
+
+                    </DialogBody>
+                    <DialogFooter>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={onClose}
+                            disabled={isPending}
+                        >
+                            {t("dialog.cancel")}
+                        </Button>
+                        <Button
+                            type="submit"
+                            variant="gradient"
+                            isLoading={isPending}
+                        >
+                            {t("dialog.create")}
+                        </Button>
+                    </DialogFooter>
+                </form>
+            </DialogContent>
+        </Dialog>
+    );
+}
+
+interface FieldProps {
+    id: string;
+    label: string;
+    type?: string;
+    disabled: boolean;
+    error?: string;
+    placeholder?: string;
+    register: UseFormRegisterReturn;
+}
+
+function Field({
+    id,
+    label,
+    type = "text",
+    disabled,
+    error,
+    placeholder,
+    register,
+}: FieldProps) {
+    return (
+        <div className="grid gap-2">
+            <label htmlFor={id} className="text-14 font-semibold">
                 {label}
             </label>
-            <div className="relative">
-                <input
-                    id={id}
-                    type="time"
-                    value={value}
-                    onChange={(event) => onChange(event.target.value)}
-                    className="h-10.5 w-full rounded-8 border border-gray-200 bg-card px-3 pe-11 text-14 text-dashboard-schedule-field-text outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 [&::-webkit-time-picker-indicator]:hidden"
-                />
-                <Clock
-                    aria-hidden
-                    className="pointer-events-none absolute end-3 top-1/2 size-6 -translate-y-1/2 text-gray-950"
-                />
-            </div>
-            {error && (
-                <p role="alert" className="text-12 leading-4 text-error-500">
+            <Input
+                id={id}
+                type={type}
+                disabled={disabled}
+                placeholder={placeholder}
+                className={FIELD_CLASS}
+                aria-invalid={Boolean(error)}
+                {...register}
+            />
+            {error ? (
+                <p role="alert" className="text-12 text-error-500">
                     {error}
                 </p>
-            )}
+            ) : null}
         </div>
     );
 }
 
-/**
- * "New schedule" dialog (Figma 360:19966): weekly recurrence with start/end
- * time, grace-period stepper, timezone and weekday checkboxes. Follows the
- * shared dialog pattern of `csv-export-dialog` (overlay, focus handling, Esc,
- * scroll lock, focus restore).
- */
-export function NewScheduleDialog({ onClose }: NewScheduleDialogProps) {
-    const t = useTranslations("dashboard");
-    const locale = useLocale();
-    const titleId = useId();
-    const subtitleId = useId();
-    const membersId = useId();
-    const startId = useId();
-    const endId = useId();
-    const timezoneId = useId();
-    const graceLabelId = useId();
-    const dialogRef = useRef<HTMLDivElement>(null);
-    const openerRef = useRef<HTMLElement | null>(null);
-    const onCloseRef = useRef(onClose);
-    const [form, setForm] = useState<NewScheduleForm>(INITIAL_FORM);
-    const [errors, setErrors] = useState<NewScheduleErrors>({});
+interface NumberFieldProps {
+    id: string;
+    label: string;
+    min: number;
+    max: number;
+    disabled: boolean;
+    error?: string;
+    register: UseFormRegisterReturn;
+}
 
-    useEffect(() => {
-        onCloseRef.current = onClose;
-    }, [onClose]);
-
-    useEffect(() => {
-        openerRef.current =
-            document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        dialogRef.current?.focus();
-
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") onCloseRef.current();
-        };
-        document.addEventListener("keydown", onKeyDown);
-
-        return () => {
-            document.body.style.overflow = previousOverflow;
-            document.removeEventListener("keydown", onKeyDown);
-            openerRef.current?.focus();
-        };
-    }, []);
-
-    const validate = (): NewScheduleErrors => {
-        const next: NewScheduleErrors = {};
-        const start = fromTimeInputValue(form.start);
-        const end = fromTimeInputValue(form.end);
-
-        if (!form.members) {
-            next.members = t("schedules.dialog.errors.members");
-        }
-        if (Number.isNaN(start) || Number.isNaN(end)) {
-            next.time = t("schedules.dialog.errors.timeRequired");
-        } else if (end <= start) {
-            next.time = t("schedules.dialog.errors.timeOrder");
-        }
-        if (!form.days.some(Boolean)) {
-            next.days = t("schedules.dialog.errors.days");
-        }
-        if (
-            !Number.isInteger(form.grace) ||
-            form.grace < GRACE_MIN ||
-            form.grace > GRACE_MAX
-        ) {
-            next.grace = t("schedules.dialog.errors.grace");
-        }
-
-        return next;
-    };
-
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const next = validate();
-        setErrors(next);
-
-        if (Object.keys(next).length > 0) return;
-
-        toast.success(t("schedules.dialog.created"));
-        onClose();
-    };
-
-    const stepGrace = (delta: number) => {
-        setForm((curr) => ({
-            ...curr,
-            grace: Math.min(GRACE_MAX, Math.max(GRACE_MIN, curr.grace + delta)),
-        }));
-    };
-
-    const toggleDay = (index: number) => {
-        setForm((curr) => ({
-            ...curr,
-            days: curr.days.map((checked, dayIndex) =>
-                dayIndex === index ? !checked : checked,
-            ),
-        }));
-    };
-
+function NumberField({
+    id,
+    label,
+    min,
+    max,
+    disabled,
+    error,
+    register,
+}: NumberFieldProps) {
     return (
-        <div
-            className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-gray-50/75 p-4"
-            onMouseDown={(event) => {
-                if (event.target === event.currentTarget) onClose();
-            }}
-        >
-            <div
-                ref={dialogRef}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                aria-describedby={subtitleId}
-                tabIndex={-1}
-                className="my-auto flex min-h-[579px] w-full max-w-[640px] flex-col justify-center rounded-24 bg-card p-6 outline-none"
-            >
-                <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="flex w-full flex-col items-end gap-6"
-                >
-                    {/* Header */}
-                    <div className="flex w-full flex-col gap-3">
-                        <h2
-                            id={titleId}
-                            className="font-inter text-24 leading-7.5 font-bold text-gray-950"
-                        >
-                            {t("schedules.dialog.title")}
-                        </h2>
-                        <p
-                            id={subtitleId}
-                            className="font-inter text-16 leading-5.5 text-gray-400"
-                        >
-                            {t("schedules.dialog.subtitle")}
-                        </p>
-                    </div>
-
-                    {/* Members or team */}
-                    <div className="w-full">
-                        <div className="relative">
-                            <select
-                                id={membersId}
-                                aria-label={t("schedules.dialog.membersLabel")}
-                                aria-invalid={Boolean(errors.members)}
-                                value={form.members}
-                                onChange={(event) =>
-                                    setForm((curr) => ({
-                                        ...curr,
-                                        members: event.target.value,
-                                    }))
-                                }
-                                className="h-10 w-full appearance-none rounded-8 border border-dashboard-schedule-field-border/50 bg-card px-3 pe-9 text-14 text-dashboard-schedule-field-text outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                            >
-                                <option value="">
-                                    {t("schedules.dialog.membersLabel")}
-                                </option>
-                                {AUDIENCE_TEAM_KEYS.map((key) => (
-                                    <option key={key} value={key}>
-                                        {t(`filter.${key}`)}
-                                    </option>
-                                ))}
-                            </select>
-                            <ChevronDown
-                                aria-hidden
-                                className="pointer-events-none absolute end-3 top-1/2 size-2.5 -translate-y-1/2 text-dashboard-schedule-field-text"
-                            />
-                        </div>
-                        {errors.members && (
-                            <p role="alert" className="mt-1 text-12 leading-4 text-error-500">
-                                {errors.members}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Start · End */}
-                    <div className="flex w-full flex-col gap-5 sm:max-w-[587px] sm:flex-row sm:justify-end sm:gap-[21px]">
-                        <TimeField
-                            id={startId}
-                            label={t("schedules.dialog.startLabel")}
-                            value={form.start}
-                            error={errors.time}
-                            onChange={(value) =>
-                                setForm((curr) => ({ ...curr, start: value }))
-                            }
-                        />
-                        <TimeField
-                            id={endId}
-                            label={t("schedules.dialog.endLabel")}
-                            value={form.end}
-                            onChange={(value) =>
-                                setForm((curr) => ({ ...curr, end: value }))
-                            }
-                        />
-                    </div>
-
-                    {/* Grace period · Timezone */}
-                    <div className="flex w-full flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                        <div className="flex w-full flex-col gap-3 sm:w-[282px]">
-                            <span
-                                id={graceLabelId}
-                                className="text-14 leading-4 text-dashboard-schedule-field-text"
-                            >
-                                {t("schedules.dialog.graceLabel")}
-                            </span>
-                            <div
-                                role="group"
-                                aria-labelledby={graceLabelId}
-                                className="flex h-10 w-full items-center gap-[9px] bg-dashboard-schedule-stepper px-2.5"
-                            >
-                                <button
-                                    type="button"
-                                    aria-label={t("schedules.dialog.graceDecrease")}
-                                    onClick={() => stepGrace(-GRACE_STEP)}
-                                    disabled={form.grace <= GRACE_MIN}
-                                    className="grid size-5 place-items-center rounded-sm text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:opacity-50"
-                                >
-                                    <Minus aria-hidden className="size-5" />
-                                </button>
-                                <span className="min-w-12.5 text-center text-14 leading-5 font-medium tracking-[0.03em] text-white tabular-nums">
-                                    {form.grace}
-                                </span>
-                                <button
-                                    type="button"
-                                    aria-label={t("schedules.dialog.graceIncrease")}
-                                    onClick={() => stepGrace(GRACE_STEP)}
-                                    disabled={form.grace >= GRACE_MAX}
-                                    className="grid size-5 place-items-center rounded-sm text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:opacity-50"
-                                >
-                                    <Plus aria-hidden className="size-5" />
-                                </button>
-                            </div>
-                            {errors.grace && (
-                                <p role="alert" className="text-12 leading-4 text-error-500">
-                                    {errors.grace}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="relative w-full sm:w-[286px]">
-                            <select
-                                id={timezoneId}
-                                aria-label={t("schedules.dialog.timezoneLabel")}
-                                value={form.timezone}
-                                onChange={(event) =>
-                                    setForm((curr) => ({
-                                        ...curr,
-                                        timezone: event.target.value,
-                                    }))
-                                }
-                                className="h-10 w-full appearance-none rounded-8 border border-dashboard-schedule-field-border/50 bg-card px-3 pe-9 text-14 text-dashboard-schedule-field-text outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                            >
-                                {TIMEZONES.map((timezone) => (
-                                    <option key={timezone} value={timezone}>
-                                        {timezone}
-                                    </option>
-                                ))}
-                            </select>
-                            <ChevronDown
-                                aria-hidden
-                                className="pointer-events-none absolute end-3 top-1/2 size-2.5 -translate-y-1/2 text-dashboard-schedule-field-text"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Weekdays */}
-                    <div className="flex w-full flex-col gap-2 sm:max-w-[587px]">
-                        <div className="flex flex-wrap gap-4">
-                            {DEFAULT_DAYS.map((_, day) => {
-                                const checked = form.days[day];
-
-                                return (
-                                    <label
-                                        key={day}
-                                        className="flex cursor-pointer items-center gap-2"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            className="peer sr-only"
-                                            checked={checked}
-                                            onChange={() => toggleDay(day)}
-                                        />
-                                        <span
-                                            className={`grid size-6 shrink-0 place-items-center rounded-8 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-500 ${
-                                                checked
-                                                    ? "bg-dashboard-schedule-check"
-                                                    : "border-2 border-dashboard-schedule-check-border bg-card"
-                                            }`}
-                                        >
-                                            {checked && (
-                                                <Check
-                                                    aria-hidden
-                                                    className="size-5 text-dashboard-schedule-check-mark"
-                                                />
-                                            )}
-                                        </span>
-                                        <span className="text-16 leading-6 font-medium text-dashboard-schedule-day-text">
-                                            {formatWeekdayShort(day, locale)}
-                                        </span>
-                                    </label>
-                                );
-                            })}
-                        </div>
-                        {errors.days && (
-                            <p role="alert" className="text-12 leading-4 text-error-500">
-                                {errors.days}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Footer */}
-                    <div className="flex w-full max-w-[292px] flex-wrap items-center justify-end gap-6">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="h-10 w-[91px] rounded-8 border border-gray-300 font-pjs text-14 leading-none font-semibold text-gray-400 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                        >
-                            {t("schedules.dialog.cancel")}
-                        </button>
-                        <Button
-                            type="submit"
-                            variant="gradient"
-                            className="h-10 w-[177px] rounded-8 font-pjs font-semibold"
-                        >
-                            {t("schedules.dialog.create")}
-                        </Button>
-                    </div>
-                </form>
-            </div>
+        <div className="grid gap-2">
+            <label htmlFor={id} className="text-14 font-semibold">
+                {label}
+            </label>
+            <Input
+                id={id}
+                type="number"
+                min={min}
+                max={max}
+                disabled={disabled}
+                className={FIELD_CLASS}
+                aria-invalid={Boolean(error)}
+                {...register}
+            />
+            {error ? (
+                <p role="alert" className="text-12 text-error-500">
+                    {error}
+                </p>
+            ) : null}
         </div>
     );
 }

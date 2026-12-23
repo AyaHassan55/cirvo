@@ -4,7 +4,15 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+    Dialog,
+    DialogBody,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 
 import { useRevokeMemberSessions } from "../hooks/use-revoke-member-sessions";
@@ -35,9 +43,18 @@ export function RevokeMemberSessionsDialog({ member, onClose }: RevokeMemberSess
 
     return (
         <Dialog open onOpenChange={(open) => !open && !isPending && onClose()}>
-            <DialogContent className="max-w-[520px] rounded-24 p-6">
-                <DialogTitle>{t("title")}</DialogTitle>
-                <DialogDescription>{t("description", { name: member.user.name })}</DialogDescription>
+            <DialogContent
+                size="sm"
+                className="gap-0"
+                showCloseButton={!isPending}
+            >
+                <DialogHeader>
+                    <DialogTitle>{t("title")}</DialogTitle>
+                    <DialogDescription>
+                        {t("description", { name: member.user.name })}
+                    </DialogDescription>
+                </DialogHeader>
+                <DialogBody className="grid gap-4">
                 <div className="grid gap-2">
                     <label htmlFor="revoke-reason" className="font-pjs text-14 font-semibold">{t("reason")}</label>
                     <Textarea
@@ -52,12 +69,13 @@ export function RevokeMemberSessionsDialog({ member, onClose }: RevokeMemberSess
                     <p className="text-end text-12 text-gray-400">{reason.length}/{MEMBER_REASON_MAX_LENGTH}</p>
                 </div>
                 {formError ? <p role="alert" className="text-14 text-destructive">{formError}</p> : null}
-                <div className="flex justify-end gap-3">
+                </DialogBody>
+                <DialogFooter>
                     <Button type="button" variant="outline" onClick={onClose} disabled={isPending}>{t("cancel")}</Button>
                     <Button type="button" variant="destructive" onClick={() => void submit()} isLoading={isPending}>
                         {t("confirm")}
                     </Button>
-                </div>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     );
