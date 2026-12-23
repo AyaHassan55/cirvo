@@ -14,7 +14,12 @@ export async function returnToken(): Promise<User | null> {
         return null;
     }
 
-    return session.user;
+    return {
+        ...session.user,
+        name: session.user.name ?? null,
+        email: session.user.email ?? null,
+        phone: session.user.phone ?? null,
+    };
 }
 
 /**

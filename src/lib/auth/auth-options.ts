@@ -1,11 +1,20 @@
 
-
 import CredentialsProvider from "next-auth/providers/credentials";
 import type { NextAuthOptions, User as NextAuthUser } from "next-auth";
 
-import type { User } from "./auth.types";
-import { AuthApiError, login, verifyLoginOtp } from "./api-client";
-
+import type { BackendCookieJar, User } from "./auth.types";
+import {
+    AuthApiError,
+    login,
+    normalizeBackendUser,
+    verifyLoginOtp,
+} from "./api-client";
+import { normalizeCookieJar } from "./backend-cookie";
+import {
+    clearPendingOtpCookies,
+    readPendingOtpCookies,
+    savePendingOtpCookies,
+} from "./pending-otp";
 
 export const AUTH_ERROR_CODES = {
     otpRequired: "OTP_REQUIRED",
@@ -59,63 +68,28 @@ function mapLoginError(error: unknown): Error {
     return new Error(AUTH_ERROR_CODES.serverError);
 }
 
-type BackendLoginUser = {
-    id: string;
-    name?: string | null;
-    phone?: string | null;
-    email?: string | null;
-    is_platform_admin?: boolean;
-    isPlatformAdmin?: boolean;
-    two_factor_enabled?: boolean;
-    twoFactorEnabled?: boolean;
-    two_factor_required?: boolean;
-    twoFactorRequired?: boolean;
-    avatar?: User["avatar"];
-    memberships?: User["memberships"];
-    support_access?: User["supportAccess"];
-    supportAccess?: User["supportAccess"];
-};
-
-function isBackendLoginUser(value: unknown): value is BackendLoginUser {
-    if (
-        typeof value !== "object" ||
-        value === null ||
-        !("id" in value) ||
-        typeof value.id !== "string" ||
-        value.id.length === 0
-    ) {
-        return false;
-    }
-
-    return true;
-}
-
-function toNextAuthUser(value: unknown): NextAuthUser | null {
-    if (!isBackendLoginUser(value)) {
+function toNextAuthUser(
+    value: unknown,
+    backendCookies: BackendCookieJar,
+): NextAuthUser | null {
+    const user: User | null = normalizeBackendUser(value);
+    if (!user) {
         return null;
     }
 
-    const user = value;
-
     return {
         id: user.id,
-        name: user.name ?? null,
-        email: user.email ?? null,
+        name: user.name,
+        email: user.email,
         image: user.avatar?.face ?? null,
-        phone: user.phone ?? null,
-        isPlatformAdmin:
-            user.is_platform_admin === true || user.isPlatformAdmin === true,
-        twoFactorEnabled:
-            user.two_factor_enabled === true || user.twoFactorEnabled === true,
-        twoFactorRequired:
-            user.two_factor_required === true || user.twoFactorRequired === true,
+        phone: user.phone,
+        isPlatformAdmin: user.isPlatformAdmin,
+        twoFactorEnabled: user.twoFactorEnabled,
+        twoFactorRequired: user.twoFactorRequired,
         avatar: user.avatar ?? null,
-        memberships: Array.isArray(user.memberships) ? user.memberships : [],
-        supportAccess: Array.isArray(user.support_access)
-            ? user.support_access
-            : Array.isArray(user.supportAccess)
-              ? user.supportAccess
-              : [],
+        memberships: user.memberships,
+        supportAccess: user.supportAccess,
+        backendCookies,
     };
 }
 
@@ -134,18 +108,26 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
+                const country = credentials.country || "EG";
+
                 try {
                     const result = await login(
                         credentials.phone,
-                        credentials.country || "EG",
+                        country,
                         credentials.password,
                     );
 
                     if (result.status === "otp_required") {
+                        await savePendingOtpCookies(result.backendCookies);
                         throw new Error(AUTH_ERROR_CODES.otpRequired);
                     }
 
-                    const user = toNextAuthUser(result.user);
+                    await clearPendingOtpCookies();
+
+                    const user = toNextAuthUser(
+                        result.user,
+                        result.backendCookies,
+                    );
                     if (!user) {
                         throw new Error(AUTH_ERROR_CODES.invalidResponse);
                     }
@@ -167,12 +149,29 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                const result = await verifyLoginOtp(credentials.code);
-                if (result.status !== "verified") {
-                    return null;
-                }
+                try {
+                    const pendingCookies = await readPendingOtpCookies();
+                    const result = await verifyLoginOtp(
+                        credentials.code,
+                        pendingCookies,
+                    );
+                    if (result.status !== "verified") {
+                        return null;
+                    }
 
-                return toNextAuthUser(result.data);
+                    const user = toNextAuthUser(
+                        result.data,
+                        result.backendCookies,
+                    );
+                    if (!user) {
+                        return null;
+                    }
+
+                    await clearPendingOtpCookies();
+                    return user;
+                } catch (error) {
+                    throw mapLoginError(error);
+                }
             },
         }),
     ],
@@ -187,6 +186,9 @@ export const authOptions: NextAuthOptions = {
                 token.avatar = user.avatar ?? null;
                 token.memberships = user.memberships ?? [];
                 token.supportAccess = user.supportAccess ?? [];
+                token.backendCookies = normalizeCookieJar(
+                    user.backendCookies,
+                );
             }
 
             return token;
@@ -196,8 +198,10 @@ export const authOptions: NextAuthOptions = {
                 session.user.id = token.sub ?? "";
                 session.user.phone = token.phone ?? null;
                 session.user.isPlatformAdmin = token.isPlatformAdmin ?? false;
-                session.user.twoFactorRequired = token.twoFactorRequired ?? false;
-                session.user.twoFactorEnabled = token.twoFactorEnabled ?? false;
+                session.user.twoFactorRequired =
+                    token.twoFactorRequired ?? false;
+                session.user.twoFactorEnabled =
+                    token.twoFactorEnabled ?? false;
                 session.user.avatar = token.avatar ?? null;
                 session.user.memberships = token.memberships ?? [];
                 session.user.supportAccess = token.supportAccess ?? [];

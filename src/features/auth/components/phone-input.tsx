@@ -21,9 +21,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
 import {
+    getCountryFromInternationalPhone,
     getSupportedCountries,
     limitPhoneInputLength,
-    normalizePhoneDigits,
     normalizePastedPhone,
 } from "../utils/phone";
 
@@ -94,30 +94,38 @@ export function PhoneInput({
         countries.find((country) => country.countryCode === "EG") ??
         countries[0];
 
+    const applyPhoneValue = (nextValue: string) => {
+        const limitedValue = limitPhoneInputLength(nextValue, countryCode);
+        onChange(limitedValue);
+
+        const detectedCountry = getCountryFromInternationalPhone(limitedValue);
+        if (detectedCountry && detectedCountry !== countryCode) {
+            onCountryCodeChange(detectedCountry);
+        }
+    };
+
     const handlePhoneChange = (nextValue: string) => {
-        onChange(limitPhoneInputLength(nextValue, countryCode));
+        applyPhoneValue(nextValue);
     };
 
     const handlePaste = (event: ClipboardEvent<HTMLInputElement>) => {
         event.preventDefault();
 
         const input = event.currentTarget;
-        const currentValue = normalizePhoneDigits(value);
+        const currentValue = value;
         const start = input.selectionStart ?? currentValue.length;
         const end = input.selectionEnd ?? start;
         const pastedValue = normalizePastedPhone(
             event.clipboardData.getData("text"),
             countryCode,
         );
-        const nextValue = limitPhoneInputLength(
-            `${currentValue.slice(0, start)}${pastedValue}${currentValue.slice(end)}`,
-            countryCode,
-        );
+        const nextValue = `${currentValue.slice(0, start)}${pastedValue}${currentValue.slice(end)}`;
 
-        onChange(nextValue);
+        applyPhoneValue(nextValue);
+        const limitedValue = limitPhoneInputLength(nextValue, countryCode);
         window.requestAnimationFrame(() => {
             if (!inputRef.current || document.activeElement !== inputRef.current) return;
-            const caret = Math.min(start + pastedValue.length, nextValue.length);
+            const caret = Math.min(start + pastedValue.length, limitedValue.length);
             inputRef.current.setSelectionRange(caret, caret);
         });
     };
@@ -212,8 +220,8 @@ export function PhoneInput({
                 ref={inputRef}
                 id={id}
                 type="tel"
-                inputMode="numeric"
-                autoComplete="tel-national"
+                inputMode="tel"
+                autoComplete="tel"
                 dir="ltr"
                 name={name}
                 value={value}

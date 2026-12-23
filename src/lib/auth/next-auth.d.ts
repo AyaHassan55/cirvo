@@ -1,6 +1,7 @@
 import type { DefaultSession } from "next-auth";
 
 import type {
+    BackendCookieJar,
     Membership,
     SupportAccess,
     User as AuthUser,
@@ -15,6 +16,7 @@ declare module "next-auth" {
         avatar?: AuthUser["avatar"];
         memberships?: Membership[];
         supportAccess?: SupportAccess[];
+        backendCookies?: BackendCookieJar;
     }
 
     interface Session {
@@ -40,5 +42,6 @@ declare module "next-auth/jwt" {
         avatar?: AuthUser["avatar"];
         memberships?: Membership[];
         supportAccess?: SupportAccess[];
+        backendCookies?: BackendCookieJar;
     }
 }

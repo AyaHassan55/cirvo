@@ -5,37 +5,56 @@ import type {
     RegisterResponse,
     User,
 } from "./auth.types";
-import { returnToken } from "@/lib/auth/return-token";
-import { formatPhoneForBackend } from "../utils/phone";
-
-// API base URL
-const API_BASE = process.env.API;
+import {
+    AuthApiError,
+    getActiveSessions as getActiveSessionsRequest,
+    getMe,
+    logout,
+    logoutFromAllSessions,
+    registerCompany,
+    resetPassword as resetPasswordRequest,
+    resendLoginOtp as resendLoginOtpRequest,
+    sendPasswordCode,
+} from "@/lib/auth/api-client";
+import {
+    readPendingOtpCookies,
+    savePendingOtpCookies,
+} from "@/lib/auth/pending-otp";
 
 /**
- * Resend login OTP code.
+ * Resend login OTP code using the pending backend session cookie captured
+ * during the login step.
  */
-export async function resendLoginOtp(): Promise<{ success: boolean; message: string }> {
+export async function resendLoginOtp(): Promise<{
+    success: boolean;
+    message: string;
+}> {
     try {
-        const result = await fetch(`${API_BASE}/auth/login/code`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-        });
-
-        if (result.status === 202) {
-            return { success: true, message: "New SMS code sent." };
-        }
-
-        if (result.status === 429) {
-            return { success: false, message: "Rate limit exceeded. Please wait before resending." };
-        }
-
-        return { success: false, message: "Failed to resend code. Please try again." };
+        const pendingCookies = await readPendingOtpCookies();
+        const result = await resendLoginOtpRequest(pendingCookies);
+        await savePendingOtpCookies(result.backendCookies);
+        return { success: true, message: "New SMS code sent." };
     } catch (error) {
+        if (error instanceof AuthApiError) {
+            if (error.code === "RATE_LIMIT") {
+                return {
+                    success: false,
+                    message:
+                        "Rate limit exceeded. Please wait before resending.",
+                };
+            }
+            if (error.code === "NETWORK_ERROR") {
+                return {
+                    success: false,
+                    message: "Network error. Please try again.",
+                };
+            }
+        }
         console.error("[resendLoginOtp] API error:", error);
-        return { success: false, message: "Network error. Please try again." };
+        return {
+            success: false,
+            message: "Failed to resend code. Please try again.",
+        };
     }
 }
 
@@ -43,19 +62,17 @@ export async function resendLoginOtp(): Promise<{ success: boolean; message: str
  * Register a new company/organization.
  * Creates a pending organization that requires platform-admin approval.
  */
-export async function registerUser(
-    values: {
-        companyName: string;
-        fullName: string;
-        countryCode: string;
-        phone: string;
-        password: string;
-        confirmPassword: string;
-        studentCount: string;
-        acceptTerms: boolean;
-        timezone?: string;
-    },
-): Promise<RegisterResponse> {
+export async function registerUser(values: {
+    companyName: string;
+    fullName: string;
+    countryCode: string;
+    phone: string;
+    password: string;
+    confirmPassword: string;
+    studentCount: string;
+    acceptTerms: boolean;
+    timezone?: string;
+}): Promise<RegisterResponse> {
     try {
         // Validate password confirmation on frontend before sending
         if (values.password !== values.confirmPassword) {
@@ -66,59 +83,47 @@ export async function registerUser(
             };
         }
 
-        const result = await fetch(`${API_BASE}/auth/register`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-            body: JSON.stringify({
-                company_name: values.companyName,
-                name: values.fullName,
-                phone: formatPhoneForBackend(
-                    values.phone,
-                    values.countryCode,
-                ),
-                password: values.password,
-                password_confirmation: values.confirmPassword,
-                student_count: values.studentCount,
-                timezone: values.timezone,
-                terms: values.acceptTerms ? "yes" : "no",
-            }),
+        await registerCompany({
+            company_name: values.companyName,
+            name: values.fullName,
+            phone: values.phone,
+            country: values.countryCode,
+            password: values.password,
+            password_confirmation: values.confirmPassword,
+            student_count: values.studentCount,
+            timezone: values.timezone,
+            terms: values.acceptTerms ? "yes" : "no",
         });
 
-        const data = await result.json();
-
-        if (result.status === 201) {
-            // Registration successful - pending admin approval
-            return {
-                success: true,
-                pendingApproval: true,
-                message: "Registration successful! Your organization requires platform-admin approval before you can sign in.",
-            };
-        }
-
-        if (result.status === 422) {
-            // Validation errors
-            const errorMessage = data.message || "Registration validation failed.";
-            return {
-                success: false,
-                pendingApproval: false,
-                message: errorMessage,
-            };
-        }
-
         return {
-            success: false,
-            pendingApproval: false,
-            message: "Registration failed. Please try again.",
+            success: true,
+            pendingApproval: true,
+            message:
+                "Registration successful! Your organization requires platform-admin approval before you can sign in.",
         };
     } catch (error) {
+        if (error instanceof AuthApiError) {
+            if (error.code === "VALIDATION") {
+                return {
+                    success: false,
+                    pendingApproval: false,
+                    message:
+                        error.message || "Registration validation failed.",
+                };
+            }
+            if (error.code === "NETWORK_ERROR") {
+                return {
+                    success: false,
+                    pendingApproval: false,
+                    message: "Network error. Please try again later.",
+                };
+            }
+        }
         console.error("[registerUser] API error:", error);
         return {
             success: false,
             pendingApproval: false,
-            message: "Network error. Please try again later.",
+            message: "Registration failed. Please try again.",
         };
     }
 }
@@ -133,35 +138,28 @@ export async function sendPasswordResetCode(
     country: string,
 ): Promise<{ success: boolean; message: string }> {
     try {
-        const result = await fetch(`${API_BASE}/auth/password/code`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-            body: JSON.stringify({
-                phone: formatPhoneForBackend(phone, country),
-            }),
-        });
-
-        if (result.status === 202 || result.status === 200) {
-            return { success: true, message: "Code sent to your phone." };
+        await sendPasswordCode(phone, country);
+        return { success: true, message: "Code sent to your phone." };
+    } catch (error) {
+        if (error instanceof AuthApiError) {
+            if (error.code === "RATE_LIMIT") {
+                return {
+                    success: false,
+                    message: "Too many requests. Please try again later.",
+                };
+            }
+            if (error.code === "NETWORK_ERROR") {
+                return {
+                    success: false,
+                    message: "Network error. Please try again.",
+                };
+            }
         }
-
-        if (result.status === 429) {
-            return {
-                success: false,
-                message: "Too many requests. Please try again later.",
-            };
-        }
-
+        console.error("[sendPasswordResetCode] API error:", error);
         return {
             success: false,
             message: "Unable to send a reset code. Please try again.",
         };
-    } catch (error) {
-        console.error("[sendPasswordResetCode] API error:", error);
-        return { success: false, message: "Network error. Please try again." };
     }
 }
 
@@ -183,57 +181,58 @@ export async function resetPassword(
             };
         }
 
-        const result = await fetch(`${API_BASE}/auth/password/reset`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-            body: JSON.stringify({
-                code,
-                phone: formatPhoneForBackend(phone, country),
-                password,
-                password_confirmation: passwordConfirmation,
-            }),
-        });
-
-        const data = await result.json();
-
-        if (result.status === 200) {
-            return {
-                success: true,
-                message: "Password successfully updated.",
-            };
-        }
-
-        if (result.status === 422) {
-            return {
-                success: false,
-                message: data.message || "Password reset failed. Please verify the code and try again.",
-            };
-        }
+        await resetPasswordRequest(
+            code,
+            phone,
+            country,
+            password,
+            passwordConfirmation,
+        );
 
         return {
-            success: false,
-            message: "Password reset failed. Please try again.",
+            success: true,
+            message: "Password successfully updated.",
         };
     } catch (error) {
+        if (error instanceof AuthApiError) {
+            if (error.code === "VALIDATION") {
+                return {
+                    success: false,
+                    message:
+                        error.message ||
+                        "Password reset failed. Please verify the code and try again.",
+                };
+            }
+            if (error.code === "NETWORK_ERROR") {
+                return {
+                    success: false,
+                    message: "Network error. Please try again later.",
+                };
+            }
+        }
         console.error("[resetPassword] API error:", error);
         return {
             success: false,
-            message: "Network error. Please try again later.",
+            message: "Password reset failed. Please try again.",
         };
     }
 }
 
 /**
- * Get the current authenticated user.
+ * Get the current authenticated user from the backend using the stored
+ * backend session cookie.
  */
-export async function getCurrentUser(): Promise<{ user: User | null; success: boolean }> {
-    const user = await returnToken();
-
-    if (user && user.id) {
-        return { user, success: true };
+export async function getCurrentUser(): Promise<{
+    user: User | null;
+    success: boolean;
+}> {
+    try {
+        const user = await getMe();
+        if (user && user.id) {
+            return { user, success: true };
+        }
+    } catch (error) {
+        console.error("[getCurrentUser] API error:", error);
     }
 
     return { user: null, success: false };
@@ -253,45 +252,62 @@ export async function getActiveSessions(): Promise<{
     success: boolean;
     message?: string;
 }> {
-    return {
-        sessions: [],
-        success: false,
-        message: "Active session management is unavailable.",
-    };
+    try {
+        const sessions = await getActiveSessionsRequest();
+        return {
+            sessions,
+            success: true,
+        };
+    } catch (error) {
+        console.error("[getActiveSessions] API error:", error);
+        return {
+            sessions: [],
+            success: false,
+            message: "Active session management is unavailable.",
+        };
+    }
 }
 
 /**
  * Log out from the current user session.
- * Calls backend logout and clears the NextAuth session.
+ * Calls backend logout with the stored backend session cookie.
  */
-export async function logoutUser(): Promise<{ success: boolean; message: string }> {
+export async function logoutUser(): Promise<{
+    success: boolean;
+    message: string;
+}> {
     try {
-        // Call backend logout
-        const result = await fetch(`${API_BASE}/auth/logout`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-        });
+        const result = await logout();
 
-        if (result.ok || result.status === 401) {
+        if (result.status === "success" || result.status === "session_expired") {
             return { success: true, message: "Logged out successfully" };
         }
 
         return { success: false, message: "Logout failed. Please try again." };
     } catch (error) {
+        if (error instanceof AuthApiError && error.code === "NETWORK_ERROR") {
+            return { success: false, message: "Network error during logout." };
+        }
         console.error("[logoutUser] API error:", error);
-        return { success: false, message: "Network error during logout." };
+        return { success: false, message: "Logout failed. Please try again." };
     }
 }
 
 /**
  * Log out from all other devices (except current).
  */
-export async function logoutOtherSessions(): Promise<{ success: boolean; message: string }> {
-    return {
-        success: false,
-        message: "Logging out from other sessions is unavailable.",
-    };
+export async function logoutOtherSessions(): Promise<{
+    success: boolean;
+    message: string;
+}> {
+    try {
+        await logoutFromAllSessions();
+        return { success: true, message: "Logged out from other sessions." };
+    } catch (error) {
+        console.error("[logoutOtherSessions] API error:", error);
+        return {
+            success: false,
+            message: "Logging out from other sessions failed.",
+        };
+    }
 }
