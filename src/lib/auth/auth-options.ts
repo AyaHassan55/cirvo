@@ -1,54 +1,95 @@
-import "server-only";
 
 import CredentialsProvider from "next-auth/providers/credentials";
 import type { NextAuthOptions, User as NextAuthUser } from "next-auth";
 
-import type { User } from "./auth.types";
-import { login, verifyLoginOtp } from "./api-client";
+import type { BackendCookieJar, User } from "./auth.types";
+import {
+    AuthApiError,
+    login,
+    normalizeBackendUser,
+    verifyLoginOtp,
+} from "./api-client";
+import { normalizeCookieJar } from "./backend-cookie";
+import {
+    clearPendingOtpCookies,
+    readPendingOtpCookies,
+    savePendingOtpCookies,
+} from "./pending-otp";
 
-type BackendLoginUser = {
-    id?: unknown;
-    name?: string | null;
-    phone?: string | null;
-    email?: string | null;
-    is_platform_admin?: boolean;
-    isPlatformAdmin?: boolean;
-    two_factor_enabled?: boolean;
-    twoFactorEnabled?: boolean;
-    two_factor_required?: boolean;
-    twoFactorRequired?: boolean;
-    avatar?: User["avatar"];
-    memberships?: User["memberships"];
-    support_access?: User["supportAccess"];
-    supportAccess?: User["supportAccess"];
-};
+export const AUTH_ERROR_CODES = {
+    otpRequired: "OTP_REQUIRED",
+    invalidCredentials: "INVALID_CREDENTIALS",
+    accountForbidden: "ACCOUNT_FORBIDDEN",
+    rateLimited: "RATE_LIMITED",
+    networkError: "NETWORK_ERROR",
+    serverError: "SERVER_ERROR",
+    invalidResponse: "LOGIN_RESPONSE_INVALID",
+} as const;
+
+function mapLoginError(error: unknown): Error {
+    if (
+        error instanceof Error &&
+        (error.message === AUTH_ERROR_CODES.otpRequired ||
+            error.message === AUTH_ERROR_CODES.invalidResponse)
+    ) {
+        return error;
+    }
+
+    if (error instanceof AuthApiError) {
+        if (process.env.NODE_ENV === "development") {
+            console.error("[NextAuth] Login failed", {
+                code: error.code,
+                status: error.status,
+                message: error.message,
+                errors: error.errors,
+            });
+        }
+
+        switch (error.code) {
+            case "VALIDATION":
+            case "UNAUTHORIZED":
+                return new Error(AUTH_ERROR_CODES.invalidCredentials);
+            case "FORBIDDEN":
+                return new Error(AUTH_ERROR_CODES.accountForbidden);
+            case "RATE_LIMIT":
+                return new Error(AUTH_ERROR_CODES.rateLimited);
+            case "NETWORK_ERROR":
+                return new Error(AUTH_ERROR_CODES.networkError);
+            default:
+                return new Error(AUTH_ERROR_CODES.serverError);
+        }
+    }
+
+    if (error instanceof Error && error.message === "Invalid phone number") {
+        return new Error(AUTH_ERROR_CODES.invalidCredentials);
+    }
+
+    console.error("[NextAuth] Unexpected login error", error);
+    return new Error(AUTH_ERROR_CODES.serverError);
+}
 
 function toNextAuthUser(
-    user: BackendLoginUser | null | undefined,
+    value: unknown,
+    backendCookies: BackendCookieJar,
 ): NextAuthUser | null {
-    if (!user || typeof user.id !== "string" || user.id.length === 0) {
+    const user: User | null = normalizeBackendUser(value);
+    if (!user) {
         return null;
     }
 
     return {
         id: user.id,
-        name: user.name ?? null,
-        email: user.email ?? null,
+        name: user.name,
+        email: user.email,
         image: user.avatar?.face ?? null,
-        phone: user.phone ?? null,
-        isPlatformAdmin:
-            user.is_platform_admin === true || user.isPlatformAdmin === true,
-        twoFactorEnabled:
-            user.two_factor_enabled === true || user.twoFactorEnabled === true,
-        twoFactorRequired:
-            user.two_factor_required === true || user.twoFactorRequired === true,
+        phone: user.phone,
+        isPlatformAdmin: user.isPlatformAdmin,
+        twoFactorEnabled: user.twoFactorEnabled,
+        twoFactorRequired: user.twoFactorRequired,
         avatar: user.avatar ?? null,
-        memberships: Array.isArray(user.memberships) ? user.memberships : [],
-        supportAccess: Array.isArray(user.support_access)
-            ? user.support_access
-            : Array.isArray(user.supportAccess)
-              ? user.supportAccess
-              : [],
+        memberships: user.memberships,
+        supportAccess: user.supportAccess,
+        backendCookies,
     };
 }
 
@@ -67,34 +108,34 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                const result = await login(
-                    credentials.phone,
-                    credentials.country || "EG",
-                    credentials.password,
-                );
-                if (process.env.NODE_ENV === "development") {
-                    console.debug("[NextAuth] Login response", {
-                        status: result.status,
-                        responseKeys: Object.keys(result.data ?? {}),
-                        userKeys: Object.keys(result.data?.data ?? {}),
-                        userIdType: typeof result.data?.data?.id,
-                    });
-                }
+                const country = credentials.country || "EG";
 
-                if (result.status === "otp_required") {
-                    throw new Error("OTP_REQUIRED");
-                }
+                try {
+                    const result = await login(
+                        credentials.phone,
+                        country,
+                        credentials.password,
+                    );
 
-                if (result.status !== "success") {
-                    return null;
-                }
+                    if (result.status === "otp_required") {
+                        await savePendingOtpCookies(result.backendCookies);
+                        throw new Error(AUTH_ERROR_CODES.otpRequired);
+                    }
 
-                const user = toNextAuthUser(result.data?.data);
-                if (!user) {
-                    throw new Error("LOGIN_RESPONSE_INVALID");
-                }
+                    await clearPendingOtpCookies();
 
-                return user;
+                    const user = toNextAuthUser(
+                        result.user,
+                        result.backendCookies,
+                    );
+                    if (!user) {
+                        throw new Error(AUTH_ERROR_CODES.invalidResponse);
+                    }
+
+                    return user;
+                } catch (error) {
+                    throw mapLoginError(error);
+                }
             },
         }),
         CredentialsProvider({
@@ -108,12 +149,29 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                const result = await verifyLoginOtp(credentials.code);
-                if (result.status !== "verified") {
-                    return null;
-                }
+                try {
+                    const pendingCookies = await readPendingOtpCookies();
+                    const result = await verifyLoginOtp(
+                        credentials.code,
+                        pendingCookies,
+                    );
+                    if (result.status !== "verified") {
+                        return null;
+                    }
 
-                return toNextAuthUser(result.data);
+                    const user = toNextAuthUser(
+                        result.data,
+                        result.backendCookies,
+                    );
+                    if (!user) {
+                        return null;
+                    }
+
+                    await clearPendingOtpCookies();
+                    return user;
+                } catch (error) {
+                    throw mapLoginError(error);
+                }
             },
         }),
     ],
@@ -128,6 +186,9 @@ export const authOptions: NextAuthOptions = {
                 token.avatar = user.avatar ?? null;
                 token.memberships = user.memberships ?? [];
                 token.supportAccess = user.supportAccess ?? [];
+                token.backendCookies = normalizeCookieJar(
+                    user.backendCookies,
+                );
             }
 
             return token;
@@ -137,8 +198,10 @@ export const authOptions: NextAuthOptions = {
                 session.user.id = token.sub ?? "";
                 session.user.phone = token.phone ?? null;
                 session.user.isPlatformAdmin = token.isPlatformAdmin ?? false;
-                session.user.twoFactorRequired = token.twoFactorRequired ?? false;
-                session.user.twoFactorEnabled = token.twoFactorEnabled ?? false;
+                session.user.twoFactorRequired =
+                    token.twoFactorRequired ?? false;
+                session.user.twoFactorEnabled =
+                    token.twoFactorEnabled ?? false;
                 session.user.avatar = token.avatar ?? null;
                 session.user.memberships = token.memberships ?? [];
                 session.user.supportAccess = token.supportAccess ?? [];

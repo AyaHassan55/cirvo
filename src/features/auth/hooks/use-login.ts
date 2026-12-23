@@ -11,6 +11,36 @@ import { toast } from "sonner";
 import type { SignInFormValues } from "../schemas/sign-in.schema";
 import { authKeys } from "./queryKeys";
 
+type LoginErrorKey =
+    | "loginFailed"
+    | "unexpectedError"
+    | "networkError"
+    | "rateLimited"
+    | "accountForbidden"
+    | "serverUnavailable";
+
+function getLoginErrorMessage(
+    errorCode: string | null | undefined,
+    t: (key: LoginErrorKey) => string,
+): string {
+    switch (errorCode) {
+        case "INVALID_CREDENTIALS":
+            return t("loginFailed");
+        case "ACCOUNT_FORBIDDEN":
+            return t("accountForbidden");
+        case "RATE_LIMITED":
+            return t("rateLimited");
+        case "NETWORK_ERROR":
+            return t("networkError");
+        case "SERVER_ERROR":
+            return t("serverUnavailable");
+        case "LOGIN_RESPONSE_INVALID":
+            return t("unexpectedError");
+        default:
+            return t("loginFailed");
+    }
+}
+
 export function useLogin() {
   const t = useTranslations("auth.feedback");
   const router = useRouter();
@@ -24,27 +54,24 @@ export function useLogin() {
   } = useMutation({
     mutationKey: authKeys.login(),
     mutationFn: async (values: SignInFormValues) => {
-      const session = await signIn("credentials", {
-        phone: values.phone,
-        country: values.countryCode,
-        password: values.password,
-        redirect: false,
-      });
+      let session;
+      try {
+        session = await signIn("credentials", {
+          phone: values.phone,
+          country: values.countryCode,
+          password: values.password,
+          redirect: false,
+        });
+      } catch {
+        throw new Error(t("networkError"));
+      }
 
       if (session?.error === "OTP_REQUIRED") {
         return { otpRequired: true };
       }
 
       if (!session?.ok) {
-        if (session?.error === "LOGIN_RESPONSE_INVALID") {
-          throw new Error(t("unexpectedError"));
-        }
-
-        throw new Error(
-          session?.error && session.error !== "CredentialsSignin"
-            ? session.error
-            : t("loginFailed"),
-        );
+        throw new Error(getLoginErrorMessage(session?.error, t));
       }
 
       return { otpRequired: false };

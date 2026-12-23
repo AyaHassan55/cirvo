@@ -1,205 +1,474 @@
 import "server-only";
 import { formatPhoneForBackend } from "@/features/auth/utils/phone";
-import { AuthError, SessionRecord } from "./auth.types";
-import { User } from "next-auth";
+import {
+    AuthError,
+    type BackendCookieJar,
+    type SessionRecord,
+    type User,
+} from "./auth.types";
+import {
+    applyResponseCookies,
+    cloneCookieJar,
+    serializeCookieJar,
+} from "./backend-cookie";
+import { getBackendCookies } from "./backend-session";
 
-
-
-
-const API_BASE = process.env.API 
+const API_BASE = process.env.API?.replace(/\/$/, "");
+const BACKEND_ORIGIN = (
+    process.env.BACKEND_ORIGIN ?? "http://localhost:5173"
+).replace(/\/$/, "");
 
 if (!process.env.API) {
     console.warn(" API environment variable is not set. Using default URL.");
 }
 
+function getBackendRoot(): string {
+    try {
+        return new URL(API_BASE ?? "").origin;
+    } catch {
+        return BACKEND_ORIGIN;
+    }
+}
 
-async function fetchAuth(
-    endpoint: string,
-    options: RequestInit = {},
-): Promise<Response> {
-    const url = `${API_BASE}${endpoint}`;
-    const defaultOptions: RequestInit = {
-        headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            ...options.headers,
-        },
-        ...options,
-    };
+function decodeCookieValue(value: string): string {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
+}
 
-    const response = await fetch(url, defaultOptions);
-    // Handle rate limiting
-    if (response.status === 429) {
-        const rateLimitData = await response.json().catch(() => ({}));
-        const retryAfter = rateLimitData.retryAfter
-            ? Number(rateLimitData.retryAfter)
-            : undefined;
+function applyStatefulHeaders(headers: Headers): void {
+    if (!headers.has("Accept")) {
+        headers.set("Accept", "application/json");
+    }
+    if (!headers.has("Accept-Language")) {
+        headers.set("Accept-Language", "en");
+    }
+    // Laravel Sanctum treats the request as stateful (session cookie based)
+    // only when Origin/Referer match the configured frontend origin.
+    headers.set("Origin", BACKEND_ORIGIN);
+    headers.set("Referer", `${BACKEND_ORIGIN}/`);
+}
 
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: rateLimitData.message || "Too many requests. Please try again later.",
-            retryAfter,
-        } ;
+async function fetchCsrfCookies(
+    cookieJar: BackendCookieJar,
+): Promise<BackendCookieJar> {
+    const csrfUrl = `${getBackendRoot()}/sanctum/csrf-cookie`;
+    const headers = new Headers();
+    applyStatefulHeaders(headers);
+
+    const cookieHeader = serializeCookieJar(cookieJar);
+    if (cookieHeader) {
+        headers.set("Cookie", cookieHeader);
     }
 
-    // Handle validation errors (422)
+    let response: Response;
+    try {
+        response = await fetch(csrfUrl, {
+            method: "GET",
+            headers,
+            cache: "no-store",
+        });
+    } catch (error) {
+        console.error("[auth] GET /sanctum/csrf-cookie network error:", error);
+        throw new AuthApiError("Unable to reach the authentication service.", {
+            code: "NETWORK_ERROR",
+        });
+    }
+
+    if (!response.ok) {
+        throw new AuthApiError(
+            "Unable to initialize the authentication session.",
+            {
+                code: "SERVER_ERROR",
+                status: response.status,
+            },
+        );
+    }
+
+    return applyResponseCookies(cookieJar, response);
+}
+
+export type AuthApiErrorCode =
+    | "VALIDATION"
+    | "RATE_LIMIT"
+    | "UNAUTHORIZED"
+    | "FORBIDDEN"
+    | "SERVER_ERROR"
+    | "NETWORK_ERROR";
+
+export class AuthApiError extends Error {
+    code: AuthApiErrorCode;
+    status?: number;
+    errors?: Record<string, string[]>;
+    retryAfter?: number;
+
+    constructor(
+        message: string,
+        options: {
+            code: AuthApiErrorCode;
+            status?: number;
+            errors?: Record<string, string[]>;
+            retryAfter?: number;
+        },
+    ) {
+        super(message);
+        this.name = "AuthApiError";
+        this.code = options.code;
+        this.status = options.status;
+        this.errors = options.errors;
+        this.retryAfter = options.retryAfter;
+    }
+}
+
+type FetchAuthOptions = RequestInit & {
+    /**
+     * Explicit backend cookie jar. When omitted, the jar is read from the
+     * encrypted NextAuth JWT for the current request.
+     */
+    backendCookies?: BackendCookieJar;
+};
+
+interface AuthFetchResult {
+    response: Response;
+    cookies: BackendCookieJar;
+}
+
+async function readErrorBody(response: Response): Promise<{
+    message?: string;
+    errors?: Record<string, string[]>;
+    retryAfter?: number | string;
+}> {
+    return response.json().catch(() => ({}));
+}
+
+/**
+ * Server-side fetch wrapper for the backend API.
+ *
+ * Backend authentication uses session cookies rather than bearer tokens.
+ * Cookies received from login/OTP are stored in the encrypted NextAuth JWT
+ * and forwarded here via the Cookie header. Cookies captured from responses
+ * are returned so callers can persist rotated session cookies server-side.
+ */
+async function fetchAuth(
+    endpoint: string,
+    options: FetchAuthOptions = {},
+): Promise<AuthFetchResult> {
+    const { backendCookies: explicitCookies, ...requestOptions } = options;
+    let cookieJar =
+        explicitCookies !== undefined
+            ? cloneCookieJar(explicitCookies)
+            : await getBackendCookies();
+
+    const url = `${API_BASE}${endpoint}`;
+    const method = (requestOptions.method ?? "GET").toUpperCase();
+    const isMutation = !["GET", "HEAD", "OPTIONS"].includes(method);
+
+    // Laravel Sanctum requires a CSRF cookie/token for stateful mutations.
+    if (isMutation && !cookieJar["XSRF-TOKEN"]) {
+        cookieJar = await fetchCsrfCookies(cookieJar);
+    }
+
+    const cookieHeader = serializeCookieJar(cookieJar);
+    const headers = new Headers(requestOptions.headers);
+    if (!headers.has("Content-Type")) {
+        headers.set("Content-Type", "application/json");
+    }
+    applyStatefulHeaders(headers);
+    if (cookieHeader) {
+        headers.set("Cookie", cookieHeader);
+    }
+    if (isMutation && cookieJar["XSRF-TOKEN"]) {
+        headers.set(
+            "X-XSRF-TOKEN",
+            decodeCookieValue(cookieJar["XSRF-TOKEN"]),
+        );
+    }
+
+    const defaultOptions: RequestInit = {
+        ...requestOptions,
+        headers,
+    };
+
+    let response: Response;
+    try {
+        response = await fetch(url, defaultOptions);
+    } catch (error) {
+        console.error(`[auth] ${method} ${endpoint} network error:`, error);
+        throw new AuthApiError("Unable to reach the authentication service.", {
+            code: "NETWORK_ERROR",
+        });
+    }
+
+    const cookies = applyResponseCookies(cookieJar, response);
+
+    if (response.ok) {
+        return { response, cookies };
+    }
+
+    const errorData = await readErrorBody(response);
+
+    if (process.env.NODE_ENV === "development") {
+        console.error(`[auth] ${method} ${endpoint} failed`, {
+            status: response.status,
+            message: errorData.message,
+            errors: errorData.errors,
+        });
+    }
+
+    // Handle rate limiting (429)
+    if (response.status === 429) {
+        const retryAfter = errorData.retryAfter
+            ? Number(errorData.retryAfter)
+            : undefined;
+
+        throw new AuthApiError(
+            errorData.message || "Too many requests. Please try again later.",
+            {
+                code: "RATE_LIMIT",
+                status: response.status,
+                retryAfter,
+            },
+        );
+    }
+
+    // Handle validation / invalid credentials (422)
     if (response.status === 422) {
-        const errorData = await response.json().catch(() => ({}));
-        throw {
-            code: "VALIDATION" as const,
-            message: errorData.message || "Validation failed",
+        throw new AuthApiError(errorData.message || "Validation failed", {
+            code: "VALIDATION",
+            status: response.status,
             errors: errorData.errors || {},
-        } ;
+        });
     }
 
     // Handle unauthorized (401)
     if (response.status === 401) {
-        const errorData = await response.json().catch((e) => ({message: "Session expired. Please log in again."}));
-        throw {
-            code: "UNAUTHORIZED" as const,
-            message: errorData.message || "Session expired. Please log in again.",
-        } ;
+        throw new AuthApiError(
+            errorData.message || "Session expired. Please log in again.",
+            {
+                code: "UNAUTHORIZED",
+                status: response.status,
+            },
+        );
     }
 
-    // Handle general errors
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({message: "An unexpected error occurred."}));
-        throw {
-            code: "SERVER_ERROR" as const,
-            message: errorData.message || "An unexpected error occurred.",
-        } ;
+    // Handle forbidden (403)
+    if (response.status === 403) {
+        throw new AuthApiError(
+            errorData.message || "You do not have access to this resource.",
+            {
+                code: "FORBIDDEN",
+                status: response.status,
+            },
+        );
     }
 
-    return response;
+    // Handle general / server errors (5xx, etc.)
+    throw new AuthApiError(
+        errorData.message || "An unexpected error occurred.",
+        {
+            code: "SERVER_ERROR",
+            status: response.status,
+            errors: errorData.errors,
+        },
+    );
 }
 
+type BackendUserPayload = {
+    id: string;
+    name?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    is_platform_admin?: boolean;
+    isPlatformAdmin?: boolean;
+    two_factor_enabled?: boolean;
+    twoFactorEnabled?: boolean;
+    two_factor_required?: boolean;
+    twoFactorRequired?: boolean;
+    avatar?: User["avatar"];
+    memberships?: User["memberships"];
+    support_access?: User["supportAccess"];
+    supportAccess?: User["supportAccess"];
+};
+function isBackendUserPayload(value: unknown): value is BackendUserPayload {
+    if (
+        typeof value !== "object" ||
+        value === null ||
+        !("id" in value) ||
+        typeof value.id !== "string" ||
+        value.id.length === 0
+    ) {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * Normalizes a backend user payload into the shared User shape.
+ * Supports both snake_case and camelCase payloads from the backend.
+ */
+export function normalizeBackendUser(value: unknown): User | null {
+    if (!isBackendUserPayload(value)) {
+        return null;
+    }
+
+    const user = value;
+
+    return {
+        id: user.id,
+        name: user.name ?? null,
+        phone: user.phone ?? null,
+        email: user.email ?? null,
+        isPlatformAdmin:
+            user.is_platform_admin === true || user.isPlatformAdmin === true,
+        twoFactorEnabled:
+            user.two_factor_enabled === true || user.twoFactorEnabled === true,
+        twoFactorRequired:
+            user.two_factor_required === true || user.twoFactorRequired === true,
+        avatar: user.avatar ?? null,
+        memberships: Array.isArray(user.memberships) ? user.memberships : [],
+        supportAccess: Array.isArray(user.support_access)
+            ? user.support_access
+            : Array.isArray(user.supportAccess)
+              ? user.supportAccess
+              : [],
+    };
+}
 
 export async function login(
     phone: string,
     country: string,
     password: string,
-) {
+
+): Promise<
+    | {
+          status: "success";
+          user: unknown;
+          backendCookies: BackendCookieJar;
+      }
+    | { status: "otp_required"; backendCookies: BackendCookieJar }
+> {
+    
     const body = {
         phone: formatPhoneForBackend(phone, country),
-        country,
         password,
     };
-
-
-    const response = await fetchAuth("/auth/login", {
+    const { response, cookies } = await fetchAuth("/auth/login", {
         method: "POST",
+        cache: "no-store",
         body: JSON.stringify(body),
+        // Start a fresh backend session for login instead of reusing stale cookies.
+        backendCookies: {},
     });
-    const data = await response.json();
-
-    if (response.status === 200) {
-        return { status: "success", data };
-    }
 
     if (response.status === 202) {
-        return { status: "otp_required", data };
+        return { status: "otp_required", backendCookies: cookies };
     }
 
-    // Error response
-    throw {
-        code: "VALIDATION" as const,
-        message: data.message || "Login failed",
-    };
+    const payload: unknown = await response.json().catch(() => null);
+    if (
+        typeof payload !== "object" ||
+        payload === null ||
+        !("data" in payload)
+    ) {
+        throw new AuthApiError("Login response did not include a user.", {
+            code: "SERVER_ERROR",
+            status: response.status,
+        });
+    }
+
+    return { status: "success", user: payload.data, backendCookies: cookies };
 }
 
 /**
  * Verify the OTP code sent to the user's phone.
  * Only after successful verification should the NextAuth session be established.
- 
  */
-export async function verifyLoginOtp(code: string) {
-    const response = await fetchAuth("/auth/login/verify", {
+export async function verifyLoginOtp(
+    code: string,
+    backendCookies: BackendCookieJar = {},
+) {
+    const { response, cookies } = await fetchAuth("/auth/login/verify", {
         method: "POST",
         body: JSON.stringify({ code }),
+        backendCookies,
     });
-
-    const data = await response.json();
 
     if (response.status === 200) {
-        return { status: "verified", data: data.data };
-    }
-
-    if (response.status === 422) {
-        throw {
-            code: "VALIDATION" as const,
-            message: data.message || "Invalid or expired code",
+        const data = await response.json();
+        return {
+            status: "verified" as const,
+            data: data.data,
+            backendCookies: cookies,
         };
     }
 
-    if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Too many attempts. Please try again later.",
-        };
-    }
-
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Verification failed. Please try again.",
-    };
+    throw new AuthApiError("Verification failed. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**
- * Resend the login OTP code.
- 
+ * Resend the login OTP code using the pending backend session cookie.
  */
-export async function resendLoginOtp() {
-    const response = await fetchAuth("/auth/login/code", {
+export async function resendLoginOtp(
+    backendCookies: BackendCookieJar = {},
+): Promise<{
+    status: "resent";
+    message: string;
+    backendCookies: BackendCookieJar;
+}> {
+    const { response, cookies } = await fetchAuth("/auth/login/code", {
         method: "POST",
+        backendCookies,
     });
 
-    const data = await response.json();
-
     if (response.status === 202) {
-        return { status: "resent", message: data.message || "New code sent" };
-    }
-
-    if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Rate limit exceeded. Please wait before resending.",
+        const data = await response.json().catch(() => ({}));
+        return {
+            status: "resent",
+            message: data.message || "New code sent",
+            backendCookies: cookies,
         };
     }
 
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Failed to resend code. Please try again.",
-    };
+    throw new AuthApiError("Failed to resend code. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**
- * Log out the user by calling the backend logout endpoint
- * and clearing the NextAuth session.
+ * Log out the user by calling the backend logout endpoint with the backend
+ * session cookie captured at login.
  *
  * @returns Promise resolving to logout result
  */
 export async function logout() {
-    const response = await fetchAuth("/auth/logout", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-    });
+    try {
+        const { response } = await fetchAuth("/auth/logout", {
+            method: "POST",
+        });
 
-    if (response.status === 204) {
-        return { status: "success" };
+        if (response.status === 204 || response.status === 200) {
+            return { status: "success" };
+        }
+
+        const data = await response.json().catch(() => ({}));
+        throw new AuthApiError(data.message || "Logout failed.", {
+            code: "SERVER_ERROR",
+            status: response.status,
+        });
+    } catch (error) {
+        if (error instanceof AuthApiError && error.status === 401) {
+            // Session already expired, proceed with local cleanup
+            return { status: "session_expired" };
+        }
+        throw error;
     }
-
-    if (response.status === 401) {
-        // Session already expired, proceed with local cleanup
-        return { status: "session_expired" };
-    }
-
-    const data = await response.json();
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: data.message || "Logout failed.",
-    };
 }
 
 /**
@@ -210,34 +479,32 @@ export async function logout() {
  * @param phone - International phone format
  * @param country - Two-letter country code
  */
-export async function sendPasswordCode(
-    phone: string,
-    country: string,
-) {
-    const response = await fetchAuth("/auth/password/code", {
+export async function sendPasswordCode(phone: string, country: string) {
+    const { response } = await fetchAuth("/auth/password/code", {
         method: "POST",
         body: JSON.stringify({
             phone: formatPhoneForBackend(phone, country),
         }),
+        backendCookies: {},
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
-    if (response.status === 202) {
+    if (response.status === 202 || response.status === 200) {
         return { status: "sent", message: data.message || "Code sent" };
     }
 
     if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Rate limit exceeded.",
-        };
+        throw new AuthApiError(data.message || "Rate limit exceeded.", {
+            code: "RATE_LIMIT",
+            status: response.status,
+        });
     }
 
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Failed to send code. Please try again.",
-    };
+    throw new AuthApiError("Failed to send code. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**
@@ -256,7 +523,7 @@ export async function resetPassword(
     password: string,
     passwordConfirmation: string,
 ) {
-    const response = await fetchAuth("/auth/password/reset", {
+    const { response } = await fetchAuth("/auth/password/reset", {
         method: "POST",
         body: JSON.stringify({
             code,
@@ -264,33 +531,34 @@ export async function resetPassword(
             password,
             password_confirmation: passwordConfirmation,
         }),
+        backendCookies: {},
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (response.status === 200) {
         return { status: "success" };
     }
 
     if (response.status === 422) {
-        throw {
-            code: "VALIDATION" as const,
-            message: data.message || "Password reset failed",
+        throw new AuthApiError(data.message || "Password reset failed", {
+            code: "VALIDATION",
+            status: response.status,
             errors: data.errors || {},
-        };
+        });
     }
 
     if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Rate limit exceeded.",
-        };
+        throw new AuthApiError(data.message || "Rate limit exceeded.", {
+            code: "RATE_LIMIT",
+            status: response.status,
+        });
     }
 
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Failed to reset password. Please try again.",
-    };
+    throw new AuthApiError("Failed to reset password. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**
@@ -299,91 +567,82 @@ export async function resetPassword(
  *
  * @param values - Registration form values
  */
-export async function registerCompany(
-    values: {
-        company_name: string;
-        name: string;
-        phone: string;
-        country: string;
-        password: string;
-        password_confirmation: string;
-        student_count: string;
-        timezone?: string;
-        terms: string;
-    },
-) {
+export async function registerCompany(values: {
+    company_name: string;
+    name: string;
+    phone: string;
+    country: string;
+    password: string;
+    password_confirmation: string;
+    student_count: string;
+    timezone?: string;
+    terms: string;
+}) {
     const { country, ...registrationValues } = values;
-    const response = await fetchAuth("/auth/register", {
+    const { response } = await fetchAuth("/auth/register", {
         method: "POST",
         body: JSON.stringify({
             ...registrationValues,
             phone: formatPhoneForBackend(values.phone, country),
         }),
+        backendCookies: {},
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (response.status === 201) {
         return { status: "success", data };
     }
 
     if (response.status === 422) {
-        throw {
-            code: "VALIDATION" as const,
-            message: data.message || "Registration failed",
+        throw new AuthApiError(data.message || "Registration failed", {
+            code: "VALIDATION",
+            status: response.status,
             errors: data.errors || {},
-        };
+        });
     }
 
     if (response.status === 429) {
-        throw {
-            code: "RATE_LIMIT" as const,
-            message: data.message || "Rate limit exceeded.",
-        };
+        throw new AuthApiError(data.message || "Rate limit exceeded.", {
+            code: "RATE_LIMIT",
+            status: response.status,
+        });
     }
 
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Registration failed. Please try again.",
-    };
+    throw new AuthApiError("Registration failed. Please try again.", {
+        code: "SERVER_ERROR",
+        status: response.status,
+    });
 }
 
 /**
- * Get the current authenticated user.
- * Returns null if not authenticated (401).
- *
- * @returns Promise resolving to user data or null
+ * Get the current authenticated user from the backend using the stored
+ * backend session cookie. Returns null if not authenticated (401).
  */
 export async function getMe(): Promise<User | null> {
     try {
-        const response = await fetchAuth("/me", {
+        const { response } = await fetchAuth("/me", {
             method: "GET",
-            // No auth header needed - cookie handles it
         });
 
-        const data = await response.json();
-
         if (response.status === 200) {
-            return data.data;
-        }
-
-        if (response.status === 401) {
+            const data = await response.json().catch(() => null);
+            if (
+                data &&
+                typeof data === "object" &&
+                "data" in data
+            ) {
+                return normalizeBackendUser(data.data);
+            }
             return null;
         }
 
-        throw {
-            code: "UNAUTHORIZED" as const,
-            message: "Failed to fetch user profile.",
-        };
+        return null;
     } catch (error) {
-        // If it's our custom error, rethrow; otherwise, treat as auth error
-        if (error && typeof error === "object" && "code" in error) {
-            throw error;
+        if (error instanceof AuthApiError && error.code === "UNAUTHORIZED") {
+            return null;
         }
-        throw {
-            code: "UNAUTHORIZED" as const,
-            message: "Failed to fetch user profile.",
-        };
+        throw error;
     }
 }
 
@@ -394,26 +653,21 @@ export async function getMe(): Promise<User | null> {
  */
 export async function getActiveSessions(): Promise<SessionRecord[]> {
     try {
-        const response = await fetchAuth("/auth/sessions", {
+        const { response } = await fetchAuth("/auth/sessions", {
             method: "GET",
         });
 
-        const data = await response.json();
-
         if (response.status === 200) {
+            const data = await response.json();
             return data.data || [];
-        }
-
-        if (response.status === 401) {
-            return [];
         }
 
         return [];
     } catch (error) {
-        if (error && typeof error === "object" && "code" in error) {
-            throw error;
+        if (error instanceof AuthApiError && error.code === "UNAUTHORIZED") {
+            return [];
         }
-        return [];
+        throw error;
     }
 }
 
@@ -426,26 +680,28 @@ export async function getActiveSessions(): Promise<SessionRecord[]> {
 export async function logoutFromSession(
     sessionId: string,
 ): Promise<{ status: "success" }> {
-    const response = await fetchAuth(`/auth/sessions/${sessionId}`, {
-        method: "DELETE",
+    try {
+        const { response } = await fetchAuth(`/auth/sessions/${sessionId}`, {
+            method: "DELETE",
+        });
+
+        if (response.status === 200 || response.status === 204) {
+            return { status: "success" };
+        }
+    } catch (error) {
+        if (
+            error instanceof AuthApiError &&
+            (error.status === 401 || error.status === 404)
+        ) {
+            // Session already invalid
+            return { status: "success" };
+        }
+        throw error;
+    }
+
+    throw new AuthApiError("Failed to log out from session.", {
+        code: "SERVER_ERROR",
     });
-
-    const data = await response.json();
-
-    if (response.status === 200) {
-        return { status: "success" };
-    }
-
-    if (response.status === 401 || response.status === 404) {
-        // Session already invalid
-        // return { "errrrrrrrrrrrrr" };
-        console.log('eeerrrrrrrrrrrrrorrrrrrrrrrrrr')
-    }
-
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Failed to log out from session.",
-    };
 }
 
 /**
@@ -454,18 +710,24 @@ export async function logoutFromSession(
  * @returns Promise resolving to logout result
  */
 export async function logoutFromAllSessions(): Promise<{ status: "success" }> {
-    const response = await fetchAuth("/auth/sessions", {
-        method: "DELETE",
-    });
+    try {
+        const { response } = await fetchAuth("/auth/sessions", {
+            method: "DELETE",
+        });
 
-    if (response.status === 200) {
-        return { status: "success" };
+        if (response.status === 200 || response.status === 204) {
+            return { status: "success" };
+        }
+    } catch (error) {
+        if (error instanceof AuthApiError && error.status === 401) {
+            return { status: "success" };
+        }
+        throw error;
     }
 
-    throw {
-        code: "SERVER_ERROR" as const,
-        message: "Failed to log out from all sessions.",
-    };
+    throw new AuthApiError("Failed to log out from all sessions.", {
+        code: "SERVER_ERROR",
+    });
 }
 
 /**

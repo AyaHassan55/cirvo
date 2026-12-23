@@ -47,7 +47,13 @@ export interface SessionRecord {
 export interface AuthError {
     message: string;
     field?: string[];
-    code?: "VALIDATION" | "RATE_LIMIT" | "UNAUTHORIZED" | "SERVER_ERROR";
+    code?:
+        | "VALIDATION"
+        | "RATE_LIMIT"
+        | "UNAUTHORIZED"
+        | "FORBIDDEN"
+        | "SERVER_ERROR"
+        | "NETWORK_ERROR";
 }
 
 export interface LoginResponse {
@@ -69,3 +75,10 @@ export interface ValidationError extends AuthError {
     code: "VALIDATION";
     errors: Record<string, string[]>;
 }
+
+/**
+ * Backend session cookies captured from Set-Cookie headers and forwarded on
+ * subsequent server-side API requests. Stored only in encrypted httpOnly
+ * NextAuth state, never exposed to the browser or client session payload.
+ */
+export type BackendCookieJar = Record<string, string>;
