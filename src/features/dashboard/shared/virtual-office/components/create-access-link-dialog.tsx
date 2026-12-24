@@ -14,6 +14,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
+
 import type { AccessLinkSettings } from "../types/virtual-office.types";
 
 interface CreateAccessLinkDialogProps {
@@ -243,6 +244,7 @@ export function CreateAccessLinkDialog({
                         </div>
                     </form>
                 </DialogBody>
+
                 <DialogFooter>
                     <Button type="button" variant="outline" onClick={onClose}>
                         {t("cancel")}

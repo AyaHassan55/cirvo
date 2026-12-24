@@ -3219,3 +3219,123 @@ export async function reportOrganizationPresence(
         timeoutSeconds: timeout,
     };
 }
+
+/**
+ * Create an access link for an organization.
+ * Access: Organization admin only.
+ * 
+ * @param organizationId - The organization ID
+ * @param input - The access link creation parameters
+ * @returns The created access link resource
+ */
+export async function createAccessLink(
+    organizationId: string,
+    input: CreateAccessLinkInput,
+): Promise<AccessLinkResource> {
+    const { response } = await fetchAuth(
+        "/orgs/" + encodeURIComponent(organizationId) + "/access-links",
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(input),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseAccessLinkResource(response, payload);
+}
+
+/**
+ * Revoke an access link.
+ * Access: Organization admin only.
+ * 
+ * @param organizationId - The organization ID
+ * @param accessLinkId - The access link ID to revoke
+ * @returns The revoked access link resource
+ */
+export async function revokeAccessLink(
+    organizationId: string,
+    accessLinkId: string,
+): Promise<AccessLinkResource> {
+    const { response } = await fetchAuth(
+        "/orgs/" + encodeURIComponent(organizationId) + "/access-links/" + encodeURIComponent(accessLinkId),
+        {
+            method: "DELETE",
+            cache: "no-store",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseAccessLinkResource(response, payload);
+}
+
+/** === Types and parsers for access links === */
+
+export type AccessLinkType = "private" | "guest" | "invite" | "passwordless";
+
+export interface CreateAccessLinkInput {
+    type: AccessLinkType;
+    label?: string | null;
+    expires_in_minutes?: number;
+    expires_at?: string | null;
+    room_id?: string | null;
+    requires_approval?: boolean;
+    permissions?: {
+        microphone?: boolean;
+        camera?: boolean;
+        screen_share?: boolean;
+        chat?: boolean;
+    };
+    max_uses?: number | null;
+    name?: string;
+    phone?: string;
+    country?: string;
+    role?: "admin" | "mentor" | "student";
+    membership_id?: string;
+}
+
+export interface AccessLinkResource {
+    id: string;
+    type: AccessLinkType;
+    label?: string | null;
+    role?: string | null;
+    phone?: string | null;
+    user?: { id: string; name: string } | null;
+    room?: { id: string; name: string } | null;
+    permissions?: {
+        microphone?: boolean;
+        camera?: boolean;
+        screen_share?: boolean;
+        chat?: boolean;
+    };
+    requires_approval?: boolean;
+    max_uses?: number | null;
+    uses_count?: number | null;
+    status: "active" | "used" | "expired" | "revoked";
+    expires_at?: string | null;
+    revoked_at?: string | null;
+    created_at: string;
+}
+
+function parseAccessLinkResource(
+    response: Response,
+    payload: unknown,
+): AccessLinkResource {
+    const data = response.status === 204 ? {} : payload;
+    const resource = data as AccessLinkResource;
+    return {
+        id: resource.id,
+        type: resource.type as AccessLinkType,
+        label: resource.label,
+        role: resource.role,
+        phone: resource.phone,
+        user: resource.user,
+        room: resource.room,
+        permissions: resource.permissions,
+        requires_approval: resource.requires_approval,
+        max_uses: resource.max_uses,
+        uses_count: resource.uses_count,
+        status: resource.status as "active" | "used" | "expired" | "revoked",
+        expires_at: resource.expires_at,
+        revoked_at: resource.revoked_at,
+        created_at: resource.created_at,
+    };
+}

@@ -14,7 +14,7 @@ export interface OfficeParticipant {
 }
 
 export interface AccessLinkSettings {
-    type: string;
+    type: AccessLinkType;
     room: string;
     expiresAt: string;
     participantCap: number;
@@ -24,3 +24,5 @@ export interface AccessLinkSettings {
     screenShare: boolean;
     chat: boolean;
 }
+
+export type AccessLinkType = "private" | "guest" | "invite" | "passwordless";
