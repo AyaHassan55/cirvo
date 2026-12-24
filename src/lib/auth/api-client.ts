@@ -18,6 +18,24 @@ import type {
     UpdateMemberInput,
 } from "@/features/dashboard/members/types";
 import type {
+    CreateRoomInput,
+    CreateWorkspaceInput,
+    RoomBounds,
+    RoomMember,
+    RoomPrivacy,
+    RoomResource,
+    UpdateRoomInput,
+    UpdateWorkspaceInput,
+    WorkspaceFurniture,
+    WorkspaceListResult,
+    WorkspaceMap,
+    WorkspaceMapRect,
+    WorkspacePaginationLink,
+    WorkspacePaginationMeta,
+    WorkspaceResource,
+    WorkspacesQueryParams,
+} from "@/features/dashboard/admin/rooms/types";
+import type {
     CreateScheduleInput,
     CreateScheduleExceptionInput,
     ScheduleBreak,
@@ -1108,7 +1126,7 @@ function parseSchedule(value: unknown, status: number): ScheduleResource {
         membership,
         team,
         room,
-        days: value.days,
+        days,
         startsOn: value.starts_on,
         endsOn: value.ends_on,
         startTime: value.start_time,
@@ -2147,5 +2165,510 @@ export async function safeAuthCall<T>(
                 message: "An unexpected error occurred.",
             },
         };
+    }
+}
+
+function invalidWorkspaceResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid workspace response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function invalidRoomResponse(status?: number): AuthApiError {
+    return new AuthApiError("Invalid room response.", {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function isFiniteNumber(value: unknown): value is number {
+    return typeof value === "number" && Number.isFinite(value);
+}
+
+function parseWorkspaceRect(
+    value: unknown,
+    status: number,
+): WorkspaceMapRect {
+    if (
+        !isRecord(value) ||
+        !isFiniteNumber(value.x) ||
+        !isFiniteNumber(value.y) ||
+        !isFiniteNumber(value.w) ||
+        !isFiniteNumber(value.h) ||
+        value.w < 0 ||
+        value.h < 0
+    ) {
+        throw invalidWorkspaceResponse(status);
+    }
+
+    return { x: value.x, y: value.y, w: value.w, h: value.h };
+}
+
+function parseWorkspaceFurniture(
+    value: unknown,
+    status: number,
+): WorkspaceFurniture {
+    if (!isRecord(value) || typeof value.kind !== "string" || !value.kind) {
+        throw invalidWorkspaceResponse(status);
+    }
+
+    const rect = parseWorkspaceRect(value, status);
+    return {
+        kind: value.kind,
+        ...rect,
+        rotated: value.rotated === true,
+        solid: value.solid === true,
+    };
+}
+
+function parseWorkspaceMap(value: unknown, status: number): WorkspaceMap {
+    if (
+        !isRecord(value) ||
+        !isFiniteNumber(value.width) ||
+        !isFiniteNumber(value.height) ||
+        value.width <= 0 ||
+        value.height <= 0 ||
+        !isRecord(value.spawn) ||
+        !isFiniteNumber(value.spawn.x) ||
+        !isFiniteNumber(value.spawn.y) ||
+        !Array.isArray(value.obstacles) ||
+        !Array.isArray(value.furniture)
+    ) {
+        throw invalidWorkspaceResponse(status);
+    }
+
+    return {
+        width: value.width,
+        height: value.height,
+        spawn: { x: value.spawn.x, y: value.spawn.y },
+        obstacles: value.obstacles.map((obstacle) =>
+            parseWorkspaceRect(obstacle, status),
+        ),
+        theme: typeof value.theme === "string" ? value.theme : "default",
+        furniture: value.furniture.map((item) =>
+            parseWorkspaceFurniture(item, status),
+        ),
+    };
+}
+
+function parseRoomPrivacy(value: unknown): RoomPrivacy | null {
+    if (typeof value !== "string") {
+        return null;
+    }
+
+    const normalized = value.trim().toLowerCase();
+    if (normalized === "public") return "public";
+    if (normalized === "private") return "private";
+    if (
+        normalized === "members_only" ||
+        normalized === "members" ||
+        normalized === "members-only" ||
+        normalized === "membersonly"
+    ) {
+        return "members_only";
+    }
+
+    return null;
+}
+
+function parseRoomMember(value: unknown, status: number): RoomMember {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.name !== "string"
+    ) {
+        throw invalidRoomResponse(status);
+    }
+
+    return { id: value.id, name: value.name };
+}
+
+function parseRoomBounds(value: unknown, status: number): RoomBounds {
+    if (
+        !isRecord(value) ||
+        !isFiniteNumber(value.x) ||
+        !isFiniteNumber(value.y) ||
+        !isFiniteNumber(value.w) ||
+        !isFiniteNumber(value.h) ||
+        value.w < 0 ||
+        value.h < 0
+    ) {
+        throw invalidRoomResponse(status);
+    }
+
+    return { x: value.x, y: value.y, w: value.w, h: value.h };
+}
+
+function parseRoom(value: unknown, status: number): RoomResource {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.name !== "string" ||
+        typeof value.guests_allowed !== "boolean" ||
+        typeof value.microphone_allowed !== "boolean" ||
+        typeof value.camera_allowed !== "boolean" ||
+        typeof value.screen_share_allowed !== "boolean" ||
+        typeof value.recording_allowed !== "boolean" ||
+        !Array.isArray(value.members)
+    ) {
+        throw invalidRoomResponse(status);
+    }
+
+    const privacy = parseRoomPrivacy(value.privacy);
+    if (!privacy) {
+        throw invalidRoomResponse(status);
+    }
+
+    let floor: number | null = null;
+    const floorValue = value.floor;
+    if (isFiniteNumber(floorValue)) {
+        floor = floorValue;
+    } else if (typeof floorValue === "string" && floorValue.trim() !== "") {
+        const parsedFloor = Number(floorValue);
+        if (Number.isFinite(parsedFloor)) {
+            floor = parsedFloor;
+        }
+    }
+
+    return {
+        id: value.id,
+        name: value.name,
+        privacy,
+        guestsAllowed: value.guests_allowed,
+        bounds: parseRoomBounds(value.bounds, status),
+        floor,
+        microphoneAllowed: value.microphone_allowed,
+        cameraAllowed: value.camera_allowed,
+        screenShareAllowed: value.screen_share_allowed,
+        recordingAllowed: value.recording_allowed,
+        members: value.members.map((member) => parseRoomMember(member, status)),
+        createdAt: typeof value.created_at === "string" ? value.created_at : "",
+        updatedAt: typeof value.updated_at === "string" ? value.updated_at : null,
+    };
+}
+
+function parseWorkspace(value: unknown, status: number): WorkspaceResource {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        typeof value.name !== "string" ||
+        !("map" in value) ||
+        (value.rooms !== undefined && !Array.isArray(value.rooms))
+    ) {
+        throw invalidWorkspaceResponse(status);
+    }
+
+    const createdAt =
+        typeof value.created_at === "string" ? value.created_at : "";
+    const updatedAt =
+        typeof value.updated_at === "string" ? value.updated_at : createdAt;
+
+    return {
+        id: value.id,
+        name: value.name,
+        map: parseWorkspaceMap(value.map, status),
+        rooms: Array.isArray(value.rooms)
+            ? value.rooms.map((room) => parseRoom(room, status))
+            : [],
+        createdAt,
+        updatedAt,
+    };
+}
+
+function parseWorkspacePaginationMeta(
+    response: Response,
+    payload: Record<string, unknown>,
+): WorkspacePaginationMeta {
+    if (!isRecord(payload.meta)) {
+        throw invalidWorkspaceResponse(response.status);
+    }
+
+    const meta = payload.meta;
+    const linksValue: unknown[] = Array.isArray(meta.links)
+        ? meta.links
+        : Array.isArray(payload.links)
+          ? payload.links
+          : [];
+    const links: WorkspacePaginationLink[] = linksValue.map(
+        (link: unknown) => {
+            if (
+                !isRecord(link) ||
+                typeof link.label !== "string" ||
+                typeof link.active !== "boolean"
+            ) {
+                throw invalidWorkspaceResponse(response.status);
+            }
+
+            return {
+                url: typeof link.url === "string" || link.url === null
+                    ? link.url
+                    : null,
+                label: link.label,
+                page: typeof link.page === "number" || link.page === null
+                    ? link.page
+                    : null,
+                active: link.active,
+            };
+        },
+    );
+
+    return {
+        currentPage:
+            isFiniteNumber(meta.current_page) && meta.current_page >= 1
+                ? meta.current_page
+                : 1,
+        lastPage:
+            isFiniteNumber(meta.last_page) && meta.last_page >= 1
+                ? meta.last_page
+                : 1,
+        perPage: isFiniteNumber(meta.per_page) ? meta.per_page : 0,
+        total: isFiniteNumber(meta.total) ? meta.total : 0,
+        from: isFiniteNumber(meta.from) ? meta.from : null,
+        to: isFiniteNumber(meta.to) ? meta.to : null,
+        links,
+    };
+}
+
+function parseWorkspaceList(
+    response: Response,
+    payload: unknown,
+): WorkspaceListResult {
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
+        throw invalidWorkspaceResponse(response.status);
+    }
+
+    return {
+        items: payload.data.map((item) =>
+            parseWorkspace(item, response.status),
+        ),
+        meta: parseWorkspacePaginationMeta(response, payload),
+    };
+}
+
+function parseWorkspaceResource(
+    response: Response,
+    payload: unknown,
+): WorkspaceResource {
+    if (!isRecord(payload)) {
+        throw invalidWorkspaceResponse(response.status);
+    }
+
+    return parseWorkspace(payload.data, response.status);
+}
+
+function parseRoomResource(
+    response: Response,
+    payload: unknown,
+): RoomResource {
+    if (!isRecord(payload)) {
+        throw invalidRoomResponse(response.status);
+    }
+
+    return parseRoom(payload.data, response.status);
+}
+
+function serializeWorkspaceMap(map: WorkspaceMap): Record<string, unknown> {
+    return {
+        width: map.width,
+        height: map.height,
+        spawn: { x: map.spawn.x, y: map.spawn.y },
+        obstacles: map.obstacles.map((obstacle) => ({
+            x: obstacle.x,
+            y: obstacle.y,
+            w: obstacle.w,
+            h: obstacle.h,
+        })),
+        theme: map.theme,
+        furniture: map.furniture.map((item) => ({
+            kind: item.kind,
+            x: item.x,
+            y: item.y,
+            w: item.w,
+            h: item.h,
+            rotated: item.rotated,
+            solid: item.solid,
+        })),
+    };
+}
+
+export async function getOrganizationWorkspaces(
+    organizationId: string,
+    params: WorkspacesQueryParams,
+): Promise<WorkspaceListResult> {
+    const query = new URLSearchParams({ page: String(params.page) });
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces?${query.toString()}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseWorkspaceList(response, payload);
+}
+
+export async function createOrganizationWorkspace(
+    organizationId: string,
+    input: CreateWorkspaceInput,
+): Promise<WorkspaceResource> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: input.name,
+                map: serializeWorkspaceMap(input.map),
+            }),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseWorkspaceResource(response, payload);
+}
+
+export async function getOrganizationWorkspace(
+    organizationId: string,
+    workspaceId: string,
+): Promise<WorkspaceResource> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseWorkspaceResource(response, payload);
+}
+
+export async function updateOrganizationWorkspace(
+    organizationId: string,
+    workspaceId: string,
+    input: UpdateWorkspaceInput,
+): Promise<WorkspaceResource> {
+    const body: Record<string, unknown> = {
+        map: serializeWorkspaceMap(input.map),
+    };
+    if (input.name !== undefined) {
+        body.name = input.name;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseWorkspaceResource(response, payload);
+}
+
+export async function deleteOrganizationWorkspace(
+    organizationId: string,
+    workspaceId: string,
+): Promise<void> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}`,
+        { method: "DELETE", cache: "no-store" },
+    );
+
+    if (response.status !== 204) {
+        throw invalidWorkspaceResponse(response.status);
+    }
+}
+
+export async function createOrganizationWorkspaceRoom(
+    organizationId: string,
+    workspaceId: string,
+    input: CreateRoomInput,
+): Promise<RoomResource> {
+    const body: Record<string, unknown> = {
+        name: input.name,
+        privacy: input.privacy,
+        bounds: {
+            x: input.bounds.x,
+            y: input.bounds.y,
+            w: input.bounds.w,
+            h: input.bounds.h,
+        },
+        guests_allowed: input.guestsAllowed,
+        microphone_allowed: input.microphoneAllowed,
+        camera_allowed: input.cameraAllowed,
+        screen_share_allowed: input.screenShareAllowed,
+        recording_allowed: input.recordingAllowed,
+    };
+    if (input.memberIds !== undefined) {
+        body.member_ids = input.memberIds;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/rooms`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseRoomResource(response, payload);
+}
+
+export async function updateOrganizationWorkspaceRoom(
+    organizationId: string,
+    workspaceId: string,
+    roomId: string,
+    input: UpdateRoomInput,
+): Promise<RoomResource> {
+    const body: Record<string, unknown> = {};
+    if (input.name !== undefined) body.name = input.name;
+    if (input.privacy !== undefined) body.privacy = input.privacy;
+    if (input.bounds !== undefined) {
+        body.bounds = {
+            x: input.bounds.x,
+            y: input.bounds.y,
+            w: input.bounds.w,
+            h: input.bounds.h,
+        };
+    }
+    if (input.guestsAllowed !== undefined) {
+        body.guests_allowed = input.guestsAllowed;
+    }
+    if (input.microphoneAllowed !== undefined) {
+        body.microphone_allowed = input.microphoneAllowed;
+    }
+    if (input.cameraAllowed !== undefined) {
+        body.camera_allowed = input.cameraAllowed;
+    }
+    if (input.screenShareAllowed !== undefined) {
+        body.screen_share_allowed = input.screenShareAllowed;
+    }
+    if (input.recordingAllowed !== undefined) {
+        body.recording_allowed = input.recordingAllowed;
+    }
+    if (input.memberIds !== undefined) {
+        body.member_ids = input.memberIds;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/rooms/${encodeURIComponent(roomId)}`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseRoomResource(response, payload);
+}
+
+export async function deleteOrganizationWorkspaceRoom(
+    organizationId: string,
+    workspaceId: string,
+    roomId: string,
+): Promise<void> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/rooms/${encodeURIComponent(roomId)}`,
+        { method: "DELETE", cache: "no-store" },
+    );
+
+    if (response.status !== 204) {
+        throw invalidRoomResponse(response.status);
     }
 }

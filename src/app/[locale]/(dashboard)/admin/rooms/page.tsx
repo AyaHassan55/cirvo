@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { NewRoomButton } from "@/features/dashboard/admin/rooms/components/new-room-button";
-import { RoomsGrid } from "@/features/dashboard/admin/rooms/components/rooms-grid";
-import { DashboardPageHeader } from "@/features/dashboard/shared/components/dashboard-page-header";
-import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
+import { RoomsDashboard } from "@/features/dashboard/admin/rooms/components/rooms-dashboard";
+import { returnToken } from "@/lib/auth/return-token";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("dashboard");
     return { title: t("meta.title") };
 }
-//  Admin · Rooms 
 
 export default async function RoomsPage() {
-    const t = await getTranslations("dashboardAdminRooms");
+    const user = await returnToken();
+    const membership = user?.memberships?.[0] ?? null;
+    const organizationId = membership?.organizationId ?? null;
+    const isAdmin =
+        membership?.role?.trim().toLowerCase() === "admin";
 
     return (
-        <>
-            <DashboardPageHeader
-                title={t("page.title")}
-                description={t("page.subtitle")}
-                actions={<NewRoomButton />}
-            />
-
-            <SectionFadeIn delay={0.05} className="mt-[29px]">
-                <RoomsGrid />
-            </SectionFadeIn>
-        </>
+        <RoomsDashboard
+            organizationId={organizationId}
+            isAdmin={isAdmin}
+        />
     );
 }
