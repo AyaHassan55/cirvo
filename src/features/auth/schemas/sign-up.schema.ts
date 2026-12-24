@@ -1,6 +1,6 @@
 
 import { z } from "zod";
-import { isSupportedCountry } from "libphonenumber-js";
+import { isSupportedCountry, type CountryCode } from "libphonenumber-js";
 
 import { isValidPhoneForCountry } from "../utils/phone";
 
@@ -26,7 +26,10 @@ export function createSignUpSchema(messages: SignUpValidationMessages) {
 
             countryCode: z
                 .string()
-                .refine(isSupportedCountry, messages.countryRequired),
+                .refine(
+                    (val) => isSupportedCountry(val as CountryCode),
+                    messages.countryRequired,
+                ),
 
             phone: z
                 .string()

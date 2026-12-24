@@ -192,3 +192,47 @@ export interface ReportOrganizationPresenceInput {
     connectionId: string;
     action: PresenceAction;
 }
+
+export interface AccessLinkResource {
+    id: string;
+    type: AccessLinkType;
+    label?: string | null;
+    role?: string | null;
+    phone?: string | null;
+    user?: { id: string; name: string } | null;
+    room?: { id: string; name: string } | null;
+    permissions?: {
+        microphone?: boolean;
+        camera?: boolean;
+        screen_share?: boolean;
+        chat?: boolean;
+    };
+    requires_approval?: boolean;
+    max_uses?: number | null;
+    uses_count?: number | null;
+    status: "active" | "used" | "expired" | "revoked";
+    expires_at?: string | null;
+    revoked_at?: string | null;
+    created_at: string;
+}
+
+export interface CreateAccessLinkInput {
+    type: AccessLinkType;
+    label?: string | null;
+    expires_in_minutes?: number;
+    expires_at?: string | null;
+    room_id?: string | null;
+    requires_approval?: boolean;
+    permissions?: {
+        microphone?: boolean;
+        camera?: boolean;
+        screen_share?: boolean;
+        chat?: boolean;
+    };
+    max_uses?: number | null;
+    name?: string;
+    phone?: string;
+    country?: string;
+    role?: "admin" | "mentor" | "student";
+    membership_id?: string;
+}

@@ -1,6 +1,6 @@
 
 import { z } from "zod";
-import { isSupportedCountry } from "libphonenumber-js";
+import { isSupportedCountry, type CountryCode } from "libphonenumber-js";
 
 import { isValidPhoneForCountry } from "../utils/phone";
 
@@ -14,9 +14,10 @@ export function createForgotPasswordSchema(
     messages: ForgotPasswordValidationMessages,
 ) {
     return z.object({
-        countryCode: z
-            .string()
-            .refine(isSupportedCountry, messages.countryRequired),
+        countryCode: z.string().refine(
+            (val) => isSupportedCountry(val as CountryCode),
+            messages.countryRequired,
+        ),
 
         phone: z
             .string()

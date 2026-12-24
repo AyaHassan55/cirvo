@@ -105,13 +105,10 @@ export function CreateAccessLinkDialog({
                                     }
                                     className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
-                                    <option value="guest">{t("guest")}</option>
-                                    <option value="student">
-                                        {t("student")}
-                                    </option>
-                                    <option value="mentor">
-                                        {t("mentor")}
-                                    </option>
+                                    <option value="private">{t("typePrivate")}</option>
+                                    <option value="guest">{t("typeGuest")}</option>
+                                    <option value="invite">{t("typeInvite")}</option>
+                                    <option value="passwordless">{t("typePasswordless")}</option>
                                 </select>
                             </label>
 

@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 
-import { createAccessLink, revokeAccessLink } from "../api/office-auth";
+import { createAccessLink, revokeAccessLink } from "@/lib/auth/api-client";
 import type { AccessLinkResource, CreateAccessLinkInput } from "../types/office-api.types";
 
 /**
