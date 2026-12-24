@@ -1,0 +1,209 @@
+{
+    "hero": {
+        "title": "The office your team walks into, and the attendance that proves it.",
+        "description": "Cirvo is a virtual office where mentors and students move, talk and meet in one shared space — while every arrival, late minute and connected hour is measured and reported.",
+        "primaryCta": "Create Your office",
+        "secondaryCta": "Walk around the demo",
+        "imageAlt": "Cirvo virtual office workspace"
+    },
+    "howItWorks": {
+        "title": "From schedule to report, without anyone filling a sheet",
+        "description": "Attendance is calculated from what actually happens in the office, not from what was planned.",
+        "steps": [
+            {
+                "title": "Schedule",
+                "description": "Set days, hours, timezone and a grace period for each mentor and student."
+            },
+            {
+                "title": "Join",
+                "description": "Members sign in with their phone and walk into the virtual office."
+            },
+            {
+                "title": "Measure",
+                "description": "Joins, heartbeats, disconnects and breaks become verified connected time."
+            },
+            {
+                "title": "Report",
+                "description": "Daily, weekly and monthly reports per team, mentor and student, exportable to CSV."
+            }
+        ]
+    },
+    "features": {
+        "attendance": {
+            "title": "Lateness you can explain to anyone",
+            "description": "Counted lateness is the time after scheduled start, minus the grace period your organization sets.",
+            "bullets": [
+                "Six clear statuses: On time, Late, Absent, Partial, Excused, Pending review",
+                "Reconnections never double-count time across tabs or devices",
+                "Every correction needs a reason and lands in the audit log"
+            ]
+        },
+        "recordings": {
+            "title": "Recordings land in your Google Drive by themselves",
+            "description": "Connect Drive once, pick a folder, and finished meetings upload in the background with retries.",
+            "bullets": [
+                "Organized as Organization / Year / Month / Team / Session",
+                "Links stay private by default",
+                "Failed uploads alert an admin with a safe retry"
+            ]
+        },
+        "accessLinks": {
+            "title": "Links that open the right door, and only that door",
+            "description": "Private links still require sign-in. Guest links come with expiry, a participant cap and host approval. A guest can never act as a student or mentor.",
+            "bullets": [],
+            "cta": "See access links"
+        }
+    },
+    "roles": {
+        "title": "Everyone sees what their role allows",
+        "description": "Permissions are checked on the server for every request — hiding a button is never the security.",
+        "items": [
+            {
+                "title": "Super admin",
+                "description": "Runs the platform, plans and teams. Customer control access is audited."
+            },
+            {
+                "title": "Organization admin",
+                "description": "Members, schedules, reports, Drive and links — for their own organization only."
+            },
+            {
+                "title": "Mentor",
+                "description": "Own schedule, sessions and attendance. Records meetings when allowed."
+            },
+            {
+                "title": "Student",
+                "description": "Joins permitted spaces, sees own schedule and attendance."
+            },
+            {
+                "title": "Guest",
+                "description": "Limited room, time and features through a guest link."
+            }
+        ]
+    },
+    "pricing": {
+        "title": "Priced per seat, billed simply",
+        "description": "Every plan includes the virtual office, attendance and audit log.",
+        "period": "seat / month",
+        "plans": [
+            {
+                "name": "Starter",
+                "description": "For a single cohort getting started.",
+                "price": "0",
+                "features": [
+                    "Up to 15 members",
+                    "1 workspace, 4 rooms",
+                    "Daily attendance report",
+                    "CSV export"
+                ],
+                "buttonLabel": "Start free",
+                "href": "#signup"
+            },
+            {
+                "name": "Academy",
+                "description": "For mentors and students across several teams.",
+                "price": "8",
+                "features": [
+                    "Unlimited members",
+                    "5 workspaces, unlimited rooms",
+                    "Weekly & monthly reports",
+                    "Google Drive recordings",
+                    "Guest & passwordless links"
+                ],
+                "buttonLabel": "Start 14-day trial",
+                "href": "#signup",
+                "featured": true,
+                "badge": "Most teams"
+            },
+            {
+                "name": "Institution",
+                "description": "For schools and companies with compliance needs.",
+                "price": "14",
+                "features": [
+                    "Everything in Academy",
+                    "Custom retention policies",
+                    "Advanced analytics",
+                    "Dedicated support"
+                ],
+                "buttonLabel": "Talk to sales",
+                "href": "#contact-sales"
+            }
+        ]
+    },
+    "faq": {
+        "title": "Questions teams ask before switching",
+        "items": [
+            {
+                "question": "Does a schedule mark someone present?",
+                "answer": "No. Presence only comes from a verified join. A schedule alone never creates a present event."
+            },
+            {
+                "question": "Is connected time the same as working time?",
+                "answer": "No. Connected time measures a verified session connection. It does not automatically mean someone was actively working."
+            },
+            {
+                "question": "How do people sign in?",
+                "answer": "Members sign in using their approved account and join the virtual office. Guest access follows the permissions of the shared guest link."
+            },
+            {
+                "question": "Can Organization A see Organization B?",
+                "answer": "No. Each organization can only access its own members, sessions, attendance and reports."
+            }
+        ]
+    },
+    "testimonials": {
+        "title": "What teams that moved to Cirvo say",
+        "description": "From small bootcamps to academies with hundreds of students.",
+        "items": [
+            {
+                "quote": "We stopped chasing attendance sheets. The report is ready before the session ends.",
+                "name": "Mona Adel",
+                "role": "Program lead, Masar Bootcamp",
+                "initials": "MA",
+                "avatarColor": "bg-[#8066FF]"
+            },
+            {
+                "quote": "Students like walking into the office more than any meeting. We feel like one team again.",
+                "name": "Omar Haddad",
+                "role": "Frontend mentor, Masar Bootcamp",
+                "initials": "OH",
+                "avatarColor": "bg-[#3155B8]"
+            },
+            {
+                "quote": "The grace period and audit log settle any attendance dispute in a minute.",
+                "name": "Laila Mansour",
+                "role": "Academy director, Qimma Tech",
+                "initials": "LM",
+                "avatarColor": "bg-[#A64B0B]"
+            }
+        ]
+    },
+    "resources": {
+        "title": "Learn more about Cirvo",
+        "items": [
+            {
+                "title": "All feature",
+                "description": "Virtual office, attendance, schedules, reports and recordings.",
+                "linkLabel": "See feature",
+                "href": "/features"
+            },
+            {
+                "title": "Security & Privacy",
+                "description": "Organization isolation, server-side permissions and an immutable audit log.",
+                "linkLabel": "How we protect your data",
+                "href": "/security"
+            },
+            {
+                "title": "Help center",
+                "description": "Step-by-step guides for admins, mentors and students.",
+                "linkLabel": "Open the help center",
+                "href": "/help-center"
+            }
+        ]
+    },
+    "cta": {
+        "title": "Open your office before tomorrow’s first session",
+        "description": "14 days free. No card. Bring your team in with a link.",
+        "primaryButton": "Start free",
+        "secondaryButton": "Compare plans"
+    }
+}

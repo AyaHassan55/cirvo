@@ -1,0 +1,54 @@
+{
+    "page": {
+        "title": "Students",
+        "subtitle": "Finished recordings upload to Google Drive automatically."
+    },
+    "kpi": {
+        "total": "Total students",
+        "totalNote": "▲ 4 this month",
+        "avgAttendance": "Avg. attendance",
+        "avgAttendanceNote": "Minimum 80%",
+        "belowMinimum": "Below minimum",
+        "belowMinimumNote": "Need follow-up",
+        "lateArrivals": "Late arrivals this week",
+        "lateArrivalsNote": "▼ 3 vs last week"
+    },
+    "filters": {
+        "label": "Filter students",
+        "all": "All"
+    },
+    "searchPlaceholder": "Search students",
+    "columns": {
+        "student": "Student",
+        "cohort": "Cohort",
+        "mentor": "Mentor",
+        "attendance": "Attendance",
+        "late": "Late",
+        "status": "Status"
+    },
+    "status": {
+        "ontime": "On time",
+        "late": "Late",
+        "absent": "Absent",
+        "info": "Uploaded"
+    },
+    "panel": {
+        "role": "{role}, {cohort} cohort",
+        "mentor": "Mentor",
+        "mobile": "Mobile",
+        "joined": "Joined",
+        "lastSeen": "Last seen",
+        "attendance": "Attendance",
+        "connected": "Connected",
+        "late": "Late",
+        "last4Weeks": "Last 4 weeks",
+        "viewFullProfile": "View full profile",
+        "messageStudent": "Message student"
+    },
+    "legend": {
+        "ontime": "On time",
+        "late": "Late",
+        "absent": "Absent"
+    },
+    "tableEmpty": "No students match these filters."
+}

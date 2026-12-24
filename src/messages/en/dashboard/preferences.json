@@ -1,0 +1,103 @@
+{
+    "page": {
+        "title": "Preferences",
+        "subtitle": "Organization rules that shape attendance and access.",
+        "save": "Save change",
+        "saving": "Saving...",
+        "loading": "Loading preferences"
+    },
+    "sections": {
+        "attendance": {
+            "title": "Attendance policy",
+            "fields": {
+                "name": "Organization name",
+                "timeZone": "Time zone",
+                "timeZonePlaceholder": "Select a time zone",
+                "gracePeriod": "Grace period (min)",
+                "heartbeat": "Heartbeat every (sec)",
+                "minimumAttendance": "Minimum attendance",
+                "recordingRetention": "Recording retention (days)",
+                "attendanceRetention": "Attendance retention (days)"
+            },
+            "values": {
+                "timeZone": "Africa/Cairo (UTC+2)",
+                "gracePeriod": "10",
+                "heartbeat": "30",
+                "minimumAttendance": "80%"
+            },
+            "toggles": {
+                "trackIdle": {
+                    "label": "Track idle time separately",
+                    "description": "Shown as idle, not absent"
+                },
+                "allowBreaks": {
+                    "label": "Allow breaks",
+                    "description": "Members can start and end a break"
+                },
+                "latenessAlerts": {
+                    "label": "Lateness alerts for mentors"
+                }
+            }
+        },
+        "appearance": {
+            "title": "Appearance & security",
+            "toggles": {
+                "darkMode": {
+                    "label": "Dark mode"
+                },
+                "arabicInterface": {
+                    "label": "Arabic interface"
+                },
+                "recordingConsent": {
+                    "label": "Recording consent notice",
+                    "description": "Shown to everyone when a recording starts"
+                },
+                "dailySummary": {
+                    "label": "Daily email summary",
+                    "description": "8:00 AM to 3 recipients"
+                },
+                "twoStep": {
+                    "label": "Two-step verification",
+                    "description": "Soon",
+                    "activeDescription": "Members must verify with a one-time code"
+                },
+                "aiTranscripts": {
+                    "label": "AI transcripts",
+                    "description": "Generate transcripts for recorded sessions",
+                    "unavailable": "Not available for this organization"
+                }
+            }
+        }
+    },
+    "validation": {
+        "nameRequired": "Organization name is required.",
+        "nameMax": "Organization name must be 120 characters or fewer.",
+        "timezoneInvalid": "Select a valid time zone.",
+        "minAttendanceRequired": "Minimum attendance is required.",
+        "minAttendanceInteger": "Minimum attendance must be a whole number.",
+        "minAttendanceRange": "Minimum attendance must be between 1 and 100.",
+        "retentionRequired": "Retention days are required.",
+        "retentionInteger": "Retention days must be a whole number.",
+        "recordingRetentionRange": "Recording retention must be between 1 and 3650 days.",
+        "attendanceRetentionRange": "Attendance retention must be between 30 and 3650 days."
+    },
+    "feedback": {
+        "saved": "Preferences saved.",
+        "saveFailed": "Could not save preferences. Please try again.",
+        "loadFailed": "Could not load preferences. Please try again.",
+        "loadErrorTitle": "Unable to load settings",
+        "networkError": "Network error. Check your connection and try again.",
+        "unauthorized": "Your session has expired. Please sign in again.",
+        "forbidden": "You do not have permission to change organization settings.",
+        "rateLimited": "Too many requests. Please wait a moment and try again.",
+        "validation": "Please check the form fields and try again.",
+        "noOrganization": "No organization is linked to your account.",
+        "retry": "Try again"
+    },
+    "dangerZone": {
+        "title": "Danger zone",
+        "message": "Delete attendance data older than one year",
+        "note": "This can’t be undone, and it’s recorded in the audit log.",
+        "action": "Delete data"
+    }
+}

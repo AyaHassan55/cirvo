@@ -1,0 +1,667 @@
+{
+    "meta": {
+        "title": "لوحة التحكم · سيرفو"
+    },
+    "nav": {
+        "overview": "نظرة عامة",
+        "office": "المكتب الافتراضي",
+        "message": "الرسائل",
+        "attendance": "حضور اليوم",
+        "schedules": "الجداول",
+        "reports": "التقارير",
+        "members": "الأعضاء",
+        "student": "الطلاب",
+        "rooms": "الغرف",
+        "recording": "التسجيلات",
+        "accessLinks": "روابط الدخول",
+        "auditLog": "سجل التدقيق",
+        "billing": "الخطة والفوترة",
+        "preferences": "التفضيلات",
+        "groups": {
+            "attendance": "الحضور",
+            "workspace": "مساحة العمل",
+            "organization": "المؤسسة"
+        }
+    },
+    "a11y": {
+        "mainNav": "التنقل الرئيسي",
+        "sidebar": "الشريط الجانبي"
+    },
+    "org": {
+        "switchLabel": "تبديل المؤسسة",
+        "role": "مدير"
+    },
+    "roleCard": {
+        "title": "متصل بـ Google Drive",
+        "body": "تُرفع التسجيلات تلقائيًا إلى Cirvo Recordings / Mentorship HQ."
+    },
+    "profile": {
+        "role": "مدير",
+        "signOut": "تسجيل الخروج",
+        "menuLabel": "قائمة الحساب"
+    },
+    "header": {
+        "title": "لوحة التحكم",
+        "subtitle": "{date}",
+        "searchLabel": "بحث",
+        "searchPlaceholder": "ابحث عن الأعضاء، الجلسات…",
+        "searchShortcut": "⌘K",
+        "themeToggle": "تبديل الوضع الداكن",
+        "notifications": "الإشعارات",
+        "enterOffice": "دخول المكتب",
+        "openMenu": "فتح قائمة التنقل",
+        "closeMenu": "إغلاق قائمة التنقل"
+    },
+    "greeting": {
+        "evening": "مساء الخير، {name}",
+        "meta": "{date} · {count} أعضاء متوقعون اليوم"
+    },
+    "filter": {
+        "label": "تصفية حسب الفريق",
+        "allTeams": "كل الفرق",
+        "frontend": "الفرونت إند",
+        "backend": "الباك إند",
+        "uiux": "الواجهات"
+    },
+    "stats": {
+        "presentNow": "حاضر الآن",
+        "ofExpected": "من {count} متوقع",
+        "onTime": "في الموعد",
+        "onTimeDelta": "▲ {value}%",
+        "late": "متأخر",
+        "lateDelta": "▲ {value}",
+        "absent": "غائب",
+        "absentNote": "نهائي بعد انتهاء النافذة",
+        "pending": "بانتظار المراجعة",
+        "pendingNote": "يحتاج إلى قرار"
+    },
+    "attendance": {
+        "title": "الحضور حسب التاريخ",
+        "today": "اليوم",
+        "yesterday": "أمس",
+        "pickDate": "اختر تاريخًا",
+        "late": "متأخرون",
+        "absent": "غائبون",
+        "mobile": "الجوال",
+        "empty": "لا توجد سجلات لهذا التاريخ.",
+        "sampleNote": "أرقام الهواتف المعروضة تجريبية.",
+        "page": {
+            "title": "حضور اليوم",
+            "subtitle": "لا تُعتمد الحالات نهائيًا إلا بعد انتهاء كل جلسة ونافذة التحقق الخاصة بها.",
+            "exportCv": "تصدير CV"
+        },
+        "stats": {
+            "onTime": "في الموعد",
+            "late": "متأخر",
+            "absent": "غائب",
+            "partial": "جزئي",
+            "excused": "بعذر",
+            "pending": "بانتظار المراجعة"
+        },
+        "filters": {
+            "date": "التاريخ",
+            "team": "الفريق",
+            "role": "الدور",
+            "status": "الحالة",
+            "allRoles": "كل الأدوار",
+            "allStatus": "كل الحالات"
+        },
+        "roles": {
+            "mentor": "مشرف",
+            "student": "طالب"
+        },
+        "columns": {
+            "member": "العضو",
+            "team": "الفريق",
+            "scheduled": "الموعد المحدد",
+            "firstJoin": "أول انضمام",
+            "lateness": "التأخير\nالمحتسب",
+            "connected": "الاتصال",
+            "disconnects": "الانقطاعات",
+            "status": "الحالة"
+        },
+        "adjust": "تعديل",
+        "tableEmpty": "لا يوجد أعضاء يطابقون هذه المرشحات.",
+        "statuses": {
+            "ontime": "في الموعد",
+            "late": "متأخر",
+            "pending": "بانتظار المراجعة",
+            "excused": "بعذر",
+            "absent": "غائب",
+            "partial": "جزئي"
+        },
+        "csv": {
+            "title": "ملف CSV جاهز",
+            "subtitle": "انسخه إلى جدول بيانات. يحترم دورك ومنطقتك الزمنية.",
+            "close": "إغلاق",
+            "copy": "نسخ CV",
+            "preview": "معاينة ملف CSV",
+            "copied": "تم نسخ ملف CSV إلى الحافظة.",
+            "copyFailed": "تعذر النسخ إلى الحافظة.",
+            "scrollUp": "تمرير المعاينة لأعلى",
+            "scrollDown": "تمرير المعاينة لأسفل",
+            "closeLabel": "إغلاق نافذة تصدير CSV"
+        }
+    },
+    "punctuality": {
+        "title": "الالتزام بالمواعيد، آخر 14 يومًا",
+        "legend": {
+            "onTime": "في الموعد",
+            "late": "متأخر",
+            "absent": "غائب"
+        }
+    },
+    "schedules": {
+        "page": {
+            "title": "الجداول",
+            "subtitle": "إدارة الجداول المتكررة والجلسات الإضافية لمؤسستك."
+        },
+        "filter": {
+            "label": "جمهور الجدول",
+            "everyone": "الجميع",
+            "mentors": "الموجهون",
+            "students": "الطلاب",
+            "members": "تصفية حسب العضو",
+            "teams": "تصفية حسب الفريق",
+            "allMembers": "كل الأعضاء",
+            "allTeams": "كل الفرق"
+        },
+        "newSchedule": "جدول جديد",
+        "search": "البحث في الجداول",
+        "clearSearch": "مسح البحث في الجداول",
+        "clearFilters": "مسح عوامل التصفية",
+        "loading": "جارٍ تحميل الجداول",
+        "retry": "إعادة المحاولة",
+        "empty": "لا توجد جداول تطابق عوامل التصفية.",
+        "grid": {
+            "label": "الجدول الأسبوعي",
+            "grace": "مهلة {minutes} دقيقة",
+            "holiday": "عطلة رسمية"
+        },
+        "kind": {
+            "weekly": "أسبوعي",
+            "oneOff": "جلسة واحدة",
+            "description": "جدول {kind}"
+        },
+        "dialog": {
+            "title": "جدول جديد",
+            "cancel": "إلغاء",
+            "create": "إنشاء جدول",
+            "subtitle": "حدد التوقيت والعضو أو الفريق وقواعد الحضور."
+        },
+        "assignment": {
+            "none": "بدون تعيين",
+            "unassigned": "غير معيّن",
+            "member": "عضو",
+            "team": "فريق",
+            "selectMember": "اختر عضوًا",
+            "selectTeam": "اختر فريقًا"
+        },
+        "sections": {
+            "basic": "المعلومات الأساسية",
+            "assignment": "التعيين",
+            "timing": "مواعيد الجدول",
+            "attendance": "قواعد الحضور"
+        },
+        "fields": {
+            "name": "اسم الجدول",
+            "kind": "نوع الجدول",
+            "assignment": "التعيين",
+            "days": "أيام الأسبوع",
+            "startsOn": "تاريخ البداية",
+            "endsOn": "تاريخ الانتهاء (اختياري)",
+            "noEndDate": "بدون تاريخ انتهاء",
+            "startTime": "وقت البداية",
+            "endTime": "وقت الانتهاء",
+            "timezone": "المنطقة الزمنية (IANA)",
+            "organizationTimezone": "المنطقة الزمنية للمؤسسة",
+            "graceMinutes": "دقائق السماح",
+            "minAttendance": "الحد الأدنى لدقائق الحضور (اختياري)",
+            "breakMinutes": "مدة الاستراحة (دقائق)",
+            "room": "الغرفة",
+            "noRoom": "لا توجد غرفة معيّنة",
+            "breaks": "فترات الاستراحة",
+            "noBreaks": "لا توجد فترات استراحة",
+            "notSet": "غير محدد"
+        },
+        "days": {
+            "1": "الاثنين",
+            "2": "الثلاثاء",
+            "3": "الأربعاء",
+            "4": "الخميس",
+            "5": "الجمعة",
+            "6": "السبت",
+            "7": "الأحد"
+        },
+        "edit": {
+            "open": "تعديل",
+            "title": "تعديل الجدول",
+            "subtitle": "حدّث الجدول. لا يمكن تغيير التعيين أو النوع هنا.",
+            "reason": "السبب (اختياري)",
+            "save": "مراجعة التغييرات",
+            "confirmTitle": "هل تريد تحديث هذا الجدول؟",
+            "futureRegeneration": "سيعيد الخادم إنشاء الجلسات المستقبلية وفق التغييرات. لن يعاد إنشاء الجلسات السابقة.",
+            "confirm": "تأكيد التحديث",
+            "noChanges": "غيّر حقلًا واحدًا على الأقل قبل الحفظ."
+        },
+        "detail": {
+            "open": "التفاصيل",
+            "title": "تفاصيل الجدول",
+            "subtitle": "جارٍ تحميل تفاصيل الجدول."
+        },
+        "end": {
+            "action": "إنهاء الجدول",
+            "title": "هل تريد إنهاء هذا الجدول؟",
+            "description": "ستُحذف الجلسات التي لم تبدأ بعد، مع الاحتفاظ بالجلسات السابقة.",
+            "confirm": "إنهاء الجدول"
+        },
+        "activity": {
+            "title": "نشاط الجداول",
+            "subtitle": "استعرض استثناءات الجداول والجلسات الناتجة عنها.",
+            "views": "أقسام نشاط الجداول"
+        },
+        "exceptions": {
+            "title": "استثناءات الجدول",
+            "subtitle": "استعرض استثناءات الإجازات والغياب والعطلات حسب نطاق التاريخ.",
+            "create": "إضافة استثناء",
+            "createTitle": "إضافة استثناء للجدول",
+            "createDescription": "أضف عطلة أو إجازة أو غيابًا إلى الجدول.",
+            "kindLabel": "نوع الاستثناء",
+            "from": "من",
+            "to": "إلى",
+            "member": "العضو",
+            "reason": "السبب (اختياري)",
+            "apply": "تطبيق عوامل التصفية",
+            "clear": "مسح",
+            "delete": "حذف",
+            "deleteItem": "حذف استثناء {kind}",
+            "deleteTitle": "هل تريد حذف هذا الاستثناء؟",
+            "deleteDescription": "هل تريد حذف استثناء {kind} من {from} إلى {to}؟",
+            "invalidRange": "يجب أن يكون تاريخ الانتهاء في يوم البداية أو بعده.",
+            "loading": "جارٍ تحميل استثناءات الجدول",
+            "empty": "لم يتم العثور على استثناءات لهذه العوامل.",
+            "allMembers": "كل الأعضاء",
+            "kinds": {
+                "leave": "إجازة",
+                "absence": "غياب",
+                "holiday": "عطلة"
+            },
+            "validation": {
+                "dateInvalid": "أدخل تاريخًا صحيحًا.",
+                "endDateOrder": "يجب أن يكون تاريخ الانتهاء في يوم البداية أو بعده.",
+                "memberRequired": "اختر عضوًا للإجازة أو الغياب.",
+                "reasonMax": "يجب ألا يتجاوز السبب 500 حرف."
+            }
+        },
+        "sessions": {
+            "title": "الجلسات المجدولة",
+            "subtitle": "اعرض الجلسات وحالتها الحالية في الجدول.",
+            "from": "من",
+            "to": "إلى",
+            "member": "العضو",
+            "team": "الفريق",
+            "stateFilter": {
+                "label": "حالة الجلسة",
+                "all": "كل الحالات"
+            },
+            "apply": "تطبيق عوامل التصفية",
+            "clear": "إعادة ضبط عوامل التصفية",
+            "invalidRange": "يجب أن يكون تاريخ الانتهاء في يوم البداية أو بعده.",
+            "loading": "جارٍ تحميل الجلسات المجدولة",
+            "empty": "لم يتم العثور على جلسات مجدولة لهذه العوامل.",
+            "noMember": "بيانات العضو غير متاحة",
+            "noRoom": "لا توجد غرفة معيّنة",
+            "room": "الغرفة",
+            "details": "التفاصيل",
+            "states": {
+                "scheduled": "مجدولة",
+                "excused": "معذورة",
+                "cancelled": "ملغاة"
+            },
+            "detail": {
+                "title": "تفاصيل الجلسة المجدولة",
+                "subtitle": "تفاصيل الجلسة",
+                "session": "الجلسة",
+                "member": "العضو",
+                "state": "الحالة",
+                "date": "التاريخ",
+                "time": "الوقت",
+                "timezone": "المنطقة الزمنية",
+                "exception": "معرّف الاستثناء",
+                "room": "تفاصيل الغرفة",
+                "roomUnavailable": "تفاصيل الغرفة غير متاحة.",
+                "roomName": "اسم الغرفة",
+                "privacy": "الخصوصية",
+                "guestsAllowed": "السماح بالضيوف",
+                "microphoneAllowed": "السماح بالميكروفون",
+                "cameraAllowed": "السماح بالكاميرا",
+                "screenShareAllowed": "السماح بمشاركة الشاشة",
+                "recordingAllowed": "السماح بالتسجيل",
+                "allowed": "مسموح",
+                "notAllowed": "غير مسموح",
+                "notProvided": "غير متاح",
+                "policy": "سياسة الجدول",
+                "policyName": "اسم السياسة",
+                "startTime": "وقت البداية",
+                "endTime": "وقت الانتهاء",
+                "graceMinutes": "دقائق السماح",
+                "breakMinutes": "مدة الاستراحة (دقائق)",
+                "breakWindowMinutes": "نافذة الاستراحة (دقائق)",
+                "minAttendanceMinutes": "الحد الأدنى للحضور (دقائق)",
+                "breaks": "فترات الاستراحة",
+                "noBreaks": "لا توجد استراحات",
+                "recordings": "التسجيلات",
+                "recordingsUnavailable": "تفاصيل التسجيل غير متاحة.",
+                "noRecordings": "لا توجد تسجيلات لهذه الجلسة.",
+                "recordingId": "معرّف التسجيل",
+                "recordingRoom": "غرفة التسجيل",
+                "recordingStatus": "حالة التسجيل",
+                "startedAt": "وقت البداية",
+                "endedAt": "وقت الانتهاء",
+                "duration": "المدة",
+                "seconds": "{seconds} ثانية",
+                "uploadStatus": "حالة الرفع",
+                "uploadAttempts": "عدد محاولات الرفع",
+                "uploadProgress": "تقدم الرفع",
+                "nextAttemptAt": "موعد محاولة الرفع التالية",
+                "uploadedAt": "وقت الرفع",
+                "transcriptStatus": "حالة التفريغ النصي",
+                "transcribedAt": "وقت التفريغ النصي",
+                "sizeBytes": "الحجم (بايت)",
+                "driveFileId": "معرّف ملف Drive",
+                "driveUrl": "رابط Drive",
+                "stopReason": "سبب الإيقاف",
+                "lastError": "آخر خطأ",
+                "transcriptError": "خطأ التفريغ النصي"
+            }
+        },
+        "pagination": {
+            "summary": "عرض {from}–{to} من {total}",
+            "page": "الصفحة {current} من {total}",
+            "previous": "السابق",
+            "next": "التالي"
+        },
+        "validation": {
+            "nameRequired": "اسم الجدول مطلوب.",
+            "nameMax": "يجب ألا يتجاوز اسم الجدول 120 حرفًا.",
+            "dateInvalid": "أدخل تاريخًا صحيحًا.",
+            "timeInvalid": "أدخل وقتًا صحيحًا بنظام 24 ساعة.",
+            "timezoneInvalid": "أدخل منطقة زمنية صحيحة بصيغة IANA.",
+            "daysRequired": "اختر يومًا واحدًا على الأقل.",
+            "assignmentRequired": "اختر العضو أو الفريق.",
+            "endDateOrder": "يجب أن يكون تاريخ الانتهاء في يوم البداية أو بعده.",
+            "timeOrder": "يجب أن يكون وقت الانتهاء بعد وقت البداية.",
+            "graceInvalid": "يجب أن تكون مدة السماح عددًا صحيحًا بين 0 و240 دقيقة.",
+            "attendanceInvalid": "يجب أن يكون الحد الأدنى للحضور بين دقيقة و1440 دقيقة أو فارغًا.",
+            "breakInvalid": "يجب أن تكون مدة الاستراحة عددًا صحيحًا بين 0 و480 دقيقة.",
+            "reasonMax": "يجب ألا يتجاوز السبب 500 حرف."
+        },
+        "feedback": {
+            "created": "تم إنشاء الجدول.",
+            "createFailed": "تعذر إنشاء الجدول. يرجى المحاولة مرة أخرى.",
+            "updated": "تم تحديث الجدول.",
+            "updateFailed": "تعذر تحديث الجدول. يرجى المحاولة مرة أخرى.",
+            "ended": "تم إنهاء الجدول.",
+            "endFailed": "تعذر إنهاء الجدول. يرجى المحاولة مرة أخرى.",
+            "exceptionsLoadFailed": "تعذر تحميل استثناءات الجدول. يرجى المحاولة مرة أخرى.",
+            "exceptionCreated": "تمت إضافة استثناء الجدول.",
+            "exceptionCreateFailed": "تعذرت إضافة استثناء الجدول. يرجى المحاولة مرة أخرى.",
+            "exceptionDeleted": "تم حذف استثناء الجدول.",
+            "exceptionDeleteFailed": "تعذر حذف استثناء الجدول. يرجى المحاولة مرة أخرى.",
+            "sessionLoadFailed": "تعذر تحميل الجلسات المجدولة. يرجى المحاولة مرة أخرى.",
+            "assignmentsFailed": "تعذر تحميل الأعضاء أو الفرق. حاول لاحقًا.",
+            "loadFailed": "تعذر تحميل الجداول. يرجى المحاولة مرة أخرى.",
+            "notFound": "تعذر العثور على مورد الجدول المطلوب أو المؤسسة.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك إذن للوصول إلى هذا المورد.",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "rateLimited": "طلبات كثيرة جدًا. انتظر قليلًا ثم حاول مجددًا.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+            "validation": "يرجى التحقق من تفاصيل الجدول."
+        }
+    },
+    "reports": {
+        "page": {
+            "title": "التقارير",
+            "subtitle": "المواعيد مقابل الحضور، الالتزام بالمواعيد، وساعات الاتصال."
+        },
+        "range": {
+            "label": "نطاق التقارير",
+            "daily": "يومي",
+            "weekly": "أسبوعي",
+            "monthly": "شهري"
+        },
+        "email": {
+            "schedule": "جدولة البريد",
+            "queued": "تمت جدولة رسالة الجدول."
+        },
+        "charts": {
+            "hours": "الساعات المجدولة مقابل ساعات الاتصال المؤكدة",
+            "punctuality": "اتجاه الالتزام بالمواعيد",
+            "percent": "%",
+            "scheduled": "المجدول",
+            "connected": "المتصل"
+        },
+        "table": {
+            "title": "حسب العضو",
+            "empty": "لا يوجد أعضاء لعرضهم حاليًا.",
+            "columns": {
+                "member": "العضو",
+                "role": "الدور",
+                "sessions": "الجلسات",
+                "punctuality": "الالتزام",
+                "avgLateness": "متوسط التأخير",
+                "connectedScheduled": "المتصل / المجدول",
+                "leftEarly": "غادر مبكرًا"
+            }
+        }
+    },
+    "review": {
+        "title": "بحاجة إلى مراجعتك",
+        "openAll": "فتح الكل",
+        "status": {
+            "pendingReview": "بانتظار المراجعة",
+            "partial": "جزئي",
+            "late": "متأخر",
+            "absent": "غائب"
+        },
+        "details": {
+            "laila": "أعاد الاتصال 4 مرات · تم تأكيد 2س 30د",
+            "dina": "غادرت مبكرًا بعد 1س 40د",
+            "karim": "انضم متأخرًا 15 دقيقة وطلب تصحيحًا",
+            "salma": "لم تنضم بعد · تنتهي النافذة 10:30 مساءً"
+        }
+    },
+    "live": {
+        "title": "مقيمون في المكتب الآن",
+        "enterOffice": "دخول المكتب",
+        "status": {
+            "available": "متاح",
+            "inConversation": "في محادثة"
+        }
+    },
+    "teams": {
+        "title": "مقارنة الفرق",
+        "thisWeek": "هذا الأسبوع",
+        "punctual": "ملتزمون",
+        "note": "وقت الاتصال يعني الوقت المتصل بالمكتب وليس العمل المنتج."
+    },
+    "members": {
+        "page": {
+            "title": "الأعضاء",
+            "subtitle": "إدارة أعضاء مؤسستك وأدوارهم وفرقهم."
+        },
+        "invite": "دعوة عضو",
+        "filters": {
+            "label": "تصفية الأعضاء",
+            "all": "الكل",
+            "mentors": "الموجهون",
+            "students": "الطلاب",
+            "pendingInvites": "الدعوات المعلقة",
+            "allTeams": "كل الفرق",
+            "allStatus": "كل الحالات",
+            "statusLabel": "تصفية حسب الحالة",
+            "searchLabel": "البحث في الأعضاء",
+            "searchPlaceholder": "ابحث بالاسم أو رقم الهاتف...",
+            "clearSearch": "مسح البحث"
+        },
+        "roles": {
+            "admin": "مسؤول",
+            "mentor": "مشرف",
+            "student": "طالب"
+        },
+        "columns": {
+            "member": "العضو",
+            "mobile": "الجوال",
+            "role": "الدور",
+            "team": "الفريق",
+            "presence": "الحالة",
+            "membership": "العضوية"
+        },
+        "presence": {
+            "online": "متصل",
+            "offline": "غير متصل"
+        },
+        "status": {
+            "active": "نشط",
+            "invited": "دعوة معلقة",
+            "suspended": "معلّق",
+            "deactivated": "معطل"
+        },
+        "noTeam": "بدون فريق",
+        "editMember": "تعديل",
+        "revokeSessions": "إلغاء الجلسات",
+        "revokeUnavailable": "التحكم في الجلسات غير متاح حاليًا.",
+        "tableEmpty": "لا يوجد أعضاء يطابقون هذه التصفية.",
+        "errorTitle": "تعذر تحميل الأعضاء",
+        "pagination": {
+            "summary": "عرض {from}–{to} من {total}",
+            "page": "الصفحة {current} من {total}",
+            "previous": "السابق",
+            "next": "التالي"
+        },
+        "feedback": {
+            "created": "تمت إضافة {name} إلى المؤسسة.",
+            "createFailed": "تعذر إنشاء العضو. يرجى المحاولة مرة أخرى.",
+            "loadFailed": "تعذر تحميل الأعضاء. يرجى المحاولة مرة أخرى.",
+            "loadErrorTitle": "تعذر تحميل الأعضاء",
+            "retry": "إعادة المحاولة",
+            "retrying": "جارٍ إعادة المحاولة...",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك إذن لإدارة الأعضاء.",
+            "rateLimited": "طلبات كثيرة جدًا. يرجى الانتظار لحظة والمحاولة مرة أخرى.",
+            "validation": "يرجى التحقق من بيانات العضو والمحاولة مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+            "updated": "تم تحديث العضو بنجاح.",
+            "updateFailed": "تعذر تحديث العضو. يرجى المحاولة مرة أخرى.",
+            "sessionsRevoked": "تم تسجيل خروج الجلسات من جميع الأجهزة.",
+            "revokeFailed": "تعذر إلغاء جلسات العضو. يرجى المحاولة مرة أخرى.",
+            "mentorshipFailed": "تعذر تحميل بيانات الإرشاد. يرجى المحاولة مرة أخرى."
+        },
+        "dialog": {
+            "title": "دعوة عضو",
+            "subtitle": "أنشئ حساب عضو وعيّن دوره.",
+            "nameLabel": "الاسم الكامل",
+            "namePlaceholder": "أدخل الاسم الكامل",
+            "phoneLabel": "رقم الهاتف",
+            "roleLabel": "الدور",
+            "rolePlaceholder": "اختر الدور",
+            "close": "إغلاق",
+            "submit": "إنشاء عضو",
+            "submitting": "جارٍ إنشاء العضو...",
+            "errors": {
+                "nameRequired": "الاسم الكامل مطلوب.",
+                "nameMax": "يجب ألا يتجاوز الاسم الكامل 120 حرفًا.",
+                "phoneRequired": "رقم الهاتف مطلوب.",
+                "phoneInvalid": "أدخل رقم هاتف صحيحًا للدولة المختارة.",
+                "countryInvalid": "اختر دولة صحيحة.",
+                "roleRequired": "اختر الدور."
+            }
+        },
+        "edit": {
+            "title": "تعديل العضو",
+            "subtitle": "تحديث دور العضو {name} أو حالة عضويته.",
+            "role": "الدور",
+            "status": "الحالة",
+            "reason": "السبب",
+            "reasonPlaceholder": "سبب اختياري لسجل التدقيق",
+            "save": "حفظ التغييرات"
+        },
+        "revoke": {
+            "title": "تسجيل الخروج من جميع الأجهزة",
+            "description": "سيؤدي هذا إلى تسجيل خروج {name} من المؤسسة على كل جهاز.",
+            "reason": "السبب",
+            "reasonPlaceholder": "سبب اختياري",
+            "cancel": "إلغاء",
+            "confirm": "تسجيل الخروج من كل مكان"
+        },
+        "mentorship": {
+            "teams": "الفرق",
+            "mentors": "الموجهون",
+            "students": "الطلاب",
+            "teamsEmpty": "لا توجد فرق مسندة.",
+            "mentorsEmpty": "لا يوجد موجهون مسندون.",
+            "studentsEmpty": "لا يوجد طلاب مسندون."
+        }
+    },
+    "recordings": {
+        "page": {
+            "title": "التسجيلات",
+            "subtitle": "تُرفع التسجيلات المنتهية إلى Google Drive تلقائيًا."
+        },
+        "drive": {
+            "title": "Google Drive، متصل",
+            "connected": "متصل",
+            "changeFolder": "تغيير المجلد",
+            "disconnect": "قطع الاتصال"
+        },
+        "columns": {
+            "session": "الجلسة",
+            "host": "المضيف",
+            "duration": "المدة",
+            "size": "الحجم",
+            "upload": "الرفع"
+        },
+        "status": {
+            "uploaded": "تم الرفع",
+            "uploading": "جارٍ الرفع",
+            "retrying": "إعادة المحاولة",
+            "failed": "فشل",
+            "queued": "في الانتظار"
+        },
+        "actions": {
+            "openInDrive": "فتح في Drive",
+            "retryUpload": "إعادة الرفع"
+        },
+        "table": {
+            "progressPct": "{pct}%",
+            "retryNote": "المحاولة {attempt} من {max}، التالية خلال {seconds} ث",
+            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة."
+        }
+    },
+    "messages": {
+        "page": {
+            "title": "الرسائل",
+            "subtitle": "القنوات والرسائل المباشرة"
+        },
+        "channels": "القنوات",
+        "directMessages": "الرسائل المباشرة",
+        "inputPlaceholder": "اكتب رسالة...",
+        "send": "إرسال",
+        "empty": "لا توجد رسائل حتى الآن. ابدأ المحادثة.",
+        "mock": {
+            "channels": {
+                "general": "عام",
+                "frontend": "فرونت إند",
+                "mentors": "المنتورز"
+            },
+            "messages": {
+                "general1": "مساء الخير يا جماعة، Studio A جاهز لاجتماع المتابعة.",
+                "general2": "أنا في الطريق، جاي حالًا 🚶🏻",
+                "general3": "تم نقل ساعات دعم الباك إند إلى الـ Lounge اليوم.",
+                "general4": "تمام، هجيلك بعد السيشن."
+            }
+        }
+    }
+}
