@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -29,9 +31,8 @@ interface RoomAccessPillProps {
     status: RoomAccessStatus;
 }
 
-
-export async function RoomAccessPill({ status }: RoomAccessPillProps) {
-    const t = await getTranslations("dashboardAdminRooms");
+export function RoomAccessPill({ status }: RoomAccessPillProps) {
+    const t = useTranslations("dashboardAdminRooms");
 
     return (
         <span
@@ -42,7 +43,7 @@ export async function RoomAccessPill({ status }: RoomAccessPillProps) {
         >
             <span
                 aria-hidden
-                className={cn("size-1.5 shrink-0 rounded-full  ", DOT_CLASS[status])}
+                className={cn("size-1.5 shrink-0 rounded-full", DOT_CLASS[status])}
             />
             {t(STATUS_LABEL_KEY[status])}
         </span>

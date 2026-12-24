@@ -1,16 +1,25 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 
-export async function NewRoomButton() {
-    const t = await getTranslations("dashboardAdminRooms");
+interface NewRoomButtonProps {
+    onClick?: () => void;
+    disabled?: boolean;
+}
+
+export function NewRoomButton({ onClick, disabled = false }: NewRoomButtonProps) {
+    const t = useTranslations("dashboardAdminRooms");
 
     return (
         <Button
             type="button"
             variant="gradient"
-            className="h-10 cursor-pointer min-w-[149px] font-manrope rounded-[8px] px-4  text-lg font-medium leading-[28px] text-white"
+            onClick={onClick}
+            disabled={disabled}
+            className="h-10 cursor-pointer min-w-[149px] rounded-[8px] px-4 font-manrope text-lg font-medium leading-[28px] text-white"
         >
             <Plus className="text-white" />
             {t("newRoom")}
