@@ -63,7 +63,13 @@
       "permissions": "Permissions",
       "expiresInMinutes": "Expires in minutes",
       "expiresAt": "Expires at",
-      "required": "Required"
+      "required": "Required",
+      "admit": "Admit",
+      "deny": "Deny",
+      "admissionSuccess": "Guest admitted",
+      "denialSuccess": "Guest denied",
+      "noWaitingGuests": "No waiting guests",
+      "loadingWaitingGuests": "Loading waiting guests..."
     },
     "leaveTitle": "Leave virtual office?",
     "leaveDescription": "Are you sure you want to leave this office?",
@@ -163,6 +169,32 @@
       "handLowered": "Hand lowered",
       "handsLowered": "Hands lowered"
     },
-    "meetingRoom": "Meeting room"
-  }
+    "meetingRoom": "Meeting room",
+    "admit": "Admit",
+    "deny": "Deny",
+    "waitingGuests": "Waiting Guests",
+    "noWaitingGuests": "No waiting guests",
+    "loadingWaitingGuests": "Loading waiting guests...",
+    "admissionSuccess": "Guest admitted successfully",
+    "denialSuccess": "Guest denied successfully",
+    "guestLeft": "Guest left the office",
+    "message": "Message",
+    "sendMessage": "Send message",
+    "messageSent": "Message sent",
+    "messageFailed": "Failed to send message",
+    "chatPermission": "Chat permission",
+    "chatDisabled": "Chat is disabled for this guest",
+    "chatEnabled": "Chat enabled",
+    "emptyMessages": "No messages yet",
+    "loadingMessages": "Loading messages...",
+    "errorMessages": "Error loading messages",
+    "rateLimited": "Rate limited. Please try again later.",
+    "chatSendPlaceholder": "Type a message...",
+    "chatSendButton": "Send",
+    "messageTime": "{time} ago",
+    "organizationAdmin": "Organization admin",
+    "organizationMentor": "Organization mentor"
+  },
+  "virtualOwnMessage": "Your message",
+  "virtualOtherMessage": "Message from {name}"
 }

@@ -3339,3 +3339,347 @@ function parseAccessLinkResource(
         created_at: resource.created_at,
     };
 }
+
+/**
+ * End the current guest session.
+ * Access: Guest session only.
+ * Response: 204 No Content
+ */
+export async function guestLeave(): Promise<void> {
+    const { response } = await fetchAuth(
+        "/guest/leave",
+        {
+            method: "POST",
+        },
+    );
+
+    if (response.status !== 204) {
+        const payload: unknown = await response.json().catch(() => null);
+        throw new Error(
+            (payload as { message?: string })?.message ||
+                "Unable to leave the guest session.",
+        );
+    }
+}
+
+/**
+ * Retrieve guests waiting to be admitted.
+ * Access: Organization admin or mentor only.
+ * 
+ * @param organizationId - The organization ID
+ * @returns Array of guest IDs (strings), oldest first
+ */
+export async function getWaitingGuests(
+    organizationId: string,
+): Promise<string[]> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/guests`,
+        {
+            method: "GET",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return Array.isArray(payload) ? payload : [];
+}
+
+/**
+ * Admit a waiting guest.
+ * Access: Organization admin or mentor only.
+ * 
+ * @param organizationId - The organization ID
+ * @param guestId - The guest ID to admit
+ * @returns The admitted guest resource
+ */
+export async function admitWaitingGuest(
+    organizationId: string,
+    guestId: string,
+): Promise<{
+    id: string;
+    display_name: string;
+    status: string;
+    link: { id: string; label: string } | null;
+    room: { id: string; name: string } | null;
+    created_at: string;
+    expires_at: string;
+}> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/guests/${encodeURIComponent(
+            guestId,
+        )}/admit`,
+        {
+            method: "POST",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return payload as {
+        id: string;
+        display_name: string;
+        status: string;
+        link: { id: string; label: string } | null;
+        room: { id: string; name: string } | null;
+        created_at: string;
+        expires_at: string;
+    };
+}
+
+/**
+ * Deny a waiting guest.
+ * Access: Organization admin or mentor only.
+ * 
+ * @param organizationId - The organization ID
+ * @param guestId - The guest ID to deny
+ * @returns The denied guest resource
+ */
+export async function denyWaitingGuest(
+    organizationId: string,
+    guestId: string,
+): Promise<{
+    id: string;
+    display_name: string;
+    status: string;
+    link: { id: string; label: string } | null;
+    room: { id: string; name: string } | null;
+    created_at: string;
+    expires_at: string;
+}> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/guests/${encodeURIComponent(
+            guestId,
+        )}/deny`,
+        {
+            method: "POST",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return payload as {
+        id: string;
+        display_name: string;
+        status: string;
+        link: { id: string; label: string } | null;
+        room: { id: string; name: string } | null;
+        created_at: string;
+        expires_at: string;
+    };
+}
+
+/**
+ * Retrieve messages for a guest room.
+ * Access: Guest session only.
+ * 
+ * @param roomId - The room ID
+ * @param after - Return messages after this timestamp (ms)
+ * @param before - Return messages before this timestamp (ms)
+ * @returns Array of message strings
+ */
+export async function getGuestRoomMessages(
+    roomId: string,
+    after?: number | null,
+    before?: number | null,
+): Promise<string[]> {
+    const params = new URLSearchParams();
+    if (after != null) {
+        params.append("after", String(after));
+    }
+    if (before != null) {
+        params.append("before", String(before));
+    }
+
+    const { response } = await fetchAuth(
+        `/guest/rooms/${encodeURIComponent(roomId)}/messages?${params.toString()}`,
+        {
+            method: "GET",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return Array.isArray(payload) ? payload : [];
+}
+
+/**
+ * Send a message to a guest room.
+ * Access: Guest session only.
+ * 
+ * @param roomId - The room ID
+ * @param body - The message body (max 2000 characters)
+ * @returns The sent message resource
+ */
+export async function sendGuestRoomMessage(
+    roomId: string,
+    body: string,
+): Promise<{
+    id: string;
+    body: string;
+    sender: {
+        id: string;
+        name: string;
+        role: string;
+        avatar: {
+            color: string;
+            face: string;
+            skin: string;
+            hair: string;
+            hair_color: string;
+        } | null;
+    };
+    created_at: string;
+}> {
+    if (body.trim().length === 0) {
+        throw new Error("Message cannot be empty");
+    }
+    if (body.length > 2000) {
+        throw new Error("Message exceeds maximum length of 2000 characters");
+    }
+
+    const { response } = await fetchAuth(
+        `/guest/rooms/${encodeURIComponent(roomId)}/messages`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ body }),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return payload as {
+        id: string;
+        body: string;
+        sender: {
+            id: string;
+            name: string;
+            role: string;
+            avatar: {
+                color: string;
+                face: string;
+                skin: string;
+                hair: string;
+                hair_color: string;
+            } | null;
+        };
+        created_at: string;
+    };
+}
+
+/**
+ * Look up an access link by token.
+ * Public access - no authentication required.
+ * 
+ * @param token - The access link token
+ * @returns The link resource
+ */
+export async function lookupAccessLink(token: string): Promise<{
+    data: {
+        type: "guest" | "invite" | "private" | "passwordless";
+        label: string | null;
+        role: "admin" | "mentor" | "student" | null;
+        organization: {
+            id: string;
+            name: string;
+        };
+        room: {
+            id: string;
+            name: string;
+            workspace_id: string;
+        } | null;
+        requires_approval: boolean;
+        expires_at: string | null;
+    };
+}> {
+    const { response } = await fetchAuth(
+        `/links/${encodeURIComponent(token)}`,
+        {
+            method: "GET",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return payload as {
+        data: {
+            type: "guest" | "invite" | "private" | "passwordless";
+            label: string | null;
+            role: "admin" | "mentor" | "student" | null;
+            organization: {
+                id: string;
+                name: string;
+            };
+            room: {
+                id: string;
+                name: string;
+                workspace_id: string;
+            } | null;
+            requires_approval: boolean;
+            expires_at: string | null;
+        };
+    };
+}
+
+/**
+ * Request an invitation SMS code.
+ * Public access - only for invitation link type.
+ * 
+ * @param token - The access link token
+ * @returns The message response
+ */
+export async function requestInviteSmsCode(token: string): Promise<{
+    message: string;
+}> {
+    const { response } = await fetchAuth(
+        `/links/${encodeURIComponent(token)}/code`,
+        {
+            method: "POST",
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return payload as {
+        message: string;
+    };
+}
+
+/**
+ * Accept an access link.
+ * Must be called from the browser session.
+ * 
+ * @param token - The access link token
+ * @param body - The acceptance body (display_name, code, password, password_confirmation)
+ * @returns The membership/resource response
+ */
+export async function acceptAccessLink(
+    token: string,
+    body: {
+        display_name?: string;
+        code?: string;
+        password?: string;
+        password_confirmation?: string;
+    },
+): Promise<{
+    data: {
+        type: string;
+        organization: {
+            id: string;
+            name: string;
+        };
+        room: {
+            id: string;
+            name: string;
+        } | null;
+    };
+}> {
+    const { response } = await fetchAuth(
+        `/links/${encodeURIComponent(token)}/accept`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return payload as {
+        data: {
+            type: string;
+            organization: {
+                id: string;
+                name: string;
+            };
+            room: {
+                id: string;
+                name: string;
+            } | null;
+        };
+    };
+}
