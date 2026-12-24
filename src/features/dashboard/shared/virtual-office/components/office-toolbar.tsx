@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { motion } from "motion/react";
 import {
     CameraOff,
     Hand,
@@ -8,94 +8,157 @@ import {
     Mic,
     MicOff,
     MonitorUp,
-    Square,
+    ShieldCheck,
     Video,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { cn } from "@/lib/utils";
+
+const buttonClass =
+    "flex size-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent sm:size-10";
+
+const activeClass = "bg-primary-500 hover:bg-primary-500";
+
 interface OfficeToolbarProps {
     onLeave?: () => void;
+    micEnabled: boolean;
+    cameraEnabled: boolean;
+    screenSharing: boolean;
+    handRaised: boolean;
+    handPending?: boolean;
+    canUseMedia: boolean;
+    canRaiseHand: boolean;
+    canScreenShare: boolean;
+    mediaBusy: boolean;
+    canManageMeeting: boolean;
+    onToggleMic: () => void;
+    onToggleCamera: () => void;
+    onToggleScreenShare: () => void;
+    onToggleHand: () => void;
+    onOpenHostControls: () => void;
 }
 
-export function OfficeToolbar({ onLeave }: OfficeToolbarProps) {
+export function OfficeToolbar({
+    onLeave,
+    micEnabled,
+    cameraEnabled,
+    screenSharing,
+    handRaised,
+    handPending = false,
+    canUseMedia,
+    canRaiseHand,
+    canScreenShare,
+    mediaBusy,
+    canManageMeeting,
+    onToggleMic,
+    onToggleCamera,
+    onToggleScreenShare,
+    onToggleHand,
+    onOpenHostControls,
+}: OfficeToolbarProps) {
     const t = useTranslations("dashboardCommon.virtualOffice.toolbar");
 
-    const [micEnabled, setMicEnabled] = useState(false);
-    const [cameraEnabled, setCameraEnabled] = useState(true);
-    const [screenSharing, setScreenSharing] = useState(false);
-    const [handRaised, setHandRaised] = useState(false);
-    const [recording, setRecording] = useState(false);
-
-    const buttonClass =
-        "flex size-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white sm:size-10";
+    const mediaDisabled = !canUseMedia || mediaBusy;
 
     return (
-        <div className="absolute inset-x-0 bottom-4 z-20 mx-auto flex w-fit max-w-[calc(100%-24px)] items-center gap-1.5 rounded-2xl border border-white/10 bg-[#101633]/95 p-2 shadow-2xl backdrop-blur-xl sm:bottom-6 sm:gap-2 sm:p-2.5">
+        <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 bottom-4 z-20 mx-auto flex w-fit max-w-[calc(100%-24px)] items-center gap-1.5 rounded-2xl border border-white/10 bg-[#101633]/95 p-2 shadow-2xl backdrop-blur-xl sm:bottom-6 sm:gap-2 sm:p-2.5"
+        >
             <button
                 type="button"
                 onClick={onLeave}
                 aria-label={t("leave")}
                 className="flex h-9 items-center gap-1.5 rounded-lg bg-red-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-red-700 sm:h-10 sm:px-3"
             >
-                <LogOut size={15} />
+                <LogOut size={15} aria-hidden />
                 <span>{t("leave")}</span>
             </button>
 
-            <span className="mx-1 h-6 w-px bg-white/15" />
+            <span className="mx-1 h-6 w-px bg-white/15" aria-hidden />
 
             <button
                 type="button"
-                onClick={() => setCameraEnabled((value) => !value)}
+                onClick={onToggleCamera}
+                disabled={mediaDisabled}
                 aria-label={cameraEnabled ? t("cameraOn") : t("cameraOff")}
                 aria-pressed={cameraEnabled}
-                className={buttonClass}
+                className={cn(buttonClass, cameraEnabled && activeClass)}
             >
                 {cameraEnabled ? (
-                    <Video size={18} />
+                    <Video size={18} aria-hidden />
                 ) : (
-                    <CameraOff size={18} />
+                    <CameraOff size={18} aria-hidden />
                 )}
             </button>
 
             <button
                 type="button"
-                onClick={() => setHandRaised((value) => !value)}
-                aria-label={t("raiseHand")}
+                onClick={onToggleHand}
+                disabled={!canRaiseHand || handPending}
+                aria-label={
+                    handRaised ? t("lowerHand") : t("raiseHand")
+                }
                 aria-pressed={handRaised}
-                className={`${buttonClass} ${handRaised ? "bg-primary-500" : ""}`}
+                className={cn(buttonClass, handRaised && activeClass)}
             >
-                <Hand size={18} />
+                <Hand size={18} aria-hidden />
             </button>
 
             <button
                 type="button"
-                onClick={() => setScreenSharing((value) => !value)}
+                onClick={onToggleScreenShare}
+                disabled={mediaDisabled || !canScreenShare}
                 aria-label={t("screenShare")}
                 aria-pressed={screenSharing}
-                className={`${buttonClass} ${screenSharing ? "bg-primary-500" : ""}`}
+                title={
+                    !canScreenShare ? t("screenShareUnavailable") : undefined
+                }
+                className={cn(buttonClass, screenSharing && activeClass)}
             >
-                <MonitorUp size={18} />
+                <MonitorUp size={18} aria-hidden />
             </button>
 
+            {/* Recording is not part of the current office backend contract. */}
             <button
                 type="button"
-                onClick={() => setRecording((value) => !value)}
-                aria-label={recording ? t("stopRecording") : t("record")}
-                aria-pressed={recording}
-                className="flex size-9 items-center justify-center rounded-lg bg-red-600 text-white transition-colors hover:bg-red-700 sm:size-10"
-            >
-                {recording ? <Square size={15} /> : <Video size={18} />}
-            </button>
-
-            <button
-                type="button"
-                onClick={() => setMicEnabled((value) => !value)}
-                aria-label={micEnabled ? t("mute") : t("unmute")}
-                aria-pressed={micEnabled}
+                disabled
+                aria-label={t("recordingUnavailable")}
+                title={t("recordingUnavailable")}
                 className={buttonClass}
             >
-                {micEnabled ? <Mic size={18} /> : <MicOff size={18} />}
+                <Video size={18} aria-hidden />
             </button>
-        </div>
+
+            <button
+                type="button"
+                onClick={onToggleMic}
+                disabled={mediaDisabled}
+                aria-label={micEnabled ? t("mute") : t("unmute")}
+                aria-pressed={micEnabled}
+                className={cn(buttonClass, micEnabled && activeClass)}
+            >
+                {micEnabled ? (
+                    <Mic size={18} aria-hidden />
+                ) : (
+                    <MicOff size={18} aria-hidden />
+                )}
+            </button>
+
+            {canManageMeeting ? (
+                <button
+                    type="button"
+                    onClick={onOpenHostControls}
+                    aria-label={t("hostControls")}
+                    title={t("hostControls")}
+                    className={buttonClass}
+                >
+                    <ShieldCheck size={18} aria-hidden />
+                </button>
+            ) : null}
+        </motion.div>
     );
 }
