@@ -63,7 +63,13 @@
       "permissions": "الصلاحيات",
       "expiresInMinutes": "ينتهي في دقائق",
       "expiresAt": "ينتهي في",
-      "required": "مطلوب"
+      "required": "مطلوب",
+      "admit": "منت",
+      "deny": "رفض",
+      "admissionSuccess": "تم قبول الضيف",
+      "denialSuccess": "تم رفض الضيف",
+      "noWaitingGuests": "لا يوجد ضيوف منتظرون",
+      "loadingWaitingGuests": "جاري تحميل الضيوف المنتظرين..."
     },
     "leaveTitle": "مغادرة المكتب الافتراضي؟",
     "leaveDescription": "هل أنت متأكد أنك تريد مغادرة هذا المكتب؟",
@@ -163,6 +169,32 @@
       "handLowered": "تم خفض اليد",
       "handsLowered": "تم خفض الأيدي"
     },
-    "meetingRoom": "غرفة الاجتماعات"
-  }
+    "meetingRoom": "غرفة الاجتماعات",
+    "admit": "منت",
+    "deny": "رفض",
+    "waitingGuests": "الضيوف المنتظرون",
+    "noWaitingGuests": "لا يوجد ضيوف منتظرون",
+    "loadingWaitingGuests": "جاري تحميل الضيوف المنتظرين...",
+    "admissionSuccess": "تم قبول الضيف بنجاح",
+    "denialSuccess": "تم رفض الضيف بنجاح",
+    "guestLeft": " غادر الضيف الغرفة",
+    "message": "رسالة",
+    "sendMessage": "إرسال",
+    "messageSent": "تم إرسال الرسالة",
+    "messageFailed": "فشل في إرسال الرسالة",
+    "chatPermission": "صلاحية المحادثة",
+    "chatDisabled": "المحادثة معطلة لهذا الضيف",
+    "chatEnabled": "تم تمكين المحادثة",
+    "emptyMessages": "لا يوجد رسائل بعد",
+    "loadingMessages": "جاري تحميل الرسائل...",
+    "errorMessages": "خطأ في تحميل الرسائل",
+    "chatSendPlaceholder": "اكتب رسالة...",
+    "chatSendButton": "إرسال",
+    "messageTime": "{time} قبل",
+    "organizationAdmin": "مسؤول المنظمة",
+    "organizationMentor": "منتور المنظمة",
+    "rateLimited": "محاولة كثيرة جداً. من فضلك المحاولة مرة أخرى لاحقاً."
+  },
+  "virtualOwnMessage": "رسالتك",
+  "virtualOtherMessage": "رسالة من {name}"
 }
