@@ -36,6 +36,15 @@ import type {
     WorkspacesQueryParams,
 } from "@/features/dashboard/admin/rooms/types";
 import type {
+    GuestWorldTokenPayload,
+    MediaTokenPayload,
+    MeetingMutePayload,
+    OrganizationPresenceMember,
+    PresenceAction,
+    PresenceReportPayload,
+    WorldTokenPayload,
+} from "@/features/dashboard/shared/virtual-office/types/office-api.types";
+import type {
     CreateScheduleInput,
     CreateScheduleExceptionInput,
     ScheduleBreak,
@@ -189,6 +198,12 @@ export type FetchAuthOptions = RequestInit & {
      * encrypted NextAuth JWT for the current request.
      */
     backendCookies?: BackendCookieJar;
+    /**
+     * Skip Laravel Sanctum CSRF bootstrap/retry. Used for isolated guest
+     * endpoints authenticated with a guest session bearer credential rather
+     * than the member session cookie jar.
+     */
+    skipCsrf?: boolean;
 };
 
 export interface AuthFetchResult {
@@ -200,6 +215,7 @@ async function readErrorBody(response: Response): Promise<{
     message?: string;
     errors?: Record<string, string[]>;
     retryAfter?: number | string;
+    retry_after?: number | string;
 }> {
     return response.json().catch(() => ({}));
 }
@@ -216,7 +232,8 @@ export async function fetchAuth(
     endpoint: string,
     options: FetchAuthOptions = {},
 ): Promise<AuthFetchResult> {
-    const { backendCookies: explicitCookies, ...requestOptions } = options;
+    const { backendCookies: explicitCookies, skipCsrf = false, ...requestOptions } =
+        options;
     let cookieJar =
         explicitCookies !== undefined
             ? cloneCookieJar(explicitCookies)
@@ -227,7 +244,7 @@ export async function fetchAuth(
     const isMutation = !["GET", "HEAD", "OPTIONS"].includes(method);
 
     // Laravel Sanctum requires a CSRF cookie/token for stateful mutations.
-    if (isMutation && !cookieJar["XSRF-TOKEN"]) {
+    if (isMutation && !skipCsrf && !cookieJar["XSRF-TOKEN"]) {
         cookieJar = await fetchCsrfCookies(cookieJar);
     }
 
@@ -240,7 +257,7 @@ export async function fetchAuth(
     if (cookieHeader) {
         headers.set("Cookie", cookieHeader);
     }
-    if (isMutation && cookieJar["XSRF-TOKEN"]) {
+    if (isMutation && !skipCsrf && cookieJar["XSRF-TOKEN"]) {
         headers.set(
             "X-XSRF-TOKEN",
             decodeCookieValue(cookieJar["XSRF-TOKEN"]),
@@ -264,7 +281,7 @@ export async function fetchAuth(
 
     // Laravel Sanctum: an expired CSRF token returns 419. Refresh the CSRF
     // cookie and retry the mutation once, as required by the API contract.
-    if (isMutation && response.status === 419) {
+    if (isMutation && !skipCsrf && response.status === 419) {
         cookieJar = await fetchCsrfCookies(cookieJar);
         const retryCookieHeader = serializeCookieJar(cookieJar);
         if (retryCookieHeader) {
@@ -315,9 +332,22 @@ export async function fetchAuth(
 
     // Handle rate limiting (429)
     if (response.status === 429) {
-        const retryAfter = errorData.retryAfter
-            ? Number(errorData.retryAfter)
-            : undefined;
+        const retryAfterHeader = response.headers.get("Retry-After");
+        const retryAfterValue =
+            errorData.retryAfter ??
+            errorData.retry_after ??
+            retryAfterHeader ??
+            undefined;
+        const retryAfterNumber =
+            retryAfterValue !== undefined && retryAfterValue !== null
+                ? Number(retryAfterValue)
+                : undefined;
+        const retryAfter =
+            retryAfterNumber !== undefined &&
+            Number.isFinite(retryAfterNumber) &&
+            retryAfterNumber > 0
+                ? Math.ceil(retryAfterNumber)
+                : undefined;
 
         throw new AuthApiError(
             errorData.message || "Too many requests. Please try again later.",
@@ -2671,4 +2701,521 @@ export async function deleteOrganizationWorkspaceRoom(
     if (response.status !== 204) {
         throw invalidRoomResponse(response.status);
     }
+}
+
+/* ==========================================================================
+ * Virtual office / world tokens / LiveKit media tokens / meeting controls
+ * ========================================================================== */
+
+export interface GuestRequestAuth {
+    backendCookies?: BackendCookieJar;
+    accessToken?: string;
+}
+
+function invalidOfficeResponse(status: number): AuthApiError {
+    return new AuthApiError(
+        "The office service returned an unexpected response.",
+        {
+            code: "INVALID_RESPONSE",
+            status,
+        },
+    );
+}
+
+function parseExpiry(
+    value: unknown,
+    response: Response,
+): { expiresAt: string | null; expiresAtMs: number | null } {
+    if (value === null || value === undefined) {
+        throw invalidOfficeResponse(response.status);
+    }
+
+    if (typeof value === "number" && Number.isFinite(value)) {
+        const ms = value < 1_000_000_000_000 ? value * 1000 : value;
+        return {
+            expiresAt: new Date(ms).toISOString(),
+            expiresAtMs: ms,
+        };
+    }
+
+    if (typeof value === "string" && value.trim().length > 0) {
+        const parsed = Date.parse(value);
+        if (!Number.isFinite(parsed)) {
+            throw invalidOfficeResponse(response.status);
+        }
+        return {
+            expiresAt: value,
+            expiresAtMs: parsed,
+        };
+    }
+
+    throw invalidOfficeResponse(response.status);
+}
+
+function parseWorldTokenData(
+    response: Response,
+    value: unknown,
+): WorldTokenPayload {
+    if (!isRecord(value)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    if (
+        typeof value.token !== "string" ||
+        value.token.length === 0 ||
+        typeof value.url !== "string" ||
+        value.url.length === 0
+    ) {
+        throw invalidOfficeResponse(response.status);
+    }
+
+    const expiry = parseExpiry(value.expires_at, response);
+    return {
+        token: value.token,
+        url: value.url,
+        expiresAt: expiry.expiresAt,
+        expiresAtMs: expiry.expiresAtMs,
+    };
+}
+
+function parseWorldTokenResponse(
+    response: Response,
+    payload: unknown,
+): WorldTokenPayload {
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    return parseWorldTokenData(response, payload.data);
+}
+
+function parseGuestWorkspace(
+    response: Response,
+    value: unknown,
+): { id: string; name: string } {
+    if (
+        !isRecord(value) ||
+        typeof value.id !== "string" ||
+        value.id.length === 0 ||
+        typeof value.name !== "string" ||
+        value.name.length === 0
+    ) {
+        throw invalidOfficeResponse(response.status);
+    }
+    return { id: value.id, name: value.name };
+}
+
+function normalizeMediaSources(value: unknown): string[] | null {
+    if (Array.isArray(value)) {
+        const sources: string[] = [];
+        for (const item of value) {
+            if (typeof item === "string" && item.trim().length > 0) {
+                sources.push(item.trim().toLowerCase());
+                continue;
+            }
+            if (
+                isRecord(item) &&
+                typeof item.name === "string" &&
+                item.name.trim().length > 0
+            ) {
+                sources.push(item.name.trim().toLowerCase());
+                continue;
+            }
+            if (
+                isRecord(item) &&
+                typeof item.source === "string" &&
+                item.source.trim().length > 0
+            ) {
+                sources.push(item.source.trim().toLowerCase());
+                continue;
+            }
+            return null;
+        }
+        return Array.from(new Set(sources));
+    }
+
+    if (isRecord(value)) {
+        const sources: string[] = [];
+        for (const [key, flag] of Object.entries(value)) {
+            if (flag === true || flag === 1 || flag === "true") {
+                sources.push(key.trim().toLowerCase());
+            }
+        }
+        return Array.from(new Set(sources));
+    }
+
+    return null;
+}
+
+function parseMediaRoom(
+    response: Response,
+    value: unknown,
+): string | null {
+    if (value === null || value === undefined) {
+        return null;
+    }
+    if (typeof value === "string") {
+        return value.length > 0 ? value : null;
+    }
+    if (isRecord(value)) {
+        const candidate = value.id ?? value.name;
+        if (typeof candidate === "string" && candidate.length > 0) {
+            return candidate;
+        }
+    }
+    throw invalidOfficeResponse(response.status);
+}
+
+function parseMediaTokenResponse(
+    response: Response,
+    payload: unknown,
+): MediaTokenPayload {
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    const data = payload.data;
+    if (
+        typeof data.token !== "string" ||
+        data.token.length === 0 ||
+        typeof data.url !== "string" ||
+        data.url.length === 0 ||
+        !("room" in data) ||
+        !("sources" in data)
+    ) {
+        throw invalidOfficeResponse(response.status);
+    }
+
+    const sources = normalizeMediaSources(data.sources);
+    if (sources === null) {
+        throw invalidOfficeResponse(response.status);
+    }
+
+    const hostValue = data.host;
+    if (
+        typeof hostValue !== "boolean" &&
+        hostValue !== 0 &&
+        hostValue !== 1
+    ) {
+        throw invalidOfficeResponse(response.status);
+    }
+
+    const expiry = parseExpiry(data.expires_at, response);
+    return {
+        token: data.token,
+        url: data.url,
+        room: parseMediaRoom(response, data.room),
+        sources,
+        host: hostValue === true || hostValue === 1,
+        expiresAt: expiry.expiresAt,
+        expiresAtMs: expiry.expiresAtMs,
+    };
+}
+
+function parseMeetingMuteResponse(
+    response: Response,
+    payload: unknown,
+): MeetingMutePayload {
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    const data = payload.data;
+    const muteAll = data.mute_all;
+    const screenShare = data.screen_share;
+    if (
+        (typeof muteAll !== "boolean" && muteAll !== 0 && muteAll !== 1) ||
+        (typeof screenShare !== "boolean" &&
+            screenShare !== 0 &&
+            screenShare !== 1)
+    ) {
+        throw invalidOfficeResponse(response.status);
+    }
+    return {
+        muteAll: muteAll === true || muteAll === 1,
+        screenShare: screenShare === true || screenShare === 1,
+    };
+}
+
+function guestAuthOptions(auth?: GuestRequestAuth): {
+    backendCookies: BackendCookieJar;
+    skipCsrf: boolean;
+    headers: Record<string, string>;
+} {
+    const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+    };
+    if (auth?.accessToken) {
+        headers.Authorization = `Bearer ${auth.accessToken}`;
+    }
+    return {
+        // Never fall back to the member NextAuth cookie jar for guest calls.
+        backendCookies: auth?.backendCookies ?? {},
+        skipCsrf: Boolean(auth?.accessToken),
+        headers,
+    };
+}
+
+export async function createOrganizationWorkspaceWorldToken(
+    organizationId: string,
+    workspaceId: string,
+): Promise<WorldTokenPayload> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/world-token`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseWorldTokenResponse(response, payload);
+}
+
+export async function createOrganizationWorkspaceMediaToken(
+    organizationId: string,
+    workspaceId: string,
+    input: { roomId: string | null },
+): Promise<MediaTokenPayload> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/media-token`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ room_id: input.roomId }),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMediaTokenResponse(response, payload);
+}
+
+export async function createGuestWorldToken(
+    input: { workspaceId?: string },
+    auth?: GuestRequestAuth,
+): Promise<GuestWorldTokenPayload> {
+    const body: Record<string, unknown> = {};
+    if (input.workspaceId) {
+        body.workspace_id = input.workspaceId;
+    }
+    const options = guestAuthOptions(auth);
+    const { response } = await fetchAuth("/guest/world-token", {
+        method: "POST",
+        backendCookies: options.backendCookies,
+        skipCsrf: options.skipCsrf,
+        headers: options.headers,
+        body: JSON.stringify(body),
+    });
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    const base = parseWorldTokenData(response, payload.data);
+    const workspace = parseGuestWorkspace(response, payload.data.workspace);
+    return { ...base, workspace };
+}
+
+/**
+ * Guest media-token integration is isolated here until the backend contract
+ * is confirmed. The endpoint exists (`POST /guest/media-token`), and the
+ * response is parsed as the same LiveKit token payload used by members.
+ * Request payload (`workspace_id`, `room_id`) is the only unverified part.
+ */
+export async function createGuestMediaToken(
+    input: { workspaceId: string; roomId: string | null },
+    auth?: GuestRequestAuth,
+): Promise<MediaTokenPayload> {
+    const options = guestAuthOptions(auth);
+    const { response } = await fetchAuth("/guest/media-token", {
+        method: "POST",
+        backendCookies: options.backendCookies,
+        skipCsrf: options.skipCsrf,
+        headers: options.headers,
+        body: JSON.stringify({
+            workspace_id: input.workspaceId,
+            room_id: input.roomId,
+        }),
+    });
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMediaTokenResponse(response, payload);
+}
+
+export async function setGuestMeetingHand(
+    input: { workspaceId: string; roomId: string; raised: boolean },
+    auth?: GuestRequestAuth,
+): Promise<void> {
+    const options = guestAuthOptions(auth);
+    const { response } = await fetchAuth("/guest/meeting/hand", {
+        method: "PUT",
+        backendCookies: options.backendCookies,
+        skipCsrf: options.skipCsrf,
+        headers: options.headers,
+        body: JSON.stringify({
+            workspace_id: input.workspaceId,
+            room_id: input.roomId,
+            raised: input.raised,
+        }),
+    });
+
+    // The documented contract is `204 No Content` — never parse a JSON body.
+    if (response.status !== 204) {
+        throw invalidOfficeResponse(response.status);
+    }
+}
+
+export async function muteOrganizationWorkspaceRoomMeeting(
+    organizationId: string,
+    workspaceId: string,
+    roomId: string,
+    input: { identity?: string | null; muted: boolean },
+): Promise<MeetingMutePayload> {
+    const body: Record<string, unknown> = {
+        muted: input.muted,
+    };
+    // Mute-all omits `identity` entirely (do not send null).
+    if (typeof input.identity === "string" && input.identity.length > 0) {
+        body.identity = input.identity;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/rooms/${encodeURIComponent(roomId)}/meeting/mute`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMeetingMuteResponse(response, payload);
+}
+
+export async function updateOrganizationWorkspaceRoomMeetingScreenShare(
+    organizationId: string,
+    workspaceId: string,
+    roomId: string,
+    input: { identity?: string | null; allowed: boolean },
+): Promise<MeetingMutePayload> {
+    const body: Record<string, unknown> = {
+        allowed: input.allowed,
+    };
+    // Apply-to-everyone omits `identity` entirely (do not send null).
+    if (typeof input.identity === "string" && input.identity.length > 0) {
+        body.identity = input.identity;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/rooms/${encodeURIComponent(roomId)}/meeting/screen-share`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseMeetingMuteResponse(response, payload);
+}
+
+export async function lowerOrganizationWorkspaceRoomMeetingHands(
+    organizationId: string,
+    workspaceId: string,
+    roomId: string,
+    input: { identity?: string | null },
+): Promise<void> {
+    const body: Record<string, unknown> = {};
+    // Lower-all omits `identity` entirely (do not send null).
+    if (typeof input.identity === "string" && input.identity.length > 0) {
+        body.identity = input.identity;
+    }
+
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/workspaces/${encodeURIComponent(workspaceId)}/rooms/${encodeURIComponent(roomId)}/meeting/hands`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+        },
+    );
+
+    // Documented contract is `204 No Content` — never parse a JSON body.
+    if (response.status !== 204) {
+        throw invalidOfficeResponse(response.status);
+    }
+}
+
+function parseOrganizationPresenceMember(
+    response: Response,
+    value: unknown,
+): OrganizationPresenceMember {
+    if (!isRecord(value) || !isRecord(value.membership)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    const membership = value.membership;
+    if (
+        typeof membership.id !== "string" ||
+        membership.id.length === 0 ||
+        typeof membership.name !== "string" ||
+        typeof membership.role !== "string" ||
+        typeof value.since !== "string" ||
+        typeof value.presence !== "string"
+    ) {
+        throw invalidOfficeResponse(response.status);
+    }
+    const place = value.place;
+    // The backend documents `place` as object | null. Keep it opaque.
+    if (place !== null && place !== undefined && !isRecord(place)) {
+        throw invalidOfficeResponse(response.status);
+    }
+
+    return {
+        membership: {
+            id: membership.id,
+            name: membership.name,
+            role: membership.role,
+        },
+        since: value.since,
+        presence: value.presence,
+        place: isRecord(place) ? place : null,
+    };
+}
+
+export async function getOrganizationPresence(
+    organizationId: string,
+): Promise<OrganizationPresenceMember[]> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/presence`,
+        { method: "GET" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !Array.isArray(payload.data)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    return payload.data.map((item) =>
+        parseOrganizationPresenceMember(response, item),
+    );
+}
+
+export async function reportOrganizationPresence(
+    organizationId: string,
+    input: { connectionId: string; action: PresenceAction },
+): Promise<PresenceReportPayload> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/presence`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                connection_id: input.connectionId,
+                action: input.action,
+            }),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    const heartbeat = payload.data.heartbeat_seconds;
+    const timeout = payload.data.timeout_seconds;
+    const validSeconds = (value: unknown): value is number =>
+        typeof value === "number" && Number.isFinite(value) && value > 0;
+    if (!validSeconds(heartbeat) || !validSeconds(timeout)) {
+        throw invalidOfficeResponse(response.status);
+    }
+    return {
+        heartbeatSeconds: heartbeat,
+        timeoutSeconds: timeout,
+    };
 }

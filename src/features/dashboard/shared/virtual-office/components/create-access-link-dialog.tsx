@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Minus, Plus, Copy, Check } from "lucide-react";
+import { AlertTriangle, CalendarDays, Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -40,8 +40,6 @@ export function CreateAccessLinkDialog({
     const t = useTranslations("dashboardCommon.virtualOffice.dialog");
 
     const [settings, setSettings] = useState(initialSettings);
-    const [generatedLink, setGeneratedLink] = useState("");
-    const [copied, setCopied] = useState(false);
 
     const updateSetting = <K extends keyof AccessLinkSettings>(
         key: K,
@@ -51,26 +49,6 @@ export function CreateAccessLinkDialog({
             ...current,
             [key]: value,
         }));
-    };
-
-    const handleCreateLink = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-
-        // Temporary UI demo only. Replace with the real API response.
-        const demoLink = `${window.location.origin}/invite/demo`;
-
-        setGeneratedLink(demoLink);
-    };
-
-    const handleCopy = async () => {
-        if (!generatedLink) return;
-
-        try {
-            await navigator.clipboard.writeText(generatedLink);
-            setCopied(true);
-        } catch {
-            setCopied(false);
-        }
     };
 
     const toggleItems = [
@@ -90,25 +68,27 @@ export function CreateAccessLinkDialog({
                 </DialogHeader>
 
                 <DialogBody className="grid gap-4">
-                {generatedLink ? (
-                    <div className="grid gap-4">
-                        <div className="rounded-xl border border-success-200 bg-success-50 p-4 dark:border-success-700 dark:bg-success-950">
-                            <p className="text-sm font-semibold text-success-800 dark:text-success-300">
-                                {t("linkCreated")}
+                    <div
+                        role="status"
+                        className="flex items-start gap-2.5 rounded-xl border border-warning-200 bg-warning-50 p-3 text-warning-800 dark:border-warning-700 dark:bg-warning-950 dark:text-warning-200"
+                    >
+                        <AlertTriangle
+                            aria-hidden
+                            className="mt-0.5 size-4 shrink-0"
+                        />
+                        <div className="min-w-0">
+                            <p className="text-sm font-semibold">
+                                {t("unavailableTitle")}
                             </p>
-
-                            <p className="mt-2 break-all text-xs text-success-700 dark:text-success-300">
-                                {generatedLink}
+                            <p className="mt-1 text-xs leading-5">
+                                {t("unavailableDescription")}
                             </p>
                         </div>
-                        <p className="text-xs text-warning-700 dark:text-warning-300">
-                            {t("demoNotice")}
-                        </p>
                     </div>
-                ) : (
+
                     <form
                         id="create-access-link-form"
-                        onSubmit={handleCreateLink}
+                        onSubmit={(event) => event.preventDefault()}
                         className="grid gap-4"
                     >
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -125,8 +105,12 @@ export function CreateAccessLinkDialog({
                                     className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     <option value="guest">{t("guest")}</option>
-                                    <option value="student">{t("student")}</option>
-                                    <option value="mentor">{t("mentor")}</option>
+                                    <option value="student">
+                                        {t("student")}
+                                    </option>
+                                    <option value="mentor">
+                                        {t("mentor")}
+                                    </option>
                                 </select>
                             </label>
 
@@ -158,6 +142,7 @@ export function CreateAccessLinkDialog({
                                 <div className="relative">
                                     <CalendarDays
                                         size={16}
+                                        aria-hidden
                                         className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                                     />
 
@@ -165,9 +150,16 @@ export function CreateAccessLinkDialog({
                                         type="date"
                                         required
                                         value={settings.expiresAt}
-                                        min={new Date().toISOString().split("T")[0]}
+                                        min={
+                                            new Date()
+                                                .toISOString()
+                                                .split("T")[0]
+                                        }
                                         onChange={(event) =>
-                                            updateSetting("expiresAt", event.target.value)
+                                            updateSetting(
+                                                "expiresAt",
+                                                event.target.value,
+                                            )
                                         }
                                         className="h-10 w-full rounded-lg border border-input bg-background ps-9 pe-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                     />
@@ -191,7 +183,9 @@ export function CreateAccessLinkDialog({
                                                 settings.participantCap - 1,
                                             )
                                         }
-                                        aria-label={t("decreaseParticipantCap")}
+                                        aria-label={t(
+                                            "decreaseParticipantCap",
+                                        )}
                                     >
                                         <Minus aria-hidden size={15} />
                                     </Button>
@@ -211,7 +205,9 @@ export function CreateAccessLinkDialog({
                                                 settings.participantCap + 1,
                                             )
                                         }
-                                        aria-label={t("increaseParticipantCap")}
+                                        aria-label={t(
+                                            "increaseParticipantCap",
+                                        )}
                                     >
                                         <Plus aria-hidden size={15} />
                                     </Button>
@@ -233,7 +229,10 @@ export function CreateAccessLinkDialog({
                                         type="checkbox"
                                         checked={settings[key]}
                                         onChange={(event) =>
-                                            updateSetting(key, event.target.checked)
+                                            updateSetting(
+                                                key,
+                                                event.target.checked,
+                                            )
                                         }
                                         className="peer sr-only"
                                     />
@@ -243,29 +242,19 @@ export function CreateAccessLinkDialog({
                             ))}
                         </div>
                     </form>
-                )}
                 </DialogBody>
                 <DialogFooter>
-                    {generatedLink ? (
-                        <>
-                            <Button type="button" variant="outline" onClick={onClose}>
-                                {t("close")}
-                            </Button>
-                            <Button type="button" onClick={() => void handleCopy()}>
-                                {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-                                {copied ? t("copied") : t("copyLink")}
-                            </Button>
-                        </>
-                    ) : (
-                        <>
-                            <Button type="button" variant="outline" onClick={onClose}>
-                                {t("cancel")}
-                            </Button>
-                            <Button type="submit" form="create-access-link-form">
-                                {t("createLink")}
-                            </Button>
-                        </>
-                    )}
+                    <Button type="button" variant="outline" onClick={onClose}>
+                        {t("cancel")}
+                    </Button>
+                    <Button
+                        type="submit"
+                        form="create-access-link-form"
+                        disabled
+                        title={t("unavailableTitle")}
+                    >
+                        {t("createLink")}
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

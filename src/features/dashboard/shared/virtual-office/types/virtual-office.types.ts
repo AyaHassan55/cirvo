@@ -1,4 +1,3 @@
-
 export interface OfficeParticipant {
     id: string;
     name: string;
@@ -6,6 +5,12 @@ export interface OfficeParticipant {
     location: string;
     avatarColor: string;
     isOnline: boolean;
+    isLocal?: boolean;
+    isSpeaking?: boolean;
+    micMuted?: boolean;
+    cameraOn?: boolean;
+    role?: string | null;
+    presenceStatus?: string | null;
 }
 
 export interface AccessLinkSettings {
