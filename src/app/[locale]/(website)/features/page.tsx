@@ -1,22 +1,21 @@
-import { FeaturesHeroSection } from "@/features/website/features/components/features-hero-section"
-import { FeaturesOverviewSection } from "@/features/website/features/components/features-overview-section"
-import { WhyCirvoSection } from "@/features/website/features/components/why-cirvo-section"
+import { FeaturesHeroSection } from "@/features/website/features/components/features-hero-section";
+import { FeaturesOverviewSection } from "@/features/website/features/components/features-overview-section";
+import { WhyCirvoSection } from "@/features/website/features/components/why-cirvo-section";
+import { getSitePage } from "@/features/website/api/site-api";
 
-interface IProps {
-
-
-
+interface FeaturesPageProps {
+  params: Promise<{ locale: string }>;
 }
 
-const page = ({ }: IProps) => {
-    return (
-        <div>
-            <FeaturesHeroSection />
-            <FeaturesOverviewSection />
-            <WhyCirvoSection />
+export default async function FeaturesPage({ params }: FeaturesPageProps) {
+  const { locale } = await params;
+  await getSitePage("features", locale);
 
-        </div>
-    )
+  return (
+    <div>
+      <FeaturesHeroSection />
+      <FeaturesOverviewSection />
+      <WhyCirvoSection />
+    </div>
+  );
 }
-
-export default page

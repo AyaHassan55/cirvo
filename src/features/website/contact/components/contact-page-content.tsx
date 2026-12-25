@@ -5,7 +5,13 @@ import { WebsiteHeroSection } from "@/features/website/components/shared/website
 import { ContactForm } from "./contact-form";
 import { ContactInfoCards } from "./contact-info-cards";
 
-export async function ContactPageContent() {
+type SiteContent = Record<string, unknown> | null;
+
+export async function ContactPageContent({
+    siteContent: _siteContent,
+}: {
+    siteContent?: SiteContent;
+}) {
     const t = await getTranslations("contact.hero");
 
     return (

@@ -1,68 +1,83 @@
-
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import ctoLogo from "@/assets/images/logo-mark-3d.svg"
+import ctoLogo from "@/assets/images/logo-mark-3d.svg";
 import Image from "next/image";
 
+type HomeContent = Record<string, unknown> | null;
 
-export async function CTASection() {
-    const t = await getTranslations("home.cta");
+function readString(value: unknown): string | null {
+  return typeof value === "string" && value.trim().length > 0 ? value : null;
+}
 
-    return (
-        <section className="bg-white website-container">
-            <div
-                className="relative isolate mx-auto flex min-h-57.5 max-w-7xl items-center overflow-hidden rounded-[20px] px-7 py-9 sm:min-h-75 sm:px-12 lg:min-h-87 lg:px-14 "
-                style={{
-                    background: `radial-gradient(
-                                 ellipse 48% 48% at 66% 68%,
-                               rgba(103, 48, 190, 0.55) 0%,
-                               rgba(75, 39, 139, 0.35) 38%, transparent 75%),
-                                 radial-gradient(
-                                   ellipse 22% 55% at 91% 52%,
-                                 rgba(0, 143, 220, 0.22) 0%, transparent 75% ),#0E1532 `,
-                }}
+function readCtaContent(content: HomeContent) {
+  if (!content || typeof content !== "object") return null;
+  const cta = (content.cta && typeof content.cta === "object"
+    ? (content.cta as Record<string, unknown>)
+    : null) as Record<string, unknown> | null;
+  if (!cta) return null;
+  return {
+    title: readString(cta.title),
+    description: readString(cta.description),
+    primaryButton: readString(cta.primaryButton) ?? readString(cta.primary_button),
+    secondaryButton: readString(cta.secondaryButton) ?? readString(cta.secondary_button),
+  };
+}
+
+export async function CTASection({ content }: { content?: HomeContent }) {
+  const t = await getTranslations("home.cta");
+  const cms = readCtaContent(content ?? null);
+
+  const title = cms?.title ?? t("title");
+  const description = cms?.description ?? t("description");
+  const primaryButton = cms?.primaryButton ?? t("primaryButton");
+  const secondaryButton = cms?.secondaryButton ?? t("secondaryButton");
+
+  return (
+    <section className="bg-white website-container pb-10 sm:pb-14">
+      <div
+        className="relative isolate mx-auto flex min-h-[230px] max-w-7xl items-center overflow-hidden rounded-[20px] px-7 py-9 sm:min-h-[300px] sm:px-12 lg:min-h-[348px] lg:px-14"
+        style={{
+          background: `radial-gradient(ellipse 48% 48% at 66% 68%, rgba(103, 48, 190, 0.55) 0%, rgba(75, 39, 139, 0.35) 38%, transparent 75%), radial-gradient(ellipse 22% 55% at 91% 52%, rgba(0, 143, 220, 0.22) 0%, transparent 75%), #0E1532`,
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[35%] top-[42%] -z-10 h-32 w-[45%] -translate-y-1/2 rounded-full bg-[#7438C8]/25 blur-[65px]"
+        />
+
+        <div className="relative z-10 max-w-[520px]">
+          <h2 className="max-w-[470px] text-2xl font-bold leading-tight text-white sm:text-[32px] sm:leading-[1.2]">
+            {title}
+          </h2>
+
+          <p className="mt-3 max-w-[440px] text-sm leading-6 text-[#C7CEE6] sm:text-base">
+            {description}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              href="/register"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary-gradient px-5 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
-                {/* Additional soft glow */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-[35%] top-[42%] -z-10 h-32 w-[45%] -translate-y-1/2 rounded-full bg-[#7438C8]/25 blur-[65px]"
-                />
+              {primaryButton}
+            </Link>
 
-                <div className="relative z-10 max-w-130">
-                    <h2 className="max-w-117.5 text-xl font-bold leading-9.5 text-white sm:text-2xl">
-                        {t("title")}
-                    </h2>
+            <Link
+              href="/pricing"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#69718E] px-5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/5"
+            >
+              {secondaryButton}
+            </Link>
+          </div>
+        </div>
 
-                    <p className="mt-3 text-sm leading-5 text-text-muted font-medium sm:text-lg">
-                        {t("description")}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap items-center gap-2">
-                        <Link
-                            href="/signup"
-                            className="inline-flex h-9 items-center justify-center gap-2  rounded-md bg-primary-gradient px-4 text-[11px] font-medium text-white transition-opacity hover:opacity-90"
-                        >
-                            {t("primaryButton")}
-                        </Link>
-
-                        <Link
-                            href="/pricing"
-                            className=" inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#69718E] px-4 text-[11px] font-medium text-white transition-colors hover:border-white"
-                        >
-                            {t("secondaryButton")}
-
-                        </Link>
-                    </div>
-                </div>
-
-                {/* Brand mark */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-7 top-1/2 hidden -translate-y-1/2 sm:block lg:right-14 "
-                >
-                    <Image src={ctoLogo} alt="CTO Logo " />
-                </div>
-            </div>
-        </section>
-    );
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 sm:block lg:right-14"
+        >
+          <Image src={ctoLogo} alt="" className="h-auto w-[180px] opacity-95 lg:w-[240px]" />
+        </div>
+      </div>
+    </section>
+  );
 }
