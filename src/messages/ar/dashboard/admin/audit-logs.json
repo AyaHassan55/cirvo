@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "سجل التدقيق",
-    "subtitle": "تتبّع جميع الإجراءات والأحداث المهمة في مساحة عملك."
+    "subtitle": "سجل للإضافة فقط. يعرض من غيّر ماذا ومتى ولماذا."
   },
   "access": {
     "title": "الوصول غير مسموح",
@@ -9,6 +9,7 @@
   },
   "filters": {
     "title": "الفلاتر",
+    "toggle": "الفلاتر",
     "action": "الإجراء",
     "actionPlaceholder": "مثال: member.updated",
     "targetType": "نوع الهدف",
@@ -26,21 +27,17 @@
     "maxLength": "يجب ألا يتجاوز {max} حرفًا."
   },
   "list": {
-    "title": "النشاط",
-    "subtitle": "عرض أحداث التدقيق المسجلة.",
     "loading": "جارٍ تحميل سجل التدقيق…",
     "emptyTitle": "لا توجد سجلات تدقيق",
     "emptyDescription": "لا توجد أحداث مطابقة للفلاتر المحددة.",
     "loadErrorTitle": "تعذر تحميل سجل التدقيق",
-    "loadErrorDescription": "يرجى المحاولة مرة أخرى لتحميل سجل التدقيق.",
     "retry": "إعادة المحاولة",
     "retrying": "جارٍ إعادة المحاولة…",
-    "columns": {
-      "action": "الإجراء",
+    "timelineLabel": "الخط الزمني للتدقيق",
+    "activeFilters": "الفلاتر النشطة:",
+    "meta": {
       "target": "الهدف",
-      "actor": "المنفّذ",
-      "time": "الوقت",
-      "details": "التفاصيل"
+      "actor": "المنفّذ"
     },
     "viewDetails": "عرض التفاصيل",
     "unknownAction": "حدث تدقيق"

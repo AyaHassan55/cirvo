@@ -74,22 +74,24 @@ export type PresenceAction =
     | "break_start"
     | "break_end";
 
+export interface OrganizationPresencePlace {
+    roomName: string | null;
+    status: string | null;
+    inConversation: boolean;
+}
+
 export interface OrganizationPresenceMembership {
     id: string;
     name: string;
     role: string;
+    phone: string | null;
 }
 
 export interface OrganizationPresenceMember {
     membership: OrganizationPresenceMembership;
     since: string;
     presence: string;
-    /**
-     * The backend documents `place` only as an object or null. Its internal
-     * shape is intentionally kept opaque until the backend contract is
-     * confirmed; UI helpers inspect it defensively without assuming fields.
-     */
-    place: Record<string, unknown> | null;
+    place: OrganizationPresencePlace | null;
 }
 
 export interface PresenceReportPayload {

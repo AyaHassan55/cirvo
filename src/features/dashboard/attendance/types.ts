@@ -53,6 +53,15 @@ export interface AttendanceRecordFilters {
     to?: string;
     status?: AttendanceStatus | "all";
     role?: AttendanceRole | "all";
+    teamId?: string;
+    workspaceId?: string;
+}
+
+export interface AttendanceDashboardFilters {
+    from?: string;
+    to?: string;
+    teamId?: string;
+    workspaceId?: string;
 }
 
 export interface AttendanceRecordResource {
@@ -60,9 +69,12 @@ export interface AttendanceRecordResource {
     status: AttendanceStatus;
     /** Raw status returned by the backend, kept for display fallbacks. */
     rawStatus: string;
+    /** Membership id (matches organization presence membership ids). */
+    membershipId: string | null;
     memberId: string | null;
     memberName: string;
     memberRole: AttendanceRole | null;
+    memberPhone: string | null;
     teamName: string | null;
     scheduleName: string | null;
     localDate: string;
@@ -90,13 +102,36 @@ export interface AttendanceDashboardTotals {
     absent: number;
     partial: number;
     excused: number;
+    /** Backend pending-review count (`pending_review`, legacy `pending`). */
+    pendingReview: number;
+    /** Alias kept for existing Attendance UI consumers. */
     pending: number;
+    expected: number;
+    punctualityRate: number | null;
+    attendanceRate: number | null;
+    avgCountedLateSeconds: number | null;
+}
+
+export interface AttendanceDashboardDay {
+    date: string;
+    onTime: number;
+    late: number;
+    absent: number;
+    punctualityRate: number | null;
+}
+
+export interface AttendanceDashboardTeam {
+    id: string;
+    name: string;
+    punctualityRate: number | null;
 }
 
 export interface AttendanceDashboardSummary {
     from: string | null;
     to: string | null;
     totals: AttendanceDashboardTotals;
+    days: AttendanceDashboardDay[];
+    teams: AttendanceDashboardTeam[];
 }
 
 export type CorrectionRequestStatus = "pending" | "applied" | "dismissed";

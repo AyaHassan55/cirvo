@@ -1,7 +1,7 @@
 {
   "page": {
-    "title": "Audit logs",
-    "subtitle": "Track all important actions and events in your workspace."
+    "title": "Audit log",
+    "subtitle": "Append-only. Shows who changed what, when, and why."
   },
   "access": {
     "title": "Access restricted",
@@ -9,6 +9,7 @@
   },
   "filters": {
     "title": "Filters",
+    "toggle": "Filters",
     "action": "Action",
     "actionPlaceholder": "e.g. member.updated",
     "targetType": "Target type",
@@ -26,21 +27,17 @@
     "maxLength": "Must be {max} characters or fewer."
   },
   "list": {
-    "title": "Activity",
-    "subtitle": "Showing recorded audit events.",
     "loading": "Loading audit logs…",
     "emptyTitle": "No audit logs found",
     "emptyDescription": "No events match the selected filters.",
     "loadErrorTitle": "Couldn't load audit logs",
-    "loadErrorDescription": "Please try again to load the audit logs.",
     "retry": "Retry",
     "retrying": "Retrying…",
-    "columns": {
-      "action": "Action",
+    "timelineLabel": "Audit timeline",
+    "activeFilters": "Active filters:",
+    "meta": {
       "target": "Target",
-      "actor": "Actor",
-      "time": "Time",
-      "details": "Details"
+      "actor": "Actor"
     },
     "viewDetails": "View details",
     "unknownAction": "Audit event"
