@@ -114,7 +114,7 @@ export function HelpPageContent({
                     </label>
                     <Search
                         aria-hidden
-                        className="pointer-events-none absolute start-5 top-1/2 size-5 -translate-y-1/2 text-gray-400"
+                        className="pointer-events-none absolute inset-s-5 top-1/2 size-5 -translate-y-1/2 text-gray-400"
                     />
                     <input
                         id="help-search"
@@ -150,7 +150,7 @@ export function HelpPageContent({
 
             <section className="bg-background py-14 sm:py-16 lg:py-20">
                 <div className="website-container flex flex-col gap-8">
-                    <h2 className="text-center text-[28px] font-bold leading-tight tracking-[-0.02em] text-gray-950 sm:text-[32px] sm:leading-10">
+                    <h2 className="text-center text-[28px] font-bold leading-tight tracking-[-0.02em] text-gray-950 sm:text-32 sm:leading-10">
                         {t("mostRead.title")}
                     </h2>
 

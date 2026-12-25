@@ -51,14 +51,14 @@ export async function HeroSection({ content }: { content?: HomeContent }) {
         <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-secondary-200/20 blur-3xl" />
       </div>
 
-      <div className="mx-auto grid min-h-[640px] max-w-7xl grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-20">
+      <div className="mx-auto grid min-h-160 max-w-7xl grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-20">
         {/* Content */}
-        <div className="hero-content-enter mx-auto w-full max-w-[580px] text-center lg:mx-0 lg:text-start">
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-gray-950 sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
+        <div className="hero-content-enter mx-auto w-full max-w-145 text-center lg:mx-0 lg:text-start">
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-gray-950 sm:text-5xl lg:text-56 lg:leading-[1.08]">
             {title}
           </h1>
 
-          <p className="mx-auto mt-6 max-w-[520px] text-base leading-8 text-text-muted sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-6 max-w-130 text-base leading-8 text-text-muted sm:text-lg lg:mx-0">
             {description}
           </p>
 
@@ -66,14 +66,14 @@ export async function HeroSection({ content }: { content?: HomeContent }) {
           <div className="hero-actions-enter mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
             <Link
               href="#pricing"
-              className="inline-flex h-12 min-w-[170px] items-center justify-center rounded-xl bg-primary-gradient px-6 py-2 text-base font-semibold text-white shadow-lg shadow-primary-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+              className="inline-flex h-12 min-w-42.5 items-center justify-center rounded-xl bg-primary-gradient px-6 py-2 text-base font-semibold text-white shadow-lg shadow-primary-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
             >
               {primaryCta}
             </Link>
 
             <Link
               href="#how-it-works"
-              className="inline-flex h-12 min-w-[170px] items-center justify-center rounded-xl border border-gray-300 bg-white px-6 text-base font-semibold text-gray-700 transition duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:bg-primary-25 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+              className="inline-flex h-12 min-w-42.5 items-center justify-center rounded-xl border border-gray-300 bg-white px-6 text-base font-semibold text-gray-700 transition duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:bg-primary-25 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
             >
               {secondaryCta}
             </Link>
@@ -83,7 +83,7 @@ export async function HeroSection({ content }: { content?: HomeContent }) {
         </div>
 
         {/* Visual */}
-        <div className="hero-visual-enter relative mx-auto w-full max-w-[620px]">
+        <div className="hero-visual-enter relative mx-auto w-full max-w-155">
           <div className="hero-glow absolute left-1/2 top-1/2 -z-10 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/20 blur-[90px]" />
 
           <div className="hero-float relative">

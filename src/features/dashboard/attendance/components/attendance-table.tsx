@@ -227,7 +227,7 @@ export function AttendanceTable({ organizationId }: AttendanceTableProps) {
 
                             <span className="relative block h-1.5 w-30 overflow-hidden rounded-[9px] bg-[#dde3f2]">
                                 <span
-                                    className="absolute inset-y-0 start-0 block rounded-[9px]"
+                                    className="absolute inset-y-0 inset-s-0 block rounded-[9px]"
                                     style={{
                                         width: `${ratio * 100}%`,
                                         backgroundImage: PROGRESS_GRADIENT,

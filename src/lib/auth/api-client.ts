@@ -3194,10 +3194,22 @@ function parseOrganizationPresenceMember(
             id: membership.id,
             name: membership.name,
             role: membership.role,
+            phone: readApiString(membership.phone),
         },
         since: value.since,
         presence: value.presence,
-        place: isRecord(place) ? place : null,
+        place: isRecord(place)
+            ? {
+                  roomName:
+                      readApiString(place.roomName) ??
+                      readApiString(place.room_name),
+                  status: readApiString(place.status),
+                  inConversation:
+                      readApiBoolean(place.inConversation) ??
+                      readApiBoolean(place.in_conversation) ??
+                      false,
+              }
+            : null,
     };
 }
 
@@ -3892,6 +3904,7 @@ function parseAttendanceRecord(
         id,
         status: attendanceStatus,
         rawStatus,
+        membershipId: readApiId(membership?.id),
         memberId: readApiId(user?.id),
         memberName:
             readApiString(user?.name) ??
@@ -3899,6 +3912,11 @@ function parseAttendanceRecord(
             readApiString(record.user_name) ??
             "",
         memberRole: normalizeAttendanceRole(rawRole),
+        memberPhone:
+            readApiString(user?.phone) ??
+            readApiString(record.member_phone) ??
+            readApiString(record.phone) ??
+            null,
         teamName:
             readApiString(team?.name) ??
             readApiString(record.team_name) ??
@@ -4007,6 +4025,15 @@ export async function getOrganizationAttendanceDashboard(
         );
     };
 
+    const pendingReview =
+        readApiNumber(totals.pending_review) ??
+        readApiNumber(totals.pendingReview) ??
+        readApiNumber(totals.pending) ??
+        0;
+
+    const daysRaw = Array.isArray(root.days) ? root.days : [];
+    const teamsRaw = Array.isArray(root.teams) ? root.teams : [];
+
     return {
         from: readApiString(root.from),
         to: readApiString(root.to),
@@ -4016,8 +4043,56 @@ export async function getOrganizationAttendanceDashboard(
             absent: readTotal("absent"),
             partial: readTotal("partial"),
             excused: readTotal("excused"),
-            pending: readTotal("pending"),
+            pendingReview,
+            pending: pendingReview,
+            expected: readTotal("expected"),
+            punctualityRate:
+                readApiNumber(root.punctuality_rate) ??
+                readApiNumber(root.punctualityRate) ??
+                readApiNumber((totals as Record<string, unknown>).punctuality_rate) ??
+                readApiNumber((totals as Record<string, unknown>).punctualityRate),
+            attendanceRate:
+                readApiNumber(root.attendance_rate) ??
+                readApiNumber(root.attendanceRate) ??
+                readApiNumber((totals as Record<string, unknown>).attendance_rate) ??
+                readApiNumber((totals as Record<string, unknown>).attendanceRate),
+            avgCountedLateSeconds:
+                readApiNumber(root.avg_counted_late_seconds) ??
+                readApiNumber(root.avgCountedLateSeconds) ??
+                readApiNumber((totals as Record<string, unknown>).avg_counted_late_seconds) ??
+                readApiNumber((totals as Record<string, unknown>).avgCountedLateSeconds),
         },
+        days: daysRaw.flatMap((item) => {
+            if (!isRecord(item)) return [];
+            const date = readApiString(item.date);
+            if (!date) return [];
+            return [
+                {
+                    date,
+                    onTime: readApiNumber(item.on_time) ?? readApiNumber(item.onTime) ?? 0,
+                    late: readApiNumber(item.late) ?? 0,
+                    absent: readApiNumber(item.absent) ?? 0,
+                    punctualityRate:
+                        readApiNumber(item.punctuality_rate) ??
+                        readApiNumber(item.punctualityRate),
+                },
+            ];
+        }),
+        teams: teamsRaw.flatMap((item) => {
+            if (!isRecord(item)) return [];
+            const id = readApiId(item.id);
+            const name = readApiString(item.name);
+            if (!id || !name) return [];
+            return [
+                {
+                    id,
+                    name,
+                    punctualityRate:
+                        readApiNumber(item.punctuality_rate) ??
+                        readApiNumber(item.punctualityRate),
+                },
+            ];
+        }),
     };
 }
 

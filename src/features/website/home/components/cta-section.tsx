@@ -35,7 +35,7 @@ export async function CTASection({ content }: { content?: HomeContent }) {
   return (
     <section className="bg-white website-container pb-10 sm:pb-14">
       <div
-        className="relative isolate mx-auto flex min-h-[230px] max-w-7xl items-center overflow-hidden rounded-[20px] px-7 py-9 sm:min-h-[300px] sm:px-12 lg:min-h-[348px] lg:px-14"
+        className="relative isolate mx-auto flex min-h-57.5 max-w-7xl items-center overflow-hidden rounded-[20px] px-7 py-9 sm:min-h-75 sm:px-12 lg:min-h-87 lg:px-14"
         style={{
           background: `radial-gradient(ellipse 48% 48% at 66% 68%, rgba(103, 48, 190, 0.55) 0%, rgba(75, 39, 139, 0.35) 38%, transparent 75%), radial-gradient(ellipse 22% 55% at 91% 52%, rgba(0, 143, 220, 0.22) 0%, transparent 75%), #0E1532`,
         }}
@@ -45,12 +45,12 @@ export async function CTASection({ content }: { content?: HomeContent }) {
           className="pointer-events-none absolute left-[35%] top-[42%] -z-10 h-32 w-[45%] -translate-y-1/2 rounded-full bg-[#7438C8]/25 blur-[65px]"
         />
 
-        <div className="relative z-10 max-w-[520px]">
-          <h2 className="max-w-[470px] text-2xl font-bold leading-tight text-white sm:text-[32px] sm:leading-[1.2]">
+        <div className="relative z-10 max-w-130">
+          <h2 className="max-w-117.5 text-2xl font-bold leading-tight text-white sm:text-32 sm:leading-[1.2]">
             {title}
           </h2>
 
-          <p className="mt-3 max-w-[440px] text-sm leading-6 text-[#C7CEE6] sm:text-base">
+          <p className="mt-3 max-w-110 text-sm leading-6 text-[#C7CEE6] sm:text-base">
             {description}
           </p>
 
@@ -75,7 +75,7 @@ export async function CTASection({ content }: { content?: HomeContent }) {
           aria-hidden="true"
           className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 sm:block lg:right-14"
         >
-          <Image src={ctoLogo} alt="" className="h-auto w-[180px] opacity-95 lg:w-[240px]" />
+          <Image src={ctoLogo} alt="" className="h-auto w-45 opacity-95 lg:w-60s" />
         </div>
       </div>
     </section>
