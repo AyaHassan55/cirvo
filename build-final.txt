@@ -1,0 +1,8 @@
+
+> cirvo@0.1.0 build
+> node init && next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 1052ms
+  Suggestion: Wait for the build to complete.

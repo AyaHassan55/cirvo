@@ -1,0 +1,51 @@
+
+> cirvo@0.1.0 build
+> node init && next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 195ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 16.6s
+  Running TypeScript ...
+.next/types/validator.ts(837,39): error TS2306: File 'D:/web-projcts/cirvo/src/app/(dashboard)/layout.tsx' is not a module.
+.next/types/validator.ts(845,69): error TS2344: Type '__InvalidParamMatchingKeys' does not satisfy the constraint 'never'.
+  Type 'string' is not assignable to type 'never'.
+src/features/dashboard/attendance/hooks/use-correction-requests.ts(35,74): error TS2554: Expected 2 arguments, but got 3.
+src/features/dashboard/members/components/invite-members-dialog.tsx(137,38): error TS2345: Argument of type '"name" | "role" | "status" | "phone" | "reason" | "countryCode"' is not assignable to parameter of type '"name" | "role" | "phone" | "countryCode" | ErrorNamespacePath'.
+  Type '"status"' is not assignable to type '"name" | "role" | "phone" | "countryCode" | ErrorNamespacePath'.
+src/features/dashboard/shared/virtual-office/components/create-access-link-dialog.tsx(104,63): error TS2345: Argument of type 'string' is not assignable to parameter of type 'AccessLinkType'.
+src/features/dashboard/shared/virtual-office/hooks/use-access-links.ts(90,17): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | (() => ReactNode)'.
+src/features/dashboard/shared/virtual-office/hooks/use-create-access-link.ts(24,32): error TS2345: Argument of type 'AccessLinkResource' is not assignable to parameter of type '{ success: true; data: AccessLinkResource; } | { success: false; error: unknown; }'.
+src/features/dashboard/shared/virtual-office/hooks/use-create-access-link.ts(24,61): error TS2339: Property 'organizationId' does not exist on type 'CreateAccessLinkInput'.
+src/features/dashboard/shared/virtual-office/hooks/use-create-access-link.ts(34,17): error TS2345: Argument of type 'AccessLinkResource' is not assignable to parameter of type '{ success: true; data: AccessLinkResource; } | { success: false; error: unknown; }'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-chat.ts(78,17): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | (() => ReactNode)'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-management.ts(98,17): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | (() => ReactNode)'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-management.ts(131,17): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | (() => ReactNode)'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(32,33): error TS2339: Property 'status' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(33,39): error TS2339: Property 'organization' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(34,37): error TS2339: Property 'organization' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(34,68): error TS2339: Property 'organization' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(36,31): error TS2339: Property 'room' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(37,38): error TS2339: Property 'permissions' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/hooks/use-guest-state.ts(43,37): error TS2339: Property 'expires_at' does not exist on type 'GuestSessionResult'.
+src/features/dashboard/shared/virtual-office/types/office-api.types.ts(198,11): error TS2304: Cannot find name 'AccessLinkType'.
+src/features/dashboard/shared/virtual-office/types/office-api.types.ts(220,11): error TS2304: Cannot find name 'AccessLinkType'.
+src/features/dashboard/student/schedules/data/schedules-data.ts(14,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "violet"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(23,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "office"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(32,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "violet"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(41,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "violet"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(50,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "extra"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(59,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "violet"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(75,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "violet"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(84,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "blue"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(93,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "office"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(102,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "extra"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/dashboard/student/schedules/data/schedules-data.ts(111,13): error TS2739: Type '{ id: string; day: number; start: number; end: number; color: "violet"; audience: "students"; title: string; }' is missing the following properties from type 'ScheduleEvent': scheduleId, graceMinutes
+src/features/website/components/shared/faq-accordion.tsx(25,13): error TS2322: Type '{ children: Element[]; multiple: boolean; defaultValue: string[]; className: string; }' is not assignable to type 'IntrinsicAttributes & ((AccordionSingleProps | AccordionMultipleProps) & RefAttributes<HTMLDivElement>)'.
+  Property 'multiple' does not exist on type 'IntrinsicAttributes & ((AccordionSingleProps | AccordionMultipleProps) & RefAttributes<HTMLDivElement>)'.
+Failed to type check.
+

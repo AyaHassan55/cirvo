@@ -45,3 +45,84 @@ export interface AttendanceFilterOption {
     value: string;
     labelKey: string;
 }
+
+/** Attendance manual correction form values. */
+export interface AttendanceCorrectionFormValues {
+    status: "on_time" | "late" | "absent" | "partial" | "excused";
+    counted_late_minutes?: number | null;
+    reason: string;
+}
+
+/** Review request form values. */
+export interface ReviewRequestFormValues {
+    attendance_session_id: string;
+    reason: string;
+}
+
+/** One correction/review request item. */
+export interface CorrectionRequest {
+    id: string;
+    kind: string;
+    status: string;
+    reason: string;
+    requested_by: {
+        id: string;
+        name: string;
+    };
+    attendance: {
+        id: string;
+        membership: {
+            id: string;
+            role: string;
+            user: {
+                id: string;
+                name: string;
+            };
+        };
+        schedule_name: string;
+        local_date: string;
+        starts_at: string;
+        ends_at: string;
+        timezone: string;
+        status: string;
+    };
+    created_at: string;
+    resolved_at: string | null;
+}
+
+/** Correction request form values. */
+export interface CorrectionRequestFormValues {
+    attendance_session_id: string;
+    reason: string;
+}
+
+/** One correction/review request item. */
+export interface CorrectionRequest {
+    id: string;
+    kind: string;
+    status: string;
+    reason: string;
+    requested_by: {
+        id: string;
+        name: string;
+    };
+    attendance: {
+        id: string;
+        membership: {
+            id: string;
+            role: string;
+            user: {
+                id: string;
+                name: string;
+            };
+        };
+        schedule_name: string;
+        local_date: string;
+        starts_at: string;
+        ends_at: string;
+        timezone: string;
+        status: string;
+    };
+    created_at: string;
+    resolved_at: string | null;
+}
