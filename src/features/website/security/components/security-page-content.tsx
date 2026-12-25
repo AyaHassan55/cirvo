@@ -5,7 +5,13 @@ import { WebsiteHeroSection } from "@/features/website/components/shared/website
 import { SecurityFeaturesGrid } from "./security-features-grid";
 import { SecurityProtectionSection } from "./security-protection-section";
 
-export async function SecurityPageContent() {
+type SiteContent = Record<string, unknown> | null;
+
+export async function SecurityPageContent({
+    siteContent: _siteContent,
+}: {
+    siteContent?: SiteContent;
+}) {
     const t = await getTranslations("security.hero");
 
     return (
