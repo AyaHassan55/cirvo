@@ -1,0 +1,147 @@
+{
+    "meta": {
+        "title": "Student Dashboard · Cirvo",
+        "placeholder": "{page} · Student · Cirvo"
+    },
+    "org": {
+        "role": "Student"
+    },
+    "header": {
+        "title": "My day",
+        "subtitle": "Good evening, {name}",
+        "status": "Session starts in 12 min",
+        "enterOffice": "Enter office"
+    },
+    "nav": {
+        "overview": "Overview",
+        "office": "Office",
+        "messages": "Message",
+        "groupStudies": "My studies",
+        "schedules": "My schedules",
+        "attendance": "My attendance",
+        "recording": "Recording",
+        "groupAccount": "My account",
+        "preferences": "Preferences"
+    },
+    "overview": {
+        "greeting": {
+            "title": "Hi {name}",
+            "meta": "{cohort} cohort. Your mentor is {mentor}."
+        },
+        "hero": {
+            "eyebrow": "Your next session, in {minutes} min",
+            "title": "{cohort}, {start} – {end}",
+            "meta": "{room} with {mentor}, {grace} min grace",
+            "action": "Enter the office"
+        },
+        "kpi": {
+            "attendanceRate": "My attendance rate",
+            "attendanceNote": "Above the {minimum}% minimum",
+            "timesLate": "Times late",
+            "timesLateNote": "This month",
+            "connectedHours": "Connected hours",
+            "connectedNote": "of {scheduled}h scheduled",
+            "sessionsLeft": "Sessions left this week"
+        },
+        "schedule": {
+            "title": "My schedule today",
+            "fullSchedule": "Full schedule",
+            "statusNext": "Next",
+            "note": "Attendance counts from your first verified join. If your connection drops, just rejoin — time won't be counted twice."
+        },
+        "mentor": {
+            "title": "From your mentor",
+            "hoursAgo": "{hours, plural, one {# hour ago} other {# hours ago}}"
+        },
+        "recordings": {
+            "title": "New recordings",
+            "allRecordings": "All recordings",
+            "watch": "watch"
+        }
+    },
+    "schedules": {
+        "meta": {
+            "title": "My schedule · Cirvo"
+        },
+        "page": {
+            "title": "My schedule",
+            "subtitle": "Your weekly times in Cairo time. You’ll get a notification if anything changes."
+        },
+        "period": {
+            "label": "Schedule period",
+            "thisWeek": "This week",
+            "nextWeek": "Next week"
+        }
+    },
+    "kpi": {
+        "thisWeek": "Sessions this week",
+        "upcoming": "Upcoming sessions",
+        "missed": "Missed sessions"
+    },
+    "session": {
+        "status": {
+            "upcoming": "Upcoming",
+            "inProgress": "In progress",
+            "completed": "Completed",
+            "canceled": "Canceled"
+        }
+    },
+    "person": {
+        "status": {
+            "present": "Present",
+            "late": "Late",
+            "absent": "Absent"
+        }
+    },
+    "panels": {
+        "viewAll": "View all",
+        "sessions": {
+            "title": "Upcoming sessions",
+            "item1": {
+                "title": "Frontend standup",
+                "meta": "With Yusuf Adel · Studio A",
+                "time": "10:00 AM"
+            },
+            "item2": {
+                "title": "Component architecture lab",
+                "meta": "Frontend cohort · Room B",
+                "time": "12:30 PM"
+            },
+            "item3": {
+                "title": "1:1 mentorship check-in",
+                "meta": "With Omar Hassan · Lounge",
+                "time": "04:00 PM"
+            }
+        },
+        "people": {
+            "title": "Cohort peers",
+            "item1": {
+                "name": "Omar Hassan",
+                "group": "Frontend cohort"
+            },
+            "item2": {
+                "name": "Salma Tariq",
+                "group": "Frontend cohort"
+            },
+            "item3": {
+                "name": "Karim Nabil",
+                "group": "UI/UX studio"
+            }
+        },
+        "recordings": {
+            "title": "Recent recordings",
+            "item1": {
+                "title": "Intro to Next.js routing",
+                "meta": "Yesterday · 1h 05m"
+            },
+            "item2": {
+                "title": "Responsive layouts lab",
+                "meta": "3 days ago · 50m"
+            },
+            "item3": {
+                "title": "Accessibility fundamentals",
+                "meta": "5 days ago · 45m"
+            }
+        }
+    }
+}

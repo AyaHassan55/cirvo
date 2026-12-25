@@ -1,0 +1,19 @@
+{
+    "mainNavigation": "Main navigation",
+    "switchLanguage": "Switch language",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "toggleTheme": "Toggle theme",
+    "signIn": "Sign in",
+    "startFree": "Start free",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "links": {
+        "home": "Home",
+        "features": "Features",
+        "about": "About",
+        "pricing": "Pricing",
+        "security": "Security",
+        "help": "Help"
+    }
+}

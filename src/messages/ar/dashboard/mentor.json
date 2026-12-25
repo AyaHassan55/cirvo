@@ -1,0 +1,184 @@
+{
+    "meta": {
+        "title": "لوحة المنتور · سيرفو",
+        "placeholder": "{page} · المنتور · سيرفو"
+    },
+    "org": {
+        "role": "منتور"
+    },
+    "header": {
+        "title": "لوحة التحكم",
+        "subtitle": "{date}",
+        "status": "متاح",
+        "enterOffice": "دخول المكتب"
+    },
+    "nav": {
+        "home": "الرئيسية",
+        "office": "المكتب الافتراضي",
+        "messages": "الرسائل",
+        "myWork": "مهامي",
+        "mySessions": "جلساتي",
+        "studentAttendance": "حضور الطلاب",
+        "recording": "التسجيلات",
+        "myAccount": "حسابي",
+        "myAttendance": "حضوري",
+        "preferences": "التفضيلات"
+    },
+    "home": {
+        "greeting": {
+            "title": "مساء الخير، {name}",
+            "meta": "لديك {sessions} جلسات اليوم و{students} طلاب في مجموعة {cohort}."
+        },
+        "hero": {
+            "eyebrow": "جلستك القادمة بعد {minutes} دقيقة",
+            "title": "{cohort}، {start} – {end}",
+            "meta": "{room}، {students} طلاب متوقعون، {grace} دقيقة سماح",
+            "join": "انضمام للجلسة",
+            "students": "عرض الطلاب"
+        },
+        "kpi": {
+            "studentsPresent": "الطلاب الحاضرون الآن",
+            "studentsPresentNote": "من {total}",
+            "lateToday": "متأخرون اليوم",
+            "lateNote": "بعد فترة السماح",
+            "attendance": "حضورك هذا الشهر",
+            "attendanceNote": "الحد الأدنى {minimum}%",
+            "recordings": "تسجيلات هذا الأسبوع",
+            "recordingsNote": "تم رفعها إلى Drive"
+        },
+        "sessions": {
+            "title": "جلسات اليوم",
+            "status": {
+                "done": "مكتملة",
+                "next": "التالية"
+            }
+        },
+        "followUp": {
+            "title": "طلاب يحتاجون متابعة",
+            "viewAll": "عرض الكل",
+            "status": {
+                "late": "متأخر",
+                "belowMinimum": "أقل من الحد الأدنى",
+                "underReview": "قيد المراجعة"
+            }
+        }
+    },
+    "greeting": {
+        "eyebrow": "مساحة عمل المنتور",
+        "title": "مساء الخير،",
+        "meta": "يوسف"
+    },
+    "banner": {
+        "eyebrow": "لديك 2 جلسات مجدولة اليوم.",
+        "action": "جدولة جلسة"
+    },
+    "kpi": {
+        "thisWeek": "جلسات هذا الأسبوع",
+        "nextToday": "القادمة اليوم",
+        "activeStudents": "الطلاب النشطون",
+        "totalHours": "إجمالي الساعات"
+    },
+    "session": {
+        "page": {
+            "title": "جلساتي",
+            "subtitle": "تابع جلساتك التعليمية القادمة والسابقة، واطّلع على مواعيدها وتفاصيلها."
+        },
+        "filters": {
+            "label": "تصفية الجلسات",
+            "thisWeek": "هذا الأسبوع",
+            "nextWeek": "الأسبوع القادم",
+            "past": "السابقة"
+        },
+        "status": {
+            "upcoming": "قادمة",
+            "inProgress": "جارية الآن",
+            "completed": "مكتملة",
+            "canceled": "ملغاة"
+        },
+        "actions": {
+            "recording": "التسجيل",
+            "join": "انضمام",
+            "details": "التفاصيل"
+        },
+        "empty": {
+            "title": "لا توجد جلسات",
+            "description": "لا توجد جلسات لعرضها في هذه الفترة."
+        }
+    },
+    "panels": {
+        "schedule": "جدولة جلسة",
+        "sessions": {
+            "title": "جلسات اليوم",
+            "item1": {
+                "title": "مراجعة كود الفرونت إند",
+                "meta": "مجموعة الفرونت إند · Studio A",
+                "time": "05:00 م"
+            },
+            "item2": {
+                "title": "ساعات عمل الباك إند",
+                "meta": "مجموعة الباك إند · Lounge",
+                "time": "06:00 م"
+            },
+            "item3": {
+                "title": "مراجعة ملفات أعمال الواجهات",
+                "meta": "استوديو الواجهات · Room B",
+                "time": "08:00 م"
+            }
+        },
+        "note": {
+            "title": "ملاحظات المنتور",
+            "line1": "المتابعة مع مجموعة الفرونت إند حول إدارة الحالة.",
+            "line2": "رفع الشرائح قبل جلسة المراجعة المسائية."
+        },
+        "recordings": {
+            "title": "أحدث التسجيلات",
+            "item1": {
+                "title": "شرح متعمق لـ React Hooks",
+                "meta": "أمس · 1س 15د"
+            },
+            "item2": {
+                "title": "ورشة تصميم الـ API",
+                "meta": "منذ يومين · 58د"
+            },
+            "item3": {
+                "title": "أسئلة وأجوبة أنظمة التصميم",
+                "meta": "منذ 4 أيام · 42د"
+            }
+        }
+    },
+    "studentsAttendance": {
+        "meta": {
+            "title": "حضور الطلاب · سيرفو"
+        },
+        "page": {
+            "title": "حضور الطلاب",
+            "description": "دفعة الواجهة الأمامية، اليوم. يمكن للمسؤولين إجراء التعديلات، ويمكنك طلب تعديل مع توضيح السبب."
+        },
+        "export": "تصدير CSV",
+        "stats": {
+            "present": "حاضر",
+            "late": "متأخر",
+            "absent": "غائب",
+            "averageConnected": "متوسط وقت الاتصال",
+            "of": "من"
+        },
+        "table": {
+            "student": "الطالب",
+            "role": "طالب",
+            "schedule": "الموعد",
+            "firstJoin": "أول انضمام",
+            "lateness": "التأخير",
+            "connected": "مدة الاتصال",
+            "status": "الحالة",
+            "requestEdit": "طلب تعديل",
+            "empty": "لا توجد بيانات حضور."
+        },
+        "status": {
+            "onTime": "في الموعد",
+            "excused": "بعذر",
+            "late": "متأخر",
+            "absent": "غائب",
+            "partial": "حضور جزئي"
+        }
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "meta": {
+        "title": "Security · Cirvo",
+        "description": "How Cirvo isolates organizations, protects data and logs access."
+    },
+    "hero": {
+        "badge": "Security & privacy",
+        "title": "Your data stays yours",
+        "description": "Built from day one on organization isolation, server-side permissions and an audit log nobody can edit."
+    },
+    "features": {
+        "items": {
+            "isolation": {
+                "title": "Full organization isolation",
+                "description": "Every request checks the organization on the server. Guessing a record ID shows nothing."
+            },
+            "permissions": {
+                "title": "Server-side permissions",
+                "description": "Hiding a button is not security. Every action is checked by role."
+            },
+            "auditLog": {
+                "title": "Immutable audit log",
+                "description": "Changes to attendance, roles and links are logged with who, when and why."
+            },
+            "drive": {
+                "title": "Recordings in your Drive",
+                "description": "Files go to your organization's folder, private links by default."
+            },
+            "phone": {
+                "title": "Phone sign-in",
+                "description": "12+ character passwords and one-time SMS reset codes that expire in 5 minutes."
+            },
+            "retention": {
+                "title": "Retention policies",
+                "description": "Choose how long data stays; it is deleted automatically and logged."
+            }
+        }
+    },
+    "protection": {
+        "title": "How we protect data",
+        "items": {
+            "encryption": "Encryption in transit (TLS 1.2+) and at rest",
+            "passwords": "Passwords stored with a strong hash, never as text",
+            "sessions": "Sessions revoked on every device when a password changes",
+            "signInError": "One sign-in error for a wrong number or wrong password",
+            "attemptLimits": "Attempt limits per number and per device",
+            "staffAccess": "Any staff access to customer data is logged"
+        }
+    },
+    "report": {
+        "title": "Found a vulnerability?",
+        "description": "Send it to security@cirvo.app and we will respond within 48 hours.",
+        "action": "Report an issue"
+    }
+}

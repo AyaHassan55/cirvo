@@ -1,0 +1,46 @@
+{
+    "page": {
+        "title": "Plan & billing",
+        "subtitle": "You’re on the Academy trial."
+    },
+    "usage": {
+        "title": "Usage this month",
+        "metrics": {
+            "seats": "Seats",
+            "spaces": "Spaces",
+            "recordingStorage": "Recording storage",
+            "guestMinutes": "Guest minutes"
+        }
+    },
+    "plan": {
+        "label": "Current plan",
+        "name": "Academy, trial",
+        "detail": "9 days left. Then $8 per seat per month.",
+        "addPaymentMethod": "Add payment method",
+        "comparePlans": "Compare plans"
+    },
+    "invoices": {
+        "title": "Invoices",
+        "table": {
+            "month": "Month",
+            "plan": "Plan",
+            "amount": "Amount",
+            "status": "Status",
+            "empty": "No invoices yet"
+        },
+        "months": {
+            "nov": "Nov 2026",
+            "oct": "Oct 2026",
+            "sep": "Sep 2026",
+            "aug": "Aug 2026"
+        },
+        "plans": {
+            "starterToAcademy": "Starter → Academy"
+        },
+        "status": {
+            "trial": "Trial",
+            "paid": "Paid"
+        },
+        "downloadPdf": "PDF"
+    }
+}

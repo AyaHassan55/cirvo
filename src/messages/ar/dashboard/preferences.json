@@ -1,0 +1,103 @@
+{
+    "page": {
+        "title": "التفضيلات",
+        "subtitle": "قواعد المؤسسة التي تُشكّل الحضور والوصول.",
+        "save": "حفظ التغييرات",
+        "saving": "جارٍ الحفظ...",
+        "loading": "جارٍ تحميل التفضيلات"
+    },
+    "sections": {
+        "attendance": {
+            "title": "سياسة الحضور",
+            "fields": {
+                "name": "اسم المؤسسة",
+                "timeZone": "المنطقة الزمنية",
+                "timeZonePlaceholder": "اختر المنطقة الزمنية",
+                "gracePeriod": "فترة السماح (دقيقة)",
+                "heartbeat": "نبض النشاط كل (ثانية)",
+                "minimumAttendance": "الحد الأدنى للحضور",
+                "recordingRetention": "مدة الاحتفاظ بالتسجيلات (أيام)",
+                "attendanceRetention": "مدة الاحتفاظ بسجلات الحضور (أيام)"
+            },
+            "values": {
+                "timeZone": "Africa/Cairo (UTC+2)",
+                "gracePeriod": "10",
+                "heartbeat": "30",
+                "minimumAttendance": "80%"
+            },
+            "toggles": {
+                "trackIdle": {
+                    "label": "تتبع وقت الخمول بشكل منفصل",
+                    "description": "يُعرض كخمول وليس غيابًا"
+                },
+                "allowBreaks": {
+                    "label": "السماح بالاستراحات",
+                    "description": "يمكن للأعضاء بدء الاستراحة وإنهائها"
+                },
+                "latenessAlerts": {
+                    "label": "تنبيهات التأخر للموجهين"
+                }
+            }
+        },
+        "appearance": {
+            "title": "المظهر والأمان",
+            "toggles": {
+                "darkMode": {
+                    "label": "الوضع الداكن"
+                },
+                "arabicInterface": {
+                    "label": "الواجهة العربية"
+                },
+                "recordingConsent": {
+                    "label": "إشعار موافقة التسجيل",
+                    "description": "يُعرض للجميع عند بدء التسجيل"
+                },
+                "dailySummary": {
+                    "label": "ملخص البريد اليومي",
+                    "description": "8:00 صباحًا إلى 3 مستلمين"
+                },
+                "twoStep": {
+                    "label": "التحقق بخطوتين",
+                    "description": "قريبًا",
+                    "activeDescription": "يجب على الأعضاء التحقق برمز لمرة واحدة"
+                },
+                "aiTranscripts": {
+                    "label": "النصوص بالذكاء الاصطناعي",
+                    "description": "إنشاء نصوص للجلسات المسجلة",
+                    "unavailable": "غير متاح لهذه المؤسسة"
+                }
+            }
+        }
+    },
+    "validation": {
+        "nameRequired": "اسم المؤسسة مطلوب.",
+        "nameMax": "يجب ألا يتجاوز اسم المؤسسة 120 حرفًا.",
+        "timezoneInvalid": "اختر منطقة زمنية صالحة.",
+        "minAttendanceRequired": "الحد الأدنى للحضور مطلوب.",
+        "minAttendanceInteger": "يجب أن يكون الحد الأدنى للحضور عددًا صحيحًا.",
+        "minAttendanceRange": "يجب أن يكون الحد الأدنى للحضور بين 1 و100.",
+        "retentionRequired": "عدد أيام الاحتفاظ مطلوب.",
+        "retentionInteger": "يجب أن يكون عدد أيام الاحتفاظ عددًا صحيحًا.",
+        "recordingRetentionRange": "يجب أن تكون مدة الاحتفاظ بالتسجيلات بين 1 و3650 يومًا.",
+        "attendanceRetentionRange": "يجب أن تكون مدة الاحتفاظ بسجلات الحضور بين 30 و3650 يومًا."
+    },
+    "feedback": {
+        "saved": "تم حفظ التفضيلات.",
+        "saveFailed": "تعذر حفظ التفضيلات. حاول مرة أخرى.",
+        "loadFailed": "تعذر تحميل التفضيلات. حاول مرة أخرى.",
+        "loadErrorTitle": "تعذر تحميل الإعدادات",
+        "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+        "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+        "forbidden": "ليس لديك صلاحية لتغيير إعدادات المؤسسة.",
+        "rateLimited": "طلبات كثيرة جدًا. يرجى الانتظار قليلًا والمحاولة مرة أخرى.",
+        "validation": "يرجى مراجعة حقول النموذج والمحاولة مرة أخرى.",
+        "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+        "retry": "إعادة المحاولة"
+    },
+    "dangerZone": {
+        "title": "منطقة الخطر",
+        "message": "حذف بيانات الحضور الأقدم من سنة واحدة",
+        "note": "لا يمكن التراجع عن ذلك، ويُسجَّل في سجل التدقيق.",
+        "action": "حذف البيانات"
+    }
+}

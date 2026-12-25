@@ -1,0 +1,58 @@
+{
+    "meta": {
+        "title": "المساعدة · سيرفو",
+        "description": "أدلة وإجابات لاستخدام Cirvo."
+    },
+    "hero": {
+        "badge": "مركز المساعدة",
+        "title": "كيف يمكننا مساعدتك؟",
+        "description": "ابحث في الأدلة أو اختر موضوعًا أدناه.",
+        "searchPlaceholder": "كيف أغيّر فترة السماح؟",
+        "searchLabel": "ابحث في مقالات المساعدة"
+    },
+    "topics": {
+        "articles": "{count, plural, zero {لا مقالات} one {مقالة واحدة} two {مقالتان} few {# مقالات} many {# مقالة} other {# مقالة}}",
+        "items": {
+            "gettingStarted": {
+                "title": "البدء",
+                "description": "أنشئ مؤسستك وادعُ فريقك"
+            },
+            "virtualOffice": {
+                "title": "المكتب الافتراضي",
+                "description": "الغرف والصوت والفيديو ومشاركة الشاشة"
+            },
+            "attendance": {
+                "title": "الحضور والتأخير",
+                "description": "الحالات وفترة السماح والتصحيحات"
+            },
+            "reports": {
+                "title": "التقارير",
+                "description": "قراءة التقارير وتصديرها"
+            },
+            "recordings": {
+                "title": "التسجيلات وDrive",
+                "description": "الربط وإصلاح عمليات الرفع"
+            },
+            "billing": {
+                "title": "الحساب والفوترة",
+                "description": "الخطط والدفع والمقاعد"
+            }
+        }
+    },
+    "mostRead": {
+        "title": "الأكثر قراءة",
+        "items": {
+            "countedLateness": "كيف يتم حساب التأخير المحتسب؟",
+            "pendingReview": "لماذا يظهر الطالب بحالة «قيد المراجعة»؟",
+            "driveFolder": "ربط Google Drive واختيار مجلد",
+            "guestLink": "إنشاء رابط ضيف لمتحدث خارجي",
+            "forgotPassword": "طالب نسي كلمة المرور"
+        }
+    },
+    "empty": "لا توجد مقالات مطابقة. جرّب بحثًا آخر أو تواصل مع الدعم.",
+    "support": {
+        "title": "ما زلت بحاجة للمساعدة؟",
+        "description": "يرد الدعم خلال ساعات العمل.",
+        "action": "تواصل مع الدعم"
+    }
+}

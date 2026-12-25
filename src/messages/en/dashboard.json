@@ -1,0 +1,672 @@
+{
+    "meta": {
+        "title": "Dashboard · Cirvo"
+    },
+    "nav": {
+        "overview": "Overview",
+        "office": "Virtual office",
+        "message": "Message",
+        "attendance": "Today’s attendance",
+        "schedules": "Schedules",
+        "reports": "Reports",
+        "members": "Members",
+        "student": "Student",
+        "rooms": "Rooms",
+        "recording": "Recording",
+        "accessLinks": "Access Link",
+        "auditLog": "Audit log",
+        "billing": "Plan & Billing",
+        "preferences": "Preferences",
+        "groups": {
+            "attendance": "Attendance",
+            "workspace": "Workspace",
+            "organization": "Organization"
+        }
+    },
+    "a11y": {
+        "mainNav": "Main navigation",
+        "sidebar": "Sidebar"
+    },
+    "org": {
+        "switchLabel": "Switch organization",
+        "role": "Admin"
+    },
+    "roleCard": {
+        "title": "Google Drive connected",
+        "body": "Recordings upload automatically to Cirvo Recordings / Mentorship HQ."
+    },
+    "profile": {
+        "role": "Admin",
+        "signOut": "Sign out",
+        "menuLabel": "Account menu"
+    },
+    "header": {
+        "title": "Dashboard",
+        "subtitle": "{date}",
+        "searchLabel": "Search",
+        "searchPlaceholder": "Search members, sessions…",
+        "searchShortcut": "⌘K",
+        "themeToggle": "Toggle dark mode",
+        "notifications": "Notifications",
+        "enterOffice": "Enter office",
+        "openMenu": "Open navigation menu",
+        "closeMenu": "Close navigation menu"
+    },
+    "greeting": {
+        "evening": "Good evening, {name}",
+        "meta": "{date} · {count} members expected today"
+    },
+    "filter": {
+        "label": "Filter by team",
+        "allTeams": "All teams",
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "uiux": "UI/UX"
+    },
+    "stats": {
+        "presentNow": "Present now",
+        "ofExpected": "of {count} expected",
+        "onTime": "On time",
+        "onTimeDelta": "▲ {value}%",
+        "late": "Late",
+        "lateDelta": "▲ {value}",
+        "absent": "Absent",
+        "absentNote": "final after window",
+        "pending": "Pending review",
+        "pendingNote": "needs a decision"
+    },
+    "attendance": {
+        "title": "Attendance by date",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "pickDate": "Pick a date",
+        "late": "Late",
+        "absent": "Absent",
+        "mobile": "Mobile",
+        "empty": "No records for this date.",
+        "sampleNote": "Sample phone numbers shown.",
+        "page": {
+            "title": "Today’s attendance",
+            "subtitle": "Statuses are final only after each session and its verification window end.",
+            "exportCv": "Export CV"
+        },
+        "stats": {
+            "onTime": "On time",
+            "late": "Late",
+            "absent": "Absent",
+            "partial": "Partial",
+            "excused": "Excused",
+            "pending": "Pending review"
+        },
+        "filters": {
+            "date": "Date",
+            "team": "Team",
+            "role": "Role",
+            "status": "Status",
+            "allRoles": "All roles",
+            "allStatus": "All status"
+        },
+        "roles": {
+            "mentor": "Mentor",
+            "student": "Student"
+        },
+        "columns": {
+            "member": "Member",
+            "team": "Team",
+            "scheduled": "Scheduled",
+            "firstJoin": "First join",
+            "lateness": "Counted\nlateness",
+            "connected": "Connected",
+            "disconnects": "Disconnects",
+            "status": "Status"
+        },
+        "adjust": "Adjust",
+        "tableEmpty": "No members match these filters.",
+        "statuses": {
+            "ontime": "On time",
+            "late": "Late",
+            "pending": "Pending review",
+            "excused": "Excused",
+            "absent": "Absent",
+            "partial": "Partial"
+        },
+        "csv": {
+            "title": "CSV ready",
+            "subtitle": "Copy it into a spreadsheet. Respects your role and timezone.",
+            "close": "Close",
+            "copy": "Copy CV",
+            "preview": "CSV preview",
+            "copied": "CSV copied to clipboard.",
+            "copyFailed": "Could not copy to the clipboard.",
+            "scrollUp": "Scroll preview up",
+            "scrollDown": "Scroll preview down",
+            "closeLabel": "Close CSV export dialog"
+        }
+    },
+    "punctuality": {
+        "title": "Punctuality, last 14 days",
+        "legend": {
+            "onTime": "On time",
+            "late": "Late",
+            "absent": "Absent"
+        }
+    },
+    "schedules": {
+        "page": {
+            "title": "Schedules",
+            "subtitle": "Manage recurring schedules and one-off sessions for your organization."
+        },
+        "filter": {
+            "label": "Schedule audience",
+            "everyone": "Everyone",
+            "mentors": "Mentors",
+            "students": "Students",
+            "members": "Filter by member",
+            "teams": "Filter by team",
+            "allMembers": "All members",
+            "allTeams": "All teams"
+        },
+        "newSchedule": "New schedule",
+        "search": "Search schedules",
+        "clearSearch": "Clear schedule search",
+        "clearFilters": "Clear filters",
+        "loading": "Loading schedules",
+        "retry": "Try again",
+        "empty": "No schedules match these filters.",
+        "grid": {
+            "label": "Weekly schedule",
+            "grace": "{minutes} min grace",
+            "holiday": "Public holiday"
+        },
+        "kind": {
+            "weekly": "Weekly",
+            "oneOff": "One-off",
+            "description": "{kind} schedule"
+        },
+        "dialog": {
+            "title": "New schedule",
+            "cancel": "Cancel",
+            "create": "Create schedule",
+            "subtitle": "Set the timing, assignment, and attendance rules."
+        },
+        "assignment": {
+            "none": "No assignment",
+            "unassigned": "Unassigned",
+            "member": "Member",
+            "team": "Team",
+            "selectMember": "Select a member",
+            "selectTeam": "Select a team"
+        },
+        "sections": {
+            "basic": "Basic information",
+            "assignment": "Assignment",
+            "timing": "Schedule timing",
+            "attendance": "Attendance rules"
+        },
+        "fields": {
+            "name": "Schedule name",
+            "kind": "Schedule type",
+            "assignment": "Assignment",
+            "days": "Weekdays",
+            "startsOn": "Start date",
+            "endsOn": "End date (optional)",
+            "noEndDate": "No end date",
+            "startTime": "Start time",
+            "endTime": "End time",
+            "timezone": "Timezone (IANA)",
+            "organizationTimezone": "Organization timezone",
+            "graceMinutes": "Grace minutes",
+            "minAttendance": "Minimum attendance minutes (optional)",
+            "breakMinutes": "Break duration (minutes)",
+            "room": "Room",
+            "noRoom": "No room assigned",
+            "breaks": "Break intervals",
+            "noBreaks": "No break intervals",
+            "notSet": "Not set"
+        },
+        "days": {
+            "1": "Monday",
+            "2": "Tuesday",
+            "3": "Wednesday",
+            "4": "Thursday",
+            "5": "Friday",
+            "6": "Saturday",
+            "7": "Sunday"
+        },
+        "edit": {
+            "open": "Edit",
+            "title": "Edit schedule",
+            "subtitle": "Update this schedule. Its assignment and type cannot be changed here.",
+            "reason": "Reason (optional)",
+            "save": "Review changes",
+            "confirmTitle": "Update this schedule?",
+            "futureRegeneration": "The backend will regenerate future sessions using these changes. Past sessions will not be regenerated.",
+            "confirm": "Confirm update",
+            "noChanges": "Change at least one schedule field before saving."
+        },
+        "detail": {
+            "open": "Details",
+            "title": "Schedule details",
+            "subtitle": "Loading schedule details."
+        },
+        "end": {
+            "action": "End schedule",
+            "title": "End this schedule?",
+            "description": "Sessions that have not started will be removed. Past sessions will be kept.",
+            "confirm": "End schedule"
+        },
+        "activity": {
+            "title": "Schedule activity",
+            "subtitle": "Review schedule exceptions and generated sessions.",
+            "views": "Schedule activity views"
+        },
+        "exceptions": {
+            "title": "Schedule exceptions",
+            "subtitle": "Review leave, absence, and holiday exceptions by date range.",
+            "create": "Add exception",
+            "createTitle": "Add schedule exception",
+            "createDescription": "Add a holiday, leave, or absence to the schedule.",
+            "kindLabel": "Exception type",
+            "from": "From",
+            "to": "To",
+            "member": "Member",
+            "reason": "Reason (optional)",
+            "apply": "Apply filters",
+            "clear": "Clear",
+            "delete": "Delete",
+            "deleteItem": "Delete {kind} exception",
+            "deleteTitle": "Delete this exception?",
+            "deleteDescription": "Delete the {kind} exception from {from} through {to}?",
+            "invalidRange": "The end date must be on or after the start date.",
+            "loading": "Loading schedule exceptions",
+            "empty": "No exceptions found for these filters.",
+            "allMembers": "All members",
+            "kinds": {
+                "leave": "Leave",
+                "absence": "Absence",
+                "holiday": "Holiday"
+            },
+            "validation": {
+                "dateInvalid": "Enter a valid date.",
+                "endDateOrder": "End date must be on or after the start date.",
+                "memberRequired": "Select a member for leave or absence.",
+                "reasonMax": "Reason must be 500 characters or fewer."
+            }
+        },
+        "sessions": {
+            "title": "Scheduled sessions",
+            "subtitle": "View sessions and their current schedule state.",
+            "from": "From",
+            "to": "To",
+            "member": "Member",
+            "team": "Team",
+            "stateFilter": {
+                "label": "Session state",
+                "all": "All states"
+            },
+            "apply": "Apply filters",
+            "clear": "Reset filters",
+            "invalidRange": "The end date must be on or after the start date.",
+            "loading": "Loading scheduled sessions",
+            "empty": "No scheduled sessions found for these filters.",
+            "noMember": "Member unavailable",
+            "noRoom": "No room assigned",
+            "room": "Room",
+            "details": "Details",
+            "states": {
+                "scheduled": "Scheduled",
+                "excused": "Excused",
+                "cancelled": "Cancelled"
+            },
+            "detail": {
+                "title": "Scheduled session details",
+                "subtitle": "Session details",
+                "session": "Session",
+                "member": "Member",
+                "state": "State",
+                "date": "Date",
+                "time": "Time",
+                "timezone": "Timezone",
+                "exception": "Exception ID",
+                "room": "Room details",
+                "roomUnavailable": "Room details are not available.",
+                "roomName": "Room name",
+                "privacy": "Privacy",
+                "guestsAllowed": "Guests allowed",
+                "microphoneAllowed": "Microphone allowed",
+                "cameraAllowed": "Camera allowed",
+                "screenShareAllowed": "Screen sharing allowed",
+                "recordingAllowed": "Recording allowed",
+                "allowed": "Allowed",
+                "notAllowed": "Not allowed",
+                "notProvided": "Not provided",
+                "policy": "Schedule policy",
+                "policyName": "Policy name",
+                "startTime": "Start time",
+                "endTime": "End time",
+                "graceMinutes": "Grace minutes",
+                "breakMinutes": "Break duration (minutes)",
+                "breakWindowMinutes": "Break window (minutes)",
+                "minAttendanceMinutes": "Minimum attendance (minutes)",
+                "breaks": "Break intervals",
+                "noBreaks": "No breaks",
+                "recordings": "Recordings",
+                "recordingsUnavailable": "Recording details are not available.",
+                "noRecordings": "No recordings for this session.",
+                "recordingId": "Recording ID",
+                "recordingRoom": "Recording room",
+                "recordingStatus": "Recording status",
+                "startedAt": "Started at",
+                "endedAt": "Ended at",
+                "duration": "Duration",
+                "seconds": "{seconds} seconds",
+                "uploadStatus": "Upload status",
+                "uploadAttempts": "Upload attempts",
+                "uploadProgress": "Upload progress",
+                "nextAttemptAt": "Next upload attempt",
+                "uploadedAt": "Uploaded at",
+                "transcriptStatus": "Transcript status",
+                "transcribedAt": "Transcribed at",
+                "sizeBytes": "Size (bytes)",
+                "driveFileId": "Drive file ID",
+                "driveUrl": "Drive URL",
+                "stopReason": "Stop reason",
+                "lastError": "Last error",
+                "transcriptError": "Transcript error"
+            }
+        },
+        "pagination": {
+            "summary": "Showing {from}–{to} of {total}",
+            "page": "Page {current} of {total}",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "validation": {
+            "nameRequired": "Schedule name is required.",
+            "nameMax": "Schedule name must be 120 characters or fewer.",
+            "dateInvalid": "Enter a valid date.",
+            "timeInvalid": "Enter a valid 24-hour time.",
+            "timezoneInvalid": "Enter a valid IANA timezone.",
+            "daysRequired": "Select at least one weekday.",
+            "assignmentRequired": "Select the member or team.",
+            "endDateOrder": "End date must be on or after the start date.",
+            "timeOrder": "End time must be after start time.",
+            "graceInvalid": "Grace period must be an integer from 0 to 240 minutes.",
+            "attendanceInvalid": "Minimum attendance must be between 1 and 1440 minutes, or empty.",
+            "breakInvalid": "Break duration must be an integer from 0 to 480 minutes.",
+            "reasonMax": "Reason must be 500 characters or fewer."
+        },
+        "feedback": {
+            "created": "Schedule created.",
+            "createFailed": "Unable to create the schedule. Please try again.",
+            "updated": "Schedule updated.",
+            "updateFailed": "Unable to update the schedule. Please try again.",
+            "ended": "Schedule ended.",
+            "endFailed": "Unable to end the schedule. Please try again.",
+            "exceptionsLoadFailed": "Unable to load schedule exceptions. Please try again.",
+            "exceptionCreated": "Schedule exception added.",
+            "exceptionCreateFailed": "Unable to add the schedule exception. Please try again.",
+            "exceptionDeleted": "Schedule exception deleted.",
+            "exceptionDeleteFailed": "Unable to delete the schedule exception. Please try again.",
+            "sessionLoadFailed": "Unable to load scheduled sessions. Please try again.",
+            "assignmentsFailed": "Unable to load members or teams. Try again later.",
+            "loadFailed": "Unable to load schedules. Please try again.",
+            "notFound": "The requested schedule resource or organization could not be found.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You do not have permission to access this resource.",
+            "networkError": "Network error. Check your connection and try again.",
+            "rateLimited": "Too many requests. Wait a moment and try again.",
+            "noOrganization": "No organization is linked to your account.",
+            "validation": "Please check the schedule details."
+        }
+    },
+    "schedule": {
+        "end": {
+            "action": "End schedule"
+        }
+    },
+    "reports": {
+        "page": {
+            "title": "Reports",
+            "subtitle": "Scheduled vs attended, punctuality and connected time."
+        },
+        "range": {
+            "label": "Reporting range",
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly"
+        },
+        "email": {
+            "schedule": "Email schedule",
+            "queued": "Schedule email queued."
+        },
+        "charts": {
+            "hours": "Scheduled hours vs verified connected hours",
+            "punctuality": "Punctuality trend",
+            "percent": "%",
+            "scheduled": "Scheduled",
+            "connected": "Connected"
+        },
+        "table": {
+            "title": "By member",
+            "empty": "No members to report yet.",
+            "columns": {
+                "member": "Member",
+                "role": "Role",
+                "sessions": "Sessions",
+                "punctuality": "Punctuality",
+                "avgLateness": "Avg. lateness",
+                "connectedScheduled": "Connected / scheduled",
+                "leftEarly": "Left early"
+            }
+        }
+    },
+    "review": {
+        "title": "Needs your review",
+        "openAll": "Open All",
+        "status": {
+            "pendingReview": "Pending review",
+            "partial": "Partial",
+            "late": "Late",
+            "absent": "Absent"
+        },
+        "details": {
+            "laila": "Reconnected 4 times · 2h 30m confirmed",
+            "dina": "Left 1h 40m early",
+            "karim": "Joined 15 min late, asked for correction",
+            "salma": "No join yet · window ends 10:30 PM"
+        }
+    },
+    "live": {
+        "title": "Live in the office now",
+        "enterOffice": "Enter office",
+        "status": {
+            "available": "Available",
+            "inConversation": "In a conversation"
+        }
+    },
+    "teams": {
+        "title": "Teams compared",
+        "thisWeek": "this week",
+        "punctual": "punctual",
+        "note": "Connected time shows time connected to the office, not productive work."
+    },
+    "members": {
+        "page": {
+            "title": "Members",
+            "subtitle": "Manage your organization's members, roles, and teams."
+        },
+        "invite": "Invite member",
+        "filters": {
+            "label": "Filter members",
+            "all": "All",
+            "mentors": "Mentors",
+            "students": "Students",
+            "pendingInvites": "Pending invites",
+            "allTeams": "All teams",
+            "allStatus": "All statuses",
+            "statusLabel": "Filter by status",
+            "searchLabel": "Search members",
+            "searchPlaceholder": "Search by name or phone...",
+            "clearSearch": "Clear search"
+        },
+        "roles": {
+            "admin": "Admin",
+            "mentor": "Mentor",
+            "student": "Student"
+        },
+        "columns": {
+            "member": "Member",
+            "mobile": "Mobile",
+            "role": "Role",
+            "team": "The team",
+            "presence": "Presence",
+            "membership": "Membership"
+        },
+        "presence": {
+            "online": "Online",
+            "offline": "Offline"
+        },
+        "status": {
+            "active": "Active",
+            "invited": "Invite pending",
+            "suspended": "Suspended",
+            "deactivated": "Deactivated"
+        },
+        "noTeam": "No team",
+        "editMember": "Edit",
+        "revokeSessions": "Revoke sessions",
+        "revokeUnavailable": "Session controls are not available yet.",
+        "tableEmpty": "No members match these filters.",
+        "errorTitle": "Couldn't load members",
+        "pagination": {
+            "summary": "Showing {from}–{to} of {total}",
+            "page": "Page {current} of {total}",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "feedback": {
+            "created": "{name} was added to the organization.",
+            "createFailed": "Unable to create member. Please try again.",
+            "loadFailed": "Unable to load members. Please try again.",
+            "loadErrorTitle": "Couldn't load members",
+            "retry": "Try again",
+            "retrying": "Retrying...",
+            "networkError": "Network error. Check your connection and try again.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You don't have permission to manage members.",
+            "rateLimited": "Too many requests. Please wait a moment and try again.",
+            "validation": "Please check the member details and try again.",
+            "noOrganization": "No organization is linked to your account.",
+            "updated": "Member updated successfully.",
+            "updateFailed": "Unable to update member. Please try again.",
+            "sessionsRevoked": "Member sessions were signed out from all devices.",
+            "revokeFailed": "Unable to revoke member sessions. Please try again.",
+            "mentorshipFailed": "Unable to load mentorship data. Please try again."
+        },
+        "dialog": {
+            "title": "Invite member",
+            "subtitle": "Create a member account and assign their role.",
+            "nameLabel": "Full name",
+            "namePlaceholder": "Enter full name",
+            "phoneLabel": "Phone number",
+            "roleLabel": "Role",
+            "rolePlaceholder": "Select a role",
+            "close": "Close",
+            "submit": "Create member",
+            "submitting": "Creating member...",
+            "errors": {
+                "nameRequired": "Full name is required.",
+                "nameMax": "Full name must be 120 characters or fewer.",
+                "phoneRequired": "Phone number is required.",
+                "phoneInvalid": "Enter a valid phone number for the selected country.",
+                "countryInvalid": "Select a valid country.",
+                "roleRequired": "Select a role."
+            }
+        },
+        "edit": {
+            "title": "Edit member",
+            "subtitle": "Update {name}'s role or membership status.",
+            "role": "Role",
+            "status": "Status",
+            "reason": "Reason",
+            "reasonPlaceholder": "Optional reason for the audit log",
+            "save": "Save changes"
+        },
+        "revoke": {
+            "title": "Sign out from all devices",
+            "description": "This signs {name} out of the organization on every device.",
+            "reason": "Reason",
+            "reasonPlaceholder": "Optional reason",
+            "cancel": "Cancel",
+            "confirm": "Sign out everywhere"
+        },
+        "mentorship": {
+            "teams": "Teams",
+            "mentors": "Mentors",
+            "students": "Students",
+            "teamsEmpty": "No teams are assigned.",
+            "mentorsEmpty": "No mentors are assigned.",
+            "studentsEmpty": "No students are assigned."
+        }
+    },
+    "recordings": {
+        "page": {
+            "title": "Recordings",
+            "subtitle": "Finished recordings upload to Google Drive automatically."
+        },
+        "drive": {
+            "title": "Google Drive, connected",
+            "connected": "Connected",
+            "changeFolder": "Change folder",
+            "disconnect": "Disconnect"
+        },
+        "columns": {
+            "session": "Session",
+            "host": "Host",
+            "duration": "Duration",
+            "size": "Size",
+            "upload": "Upload"
+        },
+        "status": {
+            "uploaded": "Uploaded",
+            "uploading": "Uploading",
+            "retrying": "Retrying",
+            "failed": "Failed",
+            "queued": "Queued"
+        },
+        "actions": {
+            "openInDrive": "Open in Drive",
+            "retryUpload": "Retry upload"
+        },
+        "table": {
+            "progressPct": "{pct}%",
+            "retryNote": "Attempt {attempt} of {max}, next in {seconds}s",
+            "storageFull": "Drive storage is full. Free up space, then retry."
+        }
+    },
+    "messages": {
+        "page": {
+            "title": "Messages",
+            "subtitle": "Channels and direct messages"
+        },
+        "channels": "Channels",
+        "directMessages": "Direct messages",
+        "inputPlaceholder": "Write a message...",
+        "send": "Send",
+        "empty": "No messages yet. Start the conversation.",
+        "mock": {
+            "channels": {
+                "general": "general",
+                "frontend": "Frontend",
+                "mentors": "Mentors"
+            },
+            "messages": {
+                "general1": "Good evening everyone, Studio A is open for the standup.",
+                "general2": "On my way, walking over now 🚶🏻",
+                "general3": "Backend office hours moved to the Lounge today.",
+                "general4": "Okay, I'll come to you after the session."
+            }
+        }
+    }
+}

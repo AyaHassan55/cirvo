@@ -1,0 +1,148 @@
+{
+    "meta": {
+        "title": "لوحة الطالب · سيرفو",
+        "placeholder": "{page} · الطالب · سيرفو"
+    },
+    "org": {
+        "role": "طالب"
+    },
+    "header": {
+        "title": "يومي",
+        "subtitle": "مساء الخير، {name}",
+        "status": "تبدأ الجلسة خلال 12 دقيقة",
+        "enterOffice": "دخول المكتب"
+    },
+    "nav": {
+        "overview": "نظرة عامة",
+        "office": "المكتب",
+        "messages": "الرسالة",
+        "groupStudies": "دراستي",
+        "schedules": "جداولي",
+        "attendance": "حضوري",
+        "recording": "التسجيلات",
+        "groupAccount": "حسابي",
+        "preferences": "التفضيلات"
+    },
+    "overview": {
+        "greeting": {
+            "title": "أهلًا {name}",
+            "meta": "مجموعة {cohort}. منتورك هو {mentor}."
+        },
+        "hero": {
+            "eyebrow": "جلستك القادمة بعد {minutes} دقيقة",
+            "title": "{cohort}، {start} – {end}",
+            "meta": "{room} مع {mentor}، {grace} دقيقة سماح",
+            "action": "دخول المكتب"
+        },
+        "kpi": {
+            "attendanceRate": "نسبة حضوري",
+            "attendanceNote": "أعلى من الحد الأدنى {minimum}%",
+            "timesLate": "مرات التأخير",
+            "timesLateNote": "هذا الشهر",
+            "connectedHours": "ساعات الاتصال",
+            "connectedNote": "من {scheduled} ساعة مجدولة",
+            "sessionsLeft": "الجلسات المتبقية هذا الأسبوع"
+        },
+        "schedule": {
+            "title": "جدولي اليوم",
+            "fullSchedule": "الجدول الكامل",
+            "statusNext": "التالية",
+            "note": "يُحتسب الحضور من أول انضمام مؤكد. إذا انقطع الاتصال، أعد الانضمام فقط — لن يُحتسب الوقت مرتين."
+        },
+        "mentor": {
+            "title": "من منتورك",
+            "hoursAgo": "{hours, plural, one {منذ ساعة} two {منذ ساعتين} few {منذ {hours} ساعات} many {منذ {hours} ساعة} other {منذ {hours} ساعة}}"
+        },
+        "recordings": {
+            "title": "تسجيلات جديدة",
+            "allRecordings": "كل التسجيلات",
+            "watch": "مشاهدة"
+        }
+    },
+    "schedules": {
+        "meta": {
+            "title": "جدولي · سيرفو"
+        },
+        "page": {
+            "title": "جدولي",
+            "subtitle": "مواعيدك الأسبوعية بتوقيت القاهرة. سننبهك إذا تغيّر أي شيء."
+        },
+        "period": {
+            "label": "فترة الجدول",
+            "thisWeek": "هذا الأسبوع",
+            "nextWeek": "الأسبوع القادم"
+        }
+    },
+    "kpi": {
+        "thisWeek": "جلسات هذا الأسبوع",
+        "upcoming": "الجلسات القادمة",
+        "missed": "الجلسات الفائتة"
+    },
+    
+    "session": {
+        "status": {
+            "upcoming": "قادمة",
+            "inProgress": "جارية الآن",
+            "completed": "مكتملة",
+            "canceled": "ملغاة"
+        }
+    },
+    "person": {
+        "status": {
+            "present": "حاضر",
+            "late": "متأخر",
+            "absent": "غائب"
+        }
+    },
+    "panels": {
+        "viewAll": "عرض الكل",
+        "sessions": {
+            "title": "الجلسات القادمة",
+            "item1": {
+                "title": "اجتماع الفرونت إند اليومي",
+                "meta": "مع يوسف عادل · Studio A",
+                "time": "10:00 ص"
+            },
+            "item2": {
+                "title": "معمل معمارية المكونات",
+                "meta": "مجموعة الفرونت إند · Room B",
+                "time": "12:30 م"
+            },
+            "item3": {
+                "title": "جلسة إرشاد فردية",
+                "meta": "مع عمر حسن · Lounge",
+                "time": "04:00 م"
+            }
+        },
+        "people": {
+            "title": "زملاء المجموعة",
+            "item1": {
+                "name": "عمر حسن",
+                "group": "مجموعة الفرونت إند"
+            },
+            "item2": {
+                "name": "سلمى طارق",
+                "group": "مجموعة الفرونت إند"
+            },
+            "item3": {
+                "name": "كريم نبيل",
+                "group": "استوديو الواجهات"
+            }
+        },
+        "recordings": {
+            "title": "أحدث التسجيلات",
+            "item1": {
+                "title": "مقدمة في التوجيه بـ Next.js",
+                "meta": "أمس · 1س 05د"
+            },
+            "item2": {
+                "title": "معمل التصميم المتجاوب",
+                "meta": "منذ 3 أيام · 50د"
+            },
+            "item3": {
+                "title": "أساسيات سهولة الوصول",
+                "meta": "منذ 5 أيام · 45د"
+            }
+        }
+    }
+}

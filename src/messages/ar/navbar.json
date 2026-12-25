@@ -1,0 +1,19 @@
+{
+    "mainNavigation": "القائمة الرئيسية",
+    "switchLanguage": "تغيير اللغة",
+    "switchToLight": "التبديل للوضع الفاتح",
+    "switchToDark": "التبديل للوضع الداكن",
+    "toggleTheme": "تغيير المظهر",
+    "signIn": "تسجيل الدخول",
+    "startFree": "ابدأ مجانًا",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "links": {
+        "home": "الرئيسية",
+        "features": "المميزات",
+        "about": "من نحن",
+        "pricing": "الأسعار",
+        "security": "الأمان",
+        "help": "المساعدة"
+    }
+}
