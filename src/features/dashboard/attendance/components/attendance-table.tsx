@@ -1,11 +1,11 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Input } from "@/components/ui/input";
 import {
-    ActionCell,
     AvatarCell,
     BadgeCell,
     DataTable,
@@ -13,21 +13,29 @@ import {
     TextCell,
     type DataTableColumn,
 } from "@/components/shared/data-table";
+import { DashboardErrorState } from "@/features/dashboard/shared/components/dashboard-error-state";
 import {
     AppSelect,
     type AppSelectOption,
-} from "@/features/dashboard/shared/components/app-select"
+} from "@/features/dashboard/shared/components/app-select";
 
-import {
-    roleOptions,
-    statusOptions,
-    teamOptions,
-} from "../data/attendance-data";
+import { roleOptions, statusOptions } from "../data/attendance-data";
+import { useAttendanceRecords } from "../hooks/use-attendance";
 import type {
     AttendanceFilterOption,
-    AttendanceRow,
+    AttendanceRecordFilters,
+    AttendanceRecordResource,
+    AttendanceRole,
     AttendanceStatus,
 } from "../types";
+import {
+    formatSecondsDuration,
+    formatTimeRange,
+    formatTimeValue,
+    getAttendanceErrorMessage,
+    getConnectedRatio,
+    getInitials,
+} from "../utils/attendance";
 
 const STATUS_COLORS: Record<AttendanceStatus, string> = {
     ontime: "#0ea371",
@@ -38,17 +46,13 @@ const STATUS_COLORS: Record<AttendanceStatus, string> = {
     partial: "#2f8bff",
 };
 
-const TEAM_LABEL_KEYS: Record<AttendanceRow["team"], string> = {
-    frontend: "filter.frontend",
-    backend: "filter.backend",
-    uiux: "filter.uiux",
-};
-
 const PROGRESS_GRADIENT =
     "linear-gradient(90deg, #9b5cff 0%, #2f8bff 55%, #12d6f2 100%)";
 
+const EMPTY_RECORDS: AttendanceRecordResource[] = [];
+
 interface AttendanceTableProps {
-    rows: AttendanceRow[];
+    organizationId: string | null;
 }
 
 function getTranslatedOptions(
@@ -61,27 +65,44 @@ function getTranslatedOptions(
     }));
 }
 
-export function AttendanceTable({ rows }: AttendanceTableProps) {
+export function AttendanceTable({ organizationId }: AttendanceTableProps) {
     const t = useTranslations("dashboard");
+    const tAttendance = useTranslations("dashboardAttendance");
+    const tFeedback = useTranslations("dashboardAttendance.feedback");
 
-    const [date, setDate] = useState(() => rows[0]?.date ?? "");
+    const [date, setDate] = useState("");
     const [team, setTeam] = useState("all");
-    const [role, setRole] = useState("all");
-    const [status, setStatus] = useState("all");
+    const [role, setRole] = useState<AttendanceRole | "all">("all");
+    const [status, setStatus] = useState<AttendanceStatus | "all">("all");
 
-    const dateOptions = useMemo<AppSelectOption[]>(
-        () =>
-            Array.from(new Set(rows.map((row) => row.date))).map((value) => ({
+    const filters = useMemo<AttendanceRecordFilters>(
+        () => ({
+            from: date || undefined,
+            to: date || undefined,
+            role,
+            status,
+        }),
+        [date, role, status],
+    );
+
+    const query = useAttendanceRecords(organizationId, filters);
+    const records = query.data?.items ?? EMPTY_RECORDS;
+
+    const teamSelectOptions = useMemo<AppSelectOption[]>(() => {
+        const teams = new Map<string, string>();
+        for (const record of records) {
+            if (record.teamName && !teams.has(record.teamName)) {
+                teams.set(record.teamName, record.teamName);
+            }
+        }
+        return [
+            { value: "all", label: t("filter.allTeams") },
+            ...Array.from(teams.entries()).map(([value, label]) => ({
                 value,
-                label: value,
+                label,
             })),
-        [rows],
-    );
-
-    const teamSelectOptions = useMemo(
-        () => getTranslatedOptions(teamOptions, t),
-        [t],
-    );
+        ];
+    }, [records, t]);
 
     const roleSelectOptions = useMemo(
         () => getTranslatedOptions(roleOptions, t),
@@ -93,29 +114,40 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
         [t],
     );
 
+    const effectiveTeam = teamSelectOptions.some(
+        (option) => option.value === team,
+    )
+        ? team
+        : "all";
+
     const filteredRows = useMemo(
         () =>
-            rows.filter(
-                (row) =>
-                    row.date === date &&
-                    (team === "all" || row.team === team) &&
-                    (role === "all" || row.role === role) &&
-                    (status === "all" || row.status === status),
+            records.filter(
+                (record) =>
+                    (effectiveTeam === "all" ||
+                        record.teamName === effectiveTeam),
             ),
-        [rows, date, team, role, status],
+        [records, effectiveTeam],
     );
 
-    const columns: DataTableColumn<AttendanceRow>[] = useMemo(
+    const columns: DataTableColumn<AttendanceRecordResource>[] = useMemo(
         () => [
             {
                 id: "member",
                 header: t("attendance.columns.member"),
                 width: 158,
-                cell: (row) => (
+                cell: (record) => (
                     <AvatarCell
-                        initials={row.initials}
-                        name={row.name}
-                        meta={t(`attendance.roles.${row.role}`)}
+                        initials={getInitials(record.memberName)}
+                        name={
+                            record.memberName ||
+                            tAttendance("table.unknownMember")
+                        }
+                        meta={
+                            record.memberRole
+                                ? t(`attendance.roles.${record.memberRole}`)
+                                : undefined
+                        }
                         avatarClassName="bg-dashboard-team-violet"
                     />
                 ),
@@ -124,111 +156,135 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
                 id: "team",
                 header: t("attendance.columns.team"),
                 width: 74,
-                cell: (row) => (
-                    <TextCell>{t(TEAM_LABEL_KEYS[row.team])}</TextCell>
+                cell: (record) => (
+                    <TextCell>{record.teamName ?? "—"}</TextCell>
                 ),
             },
             {
                 id: "scheduled",
                 header: t("attendance.columns.scheduled"),
-                width: 116,
-                cell: (row) => <MutedCell>{row.scheduled}</MutedCell>,
+                width: 138,
+                cell: (record) => (
+                    <span className="flex flex-col">
+                        <span className="text-12 leading-4 text-gray-950">
+                            {formatTimeRange(record.startsAt, record.endsAt)}
+                        </span>
+                        <span className="text-12 leading-4 text-gray-400">
+                            {record.localDate}
+                        </span>
+                    </span>
+                ),
             },
             {
                 id: "firstJoin",
                 header: t("attendance.columns.firstJoin"),
                 width: 77,
-                cell: (row) => <MutedCell>{row.firstJoin ?? "—"}</MutedCell>,
+                cell: (record) => (
+                    <MutedCell>{formatTimeValue(record.firstJoinAt)}</MutedCell>
+                ),
             },
             {
                 id: "lateness",
                 header: t("attendance.columns.lateness"),
                 width: 56,
-                cell: (row) => (
-                    <MutedCell
-                        className={
-                            row.latenessMin > 0 ? "text-[#b45309]" : undefined
-                        }
-                    >
-                        {row.latenessMin}
-                    </MutedCell>
-                ),
+                cell: (record) => {
+                    const latenessMin = Math.max(
+                        0,
+                        Math.floor(record.countedLateSeconds / 60),
+                    );
+                    return (
+                        <MutedCell
+                            className={
+                                latenessMin > 0
+                                    ? "text-[#b45309]"
+                                    : undefined
+                            }
+                        >
+                            {latenessMin}
+                        </MutedCell>
+                    );
+                },
             },
             {
                 id: "connected",
                 header: t("attendance.columns.connected"),
                 width: 120,
-                cell: (row) => (
-                    <span className="flex flex-col gap-1.25">
-                        <span className="text-14 leading-5 text-gray-950">
-                            {row.connectedLabel ?? "—"}
-                        </span>
+                cell: (record) => {
+                    const ratio = getConnectedRatio(
+                        record.connectedSeconds,
+                        record.startsAt,
+                        record.endsAt,
+                    );
+                    return (
+                        <span className="flex flex-col gap-1.25">
+                            <span className="text-14 leading-5 text-gray-950">
+                                {record.connectedSeconds > 0
+                                    ? formatSecondsDuration(
+                                          record.connectedSeconds,
+                                      )
+                                    : "—"}
+                            </span>
 
-                        <span className="relative block h-1.5 w-30 overflow-hidden rounded-[9px] bg-[#dde3f2]">
-                            <span
-                                className="absolute inset-y-0 start-0 block rounded-[9px]"
-                                style={{
-                                    width: `${row.connectedRatio * 100}%`,
-                                    backgroundImage: PROGRESS_GRADIENT,
-                                }}
-                            />
+                            <span className="relative block h-1.5 w-30 overflow-hidden rounded-[9px] bg-[#dde3f2]">
+                                <span
+                                    className="absolute inset-y-0 start-0 block rounded-[9px]"
+                                    style={{
+                                        width: `${ratio * 100}%`,
+                                        backgroundImage: PROGRESS_GRADIENT,
+                                    }}
+                                />
+                            </span>
                         </span>
-                    </span>
-                ),
+                    );
+                },
             },
             {
                 id: "disconnects",
                 header: t("attendance.columns.disconnects"),
                 width: 83,
-                cell: (row) => <MutedCell>{row.disconnects}</MutedCell>,
+                cell: (record) => (
+                    <MutedCell>{record.disconnectCount}</MutedCell>
+                ),
             },
             {
                 id: "status",
                 header: t("attendance.columns.status"),
                 width: 87,
-                cell: (row) => (
+                cell: (record) => (
                     <BadgeCell
-                        label={t(`attendance.statuses.${row.status}`)}
-                        color={STATUS_COLORS[row.status]}
+                        label={t(`attendance.statuses.${record.status}`)}
+                        color={STATUS_COLORS[record.status]}
                     />
                 ),
             },
-            {
-                id: "action",
-                header: (
-                    <span className="sr-only">
-                        {t("attendance.adjust")}
-                    </span>
-                ),
-                width: 87,
-                cell: () => (
-                    <ActionCell>
-                        <button
-                            type="button"
-                            className="h-10 w-21.75 rounded-lg border border-gray-300 px-2 font-pjs text-14 font-semibold text-gray-400 transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                        >
-                            {t("attendance.adjust")}
-                        </button>
-                    </ActionCell>
-                ),
-            },
         ],
-        [t],
+        [t, tAttendance],
     );
 
     return (
         <>
             <div className="flex flex-wrap items-center gap-2 ps-4">
-                <AppSelect
+                <Input
+                    type="date"
                     value={date}
-                    onValueChange={setDate}
-                    ariaLabel={t("attendance.filters.date")}
-                    placeholder={t("attendance.filters.date")}
-                    options={dateOptions}
+                    onChange={(event) => setDate(event.target.value)}
+                    aria-label={t("attendance.filters.date")}
+                    wrapperClassName="w-fit"
+                    className="h-10.5 rounded-[10px] border-[#dde3f2] bg-card px-3 font-readex text-14 text-info-1000"
                 />
+                {date ? (
+                    <button
+                        type="button"
+                        onClick={() => setDate("")}
+                        className="inline-flex h-10.5 items-center gap-1.5 rounded-[10px] border border-[#dde3f2] bg-card px-3 font-readex text-14 text-gray-400 transition-colors hover:border-[#c3c6ca] hover:text-gray-950"
+                    >
+                        <X aria-hidden className="size-4" />
+                        {tAttendance("table.clearDate")}
+                    </button>
+                ) : null}
 
                 <AppSelect
-                    value={team}
+                    value={effectiveTeam}
                     onValueChange={setTeam}
                     ariaLabel={t("attendance.filters.team")}
                     options={teamSelectOptions}
@@ -236,25 +292,45 @@ export function AttendanceTable({ rows }: AttendanceTableProps) {
 
                 <AppSelect
                     value={role}
-                    onValueChange={setRole}
+                    onValueChange={(value) =>
+                        setRole(value as AttendanceRole | "all")
+                    }
                     ariaLabel={t("attendance.filters.role")}
                     options={roleSelectOptions}
                 />
 
                 <AppSelect
                     value={status}
-                    onValueChange={setStatus}
+                    onValueChange={(value) =>
+                        setStatus(value as AttendanceStatus | "all")
+                    }
                     ariaLabel={t("attendance.filters.status")}
                     options={statusSelectOptions}
                 />
             </div>
 
-            <DataTable
-                columns={columns}
-                rows={filteredRows}
-                rowKey={(row) => row.id}
-                emptyMessage={t("attendance.tableEmpty")}
-            />
+            {query.isError && !query.data ? (
+                <DashboardErrorState
+                    title={tAttendance("table.loadErrorTitle")}
+                    message={getAttendanceErrorMessage(
+                        query.error,
+                        tFeedback,
+                        "loadFailed",
+                    )}
+                    retryLabel={tFeedback("retry")}
+                    retryingLabel={tFeedback("retrying")}
+                    isRetrying={query.isFetching}
+                    onRetry={() => void query.refetch()}
+                />
+            ) : (
+                <DataTable
+                    columns={columns}
+                    rows={filteredRows}
+                    rowKey={(record) => record.id}
+                    loading={query.isPending}
+                    emptyMessage={t("attendance.tableEmpty")}
+                />
+            )}
         </>
     );
 }
