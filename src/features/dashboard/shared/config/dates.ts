@@ -20,11 +20,16 @@ export function formatFullDate(date: Date, locale: string): string {
 }
 
 /** "Tuesday, November 24"  */
-export function formatHeaderDate(date: Date, locale: string): string {
+export function formatHeaderDate(
+    date: Date,
+    locale: string,
+    timeZone?: string,
+): string {
     return new Intl.DateTimeFormat(intlLocale(locale), {
         weekday: "long",
         month: "long",
         day: "numeric",
+        ...(timeZone ? { timeZone } : {}),
     }).format(date);
 }
 

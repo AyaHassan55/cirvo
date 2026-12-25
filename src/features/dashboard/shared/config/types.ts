@@ -71,6 +71,8 @@ export interface DashboardUser {
     /** Optional header-avatar colors (the Figma frames give each user their own). */
     avatarClassName?: string;
     avatarTextClassName?: string;
+    /** Resolved absolute/usable avatar image URL (from backend). */
+    avatarUrl?: string | null;
 }
 
 /** Mock seed — each role layout resolves `roleKey` into `roleLabel`. */

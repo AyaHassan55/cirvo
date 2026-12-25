@@ -4,45 +4,55 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { adminNavigation } from "@/features/dashboard/admin/config/admin-navigation";
 import { formatHeaderDate } from "@/features/dashboard/shared/config/dates";
 import { DashboardShell } from "@/features/dashboard/shared/components/dashboard-shell";
+import { shellOrgs } from "@/features/dashboard/shared/data/shell-data";
 import {
-    headerSubtitleDate,
-    shellOrgs,
-    shellUser,
-} from "@/features/dashboard/shared/data/shell-data";
+  getUserDisplayName,
+  getUserInitials,
+  getUserTimezone,
+  resolveAvatarUrl,
+} from "@/features/dashboard/shared/utils/user-display";
+import { returnToken } from "@/lib/auth/return-token";
 
 interface IProps {
-    children: ReactNode;
+  children: ReactNode;
 }
 
-
 export default async function AdminDashboardLayout({ children }: IProps) {
-    const [t, locale] = await Promise.all([getTranslations("dashboard"), getLocale()]);
+  const [t, locale, user] = await Promise.all([
+    getTranslations("dashboard"),
+    getLocale(),
+    returnToken(),
+  ]);
 
-    return (
-        <DashboardShell
-            navConfig={adminNavigation}
-            orgs={shellOrgs.map(({ roleKey, ...org }) => ({
-                ...org,
-                roleLabel: t(roleKey),
-            }))}
-            user={{
-                name: shellUser.name,
-                initials: shellUser.initials,
-                roleLabel: t(shellUser.roleKey),
-            }}
-            header={{
-                title: t("header.title"),
-                subtitle: t("header.subtitle", {
-                    date: formatHeaderDate(headerSubtitleDate, locale),
-                }),
-                showSearch: true,
-                primaryAction: {
-                    label: t("header.enterOffice"),
-                    href: "/dashboard/office",
-                },
-            }}
-        >
-            {children}
-        </DashboardShell>
-    );
+  const displayName = getUserDisplayName(user, "—");
+  const timeZone = getUserTimezone(user);
+
+  return (
+    <DashboardShell
+      navConfig={adminNavigation}
+      orgs={shellOrgs.map(({ roleKey, ...org }) => ({
+        ...org,
+        roleLabel: t(roleKey),
+      }))}
+      user={{
+        name: displayName,
+        initials: getUserInitials(displayName),
+        roleLabel: t("profile.role"),
+        avatarUrl: resolveAvatarUrl(user),
+      }}
+      header={{
+        title: t("header.title"),
+        subtitle: t("header.subtitle", {
+          date: formatHeaderDate(new Date(), locale, timeZone),
+        }),
+        showSearch: true,
+        primaryAction: {
+          label: t("header.enterOffice"),
+          href: "/dashboard/office",
+        },
+      }}
+    >
+      {children}
+    </DashboardShell>
+  );
 }
