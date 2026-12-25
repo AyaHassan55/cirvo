@@ -1,0 +1,128 @@
+{
+  "access": {
+    "title": "الوصول غير مسموح",
+    "description": "يمكن لمشرفي المؤسسة فقط إدارة التقارير."
+  },
+  "settings": {
+    "title": "إعدادات التقارير",
+    "subtitle": "اختر موعد إرسال التقارير المجدولة.",
+    "sendTime": "وقت الإرسال",
+    "sendTimeHint": "وقت بنظام 24 ساعة حسب منطقة المؤسسة الزمنية.",
+    "weeklyDay": "يوم التقرير الأسبوعي",
+    "weeklyDayHint": "يُستخدم لبريد الملخص الأسبوعي.",
+    "save": "حفظ الإعدادات",
+    "saving": "جارٍ الحفظ…",
+    "loadErrorTitle": "تعذر تحميل إعدادات التقارير",
+    "loadErrorDescription": "يرجى المحاولة مرة أخرى لتحميل إعدادات التقارير.",
+    "retry": "إعادة المحاولة",
+    "retrying": "جارٍ إعادة المحاولة…",
+    "validationTime": "أدخل وقت إرسال صالحًا.",
+    "validationDay": "اختر يومًا صالحًا من الأسبوع."
+  },
+  "recipients": {
+    "title": "مستلمو التقارير",
+    "subtitle": "إدارة من يتلقى التقارير والتنبيهات المجدولة.",
+    "add": "إضافة مستلم",
+    "loading": "جارٍ تحميل المستلمين…",
+    "emptyTitle": "لا يوجد مستلمو تقارير",
+    "emptyDescription": "أضف بريدًا إلكترونيًا لبدء إرسال التقارير.",
+    "loadErrorTitle": "تعذر تحميل مستلمي التقارير",
+    "loadErrorDescription": "يرجى المحاولة مرة أخرى لتحميل المستلمين.",
+    "retry": "إعادة المحاولة",
+    "retrying": "جارٍ إعادة المحاولة…",
+    "flags": {
+      "daily": "الملخص اليومي",
+      "weekly": "الملخص الأسبوعي",
+      "alerts": "التنبيهات"
+    },
+    "edit": "تعديل",
+    "delete": "حذف",
+    "noAccess": "لا توجد تقارير مفعّلة",
+    "dialog": {
+      "createTitle": "إضافة مستلم",
+      "createDescription": "أرسل التقارير المجدولة إلى هذا البريد الإلكتروني.",
+      "editTitle": "تعديل المستلم",
+      "editDescription": "حدّث بريد المستلم أو تفضيلات التقارير.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "name@company.com",
+      "permissions": "التقارير",
+      "dailyLabel": "الملخص اليومي",
+      "weeklyLabel": "الملخص الأسبوعي",
+      "alertsLabel": "التنبيهات",
+      "cancel": "إلغاء",
+      "create": "إضافة مستلم",
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ…",
+      "emailRequired": "البريد الإلكتروني مطلوب.",
+      "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
+      "emailTooLong": "البريد الإلكتروني طويل جدًا."
+    },
+    "deleteDialog": {
+      "title": "حذف المستلم؟",
+      "description": "إزالة {email} من جميع التقارير المجدولة؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancel": "إلغاء",
+      "confirm": "حذف المستلم",
+      "deleting": "جارٍ الحذف…"
+    }
+  },
+  "deliveries": {
+    "title": "سجل التسليم",
+    "subtitle": "راجع رسائل التقارير المرسلة والمجدولة والفاشلة.",
+    "filters": {
+      "kind": "نوع التقرير",
+      "allKinds": "كل الأنواع",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "clear": "مسح الفلاتر"
+    },
+    "kinds": {
+      "daily_summary": "الملخص اليومي",
+      "weekly_summary": "الملخص الأسبوعي",
+      "alert": "تنبيه"
+    },
+    "statuses": {
+      "queued": "في الانتظار",
+      "sent": "مرسل",
+      "failed": "فشل"
+    },
+    "columns": {
+      "kind": "التقرير",
+      "status": "الحالة",
+      "recipient": "المستلم",
+      "createdAt": "أُنشئ",
+      "scheduledFor": "مجدول في",
+      "sentAt": "أُرسل",
+      "error": "الخطأ"
+    },
+    "loading": "جارٍ تحميل سجل التسليم…",
+    "emptyTitle": "لا توجد عمليات تسليم",
+    "emptyDescription": "جرّب تعديل الفلاتر أو مسحها.",
+    "loadErrorTitle": "تعذر تحميل سجل التسليم",
+    "loadErrorDescription": "يرجى المحاولة مرة أخرى لتحميل سجل التسليم.",
+    "retry": "إعادة المحاولة",
+    "retrying": "جارٍ إعادة المحاولة…",
+    "notAvailable": "—"
+  },
+  "feedback": {
+    "settingsLoadFailed": "تعذر تحميل إعدادات التقارير.",
+    "settingsSaveFailed": "تعذر حفظ إعدادات التقارير.",
+    "settingsSaved": "تم حفظ إعدادات التقارير.",
+    "recipientsLoadFailed": "تعذر تحميل مستلمي التقارير.",
+    "recipientCreateFailed": "تعذر إضافة مستلم التقرير.",
+    "recipientUpdateFailed": "تعذر تحديث مستلم التقرير.",
+    "recipientDeleteFailed": "تعذر حذف مستلم التقرير.",
+    "recipientCreated": "تمت إضافة مستلم التقرير.",
+    "recipientUpdated": "تم تحديث مستلم التقرير.",
+    "recipientDeleted": "تم حذف مستلم التقرير.",
+    "deliveriesLoadFailed": "تعذر تحميل سجل التسليم.",
+    "validation": "يرجى التحقق من البيانات المدخلة.",
+    "unauthorized": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.",
+    "forbidden": "ليس لديك صلاحية لإدارة التقارير.",
+    "rateLimited": "طلبات كثيرة جدًا. يرجى المحاولة بعد قليل.",
+    "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+    "noOrganization": "لا توجد مؤسسة مرتبطة بهذا الحساب.",
+    "notFound": "العنصر المطلوب غير موجود.",
+    "retry": "إعادة المحاولة",
+    "retrying": "جارٍ إعادة المحاولة…"
+  }
+}

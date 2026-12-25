@@ -1,0 +1,62 @@
+{
+  "page": {
+    "title": "سجل التدقيق",
+    "subtitle": "سجل للإضافة فقط. يعرض من غيّر ماذا ومتى ولماذا."
+  },
+  "access": {
+    "title": "الوصول غير مسموح",
+    "description": "يمكن لمشرفي المؤسسة فقط عرض سجل التدقيق."
+  },
+  "filters": {
+    "title": "الفلاتر",
+    "toggle": "الفلاتر",
+    "action": "الإجراء",
+    "actionPlaceholder": "مثال: member.updated",
+    "targetType": "نوع الهدف",
+    "targetTypePlaceholder": "مثال: member",
+    "targetId": "معرّف الهدف",
+    "targetIdPlaceholder": "معرّف الهدف",
+    "actorUserId": "معرّف المستخدم المنفّذ",
+    "actorUserIdPlaceholder": "معرّف المستخدم",
+    "from": "من",
+    "to": "إلى",
+    "apply": "تطبيق الفلاتر",
+    "clear": "مسح الفلاتر",
+    "invalidDate": "أدخل تاريخًا صالحًا (YYYY-MM-DD).",
+    "invalidRange": "يجب أن يكون تاريخ النهاية مساويًا أو بعد تاريخ البداية.",
+    "maxLength": "يجب ألا يتجاوز {max} حرفًا."
+  },
+  "list": {
+    "loading": "جارٍ تحميل سجل التدقيق…",
+    "emptyTitle": "لا توجد سجلات تدقيق",
+    "emptyDescription": "لا توجد أحداث مطابقة للفلاتر المحددة.",
+    "loadErrorTitle": "تعذر تحميل سجل التدقيق",
+    "retry": "إعادة المحاولة",
+    "retrying": "جارٍ إعادة المحاولة…",
+    "timelineLabel": "الخط الزمني للتدقيق",
+    "activeFilters": "الفلاتر النشطة:",
+    "meta": {
+      "target": "الهدف",
+      "actor": "المنفّذ"
+    },
+    "viewDetails": "عرض التفاصيل",
+    "unknownAction": "حدث تدقيق"
+  },
+  "details": {
+    "title": "تفاصيل سجل التدقيق",
+    "description": "الحقول التي أعادها الخادم لهذا الحدث.",
+    "close": "إغلاق",
+    "noFields": "لم يتم إرجاع حقول إضافية."
+  },
+  "feedback": {
+    "loadFailed": "تعذر تحميل سجل التدقيق.",
+    "validation": "يرجى التحقق من الفلاتر المدخلة.",
+    "unauthorized": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.",
+    "forbidden": "ليس لديك صلاحية لعرض سجل التدقيق.",
+    "rateLimited": "طلبات كثيرة جدًا. يرجى المحاولة بعد قليل.",
+    "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+    "noOrganization": "لا توجد مؤسسة مرتبطة بهذا الحساب.",
+    "retry": "إعادة المحاولة",
+    "retrying": "جارٍ إعادة المحاولة…"
+  }
+}

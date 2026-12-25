@@ -1,0 +1,87 @@
+{
+  "access": {
+    "title": "Access restricted",
+    "description": "Only organization admins can manage attendance."
+  },
+  "titleRow": {
+    "exporting": "Preparing CSV…"
+  },
+  "stats": {
+    "loading": "Loading attendance statistics…",
+    "errorTitle": "Couldn't load attendance statistics",
+    "retry": "Retry",
+    "retrying": "Retrying…"
+  },
+  "table": {
+    "allDates": "All dates",
+    "clearDate": "Clear date",
+    "allTeams": "All teams",
+    "unassignedTeam": "Unassigned",
+    "unknownMember": "Unknown member",
+    "loadErrorTitle": "Couldn't load attendance",
+    "loadErrorDescription": "Please try again to load the attendance records.",
+    "retry": "Retry",
+    "retrying": "Retrying…"
+  },
+  "review": {
+    "title": "Review requests",
+    "subtitle": "Pending attendance correction requests from your team.",
+    "loading": "Loading review requests…",
+    "emptyTitle": "No pending review requests",
+    "emptyDescription": "New correction requests will appear here.",
+    "loadErrorTitle": "Couldn't load review requests",
+    "loadErrorDescription": "Please try again to load the correction requests.",
+    "retry": "Retry",
+    "retrying": "Retrying…",
+    "requestedBy": "Requested by {name}",
+    "unknownRequester": "Unknown requester",
+    "submittedAt": "Submitted {date}",
+    "noReason": "No reason provided.",
+    "dismiss": "Dismiss",
+    "dismissTitle": "Dismiss this review request?",
+    "dismissDescription": "Dismiss the request from {name}. The current attendance status will be kept.",
+    "reasonLabel": "Reason (optional)",
+    "reasonPlaceholder": "Explain why this request is being dismissed.",
+    "reasonCounter": "{count}/500 characters",
+    "confirmDismiss": "Dismiss request",
+    "dismissing": "Dismissing…",
+    "cancel": "Cancel",
+    "validationReason": "Reason must be 500 characters or fewer."
+  },
+  "cleanup": {
+    "title": "Attendance history cleanup",
+    "subtitle": "Permanently delete old attendance sessions, presence records and events.",
+    "warning": "This action cannot be undone.",
+    "deleteButton": "Delete attendance history",
+    "dialogTitle": "Delete attendance history?",
+    "dialogDescription": "This permanently deletes historical attendance sessions, presence records and events. Current schedules are not affected. This cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Delete history",
+    "deleting": "Deleting…",
+    "close": "Close",
+    "resultTitle": "Attendance history deleted",
+    "resultSessions": "Sessions deleted: {count}",
+    "resultPresence": "Presence records deleted: {count}",
+    "resultEvents": "Events deleted: {count}",
+    "resultBefore": "Deleted records before: {before}"
+  },
+  "feedback": {
+    "loadFailed": "Unable to load attendance.",
+    "statsLoadFailed": "Unable to load attendance statistics.",
+    "exportFailed": "Unable to export attendance.",
+    "requestsLoadFailed": "Unable to load review requests.",
+    "dismissFailed": "Unable to dismiss the review request.",
+    "dismissed": "Review request dismissed.",
+    "cleanupFailed": "Unable to delete attendance history.",
+    "cleanupDone": "Attendance history deleted.",
+    "validation": "Please check the submitted details.",
+    "unauthorized": "Your session has expired. Please log in again.",
+    "forbidden": "You do not have permission to perform this action.",
+    "rateLimited": "Too many requests. Please try again shortly.",
+    "networkError": "Network error. Check your connection and try again.",
+    "noOrganization": "No organization is linked to this account.",
+    "notFound": "The requested item was not found.",
+    "retry": "Retry",
+    "retrying": "Retrying…"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "access": {
+    "title": "Access restricted",
+    "description": "Only organization admins can manage reports."
+  },
+  "settings": {
+    "title": "Report settings",
+    "subtitle": "Choose when scheduled reports are sent.",
+    "sendTime": "Send time",
+    "sendTimeHint": "24-hour time in the organization timezone.",
+    "weeklyDay": "Weekly report day",
+    "weeklyDayHint": "Used for the weekly summary email.",
+    "save": "Save settings",
+    "saving": "Saving…",
+    "loadErrorTitle": "Couldn't load report settings",
+    "loadErrorDescription": "Please try again to load the report settings.",
+    "retry": "Retry",
+    "retrying": "Retrying…",
+    "validationTime": "Enter a valid send time.",
+    "validationDay": "Select a valid weekday."
+  },
+  "recipients": {
+    "title": "Report recipients",
+    "subtitle": "Manage who receives scheduled reports and alerts.",
+    "add": "Add recipient",
+    "loading": "Loading recipients…",
+    "emptyTitle": "No report recipients",
+    "emptyDescription": "Add an email address to start delivering reports.",
+    "loadErrorTitle": "Couldn't load report recipients",
+    "loadErrorDescription": "Please try again to load report recipients.",
+    "retry": "Retry",
+    "retrying": "Retrying…",
+    "flags": {
+      "daily": "Daily summary",
+      "weekly": "Weekly summary",
+      "alerts": "Alerts"
+    },
+    "edit": "Edit",
+    "delete": "Delete",
+    "noAccess": "No reports enabled",
+    "dialog": {
+      "createTitle": "Add recipient",
+      "createDescription": "Send scheduled reports to this email address.",
+      "editTitle": "Edit recipient",
+      "editDescription": "Update this recipient's email or report preferences.",
+      "email": "Email address",
+      "emailPlaceholder": "name@company.com",
+      "permissions": "Reports",
+      "dailyLabel": "Daily summary",
+      "weeklyLabel": "Weekly summary",
+      "alertsLabel": "Alerts",
+      "cancel": "Cancel",
+      "create": "Add recipient",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "emailTooLong": "Email is too long."
+    },
+    "deleteDialog": {
+      "title": "Delete recipient?",
+      "description": "Remove {email} from all scheduled reports? This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete recipient",
+      "deleting": "Deleting…"
+    }
+  },
+  "deliveries": {
+    "title": "Delivery history",
+    "subtitle": "Review sent, queued and failed report emails.",
+    "filters": {
+      "kind": "Report kind",
+      "allKinds": "All kinds",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "clear": "Clear filters"
+    },
+    "kinds": {
+      "daily_summary": "Daily summary",
+      "weekly_summary": "Weekly summary",
+      "alert": "Alert"
+    },
+    "statuses": {
+      "queued": "Queued",
+      "sent": "Sent",
+      "failed": "Failed"
+    },
+    "columns": {
+      "kind": "Report",
+      "status": "Status",
+      "recipient": "Recipient",
+      "createdAt": "Created",
+      "scheduledFor": "Scheduled for",
+      "sentAt": "Sent",
+      "error": "Error"
+    },
+    "loading": "Loading delivery history…",
+    "emptyTitle": "No deliveries found",
+    "emptyDescription": "Try adjusting or clearing the filters.",
+    "loadErrorTitle": "Couldn't load delivery history",
+    "loadErrorDescription": "Please try again to load report deliveries.",
+    "retry": "Retry",
+    "retrying": "Retrying…",
+    "notAvailable": "—"
+  },
+  "feedback": {
+    "settingsLoadFailed": "Unable to load report settings.",
+    "settingsSaveFailed": "Unable to save report settings.",
+    "settingsSaved": "Report settings saved.",
+    "recipientsLoadFailed": "Unable to load report recipients.",
+    "recipientCreateFailed": "Unable to add the report recipient.",
+    "recipientUpdateFailed": "Unable to update the report recipient.",
+    "recipientDeleteFailed": "Unable to delete the report recipient.",
+    "recipientCreated": "Report recipient added.",
+    "recipientUpdated": "Report recipient updated.",
+    "recipientDeleted": "Report recipient deleted.",
+    "deliveriesLoadFailed": "Unable to load report deliveries.",
+    "validation": "Please check the submitted details.",
+    "unauthorized": "Your session has expired. Please log in again.",
+    "forbidden": "You do not have permission to manage reports.",
+    "rateLimited": "Too many requests. Please try again shortly.",
+    "networkError": "Network error. Check your connection and try again.",
+    "noOrganization": "No organization is linked to this account.",
+    "notFound": "The requested item was not found.",
+    "retry": "Retry",
+    "retrying": "Retrying…"
+  }
+}

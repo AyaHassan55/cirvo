@@ -68,6 +68,35 @@ import type {
     ScheduledSessionState,
     UpdateScheduleInput,
 } from "@/features/dashboard/schedules/types";
+import type {
+    AttendanceCleanupSummary,
+    AttendanceDashboardSummary,
+    AttendanceRecordFilters,
+    AttendanceRecordListResult,
+    AttendanceRecordResource,
+    AttendanceRole,
+    AttendanceStatus,
+    CorrectionRequestAttendanceSummary,
+    CorrectionRequestItem,
+    CorrectionRequestListResult,
+    CorrectionRequestParty,
+    DismissCorrectionRequestInput,
+} from "@/features/dashboard/attendance/types";
+import type {
+    ReportDeliveryFilters,
+    ReportDeliveryListResult,
+    ReportDeliveryRecord,
+    ReportRecipient,
+    ReportRecipientInput,
+    ReportSettings,
+    ReportSettingsInput,
+    ReportWeekday,
+} from "@/features/dashboard/admin/reports/types";
+import type {
+    AuditLogEntry,
+    AuditLogFilters,
+    AuditLogListResult,
+} from "@/features/dashboard/admin/audit-log/types/audit-log.types";
 import {
     AuthError,
     type BackendCookieJar,
@@ -3681,5 +3710,785 @@ export async function acceptAccessLink(
                 name: string;
             } | null;
         };
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Attendance, Reports and Audit Logs API
+// ---------------------------------------------------------------------------
+
+function invalidFeatureResponse(feature: string, status?: number): AuthApiError {
+    return new AuthApiError(`Invalid ${feature} response.`, {
+        code: "INVALID_RESPONSE",
+        status,
+    });
+}
+
+function assertApiRecord(
+    value: unknown,
+    feature: string,
+    status: number,
+): Record<string, unknown> {
+    if (!isRecord(value)) {
+        throw invalidFeatureResponse(feature, status);
+    }
+    return value;
+}
+
+function readApiString(value: unknown): string | null {
+    return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+function readApiId(value: unknown): string | null {
+    if (typeof value === "string" && value.length > 0) {
+        return value;
+    }
+    if (typeof value === "number" && Number.isFinite(value)) {
+        return String(value);
+    }
+    return null;
+}
+
+function readApiNumber(value: unknown): number | null {
+    if (typeof value === "number" && Number.isFinite(value)) {
+        return value;
+    }
+    if (typeof value === "string" && value.trim() !== "") {
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : null;
+    }
+    return null;
+}
+
+function readApiBoolean(value: unknown): boolean | null {
+    if (typeof value === "boolean") {
+        return value;
+    }
+    if (value === 0 || value === 1) {
+        return value === 1;
+    }
+    if (value === "0" || value === "1") {
+        return value === "1";
+    }
+    if (value === "true" || value === "false") {
+        return value === "true";
+    }
+    return null;
+}
+
+function unwrapApiData(payload: unknown): unknown {
+    if (isRecord(payload) && "data" in payload) {
+        return payload.data;
+    }
+    return payload;
+}
+
+function readApiListArray(
+    payload: unknown,
+    feature: string,
+    status: number,
+): unknown[] {
+    if (Array.isArray(payload)) {
+        return payload;
+    }
+    if (isRecord(payload) && Array.isArray(payload.data)) {
+        return payload.data;
+    }
+    throw invalidFeatureResponse(feature, status);
+}
+
+function appendQueryParam(
+    query: URLSearchParams,
+    key: string,
+    value: string | number | undefined | null,
+): void {
+    if (value === undefined || value === null) return;
+    const text = String(value).trim();
+    if (!text) return;
+    query.set(key, text);
+}
+
+function normalizeAttendanceStatus(value: string): AttendanceStatus | null {
+    const normalized = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    switch (normalized) {
+        case "on_time":
+        case "ontime":
+            return "ontime";
+        case "late":
+            return "late";
+        case "pending":
+        case "pending_review":
+            return "pending";
+        case "excused":
+            return "excused";
+        case "absent":
+            return "absent";
+        case "partial":
+            return "partial";
+        default:
+            return null;
+    }
+}
+
+function normalizeAttendanceRole(value: string | null): AttendanceRole | null {
+    if (!value) return null;
+    const normalized = value.trim().toLowerCase();
+    if (normalized === "mentor") return "mentor";
+    if (normalized === "student") return "student";
+    return null;
+}
+
+function parseAttendanceRecord(
+    value: unknown,
+    status: number,
+): AttendanceRecordResource {
+    const record = assertApiRecord(value, "attendance", status);
+    const session = isRecord(record.scheduled_session)
+        ? record.scheduled_session
+        : isRecord(record.session)
+          ? record.session
+          : record;
+    const membership = isRecord(session.membership)
+        ? session.membership
+        : isRecord(record.membership)
+          ? record.membership
+          : null;
+    const user = membership && isRecord(membership.user) ? membership.user : null;
+    const team = isRecord(session.team)
+        ? session.team
+        : isRecord(record.team)
+          ? record.team
+          : null;
+
+    const id = readApiId(record.id) ?? readApiId(session.id);
+    const rawStatus =
+        readApiString(record.status) ??
+        readApiString(record.calculated_status);
+    if (!id || !rawStatus) {
+        throw invalidFeatureResponse("attendance", status);
+    }
+
+    const attendanceStatus = normalizeAttendanceStatus(rawStatus);
+    if (!attendanceStatus) {
+        throw invalidFeatureResponse("attendance", status);
+    }
+
+    const startsAt =
+        readApiString(session.starts_at) ?? readApiString(record.starts_at);
+    const localDate =
+        readApiString(session.local_date) ??
+        readApiString(record.local_date) ??
+        (startsAt ? startsAt.slice(0, 10) : null);
+    if (!localDate) {
+        throw invalidFeatureResponse("attendance", status);
+    }
+
+    const rawRole =
+        readApiString(membership?.role) ??
+        readApiString(session.role) ??
+        readApiString(record.role);
+
+    return {
+        id,
+        status: attendanceStatus,
+        rawStatus,
+        memberId: readApiId(user?.id),
+        memberName:
+            readApiString(user?.name) ??
+            readApiString(record.member_name) ??
+            readApiString(record.user_name) ??
+            "",
+        memberRole: normalizeAttendanceRole(rawRole),
+        teamName:
+            readApiString(team?.name) ??
+            readApiString(record.team_name) ??
+            readApiString(session.team_name) ??
+            null,
+        scheduleName:
+            readApiString(session.schedule_name) ??
+            readApiString(record.schedule_name) ??
+            (isRecord(session.schedule)
+                ? readApiString(session.schedule.name)
+                : null),
+        localDate,
+        startsAt,
+        endsAt: readApiString(session.ends_at) ?? readApiString(record.ends_at),
+        timezone:
+            readApiString(session.timezone) ?? readApiString(record.timezone),
+        firstJoinAt:
+            readApiString(record.first_join_at) ??
+            readApiString(record.firstJoinAt),
+        lastLeaveAt:
+            readApiString(record.last_leave_at) ??
+            readApiString(record.lastLeaveAt),
+        countedLateSeconds:
+            readApiNumber(record.counted_late_seconds) ??
+            readApiNumber(record.countedLateSeconds) ??
+            0,
+        connectedSeconds:
+            readApiNumber(record.connected_seconds) ??
+            readApiNumber(record.connectedSeconds) ??
+            0,
+        disconnectedSeconds:
+            readApiNumber(record.disconnected_seconds) ??
+            readApiNumber(record.disconnectedSeconds) ??
+            0,
+        disconnectCount:
+            readApiNumber(record.disconnect_count) ??
+            readApiNumber(record.disconnectCount) ??
+            0,
+        earlyLeaveSeconds:
+            readApiNumber(record.early_leave_seconds) ??
+            readApiNumber(record.earlyLeaveSeconds) ??
+            0,
+        finalizedAt:
+            readApiString(record.finalized_at) ??
+            readApiString(record.finalizedAt),
+        corrected: readApiBoolean(record.corrected) ?? false,
+    };
+}
+
+export async function getOrganizationAttendanceRecords(
+    organizationId: string,
+    filters: AttendanceRecordFilters = {},
+): Promise<AttendanceRecordListResult> {
+    const query = new URLSearchParams();
+    appendQueryParam(query, "from", filters.from);
+    appendQueryParam(query, "to", filters.to);
+    if (filters.status && filters.status !== "all") {
+        query.set("status", filters.status === "ontime" ? "on_time" : filters.status);
+    }
+    if (filters.role && filters.role !== "all") {
+        query.set("role", filters.role);
+    }
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/attendance${suffix}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const items = readApiListArray(payload, "attendance", response.status);
+    return {
+        items: items.map((item) => parseAttendanceRecord(item, response.status)),
+    };
+}
+
+export async function getOrganizationAttendanceDashboard(
+    organizationId: string,
+    filters: { from?: string; to?: string } = {},
+): Promise<AttendanceDashboardSummary> {
+    const query = new URLSearchParams();
+    appendQueryParam(query, "from", filters.from);
+    appendQueryParam(query, "to", filters.to);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/attendance/dashboard${suffix}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const root = assertApiRecord(
+        unwrapApiData(payload),
+        "attendance dashboard",
+        response.status,
+    );
+    if (!isRecord(root.totals)) {
+        throw invalidFeatureResponse("attendance dashboard", response.status);
+    }
+    const totals = root.totals;
+    const readTotal = (key: string, fallback = 0): number => {
+        const camelKey = key.replace(
+            /_([a-z])/g,
+            (_, letter: string) => letter.toUpperCase(),
+        );
+        return (
+            readApiNumber(totals[key]) ??
+            readApiNumber(totals[camelKey]) ??
+            fallback
+        );
+    };
+
+    return {
+        from: readApiString(root.from),
+        to: readApiString(root.to),
+        totals: {
+            onTime: readTotal("on_time"),
+            late: readTotal("late"),
+            absent: readTotal("absent"),
+            partial: readTotal("partial"),
+            excused: readTotal("excused"),
+            pending: readTotal("pending"),
+        },
+    };
+}
+
+export async function getOrganizationAttendanceExport(
+    organizationId: string,
+    filters: { from?: string; to?: string } = {},
+): Promise<string> {
+    const query = new URLSearchParams();
+    appendQueryParam(query, "from", filters.from);
+    appendQueryParam(query, "to", filters.to);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/attendance/export${suffix}`,
+        { method: "GET", cache: "no-store" },
+    );
+    return response.text();
+}
+
+function parseCorrectionRequestParty(
+    value: unknown,
+): CorrectionRequestParty | null {
+    if (!isRecord(value)) return null;
+    const id = readApiId(value.id);
+    const name = readApiString(value.name);
+    if (!id || !name) return null;
+    return { id, name };
+}
+
+function parseCorrectionRequestAttendance(
+    value: unknown,
+): CorrectionRequestAttendanceSummary | null {
+    if (!isRecord(value)) return null;
+    const membership = isRecord(value.membership) ? value.membership : null;
+    const user = membership && isRecord(membership.user) ? membership.user : null;
+    const id = readApiId(value.id);
+    if (!id) return null;
+
+    return {
+        id,
+        scheduleName:
+            readApiString(value.schedule_name) ??
+            readApiString(value.scheduleName),
+        localDate: readApiString(value.local_date) ?? readApiString(value.localDate),
+        startsAt: readApiString(value.starts_at) ?? readApiString(value.startsAt),
+        endsAt: readApiString(value.ends_at) ?? readApiString(value.endsAt),
+        timezone: readApiString(value.timezone),
+        status: readApiString(value.status),
+        memberId: readApiId(user?.id),
+        memberName: readApiString(user?.name),
+        memberRole: readApiString(membership?.role),
+    };
+}
+
+function parseCorrectionRequestItem(
+    value: unknown,
+    status: number,
+): CorrectionRequestItem {
+    const record = assertApiRecord(value, "correction request", status);
+    const id = readApiId(record.id);
+    const requestStatus = readApiString(record.status);
+    if (!id || !requestStatus) {
+        throw invalidFeatureResponse("correction request", status);
+    }
+
+    const attendanceValue = isRecord(record.attendance)
+        ? record.attendance
+        : isRecord(record.attendance_session)
+          ? record.attendance_session
+          : null;
+
+    return {
+        id,
+        kind: readApiString(record.kind),
+        status: requestStatus,
+        reason: readApiString(record.reason) ?? "",
+        requestedBy: parseCorrectionRequestParty(record.requested_by),
+        attendance: parseCorrectionRequestAttendance(attendanceValue),
+        createdAt: readApiString(record.created_at) ?? readApiString(record.createdAt),
+        resolvedAt:
+            readApiString(record.resolved_at) ?? readApiString(record.resolvedAt),
+    };
+}
+
+export async function getOrganizationCorrectionRequests(
+    organizationId: string,
+    filters: { status?: string; attendanceSessionId?: string } = {},
+): Promise<CorrectionRequestListResult> {
+    const query = new URLSearchParams();
+    appendQueryParam(query, "status", filters.status);
+    appendQueryParam(
+        query,
+        "attendance_session_id",
+        filters.attendanceSessionId,
+    );
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/correction-requests${suffix}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const items = readApiListArray(payload, "correction requests", response.status);
+    return {
+        items: items.map((item) =>
+            parseCorrectionRequestItem(item, response.status),
+        ),
+    };
+}
+
+export async function dismissOrganizationCorrectionRequest(
+    organizationId: string,
+    correctionRequestId: string,
+    input: Pick<DismissCorrectionRequestInput, "reason">,
+): Promise<CorrectionRequestItem | null> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/correction-requests/${encodeURIComponent(correctionRequestId)}/dismiss`,
+        {
+            method: "POST",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reason: input.reason?.trim() || null }),
+        },
+    );
+    if (response.status === 204) {
+        return null;
+    }
+    const payload: unknown = await response.json().catch(() => null);
+    if (payload === null) {
+        throw invalidFeatureResponse("correction request dismissal", response.status);
+    }
+    return parseCorrectionRequestItem(
+        unwrapApiData(payload),
+        response.status,
+    );
+}
+
+export async function deleteOrganizationAttendanceHistory(
+    organizationId: string,
+): Promise<AttendanceCleanupSummary> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/attendance/history`,
+        { method: "DELETE", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const root = assertApiRecord(
+        unwrapApiData(payload),
+        "attendance cleanup",
+        response.status,
+    );
+    const sessions = readApiNumber(root.sessions);
+    const presence = readApiNumber(root.presence);
+    const events = readApiNumber(root.events);
+    const before = readApiString(root.before);
+    if (
+        sessions === null ||
+        presence === null ||
+        events === null ||
+        before === null
+    ) {
+        throw invalidFeatureResponse("attendance cleanup", response.status);
+    }
+    return { sessions, presence, events, before };
+}
+
+function parseReportWeekday(
+    value: unknown,
+    status: number,
+): ReportWeekday {
+    const parsed = readApiNumber(value);
+    if (
+        parsed === null ||
+        !Number.isInteger(parsed) ||
+        parsed < 1 ||
+        parsed > 7
+    ) {
+        throw invalidFeatureResponse("report settings", status);
+    }
+    return parsed as ReportWeekday;
+}
+
+function parseReportSendTime(value: unknown, status: number): string {
+    const text = readApiString(value);
+    if (!text || !/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(text)) {
+        throw invalidFeatureResponse("report settings", status);
+    }
+    return text.slice(0, 5);
+}
+
+function parseReportSettings(
+    payload: unknown,
+    status: number,
+): ReportSettings {
+    const root = assertApiRecord(
+        unwrapApiData(payload),
+        "report settings",
+        status,
+    );
+    const sendTime = parseReportSendTime(
+        root.send_time ?? root.sendTime,
+        status,
+    );
+    const weeklyDay = parseReportWeekday(
+        root.weekly_day ?? root.weeklyDay,
+        status,
+    );
+    return { sendTime, weeklyDay };
+}
+
+export async function getOrganizationReportSettings(
+    organizationId: string,
+): Promise<ReportSettings> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-settings`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseReportSettings(payload, response.status);
+}
+
+export async function updateOrganizationReportSettings(
+    organizationId: string,
+    input: ReportSettingsInput,
+): Promise<ReportSettings> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-settings`,
+        {
+            method: "PUT",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                send_time: input.sendTime,
+                weekly_day: input.weeklyDay,
+            }),
+        },
+    );
+    if (response.status === 204) {
+        return input;
+    }
+    const payload: unknown = await response.json().catch(() => null);
+    if (payload === null) {
+        throw invalidFeatureResponse("report settings", response.status);
+    }
+    return parseReportSettings(payload, response.status);
+}
+
+function parseReportRecipient(
+    value: unknown,
+    status: number,
+): ReportRecipient {
+    const record = assertApiRecord(value, "report recipient", status);
+    const id = readApiId(record.id);
+    const email = readApiString(record.email);
+    const dailySummary = readApiBoolean(
+        record.daily_summary ?? record.dailySummary,
+    );
+    const weeklySummary = readApiBoolean(
+        record.weekly_summary ?? record.weeklySummary,
+    );
+    const alerts = readApiBoolean(record.alerts);
+    if (
+        !id ||
+        !email ||
+        dailySummary === null ||
+        weeklySummary === null ||
+        alerts === null
+    ) {
+        throw invalidFeatureResponse("report recipient", status);
+    }
+    return {
+        id,
+        email,
+        dailySummary,
+        weeklySummary,
+        alerts,
+    };
+}
+
+export async function getOrganizationReportRecipients(
+    organizationId: string,
+): Promise<ReportRecipient[]> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-recipients`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const items = readApiListArray(payload, "report recipients", response.status);
+    return items.map((item) => parseReportRecipient(item, response.status));
+}
+
+export async function createOrganizationReportRecipient(
+    organizationId: string,
+    input: ReportRecipientInput,
+): Promise<ReportRecipient> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-recipients`,
+        {
+            method: "POST",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: input.email,
+                daily_summary: input.dailySummary,
+                weekly_summary: input.weeklySummary,
+                alerts: input.alerts,
+            }),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseReportRecipient(
+        unwrapApiData(payload),
+        response.status,
+    );
+}
+
+export async function updateOrganizationReportRecipient(
+    organizationId: string,
+    recipientId: string,
+    input: ReportRecipientInput,
+): Promise<ReportRecipient> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-recipients/${encodeURIComponent(recipientId)}`,
+        {
+            method: "PUT",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: input.email,
+                daily_summary: input.dailySummary,
+                weekly_summary: input.weeklySummary,
+                alerts: input.alerts,
+            }),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseReportRecipient(
+        unwrapApiData(payload),
+        response.status,
+    );
+}
+
+export async function deleteOrganizationReportRecipient(
+    organizationId: string,
+    recipientId: string,
+): Promise<void> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-recipients/${encodeURIComponent(recipientId)}`,
+        { method: "DELETE", cache: "no-store" },
+    );
+    if (response.status !== 204) {
+        throw invalidFeatureResponse("report recipient deletion", response.status);
+    }
+}
+
+function parseReportDeliveryRecord(
+    value: unknown,
+    status: number,
+): ReportDeliveryRecord {
+    if (typeof value === "string") {
+        // The documented GET response is ambiguous (`string[]`). Keep raw
+        // strings displayable instead of fabricating structured fields.
+        return {
+            id: null,
+            kind: null,
+            status: null,
+            recipientEmail: null,
+            createdAt: null,
+            scheduledFor: null,
+            sentAt: null,
+            error: null,
+            raw: value,
+        };
+    }
+    const record = assertApiRecord(value, "report delivery", status);
+    const recipient = isRecord(record.recipient) ? record.recipient : null;
+    return {
+        id: readApiId(record.id),
+        kind:
+            readApiString(record.kind) ??
+            readApiString(record.report_kind),
+        status: readApiString(record.status),
+        recipientEmail:
+            readApiString(record.recipient_email) ??
+            readApiString(record.email) ??
+            (recipient ? readApiString(recipient.email) : null),
+        createdAt:
+            readApiString(record.created_at) ??
+            readApiString(record.createdAt),
+        scheduledFor:
+            readApiString(record.scheduled_for) ??
+            readApiString(record.scheduledFor),
+        sentAt:
+            readApiString(record.sent_at) ??
+            readApiString(record.delivered_at),
+        error:
+            readApiString(record.error) ??
+            readApiString(record.error_message),
+        raw: record,
+    };
+}
+
+export async function getOrganizationReportDeliveries(
+    organizationId: string,
+    filters: ReportDeliveryFilters = {},
+): Promise<ReportDeliveryListResult> {
+    const query = new URLSearchParams();
+    appendQueryParam(query, "kind", filters.kind);
+    appendQueryParam(query, "status", filters.status);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/report-deliveries${suffix}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const items = readApiListArray(payload, "report deliveries", response.status);
+    return {
+        items: items.map((item) =>
+            parseReportDeliveryRecord(item, response.status),
+        ),
+    };
+}
+
+function parseAuditLogEntry(value: unknown, status: number): AuditLogEntry {
+    if (typeof value === "string") {
+        return {
+            id: null,
+            action: null,
+            targetType: null,
+            targetId: null,
+            actorUserId: null,
+            createdAt: null,
+            raw: value,
+        };
+    }
+    if (!isRecord(value)) {
+        throw invalidFeatureResponse("audit logs", status);
+    }
+    return {
+        id: readApiId(value.id),
+        action: readApiString(value.action),
+        targetType:
+            readApiString(value.target_type) ??
+            readApiString(value.targetType),
+        targetId:
+            readApiString(value.target_id) ?? readApiString(value.targetId),
+        actorUserId:
+            readApiString(value.actor_user_id) ??
+            readApiString(value.actorUserId),
+        createdAt:
+            readApiString(value.created_at) ?? readApiString(value.createdAt),
+        raw: value,
+    };
+}
+
+export async function getOrganizationAuditLogs(
+    organizationId: string,
+    filters: AuditLogFilters = {},
+): Promise<AuditLogListResult> {
+    const query = new URLSearchParams();
+    appendQueryParam(query, "action", filters.action);
+    appendQueryParam(query, "target_type", filters.targetType);
+    appendQueryParam(query, "target_id", filters.targetId);
+    appendQueryParam(query, "actor_user_id", filters.actorUserId);
+    appendQueryParam(query, "from", filters.from);
+    appendQueryParam(query, "to", filters.to);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/audit-logs${suffix}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    const items = readApiListArray(payload, "audit logs", response.status);
+    return {
+        items: items.map((item) => parseAuditLogEntry(item, response.status)),
     };
 }

@@ -1,0 +1,62 @@
+{
+  "page": {
+    "title": "Audit log",
+    "subtitle": "Append-only. Shows who changed what, when, and why."
+  },
+  "access": {
+    "title": "Access restricted",
+    "description": "Only organization admins can view audit logs."
+  },
+  "filters": {
+    "title": "Filters",
+    "toggle": "Filters",
+    "action": "Action",
+    "actionPlaceholder": "e.g. member.updated",
+    "targetType": "Target type",
+    "targetTypePlaceholder": "e.g. member",
+    "targetId": "Target ID",
+    "targetIdPlaceholder": "Target identifier",
+    "actorUserId": "Actor user ID",
+    "actorUserIdPlaceholder": "User identifier",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply filters",
+    "clear": "Clear filters",
+    "invalidDate": "Enter a valid date (YYYY-MM-DD).",
+    "invalidRange": "End date must be on or after the start date.",
+    "maxLength": "Must be {max} characters or fewer."
+  },
+  "list": {
+    "loading": "Loading audit logs…",
+    "emptyTitle": "No audit logs found",
+    "emptyDescription": "No events match the selected filters.",
+    "loadErrorTitle": "Couldn't load audit logs",
+    "retry": "Retry",
+    "retrying": "Retrying…",
+    "timelineLabel": "Audit timeline",
+    "activeFilters": "Active filters:",
+    "meta": {
+      "target": "Target",
+      "actor": "Actor"
+    },
+    "viewDetails": "View details",
+    "unknownAction": "Audit event"
+  },
+  "details": {
+    "title": "Audit log details",
+    "description": "Fields returned by the server for this event.",
+    "close": "Close",
+    "noFields": "No additional fields were returned."
+  },
+  "feedback": {
+    "loadFailed": "Unable to load audit logs.",
+    "validation": "Please check the submitted filters.",
+    "unauthorized": "Your session has expired. Please log in again.",
+    "forbidden": "You do not have permission to view audit logs.",
+    "rateLimited": "Too many requests. Please try again shortly.",
+    "networkError": "Network error. Check your connection and try again.",
+    "noOrganization": "No organization is linked to this account.",
+    "retry": "Retry",
+    "retrying": "Retrying…"
+  }
+}

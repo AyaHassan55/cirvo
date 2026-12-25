@@ -73,7 +73,13 @@ const MOST_READ = [
     "forgotPassword",
 ] as const;
 
-export function HelpPageContent() {
+type SiteContent = Record<string, unknown> | null;
+
+export function HelpPageContent({
+    siteContent: _siteContent,
+}: {
+    siteContent?: SiteContent;
+} = {}) {
     const t = useTranslations("help");
     const [query, setQuery] = useState("");
 
