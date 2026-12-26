@@ -68,35 +68,6 @@ import type {
     ScheduledSessionState,
     UpdateScheduleInput,
 } from "@/features/dashboard/schedules/types";
-import type {
-    AttendanceCleanupSummary,
-    AttendanceDashboardSummary,
-    AttendanceRecordFilters,
-    AttendanceRecordListResult,
-    AttendanceRecordResource,
-    AttendanceRole,
-    AttendanceStatus,
-    CorrectionRequestAttendanceSummary,
-    CorrectionRequestItem,
-    CorrectionRequestListResult,
-    CorrectionRequestParty,
-    DismissCorrectionRequestInput,
-} from "@/features/dashboard/attendance/types";
-import type {
-    ReportDeliveryFilters,
-    ReportDeliveryListResult,
-    ReportDeliveryRecord,
-    ReportRecipient,
-    ReportRecipientInput,
-    ReportSettings,
-    ReportSettingsInput,
-    ReportWeekday,
-} from "@/features/dashboard/admin/reports/types";
-import type {
-    AuditLogEntry,
-    AuditLogFilters,
-    AuditLogListResult,
-} from "@/features/dashboard/admin/audit-log/types/audit-log.types";
 import {
     AuthError,
     type BackendCookieJar,
@@ -120,7 +91,7 @@ if (!process.env.API) {
     console.warn(" API environment variable is not set. Using default URL.");
 }
 
-function getBackendRoot(): string {
+export function getBackendRoot(): string {
     try {
         return new URL(API_BASE ?? "").origin;
     } catch {
@@ -128,7 +99,7 @@ function getBackendRoot(): string {
     }
 }
 
-function decodeCookieValue(value: string): string {
+export function decodeCookieValue(value: string): string {
     try {
         return decodeURIComponent(value);
     } catch {
@@ -136,7 +107,7 @@ function decodeCookieValue(value: string): string {
     }
 }
 
-function applyStatefulHeaders(headers: Headers): void {
+export function applyStatefulHeaders(headers: Headers): void {
     if (!headers.has("Accept")) {
         headers.set("Accept", "application/json");
     }
@@ -446,7 +417,7 @@ type BackendUserPayload = {
     support_access?: User["supportAccess"];
     supportAccess?: User["supportAccess"];
 };
-function isBackendUserPayload(value: unknown): value is BackendUserPayload {
+export function isBackendUserPayload(value: unknown): value is BackendUserPayload {
     if (
         typeof value !== "object" ||
         value === null ||
@@ -460,7 +431,7 @@ function isBackendUserPayload(value: unknown): value is BackendUserPayload {
     return true;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -469,7 +440,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  * Normalize them to the shared Membership shape so organization-scoped
  * requests can resolve the active organization id from the session.
  */
-function normalizeMembership(value: unknown): Membership | null {
+export function normalizeMembership(value: unknown): Membership | null {
     if (!isRecord(value)) {
         return null;
     }
@@ -505,7 +476,7 @@ function normalizeMembership(value: unknown): Membership | null {
     };
 }
 
-function normalizeMemberships(value: unknown): Membership[] {
+export function normalizeMemberships(value: unknown): Membership[] {
     if (!Array.isArray(value)) {
         return [];
     }
@@ -856,7 +827,7 @@ export async function getMe(): Promise<User | null> {
     }
 }
 
-function isOrganizationResource(value: unknown): value is Organization {
+export function isOrganizationResource(value: unknown): value is Organization {
     return (
         isRecord(value) &&
         typeof value.id === "string" &&
@@ -940,14 +911,14 @@ const MEMBER_STATUS_VALUES = new Set<MemberStatus>([
     "deactivated",
 ]);
 
-function invalidMemberResponse(status?: number): AuthApiError {
+export function invalidMemberResponse(status?: number): AuthApiError {
     return new AuthApiError("Invalid member response.", {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function parseMemberAvatar(value: unknown): MemberAvatar | null {
+export function parseMemberAvatar(value: unknown): MemberAvatar | null {
     if (!isRecord(value)) {
         return null;
     }
@@ -966,7 +937,7 @@ function parseMemberAvatar(value: unknown): MemberAvatar | null {
     };
 }
 
-function parseMemberTeam(value: unknown): MemberTeam | null {
+export function parseMemberTeam(value: unknown): MemberTeam | null {
     if (
         !isRecord(value) ||
         typeof value.id !== "string" ||
@@ -978,7 +949,7 @@ function parseMemberTeam(value: unknown): MemberTeam | null {
     return { id: value.id, name: value.name };
 }
 
-function parseMember(value: unknown, status?: number): Member {
+export function parseMember(value: unknown, status?: number): Member {
     if (!isRecord(value) || typeof value.id !== "string") {
         throw invalidMemberResponse(status);
     }
@@ -1032,7 +1003,7 @@ function parseMember(value: unknown, status?: number): Member {
     };
 }
 
-function parseMembersListResponse(
+export function parseMembersListResponse(
     response: Response,
     payload: unknown,
 ): MembersListResult {
@@ -1072,7 +1043,7 @@ function parseMembersListResponse(
     };
 }
 
-function parseMemberResource(
+export function parseMemberResource(
     response: Response,
     payload: unknown,
 ): Member {
@@ -1083,7 +1054,7 @@ function parseMemberResource(
     return parseMember(payload.data, response.status);
 }
 
-function parseMemberTeamsResponse(
+export function parseMemberTeamsResponse(
     response: Response,
     payload: unknown,
 ): MemberTeam[] {
@@ -1098,14 +1069,14 @@ function parseMemberTeamsResponse(
 
 const SCHEDULE_KIND_VALUES = new Set<ScheduleKind>(["weekly", "one_off"]);
 
-function invalidScheduleResponse(status?: number): AuthApiError {
+export function invalidScheduleResponse(status?: number): AuthApiError {
     return new AuthApiError("Invalid schedule response.", {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function parseScheduleBreak(value: unknown, status: number): ScheduleBreak {
+export function parseScheduleBreak(value: unknown, status: number): ScheduleBreak {
     if (
         !isRecord(value) ||
         typeof value.start !== "string" ||
@@ -1116,7 +1087,7 @@ function parseScheduleBreak(value: unknown, status: number): ScheduleBreak {
     return { start: value.start, end: value.end };
 }
 
-function isScheduleWeekdayArray(value: unknown): value is number[] {
+export function isScheduleWeekdayArray(value: unknown): value is number[] {
     return (
         Array.isArray(value) &&
         value.every(
@@ -1129,7 +1100,7 @@ function isScheduleWeekdayArray(value: unknown): value is number[] {
     );
 }
 
-function parseSchedule(value: unknown, status: number): ScheduleResource {
+export function parseSchedule(value: unknown, status: number): ScheduleResource {
     const days =
         isRecord(value) && isScheduleWeekdayArray(value.days)
             ? value.days
@@ -1202,7 +1173,7 @@ function parseSchedule(value: unknown, status: number): ScheduleResource {
     };
 }
 
-function parseScheduleResource(
+export function parseScheduleResource(
     response: Response,
     payload: unknown,
 ): ScheduleResource {
@@ -1212,7 +1183,7 @@ function parseScheduleResource(
     return parseSchedule(payload.data, response.status);
 }
 
-function parseScheduleList(
+export function parseScheduleList(
     response: Response,
     payload: unknown,
 ): ScheduleListResult {
@@ -1232,7 +1203,7 @@ function parseScheduleList(
     };
 }
 
-function parseSchedulePaginationMeta(
+export function parseSchedulePaginationMeta(
     response: Response,
     payload: Record<string, unknown>,
 ): SchedulePaginationMeta {
@@ -1287,20 +1258,20 @@ function parseSchedulePaginationMeta(
     };
 }
 
-function isScheduleExceptionKind(
+export function isScheduleExceptionKind(
     value: unknown,
 ): value is ScheduleExceptionKind {
     return value === "leave" || value === "absence" || value === "holiday";
 }
 
-function invalidScheduleExceptionResponse(status?: number): AuthApiError {
+export function invalidScheduleExceptionResponse(status?: number): AuthApiError {
     return new AuthApiError("Invalid schedule exception response.", {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function parseScheduleException(
+export function parseScheduleException(
     value: unknown,
     status: number,
 ): ScheduleExceptionResource {
@@ -1331,7 +1302,7 @@ function parseScheduleException(
     };
 }
 
-function parseScheduleExceptionList(
+export function parseScheduleExceptionList(
     response: Response,
     payload: unknown,
 ): ScheduleExceptionListResult {
@@ -1347,7 +1318,7 @@ function parseScheduleExceptionList(
     };
 }
 
-function isScheduledSessionState(
+export function isScheduledSessionState(
     value: unknown,
 ): value is ScheduledSessionState {
     return (
@@ -1357,7 +1328,7 @@ function isScheduledSessionState(
     );
 }
 
-function optionalNullableString(
+export function optionalNullableString(
     record: Record<string, unknown>,
     key: string,
 ): string | null | undefined {
@@ -1365,7 +1336,7 @@ function optionalNullableString(
     return typeof value === "string" || value === null ? value : undefined;
 }
 
-function optionalNullableNumber(
+export function optionalNullableNumber(
     record: Record<string, unknown>,
     key: string,
 ): number | null | undefined {
@@ -1373,7 +1344,7 @@ function optionalNullableNumber(
     return typeof value === "number" || value === null ? value : undefined;
 }
 
-function optionalNullableBoolean(
+export function optionalNullableBoolean(
     record: Record<string, unknown>,
     key: string,
 ): boolean | null | undefined {
@@ -1381,7 +1352,7 @@ function optionalNullableBoolean(
     return typeof value === "boolean" || value === null ? value : undefined;
 }
 
-function parseScheduledSessionRoom(
+export function parseScheduledSessionRoom(
     value: unknown,
 ): ScheduledSessionRoom | null | undefined {
     if (value === undefined) return undefined;
@@ -1438,7 +1409,7 @@ function parseScheduledSessionRoom(
     };
 }
 
-function parseScheduledSessionPolicy(
+export function parseScheduledSessionPolicy(
     value: unknown,
     status: number,
 ): ScheduledSessionPolicy | null | undefined {
@@ -1497,7 +1468,7 @@ function parseScheduledSessionPolicy(
     };
 }
 
-function parseScheduledSessionRecording(
+export function parseScheduledSessionRecording(
     value: unknown,
     status: number,
 ): ScheduledSessionRecording {
@@ -1583,7 +1554,7 @@ function parseScheduledSessionRecording(
     };
 }
 
-function parseScheduledSession(
+export function parseScheduledSession(
     value: unknown,
     status: number,
 ): ScheduledSessionResource {
@@ -1674,14 +1645,14 @@ function parseScheduledSession(
     };
 }
 
-function invalidScheduledSessionResponse(status?: number): AuthApiError {
+export function invalidScheduledSessionResponse(status?: number): AuthApiError {
     return new AuthApiError("Invalid scheduled session response.", {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function parseScheduledSessionList(
+export function parseScheduledSessionList(
     response: Response,
     payload: unknown,
 ): ScheduledSessionListResult {
@@ -1696,7 +1667,7 @@ function parseScheduledSessionList(
     };
 }
 
-function parseScheduledSessionResource(
+export function parseScheduledSessionResource(
     response: Response,
     payload: unknown,
 ): ScheduledSessionResource {
@@ -2227,25 +2198,25 @@ export async function safeAuthCall<T>(
     }
 }
 
-function invalidWorkspaceResponse(status?: number): AuthApiError {
+export function invalidWorkspaceResponse(status?: number): AuthApiError {
     return new AuthApiError("Invalid workspace response.", {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function invalidRoomResponse(status?: number): AuthApiError {
+export function invalidRoomResponse(status?: number): AuthApiError {
     return new AuthApiError("Invalid room response.", {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function isFiniteNumber(value: unknown): value is number {
+export function isFiniteNumber(value: unknown): value is number {
     return typeof value === "number" && Number.isFinite(value);
 }
 
-function parseWorkspaceRect(
+export function parseWorkspaceRect(
     value: unknown,
     status: number,
 ): WorkspaceMapRect {
@@ -2264,7 +2235,7 @@ function parseWorkspaceRect(
     return { x: value.x, y: value.y, w: value.w, h: value.h };
 }
 
-function parseWorkspaceFurniture(
+export function parseWorkspaceFurniture(
     value: unknown,
     status: number,
 ): WorkspaceFurniture {
@@ -2281,7 +2252,7 @@ function parseWorkspaceFurniture(
     };
 }
 
-function parseWorkspaceMap(value: unknown, status: number): WorkspaceMap {
+export function parseWorkspaceMap(value: unknown, status: number): WorkspaceMap {
     if (
         !isRecord(value) ||
         !isFiniteNumber(value.width) ||
@@ -2311,7 +2282,7 @@ function parseWorkspaceMap(value: unknown, status: number): WorkspaceMap {
     };
 }
 
-function parseRoomPrivacy(value: unknown): RoomPrivacy | null {
+export function parseRoomPrivacy(value: unknown): RoomPrivacy | null {
     if (typeof value !== "string") {
         return null;
     }
@@ -2331,7 +2302,7 @@ function parseRoomPrivacy(value: unknown): RoomPrivacy | null {
     return null;
 }
 
-function parseRoomMember(value: unknown, status: number): RoomMember {
+export function parseRoomMember(value: unknown, status: number): RoomMember {
     if (
         !isRecord(value) ||
         typeof value.id !== "string" ||
@@ -2343,7 +2314,7 @@ function parseRoomMember(value: unknown, status: number): RoomMember {
     return { id: value.id, name: value.name };
 }
 
-function parseRoomBounds(value: unknown, status: number): RoomBounds {
+export function parseRoomBounds(value: unknown, status: number): RoomBounds {
     if (
         !isRecord(value) ||
         !isFiniteNumber(value.x) ||
@@ -2359,7 +2330,7 @@ function parseRoomBounds(value: unknown, status: number): RoomBounds {
     return { x: value.x, y: value.y, w: value.w, h: value.h };
 }
 
-function parseRoom(value: unknown, status: number): RoomResource {
+export function parseRoom(value: unknown, status: number): RoomResource {
     if (
         !isRecord(value) ||
         typeof value.id !== "string" ||
@@ -2407,7 +2378,7 @@ function parseRoom(value: unknown, status: number): RoomResource {
     };
 }
 
-function parseWorkspace(value: unknown, status: number): WorkspaceResource {
+export function parseWorkspace(value: unknown, status: number): WorkspaceResource {
     if (
         !isRecord(value) ||
         typeof value.id !== "string" ||
@@ -2435,7 +2406,7 @@ function parseWorkspace(value: unknown, status: number): WorkspaceResource {
     };
 }
 
-function parseWorkspacePaginationMeta(
+export function parseWorkspacePaginationMeta(
     response: Response,
     payload: Record<string, unknown>,
 ): WorkspacePaginationMeta {
@@ -2489,7 +2460,7 @@ function parseWorkspacePaginationMeta(
     };
 }
 
-function parseWorkspaceList(
+export function parseWorkspaceList(
     response: Response,
     payload: unknown,
 ): WorkspaceListResult {
@@ -2505,7 +2476,7 @@ function parseWorkspaceList(
     };
 }
 
-function parseWorkspaceResource(
+export function parseWorkspaceResource(
     response: Response,
     payload: unknown,
 ): WorkspaceResource {
@@ -2516,7 +2487,7 @@ function parseWorkspaceResource(
     return parseWorkspace(payload.data, response.status);
 }
 
-function parseRoomResource(
+export function parseRoomResource(
     response: Response,
     payload: unknown,
 ): RoomResource {
@@ -2527,7 +2498,7 @@ function parseRoomResource(
     return parseRoom(payload.data, response.status);
 }
 
-function serializeWorkspaceMap(map: WorkspaceMap): Record<string, unknown> {
+export function serializeWorkspaceMap(map: WorkspaceMap): Record<string, unknown> {
     return {
         width: map.width,
         height: map.height,
@@ -2741,7 +2712,7 @@ export interface GuestRequestAuth {
     accessToken?: string;
 }
 
-function invalidOfficeResponse(status: number): AuthApiError {
+export function invalidOfficeResponse(status: number): AuthApiError {
     return new AuthApiError(
         "The office service returned an unexpected response.",
         {
@@ -2751,7 +2722,7 @@ function invalidOfficeResponse(status: number): AuthApiError {
     );
 }
 
-function parseExpiry(
+export function parseExpiry(
     value: unknown,
     response: Response,
 ): { expiresAt: string | null; expiresAtMs: number | null } {
@@ -2781,7 +2752,7 @@ function parseExpiry(
     throw invalidOfficeResponse(response.status);
 }
 
-function parseWorldTokenData(
+export function parseWorldTokenData(
     response: Response,
     value: unknown,
 ): WorldTokenPayload {
@@ -2806,7 +2777,7 @@ function parseWorldTokenData(
     };
 }
 
-function parseWorldTokenResponse(
+export function parseWorldTokenResponse(
     response: Response,
     payload: unknown,
 ): WorldTokenPayload {
@@ -2816,7 +2787,7 @@ function parseWorldTokenResponse(
     return parseWorldTokenData(response, payload.data);
 }
 
-function parseGuestWorkspace(
+export function parseGuestWorkspace(
     response: Response,
     value: unknown,
 ): { id: string; name: string } {
@@ -2832,7 +2803,7 @@ function parseGuestWorkspace(
     return { id: value.id, name: value.name };
 }
 
-function normalizeMediaSources(value: unknown): string[] | null {
+export function normalizeMediaSources(value: unknown): string[] | null {
     if (Array.isArray(value)) {
         const sources: string[] = [];
         for (const item of value) {
@@ -2874,7 +2845,7 @@ function normalizeMediaSources(value: unknown): string[] | null {
     return null;
 }
 
-function parseMediaRoom(
+export function parseMediaRoom(
     response: Response,
     value: unknown,
 ): string | null {
@@ -2893,7 +2864,7 @@ function parseMediaRoom(
     throw invalidOfficeResponse(response.status);
 }
 
-function parseMediaTokenResponse(
+export function parseMediaTokenResponse(
     response: Response,
     payload: unknown,
 ): MediaTokenPayload {
@@ -2938,7 +2909,7 @@ function parseMediaTokenResponse(
     };
 }
 
-function parseMeetingMuteResponse(
+export function parseMeetingMuteResponse(
     response: Response,
     payload: unknown,
 ): MeetingMutePayload {
@@ -2962,7 +2933,7 @@ function parseMeetingMuteResponse(
     };
 }
 
-function guestAuthOptions(auth?: GuestRequestAuth): {
+export function guestAuthOptions(auth?: GuestRequestAuth): {
     backendCookies: BackendCookieJar;
     skipCsrf: boolean;
     headers: Record<string, string>;
@@ -3080,7 +3051,7 @@ export async function setGuestMeetingHand(
         }),
     });
 
-    // The documented contract is `204 No Content` â€” never parse a JSON body.
+    // The documented contract is `204 No Content` Ù?¤ never parse a JSON body.
     if (response.status !== 204) {
         throw invalidOfficeResponse(response.status);
     }
@@ -3159,13 +3130,13 @@ export async function lowerOrganizationWorkspaceRoomMeetingHands(
         },
     );
 
-    // Documented contract is `204 No Content` â€” never parse a JSON body.
+    // Documented contract is `204 No Content` Ù?¤ never parse a JSON body.
     if (response.status !== 204) {
         throw invalidOfficeResponse(response.status);
     }
 }
 
-function parseOrganizationPresenceMember(
+export function parseOrganizationPresenceMember(
     response: Response,
     value: unknown,
 ): OrganizationPresenceMember {
@@ -3356,7 +3327,7 @@ export interface AccessLinkResource {
     created_at: string;
 }
 
-function parseAccessLinkResource(
+export function parseAccessLinkResource(
     response: Response,
     payload: unknown,
 ): AccessLinkResource {
@@ -3729,14 +3700,14 @@ export async function acceptAccessLink(
 // Attendance, Reports and Audit Logs API
 // ---------------------------------------------------------------------------
 
-function invalidFeatureResponse(feature: string, status?: number): AuthApiError {
+export function invalidFeatureResponse(feature: string, status?: number): AuthApiError {
     return new AuthApiError(`Invalid ${feature} response.`, {
         code: "INVALID_RESPONSE",
         status,
     });
 }
 
-function assertApiRecord(
+export function assertApiRecord(
     value: unknown,
     feature: string,
     status: number,
@@ -3747,11 +3718,11 @@ function assertApiRecord(
     return value;
 }
 
-function readApiString(value: unknown): string | null {
+export function readApiString(value: unknown): string | null {
     return typeof value === "string" && value.length > 0 ? value : null;
 }
 
-function readApiId(value: unknown): string | null {
+export function readApiId(value: unknown): string | null {
     if (typeof value === "string" && value.length > 0) {
         return value;
     }
@@ -3761,7 +3732,7 @@ function readApiId(value: unknown): string | null {
     return null;
 }
 
-function readApiNumber(value: unknown): number | null {
+export function readApiNumber(value: unknown): number | null {
     if (typeof value === "number" && Number.isFinite(value)) {
         return value;
     }
@@ -3772,7 +3743,7 @@ function readApiNumber(value: unknown): number | null {
     return null;
 }
 
-function readApiBoolean(value: unknown): boolean | null {
+export function readApiBoolean(value: unknown): boolean | null {
     if (typeof value === "boolean") {
         return value;
     }
@@ -3788,14 +3759,14 @@ function readApiBoolean(value: unknown): boolean | null {
     return null;
 }
 
-function unwrapApiData(payload: unknown): unknown {
+export function unwrapApiData(payload: unknown): unknown {
     if (isRecord(payload) && "data" in payload) {
         return payload.data;
     }
     return payload;
 }
 
-function readApiListArray(
+export function readApiListArray(
     payload: unknown,
     feature: string,
     status: number,
@@ -3809,7 +3780,7 @@ function readApiListArray(
     throw invalidFeatureResponse(feature, status);
 }
 
-function appendQueryParam(
+export function appendQueryParam(
     query: URLSearchParams,
     key: string,
     value: string | number | undefined | null,
@@ -3818,752 +3789,4 @@ function appendQueryParam(
     const text = String(value).trim();
     if (!text) return;
     query.set(key, text);
-}
-
-function normalizeAttendanceStatus(value: string): AttendanceStatus | null {
-    const normalized = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
-    switch (normalized) {
-        case "on_time":
-        case "ontime":
-            return "ontime";
-        case "late":
-            return "late";
-        case "pending":
-        case "pending_review":
-            return "pending";
-        case "excused":
-            return "excused";
-        case "absent":
-            return "absent";
-        case "partial":
-            return "partial";
-        default:
-            return null;
-    }
-}
-
-function normalizeAttendanceRole(value: string | null): AttendanceRole | null {
-    if (!value) return null;
-    const normalized = value.trim().toLowerCase();
-    if (normalized === "mentor") return "mentor";
-    if (normalized === "student") return "student";
-    return null;
-}
-
-function parseAttendanceRecord(
-    value: unknown,
-    status: number,
-): AttendanceRecordResource {
-    const record = assertApiRecord(value, "attendance", status);
-    const session = isRecord(record.scheduled_session)
-        ? record.scheduled_session
-        : isRecord(record.session)
-          ? record.session
-          : record;
-    const membership = isRecord(session.membership)
-        ? session.membership
-        : isRecord(record.membership)
-          ? record.membership
-          : null;
-    const user = membership && isRecord(membership.user) ? membership.user : null;
-    const team = isRecord(session.team)
-        ? session.team
-        : isRecord(record.team)
-          ? record.team
-          : null;
-
-    const id = readApiId(record.id) ?? readApiId(session.id);
-    const rawStatus =
-        readApiString(record.status) ??
-        readApiString(record.calculated_status);
-    if (!id || !rawStatus) {
-        throw invalidFeatureResponse("attendance", status);
-    }
-
-    const attendanceStatus = normalizeAttendanceStatus(rawStatus);
-    if (!attendanceStatus) {
-        throw invalidFeatureResponse("attendance", status);
-    }
-
-    const startsAt =
-        readApiString(session.starts_at) ?? readApiString(record.starts_at);
-    const localDate =
-        readApiString(session.local_date) ??
-        readApiString(record.local_date) ??
-        (startsAt ? startsAt.slice(0, 10) : null);
-    if (!localDate) {
-        throw invalidFeatureResponse("attendance", status);
-    }
-
-    const rawRole =
-        readApiString(membership?.role) ??
-        readApiString(session.role) ??
-        readApiString(record.role);
-
-    return {
-        id,
-        status: attendanceStatus,
-        rawStatus,
-        membershipId: readApiId(membership?.id),
-        memberId: readApiId(user?.id),
-        memberName:
-            readApiString(user?.name) ??
-            readApiString(record.member_name) ??
-            readApiString(record.user_name) ??
-            "",
-        memberRole: normalizeAttendanceRole(rawRole),
-        memberPhone:
-            readApiString(user?.phone) ??
-            readApiString(record.member_phone) ??
-            readApiString(record.phone) ??
-            null,
-        teamName:
-            readApiString(team?.name) ??
-            readApiString(record.team_name) ??
-            readApiString(session.team_name) ??
-            null,
-        scheduleName:
-            readApiString(session.schedule_name) ??
-            readApiString(record.schedule_name) ??
-            (isRecord(session.schedule)
-                ? readApiString(session.schedule.name)
-                : null),
-        localDate,
-        startsAt,
-        endsAt: readApiString(session.ends_at) ?? readApiString(record.ends_at),
-        timezone:
-            readApiString(session.timezone) ?? readApiString(record.timezone),
-        firstJoinAt:
-            readApiString(record.first_join_at) ??
-            readApiString(record.firstJoinAt),
-        lastLeaveAt:
-            readApiString(record.last_leave_at) ??
-            readApiString(record.lastLeaveAt),
-        countedLateSeconds:
-            readApiNumber(record.counted_late_seconds) ??
-            readApiNumber(record.countedLateSeconds) ??
-            0,
-        connectedSeconds:
-            readApiNumber(record.connected_seconds) ??
-            readApiNumber(record.connectedSeconds) ??
-            0,
-        disconnectedSeconds:
-            readApiNumber(record.disconnected_seconds) ??
-            readApiNumber(record.disconnectedSeconds) ??
-            0,
-        disconnectCount:
-            readApiNumber(record.disconnect_count) ??
-            readApiNumber(record.disconnectCount) ??
-            0,
-        earlyLeaveSeconds:
-            readApiNumber(record.early_leave_seconds) ??
-            readApiNumber(record.earlyLeaveSeconds) ??
-            0,
-        finalizedAt:
-            readApiString(record.finalized_at) ??
-            readApiString(record.finalizedAt),
-        corrected: readApiBoolean(record.corrected) ?? false,
-    };
-}
-
-export async function getOrganizationAttendanceRecords(
-    organizationId: string,
-    filters: AttendanceRecordFilters = {},
-): Promise<AttendanceRecordListResult> {
-    const query = new URLSearchParams();
-    appendQueryParam(query, "from", filters.from);
-    appendQueryParam(query, "to", filters.to);
-    if (filters.status && filters.status !== "all") {
-        query.set("status", filters.status === "ontime" ? "on_time" : filters.status);
-    }
-    if (filters.role && filters.role !== "all") {
-        query.set("role", filters.role);
-    }
-    const suffix = query.toString() ? `?${query.toString()}` : "";
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/attendance${suffix}`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const items = readApiListArray(payload, "attendance", response.status);
-    return {
-        items: items.map((item) => parseAttendanceRecord(item, response.status)),
-    };
-}
-
-export async function getOrganizationAttendanceDashboard(
-    organizationId: string,
-    filters: { from?: string; to?: string } = {},
-): Promise<AttendanceDashboardSummary> {
-    const query = new URLSearchParams();
-    appendQueryParam(query, "from", filters.from);
-    appendQueryParam(query, "to", filters.to);
-    const suffix = query.toString() ? `?${query.toString()}` : "";
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/attendance/dashboard${suffix}`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const root = assertApiRecord(
-        unwrapApiData(payload),
-        "attendance dashboard",
-        response.status,
-    );
-    if (!isRecord(root.totals)) {
-        throw invalidFeatureResponse("attendance dashboard", response.status);
-    }
-    const totals = root.totals;
-    const readTotal = (key: string, fallback = 0): number => {
-        const camelKey = key.replace(
-            /_([a-z])/g,
-            (_, letter: string) => letter.toUpperCase(),
-        );
-        return (
-            readApiNumber(totals[key]) ??
-            readApiNumber(totals[camelKey]) ??
-            fallback
-        );
-    };
-
-    const pendingReview =
-        readApiNumber(totals.pending_review) ??
-        readApiNumber(totals.pendingReview) ??
-        readApiNumber(totals.pending) ??
-        0;
-
-    const daysRaw = Array.isArray(root.days) ? root.days : [];
-    const teamsRaw = Array.isArray(root.teams) ? root.teams : [];
-
-    return {
-        from: readApiString(root.from),
-        to: readApiString(root.to),
-        totals: {
-            onTime: readTotal("on_time"),
-            late: readTotal("late"),
-            absent: readTotal("absent"),
-            partial: readTotal("partial"),
-            excused: readTotal("excused"),
-            pendingReview,
-            pending: pendingReview,
-            expected: readTotal("expected"),
-            punctualityRate:
-                readApiNumber(root.punctuality_rate) ??
-                readApiNumber(root.punctualityRate) ??
-                readApiNumber((totals as Record<string, unknown>).punctuality_rate) ??
-                readApiNumber((totals as Record<string, unknown>).punctualityRate),
-            attendanceRate:
-                readApiNumber(root.attendance_rate) ??
-                readApiNumber(root.attendanceRate) ??
-                readApiNumber((totals as Record<string, unknown>).attendance_rate) ??
-                readApiNumber((totals as Record<string, unknown>).attendanceRate),
-            avgCountedLateSeconds:
-                readApiNumber(root.avg_counted_late_seconds) ??
-                readApiNumber(root.avgCountedLateSeconds) ??
-                readApiNumber((totals as Record<string, unknown>).avg_counted_late_seconds) ??
-                readApiNumber((totals as Record<string, unknown>).avgCountedLateSeconds),
-        },
-        days: daysRaw.flatMap((item) => {
-            if (!isRecord(item)) return [];
-            const date = readApiString(item.date);
-            if (!date) return [];
-            return [
-                {
-                    date,
-                    onTime: readApiNumber(item.on_time) ?? readApiNumber(item.onTime) ?? 0,
-                    late: readApiNumber(item.late) ?? 0,
-                    absent: readApiNumber(item.absent) ?? 0,
-                    punctualityRate:
-                        readApiNumber(item.punctuality_rate) ??
-                        readApiNumber(item.punctualityRate),
-                },
-            ];
-        }),
-        teams: teamsRaw.flatMap((item) => {
-            if (!isRecord(item)) return [];
-            const id = readApiId(item.id);
-            const name = readApiString(item.name);
-            if (!id || !name) return [];
-            return [
-                {
-                    id,
-                    name,
-                    punctualityRate:
-                        readApiNumber(item.punctuality_rate) ??
-                        readApiNumber(item.punctualityRate),
-                },
-            ];
-        }),
-    };
-}
-
-export async function getOrganizationAttendanceExport(
-    organizationId: string,
-    filters: { from?: string; to?: string } = {},
-): Promise<string> {
-    const query = new URLSearchParams();
-    appendQueryParam(query, "from", filters.from);
-    appendQueryParam(query, "to", filters.to);
-    const suffix = query.toString() ? `?${query.toString()}` : "";
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/attendance/export${suffix}`,
-        { method: "GET", cache: "no-store" },
-    );
-    return response.text();
-}
-
-function parseCorrectionRequestParty(
-    value: unknown,
-): CorrectionRequestParty | null {
-    if (!isRecord(value)) return null;
-    const id = readApiId(value.id);
-    const name = readApiString(value.name);
-    if (!id || !name) return null;
-    return { id, name };
-}
-
-function parseCorrectionRequestAttendance(
-    value: unknown,
-): CorrectionRequestAttendanceSummary | null {
-    if (!isRecord(value)) return null;
-    const membership = isRecord(value.membership) ? value.membership : null;
-    const user = membership && isRecord(membership.user) ? membership.user : null;
-    const id = readApiId(value.id);
-    if (!id) return null;
-
-    return {
-        id,
-        scheduleName:
-            readApiString(value.schedule_name) ??
-            readApiString(value.scheduleName),
-        localDate: readApiString(value.local_date) ?? readApiString(value.localDate),
-        startsAt: readApiString(value.starts_at) ?? readApiString(value.startsAt),
-        endsAt: readApiString(value.ends_at) ?? readApiString(value.endsAt),
-        timezone: readApiString(value.timezone),
-        status: readApiString(value.status),
-        memberId: readApiId(user?.id),
-        memberName: readApiString(user?.name),
-        memberRole: readApiString(membership?.role),
-    };
-}
-
-function parseCorrectionRequestItem(
-    value: unknown,
-    status: number,
-): CorrectionRequestItem {
-    const record = assertApiRecord(value, "correction request", status);
-    const id = readApiId(record.id);
-    const requestStatus = readApiString(record.status);
-    if (!id || !requestStatus) {
-        throw invalidFeatureResponse("correction request", status);
-    }
-
-    const attendanceValue = isRecord(record.attendance)
-        ? record.attendance
-        : isRecord(record.attendance_session)
-          ? record.attendance_session
-          : null;
-
-    return {
-        id,
-        kind: readApiString(record.kind),
-        status: requestStatus,
-        reason: readApiString(record.reason) ?? "",
-        requestedBy: parseCorrectionRequestParty(record.requested_by),
-        attendance: parseCorrectionRequestAttendance(attendanceValue),
-        createdAt: readApiString(record.created_at) ?? readApiString(record.createdAt),
-        resolvedAt:
-            readApiString(record.resolved_at) ?? readApiString(record.resolvedAt),
-    };
-}
-
-export async function getOrganizationCorrectionRequests(
-    organizationId: string,
-    filters: { status?: string; attendanceSessionId?: string } = {},
-): Promise<CorrectionRequestListResult> {
-    const query = new URLSearchParams();
-    appendQueryParam(query, "status", filters.status);
-    appendQueryParam(
-        query,
-        "attendance_session_id",
-        filters.attendanceSessionId,
-    );
-    const suffix = query.toString() ? `?${query.toString()}` : "";
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/correction-requests${suffix}`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const items = readApiListArray(payload, "correction requests", response.status);
-    return {
-        items: items.map((item) =>
-            parseCorrectionRequestItem(item, response.status),
-        ),
-    };
-}
-
-export async function dismissOrganizationCorrectionRequest(
-    organizationId: string,
-    correctionRequestId: string,
-    input: Pick<DismissCorrectionRequestInput, "reason">,
-): Promise<CorrectionRequestItem | null> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/correction-requests/${encodeURIComponent(correctionRequestId)}/dismiss`,
-        {
-            method: "POST",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ reason: input.reason?.trim() || null }),
-        },
-    );
-    if (response.status === 204) {
-        return null;
-    }
-    const payload: unknown = await response.json().catch(() => null);
-    if (payload === null) {
-        throw invalidFeatureResponse("correction request dismissal", response.status);
-    }
-    return parseCorrectionRequestItem(
-        unwrapApiData(payload),
-        response.status,
-    );
-}
-
-export async function deleteOrganizationAttendanceHistory(
-    organizationId: string,
-): Promise<AttendanceCleanupSummary> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/attendance/history`,
-        { method: "DELETE", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const root = assertApiRecord(
-        unwrapApiData(payload),
-        "attendance cleanup",
-        response.status,
-    );
-    const sessions = readApiNumber(root.sessions);
-    const presence = readApiNumber(root.presence);
-    const events = readApiNumber(root.events);
-    const before = readApiString(root.before);
-    if (
-        sessions === null ||
-        presence === null ||
-        events === null ||
-        before === null
-    ) {
-        throw invalidFeatureResponse("attendance cleanup", response.status);
-    }
-    return { sessions, presence, events, before };
-}
-
-function parseReportWeekday(
-    value: unknown,
-    status: number,
-): ReportWeekday {
-    const parsed = readApiNumber(value);
-    if (
-        parsed === null ||
-        !Number.isInteger(parsed) ||
-        parsed < 1 ||
-        parsed > 7
-    ) {
-        throw invalidFeatureResponse("report settings", status);
-    }
-    return parsed as ReportWeekday;
-}
-
-function parseReportSendTime(value: unknown, status: number): string {
-    const text = readApiString(value);
-    if (!text || !/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(text)) {
-        throw invalidFeatureResponse("report settings", status);
-    }
-    return text.slice(0, 5);
-}
-
-function parseReportSettings(
-    payload: unknown,
-    status: number,
-): ReportSettings {
-    const root = assertApiRecord(
-        unwrapApiData(payload),
-        "report settings",
-        status,
-    );
-    const sendTime = parseReportSendTime(
-        root.send_time ?? root.sendTime,
-        status,
-    );
-    const weeklyDay = parseReportWeekday(
-        root.weekly_day ?? root.weeklyDay,
-        status,
-    );
-    return { sendTime, weeklyDay };
-}
-
-export async function getOrganizationReportSettings(
-    organizationId: string,
-): Promise<ReportSettings> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-settings`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    return parseReportSettings(payload, response.status);
-}
-
-export async function updateOrganizationReportSettings(
-    organizationId: string,
-    input: ReportSettingsInput,
-): Promise<ReportSettings> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-settings`,
-        {
-            method: "PUT",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                send_time: input.sendTime,
-                weekly_day: input.weeklyDay,
-            }),
-        },
-    );
-    if (response.status === 204) {
-        return input;
-    }
-    const payload: unknown = await response.json().catch(() => null);
-    if (payload === null) {
-        throw invalidFeatureResponse("report settings", response.status);
-    }
-    return parseReportSettings(payload, response.status);
-}
-
-function parseReportRecipient(
-    value: unknown,
-    status: number,
-): ReportRecipient {
-    const record = assertApiRecord(value, "report recipient", status);
-    const id = readApiId(record.id);
-    const email = readApiString(record.email);
-    const dailySummary = readApiBoolean(
-        record.daily_summary ?? record.dailySummary,
-    );
-    const weeklySummary = readApiBoolean(
-        record.weekly_summary ?? record.weeklySummary,
-    );
-    const alerts = readApiBoolean(record.alerts);
-    if (
-        !id ||
-        !email ||
-        dailySummary === null ||
-        weeklySummary === null ||
-        alerts === null
-    ) {
-        throw invalidFeatureResponse("report recipient", status);
-    }
-    return {
-        id,
-        email,
-        dailySummary,
-        weeklySummary,
-        alerts,
-    };
-}
-
-export async function getOrganizationReportRecipients(
-    organizationId: string,
-): Promise<ReportRecipient[]> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-recipients`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const items = readApiListArray(payload, "report recipients", response.status);
-    return items.map((item) => parseReportRecipient(item, response.status));
-}
-
-export async function createOrganizationReportRecipient(
-    organizationId: string,
-    input: ReportRecipientInput,
-): Promise<ReportRecipient> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-recipients`,
-        {
-            method: "POST",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                email: input.email,
-                daily_summary: input.dailySummary,
-                weekly_summary: input.weeklySummary,
-                alerts: input.alerts,
-            }),
-        },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    return parseReportRecipient(
-        unwrapApiData(payload),
-        response.status,
-    );
-}
-
-export async function updateOrganizationReportRecipient(
-    organizationId: string,
-    recipientId: string,
-    input: ReportRecipientInput,
-): Promise<ReportRecipient> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-recipients/${encodeURIComponent(recipientId)}`,
-        {
-            method: "PUT",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                email: input.email,
-                daily_summary: input.dailySummary,
-                weekly_summary: input.weeklySummary,
-                alerts: input.alerts,
-            }),
-        },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    return parseReportRecipient(
-        unwrapApiData(payload),
-        response.status,
-    );
-}
-
-export async function deleteOrganizationReportRecipient(
-    organizationId: string,
-    recipientId: string,
-): Promise<void> {
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-recipients/${encodeURIComponent(recipientId)}`,
-        { method: "DELETE", cache: "no-store" },
-    );
-    if (response.status !== 204) {
-        throw invalidFeatureResponse("report recipient deletion", response.status);
-    }
-}
-
-function parseReportDeliveryRecord(
-    value: unknown,
-    status: number,
-): ReportDeliveryRecord {
-    if (typeof value === "string") {
-        // The documented GET response is ambiguous (`string[]`). Keep raw
-        // strings displayable instead of fabricating structured fields.
-        return {
-            id: null,
-            kind: null,
-            status: null,
-            recipientEmail: null,
-            createdAt: null,
-            scheduledFor: null,
-            sentAt: null,
-            error: null,
-            raw: value,
-        };
-    }
-    const record = assertApiRecord(value, "report delivery", status);
-    const recipient = isRecord(record.recipient) ? record.recipient : null;
-    return {
-        id: readApiId(record.id),
-        kind:
-            readApiString(record.kind) ??
-            readApiString(record.report_kind),
-        status: readApiString(record.status),
-        recipientEmail:
-            readApiString(record.recipient_email) ??
-            readApiString(record.email) ??
-            (recipient ? readApiString(recipient.email) : null),
-        createdAt:
-            readApiString(record.created_at) ??
-            readApiString(record.createdAt),
-        scheduledFor:
-            readApiString(record.scheduled_for) ??
-            readApiString(record.scheduledFor),
-        sentAt:
-            readApiString(record.sent_at) ??
-            readApiString(record.delivered_at),
-        error:
-            readApiString(record.error) ??
-            readApiString(record.error_message),
-        raw: record,
-    };
-}
-
-export async function getOrganizationReportDeliveries(
-    organizationId: string,
-    filters: ReportDeliveryFilters = {},
-): Promise<ReportDeliveryListResult> {
-    const query = new URLSearchParams();
-    appendQueryParam(query, "kind", filters.kind);
-    appendQueryParam(query, "status", filters.status);
-    const suffix = query.toString() ? `?${query.toString()}` : "";
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/report-deliveries${suffix}`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const items = readApiListArray(payload, "report deliveries", response.status);
-    return {
-        items: items.map((item) =>
-            parseReportDeliveryRecord(item, response.status),
-        ),
-    };
-}
-
-function parseAuditLogEntry(value: unknown, status: number): AuditLogEntry {
-    if (typeof value === "string") {
-        return {
-            id: null,
-            action: null,
-            targetType: null,
-            targetId: null,
-            actorUserId: null,
-            createdAt: null,
-            raw: value,
-        };
-    }
-    if (!isRecord(value)) {
-        throw invalidFeatureResponse("audit logs", status);
-    }
-    return {
-        id: readApiId(value.id),
-        action: readApiString(value.action),
-        targetType:
-            readApiString(value.target_type) ??
-            readApiString(value.targetType),
-        targetId:
-            readApiString(value.target_id) ?? readApiString(value.targetId),
-        actorUserId:
-            readApiString(value.actor_user_id) ??
-            readApiString(value.actorUserId),
-        createdAt:
-            readApiString(value.created_at) ?? readApiString(value.createdAt),
-        raw: value,
-    };
-}
-
-export async function getOrganizationAuditLogs(
-    organizationId: string,
-    filters: AuditLogFilters = {},
-): Promise<AuditLogListResult> {
-    const query = new URLSearchParams();
-    appendQueryParam(query, "action", filters.action);
-    appendQueryParam(query, "target_type", filters.targetType);
-    appendQueryParam(query, "target_id", filters.targetId);
-    appendQueryParam(query, "actor_user_id", filters.actorUserId);
-    appendQueryParam(query, "from", filters.from);
-    appendQueryParam(query, "to", filters.to);
-    const suffix = query.toString() ? `?${query.toString()}` : "";
-    const { response } = await fetchAuth(
-        `/orgs/${encodeURIComponent(organizationId)}/audit-logs${suffix}`,
-        { method: "GET", cache: "no-store" },
-    );
-    const payload: unknown = await response.json().catch(() => null);
-    const items = readApiListArray(payload, "audit logs", response.status);
-    return {
-        items: items.map((item) => parseAuditLogEntry(item, response.status)),
-    };
 }
