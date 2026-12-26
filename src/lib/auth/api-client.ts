@@ -3051,7 +3051,7 @@ export async function setGuestMeetingHand(
         }),
     });
 
-    // The documented contract is `204 No Content` Ù?¤ never parse a JSON body.
+    // The documented contract is `204 No Content` â€” never parse a JSON body.
     if (response.status !== 204) {
         throw invalidOfficeResponse(response.status);
     }
@@ -3130,7 +3130,7 @@ export async function lowerOrganizationWorkspaceRoomMeetingHands(
         },
     );
 
-    // Documented contract is `204 No Content` Ù?¤ never parse a JSON body.
+    // Documented contract is `204 No Content` â€” never parse a JSON body.
     if (response.status !== 204) {
         throw invalidOfficeResponse(response.status);
     }

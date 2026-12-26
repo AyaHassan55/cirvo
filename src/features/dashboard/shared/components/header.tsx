@@ -1,9 +1,14 @@
-import { Bell, LogIn } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { LogIn } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 
-import type { DashboardHeader, DashboardUser } from "../config/types";
+import { NotificationsBell } from "@/features/dashboard/notifications/components/notifications-bell";
+
+import type {
+    DashboardHeader,
+    DashboardRole,
+    DashboardUser,
+} from "../config/types";
 import { MobileNavTrigger } from "./mobile-nav-trigger";
 import { SearchBox } from "./search-box";
 import { ThemeToggle } from "./theme-toggle";
@@ -12,6 +17,7 @@ import { UserMenu } from "./user-menu";
 interface HeaderProps {
     header: DashboardHeader;
     user: DashboardUser;
+    role: DashboardRole;
 }
 
 /** Chip tone styles (Figma: primary = Mentor, warning = Student). */
@@ -25,9 +31,7 @@ const chipDotToneClass: Record<"primary" | "warning", string> = {
     warning: "bg-[#F59E0B]",
 };
 
-export async function Header({ header, user }: HeaderProps) {
-    const t = await getTranslations("dashboard");
-
+export async function Header({ header, user, role }: HeaderProps) {
     const titleClassName =
         header.titleClassName ??
         "truncate text-20 font-bold leading-6 text-gray-950";
@@ -86,17 +90,7 @@ export async function Header({ header, user }: HeaderProps) {
             <div className="flex shrink-0 items-center gap-3 ">
                 <LanguageSwitcher />
                 <ThemeToggle />
-                <button
-                    type="button"
-                    aria-label={t("header.notifications")}
-                    className="relative hidden h-10 w-10 place-items-center rounded-[10px] border border-gray-200 bg-card text-dashboard-text-blue transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 lg:grid"
-                >
-                    <Bell aria-hidden className="h-5 w-5" strokeWidth={2} />
-                    <span
-                        aria-hidden
-                        className="absolute inset-e-1.75 top-2 h-2.25 w-2.25  rounded-full border-2 border-dashboard-on-color bg-error-600"
-                    />
-                </button>
+                <NotificationsBell role={role} />
                 <span
                     aria-hidden
                     className="hidden h-7 w-px bg-dashboard-border lg:block"

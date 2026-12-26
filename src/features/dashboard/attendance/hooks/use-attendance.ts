@@ -5,7 +5,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
     getAttendanceDashboard,
     getAttendanceRecords,
-} from "../api/attendance";
+} from "../api/actions";
 import type { AttendanceRecordFilters } from "../types";
 import { AttendanceRequestError } from "../utils/attendance";
 import { attendanceKeys } from "./query-keys";

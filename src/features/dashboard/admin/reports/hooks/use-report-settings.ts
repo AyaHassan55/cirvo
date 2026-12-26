@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import {
     getReportSettings,
     updateReportSettings,
-} from "../api/reports";
+} from "../api/actions";
 import type { ReportSettingsInput } from "../types";
 import { getReportsErrorMessage, ReportsRequestError } from "../utils/reports";
 import { reportsKeys } from "./query-keys";

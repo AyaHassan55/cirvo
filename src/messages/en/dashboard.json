@@ -48,6 +48,7 @@
         "searchShortcut": "⌘K",
         "themeToggle": "Toggle dark mode",
         "notifications": "Notifications",
+        "notificationsUnread": "Notifications, {count} unread",
         "enterOffice": "Enter office",
         "openMenu": "Open navigation menu",
         "closeMenu": "Close navigation menu"
@@ -698,6 +699,75 @@
             "notFound": "The requested conversation was not found.",
             "retry": "Try again",
             "retrying": "Retrying..."
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "markAllRead": "Mark all read",
+        "loading": "Loading…",
+        "empty": "You’re all caught up.",
+        "loadingLabel": "Loading notifications",
+        "someone": "Someone",
+        "unknown": "Notification",
+        "feedback": {
+            "loadFailed": "Unable to load notifications. Please try again.",
+            "markReadFailed": "Unable to update notifications. Please try again.",
+            "validation": "Please check the notification details.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You do not have permission to view notifications.",
+            "rateLimited": "Too many requests. Please try again shortly.",
+            "networkError": "Network error. Please check your connection and try again.",
+            "noOrganization": "No organization is linked to this account.",
+            "notFound": "The requested notifications were not found.",
+            "retry": "Try again",
+            "retrying": "Retrying..."
+        },
+        "messages": {
+            "yourSchedule": "Your schedule",
+            "newSchedule": "New schedule: {name}",
+            "scheduleRemoved": "{name} was removed from your schedule",
+            "scheduleChanged": "{name} changed",
+            "whatCancelled": "{what} was cancelled",
+            "whatNoSessions": "{what}: no sessions",
+            "attendanceCorrected": "Your attendance on {date} was corrected to {status}",
+            "correctionReviewRequested": "{student} asked for a review of their attendance on {date}",
+            "correctionEditRequested": "{by} asked to edit {student}’s attendance on {date}",
+            "reviewApplied": "Your review request on {date} was applied",
+            "reviewDismissed": "Your review request on {date} was dismissed",
+            "editApplied": "Your edit request for {student} on {date} was applied",
+            "editDismissed": "Your edit request for {student} on {date} was dismissed",
+            "lateWithMinutes": "{student} is {minutes} min late for {schedule}",
+            "late": "{student} is late for {schedule}",
+            "theirSession": "their session",
+            "guestWaitingWithRoom": "{guest} is waiting to join {room}",
+            "guestWaiting": "{guest} is waiting to join",
+            "recordingUploaded": "Recording of {room} is in Google Drive",
+            "recordingFailed": "Recording of {room} could not upload",
+            "recordingStorageFull": "Recording of {room} stopped: the plan’s recording storage is full",
+            "paymentReminder": "Pay invoice {number} by {date} to keep your plan",
+            "invoiceDue": "Invoice {number} for {amount} is due",
+            "paymentFailed": "The payment for invoice {number} did not go through",
+            "supportAccessRequested": "{name} from platform support asks for read-only access for {hours} h: {reason}",
+            "billingDowngraded": "The renewal was not paid, so the organization is on the free Starter plan",
+            "message": "{sender}: {preview}",
+            "messageWithCount": "{sender} ({count} new): {preview}"
+        },
+        "kinds": {
+            "holiday": "Holiday",
+            "leave": "Leave",
+            "exception": "Exception",
+            "absence": "Absence"
+        },
+        "statuses": {
+            "on_time": "on time",
+            "ontime": "on time",
+            "present": "present",
+            "late": "late",
+            "absent": "absent",
+            "excused": "excused",
+            "partial": "partial",
+            "pending": "pending review",
+            "pending_review": "pending review"
         }
     }
 }

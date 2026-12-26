@@ -48,6 +48,7 @@
         "searchShortcut": "⌘K",
         "themeToggle": "تبديل الوضع الداكن",
         "notifications": "الإشعارات",
+        "notificationsUnread": "الإشعارات، {count} غير مقروء",
         "enterOffice": "دخول المكتب",
         "openMenu": "فتح قائمة التنقل",
         "closeMenu": "إغلاق قائمة التنقل"
@@ -693,6 +694,75 @@
             "notFound": "المحادثة المطلوبة غير موجودة.",
             "retry": "حاول مرة أخرى",
             "retrying": "جارٍ إعادة المحاولة..."
+        }
+    },
+    "notifications": {
+        "title": "الإشعارات",
+        "markAllRead": "تعليم الكل كمقروء",
+        "loading": "جارٍ التحميل…",
+        "empty": "لا توجد إشعارات جديدة.",
+        "loadingLabel": "جارٍ تحميل الإشعارات",
+        "someone": "شخص ما",
+        "unknown": "إشعار",
+        "feedback": {
+            "loadFailed": "تعذّر تحميل الإشعارات. حاول مرة أخرى.",
+            "markReadFailed": "تعذّر تحديث حالة الإشعارات. حاول مرة أخرى.",
+            "validation": "يرجى التحقق من تفاصيل الإشعار.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك صلاحية لعرض الإشعارات.",
+            "rateLimited": "طلبات كثيرة جدًا. حاول مرة أخرى بعد قليل.",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بهذا الحساب.",
+            "notFound": "الإشعارات المطلوبة غير موجودة.",
+            "retry": "حاول مرة أخرى",
+            "retrying": "جارٍ إعادة المحاولة..."
+        },
+        "messages": {
+            "yourSchedule": "جدولك",
+            "newSchedule": "جدول جديد: {name}",
+            "scheduleRemoved": "تمت إزالة {name} من جدولك",
+            "scheduleChanged": "تم تغيير {name}",
+            "whatCancelled": "تم إلغاء {what}",
+            "whatNoSessions": "{what}: لا توجد جلسات",
+            "attendanceCorrected": "تم تصحيح حضورك يوم {date} إلى {status}",
+            "correctionReviewRequested": "طلب {student} مراجعة حضوره يوم {date}",
+            "correctionEditRequested": "طلب {by} تعديل حضور {student} يوم {date}",
+            "reviewApplied": "تم تطبيق طلب المراجعة الخاص بك يوم {date}",
+            "reviewDismissed": "تم تجاهل طلب المراجعة الخاص بك يوم {date}",
+            "editApplied": "تم تطبيق طلب التعديل الخاص بك لـ {student} يوم {date}",
+            "editDismissed": "تم تجاهل طلب التعديل الخاص بك لـ {student} يوم {date}",
+            "lateWithMinutes": "{student} متأخر {minutes} د عن {schedule}",
+            "late": "{student} متأخر عن {schedule}",
+            "theirSession": "جلسته",
+            "guestWaitingWithRoom": "{guest} ينتظر الانضمام إلى {room}",
+            "guestWaiting": "{guest} ينتظر الانضمام",
+            "recordingUploaded": "تسجيل {room} موجود في Google Drive",
+            "recordingFailed": "تعذّر رفع تسجيل {room}",
+            "recordingStorageFull": "توقف تسجيل {room}: امتلأت مساحة التسجيلات في الخطة",
+            "paymentReminder": "ادفع الفاتورة {number} قبل {date} للاحتفاظ بخطتك",
+            "invoiceDue": "الفاتورة {number} بمبلغ {amount} مستحقة",
+            "paymentFailed": "لم تتم عملية دفع الفاتورة {number}",
+            "supportAccessRequested": "يطلب {name} من دعم المنصة وصولًا للقراءة فقط لمدة {hours} س: {reason}",
+            "billingDowngraded": "لم يتم دفع التجديد، لذا أصبحت المؤسسة على خطة Starter المجانية",
+            "message": "{sender}: {preview}",
+            "messageWithCount": "{sender} ({count} جديدة): {preview}"
+        },
+        "kinds": {
+            "holiday": "عطلة",
+            "leave": "إجازة",
+            "exception": "استثناء",
+            "absence": "غياب"
+        },
+        "statuses": {
+            "on_time": "في الموعد",
+            "ontime": "في الموعد",
+            "present": "حاضر",
+            "late": "متأخر",
+            "absent": "غائب",
+            "excused": "بعذر",
+            "partial": "جزئي",
+            "pending": "بانتظار المراجعة",
+            "pending_review": "بانتظار المراجعة"
         }
     }
 }
