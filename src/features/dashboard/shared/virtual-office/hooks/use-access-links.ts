@@ -86,11 +86,7 @@ export function useAcceptAccessLink(token: string) {
             // based on the link type and backend response
         },
         onError: () => {
-            toast({
-                title: "Error",
-                description: "Failed to accept access link",
-                variant: "destructive",
-            });
+            toast.error("Failed to accept access link");
         },
     });
 }

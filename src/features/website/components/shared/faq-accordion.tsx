@@ -22,8 +22,9 @@ interface FAQAccordionProps {
 export function FAQAccordion({ items }: FAQAccordionProps) {
     return (
         <Accordion
-            multiple={false}
-            defaultValue={["item-0"]}
+            type="single"
+            collapsible
+            defaultValue="item-0"
             className="mx-auto w-full max-w-[760px] gap-2"
         >
             {items.map((item, index) => (

@@ -24,23 +24,20 @@ export function useGuestState() {
                     expires_at: "",
                 };
             }
-            // The guest session auth already fetches the guest state,
-            // but we need to extract the relevant fields.
-            // The actual guest state is available through the office context.
-            // For now, return a minimal state based on session.
+            // The guest session auth already resolves the authenticated
+            // credential. The detailed guest state is loaded from the office
+            // context once the guest is admitted.
             return {
-                status: session.status ?? "waiting" as const,
-                organization: session.organization
-                    ? { id: session.organization.id, name: session.organization.name }
-                    : null,
-                room: session.room ?? null,
-                permissions: session.permissions ?? {
+                status: "waiting" as const,
+                organization: null,
+                room: null,
+                permissions: {
                     microphone: false,
                     camera: false,
                     screen_share: false,
                     chat: false,
                 },
-                expires_at: session.expires_at ?? "",
+                expires_at: "",
             };
         },
         retry: false,

@@ -9,6 +9,10 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import { QueryProvider } from "@/providers/query-provider";
 import { Toaster } from "@/components/ui/sonner";
 
+// The whole localized app reads auth/session cookies during render.
+// Keep blocking navigation enabled until routes are migrated to streaming shells.
+export const instant = false;
+
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
   variable: "--font-alexandria",
