@@ -649,19 +649,50 @@
         "directMessages": "الرسائل المباشرة",
         "inputPlaceholder": "اكتب رسالة...",
         "send": "إرسال",
+        "sending": "جارٍ الإرسال...",
         "empty": "لا توجد رسائل حتى الآن. ابدأ المحادثة.",
-        "mock": {
-            "channels": {
-                "general": "عام",
-                "frontend": "فرونت إند",
-                "mentors": "المنتورز"
-            },
-            "messages": {
-                "general1": "مساء الخير يا جماعة، Studio A جاهز لاجتماع المتابعة.",
-                "general2": "أنا في الطريق، جاي حالًا 🚶🏻",
-                "general3": "تم نقل ساعات دعم الباك إند إلى الـ Lounge اليوم.",
-                "general4": "تمام، هجيلك بعد السيشن."
-            }
+        "loadingConversations": "جارٍ تحميل المحادثات...",
+        "selectConversation": "اختر محادثة",
+        "selectConversationHint": "اختر محادثة من القائمة أو ابدأ رسالة مباشرة جديدة.",
+        "conversationsLoadErrorTitle": "تعذّر تحميل المحادثات",
+        "messagesLoadErrorTitle": "تعذّر تحميل الرسائل",
+        "unknownSender": "عضو في المؤسسة",
+        "newConversation": "رسالة مباشرة جديدة",
+        "noDirectMessages": "لا توجد رسائل مباشرة حتى الآن.",
+        "newConversationTitle": "رسالة مباشرة جديدة",
+        "newConversationDescription": "اختر عضوًا نشطًا في المؤسسة لبدء محادثة مباشرة.",
+        "searchMembers": "ابحث بين الأعضاء النشطين...",
+        "noActiveMembers": "لا يوجد أعضاء نشطون متاحون.",
+        "noMatchingMembers": "لا يوجد أعضاء نشطون مطابقون لبحثك.",
+        "selectMember": "اختر عضوًا",
+        "cancel": "إلغاء",
+        "startingConversation": "جارٍ البدء...",
+        "startConversation": "بدء المحادثة",
+        "conversationKinds": {
+            "general": "عام",
+            "mentors": "المنتورز",
+            "team": "الفريق",
+            "room": "الغرفة",
+            "direct": "محادثة مباشرة"
+        },
+        "feedback": {
+            "loadFailed": "تعذّر تحميل المحادثات. حاول مرة أخرى.",
+            "messagesLoadFailed": "تعذّر تحميل الرسائل. حاول مرة أخرى.",
+            "membersLoadFailed": "تعذّر تحميل الأعضاء. حاول مرة أخرى.",
+            "sendFailed": "تعذّر إرسال الرسالة. حاول مرة أخرى.",
+            "createFailed": "تعذّر بدء المحادثة. حاول مرة أخرى.",
+            "conversationReady": "المحادثة جاهزة.",
+            "createdSelectFromList": "تم إنشاء المحادثة. اخترها من القائمة لفتحها.",
+            "validation": "يرجى التحقق من تفاصيل الرسالة.",
+            "messageTooLong": "يمكن أن تصل الرسالة إلى 2000 حرف كحد أقصى.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
+            "rateLimited": "طلبات كثيرة جدًا. حاول مرة أخرى بعد قليل.",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بهذا الحساب.",
+            "notFound": "المحادثة المطلوبة غير موجودة.",
+            "retry": "حاول مرة أخرى",
+            "retrying": "جارٍ إعادة المحاولة..."
         }
     }
 }

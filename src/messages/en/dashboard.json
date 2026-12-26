@@ -654,19 +654,50 @@
         "directMessages": "Direct messages",
         "inputPlaceholder": "Write a message...",
         "send": "Send",
+        "sending": "Sending...",
         "empty": "No messages yet. Start the conversation.",
-        "mock": {
-            "channels": {
-                "general": "general",
-                "frontend": "Frontend",
-                "mentors": "Mentors"
-            },
-            "messages": {
-                "general1": "Good evening everyone, Studio A is open for the standup.",
-                "general2": "On my way, walking over now 🚶🏻",
-                "general3": "Backend office hours moved to the Lounge today.",
-                "general4": "Okay, I'll come to you after the session."
-            }
+        "loadingConversations": "Loading conversations...",
+        "selectConversation": "Select a conversation",
+        "selectConversationHint": "Choose a conversation from the list or start a new direct message.",
+        "conversationsLoadErrorTitle": "Unable to load conversations",
+        "messagesLoadErrorTitle": "Unable to load messages",
+        "unknownSender": "Organization member",
+        "newConversation": "New direct message",
+        "noDirectMessages": "No direct messages yet.",
+        "newConversationTitle": "New direct message",
+        "newConversationDescription": "Choose an active organization member to start a direct conversation.",
+        "searchMembers": "Search active members...",
+        "noActiveMembers": "No active members available.",
+        "noMatchingMembers": "No active members match your search.",
+        "selectMember": "Select a member",
+        "cancel": "Cancel",
+        "startingConversation": "Starting...",
+        "startConversation": "Start conversation",
+        "conversationKinds": {
+            "general": "General",
+            "mentors": "Mentors",
+            "team": "Team",
+            "room": "Room",
+            "direct": "Direct message"
+        },
+        "feedback": {
+            "loadFailed": "Unable to load conversations. Please try again.",
+            "messagesLoadFailed": "Unable to load messages. Please try again.",
+            "membersLoadFailed": "Unable to load members. Please try again.",
+            "sendFailed": "Unable to send the message. Please try again.",
+            "createFailed": "Unable to start the conversation. Please try again.",
+            "conversationReady": "Conversation is ready.",
+            "createdSelectFromList": "Conversation created. Select it from the list to open it.",
+            "validation": "Please check the message details.",
+            "messageTooLong": "Messages can be up to 2000 characters.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You do not have permission to perform this action.",
+            "rateLimited": "Too many requests. Please try again shortly.",
+            "networkError": "Network error. Please check your connection and try again.",
+            "noOrganization": "No organization is linked to this account.",
+            "notFound": "The requested conversation was not found.",
+            "retry": "Try again",
+            "retrying": "Retrying..."
         }
     }
 }
