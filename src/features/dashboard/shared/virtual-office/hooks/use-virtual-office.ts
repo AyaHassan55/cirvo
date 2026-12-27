@@ -36,6 +36,12 @@ import {
     useMemberWorldTokenRequest,
 } from "./use-office-tokens";
 import { useWorldConnection } from "./use-world-connection";
+import {
+    useStartRecording,
+} from "@/features/dashboard/recordings/hooks/use-start-recording";
+import {
+    useStopRecording,
+} from "@/features/dashboard/recordings/hooks/use-stop-recording";
 
 interface UseVirtualOfficeOptions {
     kind: "member" | "guest";
@@ -103,6 +109,20 @@ export function useVirtualOffice({
     const [hostControlPending, setHostControlPending] = useState(false);
     const [resetKey, setResetKey] = useState(0);
 
+    // ------------------------------------------------------------------
+    // Recording state
+    // ------------------------------------------------------------------
+    const [recordingDialogOpen, setRecordingDialogOpen] = useState(false);
+    const [recordingConsentGiven, setRecordingConsentGiven] = useState(false);
+    const [activeRecordingId, setActiveRecordingId] = useState<string | null>(
+        null,
+    );
+    const [pendingRecordingRoom, setPendingRecordingRoom] = useState<{
+        workspaceId: string;
+        roomId: string;
+        roomName: string;
+    } | null>(null);
+
     const worldStartedKeyRef = useRef<string | null>(null);
     const mediaAutoJoinKeyRef = useRef<string | null>(null);
     const mediaActionRef = useRef(false);
@@ -120,6 +140,12 @@ export function useVirtualOffice({
     const hostMuteMutation = useHostMuteRequest();
     const hostScreenShareMutation = useHostScreenShareRequest();
     const hostLowerHandsMutation = useHostLowerHandsRequest();
+
+    // ------------------------------------------------------------------
+    // Recording mutations
+    // ------------------------------------------------------------------
+    const startRecordingMutation = useStartRecording();
+    const stopRecordingMutation = useStopRecording();
 
     const acquireWorldToken = useCallback(async () => {
         if (kind === "guest") {
@@ -634,6 +660,78 @@ export function useVirtualOffice({
     ]);
 
     // ------------------------------------------------------------------
+    // Recording
+    // ------------------------------------------------------------------
+    const canStartOfficeRecording = useMemo(
+        () =>
+            !isGuest &&
+            !leftOffice &&
+            !sessionExpired &&
+            Boolean(memberContext?.canManageMeeting) &&
+            world.phase === "connected" &&
+            effectiveRoomId !== null &&
+            currentRoom?.recordingAllowed !== false,
+        [
+            isGuest,
+            leftOffice,
+            sessionExpired,
+            memberContext?.canManageMeeting,
+            world.phase,
+            effectiveRoomId,
+            currentRoom?.recordingAllowed,
+        ],
+    );
+
+    const isOfficeRecording =
+        pendingRecordingRoom !== null ||
+        startRecordingMutation.isPending ||
+        stopRecordingMutation.isPending;
+
+    const handleStartOfficeRecording = useCallback(() => {
+        if (!canStartOfficeRecording || !effectiveRoomId || !memberWorkspaceId) return;
+        const room = currentRoom;
+        if (!room) return;
+        setPendingRecordingRoom({
+            workspaceId: memberWorkspaceId,
+            roomId: room.id,
+            roomName: room.name,
+        });
+        setRecordingConsentGiven(false);
+        setRecordingDialogOpen(true);
+    }, [
+        canStartOfficeRecording,
+        effectiveRoomId,
+        memberWorkspaceId,
+        currentRoom,
+    ]);
+
+    const handleConfirmStartOfficeRecording = useCallback(async () => {
+        if (!pendingRecordingRoom || !recordingConsentGiven) return;
+        try {
+            const result = await startRecordingMutation.startRecording({
+                workspaceId: pendingRecordingRoom.workspaceId,
+                roomId: pendingRecordingRoom.roomId,
+            });
+            setActiveRecordingId(result.id);
+            setRecordingDialogOpen(false);
+            setPendingRecordingRoom(null);
+            setRecordingConsentGiven(false);
+        } catch {
+            // Error toast already shown by the hook
+        }
+    }, [pendingRecordingRoom, recordingConsentGiven, startRecordingMutation]);
+
+    const handleStopOfficeRecording = useCallback(async () => {
+        if (!activeRecordingId) return;
+        try {
+            await stopRecordingMutation.stopRecording(activeRecordingId);
+            setActiveRecordingId(null);
+        } catch {
+            // Error toast already shown by the hook
+        }
+    }, [activeRecordingId, stopRecordingMutation]);
+
+    // ------------------------------------------------------------------
     // Guest admission, leave / rejoin, retry
     // ------------------------------------------------------------------
     const checkGuestAdmission = useCallback(() => {
@@ -958,6 +1056,21 @@ export function useVirtualOffice({
               cancel: cancelLeave,
               confirm: confirmLeave,
               rejoin,
+          },
+          recording: {
+              isPending:
+                  startRecordingMutation.isPending ||
+                  stopRecordingMutation.isPending,
+              activeRecordingId,
+              canStart: canStartOfficeRecording,
+              isActive: activeRecordingId !== null,
+              start: handleStartOfficeRecording,
+              confirmStart: handleConfirmStartOfficeRecording,
+              stop: handleStopOfficeRecording,
+              dialogOpen: recordingDialogOpen,
+              consentGiven: recordingConsentGiven,
+              setConsentGiven: setRecordingConsentGiven,
+              pendingRoom: pendingRecordingRoom,
           },
     };
 }

@@ -614,8 +614,36 @@
         "drive": {
             "title": "Google Drive، متصل",
             "connected": "متصل",
+            "disconnected": "غير متصل",
+            "error": "خطأ في الاتصال",
             "changeFolder": "تغيير المجلد",
-            "disconnect": "قطع الاتصال"
+            "disconnect": "قطع الاتصال",
+            "connect": "اتصال",
+            "folderNotSet": "لم يتم تعيين مجلد",
+            "connectionError": "تعذّر الاتصال بـ Drive.",
+            "connectedAt": "تم الاتصال في {date}",
+            "connectFolder": "اختيار المجلد",
+            "connectFolderDescription": "أدخل اسم المجلد في Drive الذي ستُرفع إليه التسجيلات.",
+            "disconnectTitle": "قطع اتصال Google Drive؟",
+            "disconnectDescription": "لن تُرفع التسجيلات تلقائيًا بعد الآن. الملفات الموجودة بالفعل في Drive تظل كما هي.",
+            "folderNamePlaceholder": "اسم المجلد (أقصى 120 حرفًا)",
+            "openInDrive": "فتح في Drive"
+        },
+        "calendar": {
+            "title": "Google Calendar",
+            "connected": "متصل",
+            "disconnected": "غير متصل",
+            "error": "خطأ في الاتصال",
+            "connectionError": "تعذّر الاتصال بـ Calendar.",
+            "connectedAt": "تم الاتصال في {date}",
+            "lastSyncedAt": "آخر مزامنة في {date}",
+            "connect": "اتصال",
+            "connectTitle": "اتصال بـ Google Calendar",
+            "connectDescription": "سجل الدخول إلى Google لمزامنة تقويمك مع Cirvo.",
+            "disconnect": "قطع الاتصال",
+            "disconnectTitle": "قطع اتصال Google Calendar؟",
+            "disconnectDescription": "لن يتزامن تقويمك مع Cirvo بعد الآن. هذا لا يؤثر على Google Drive.",
+            "openInCalendar": "فتح في التقويم"
         },
         "columns": {
             "session": "الجلسة",
@@ -625,20 +653,118 @@
             "upload": "الرفع"
         },
         "status": {
+            "recording": "يتم التسجيل",
+            "ready": "جاهز",
+            "failed": "فشل",
             "uploaded": "تم الرفع",
             "uploading": "جارٍ الرفع",
             "retrying": "إعادة المحاولة",
+            "queued": "في الانتظار",
+            "unknown": "غير معروفة"
+        },
+        "uploadStatus": {
+            "pending": "في الانتظار",
+            "uploading": "جارٍ الرفع",
+            "uploaded": "تم الرفع",
+            "retrying": "إعادة المحاولة",
             "failed": "فشل",
-            "queued": "في الانتظار"
+            "unknown": "غير معروفة"
         },
         "actions": {
+            "details": "التفاصيل",
             "openInDrive": "فتح في Drive",
-            "retryUpload": "إعادة الرفع"
+            "stop": "إيقاف",
+            "retryUpload": "إعادة الرفع",
+            "delete": "حذف"
         },
         "table": {
             "progressPct": "{pct}%",
             "retryNote": "المحاولة {attempt} من {max}، التالية خلال {seconds} ث",
-            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة."
+            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة.",
+            "empty": "لا توجد تسجيلات."
+        },
+        "filter": {
+            "all": "الكل",
+            "searchPlaceholder": "البحث عن الجلسات…",
+            "statusLabel": "الحالة",
+            "statusPlaceholder": "كل الحالات",
+            "uploadStatusLabel": "حالة الرفع",
+            "uploadStatusPlaceholder": "كل حالات الرفع",
+            "fromPlaceholder": "من",
+            "toPlaceholder": "إلى",
+            "reset": "إعادة ضبط المرشحات"
+        },
+        "pagination": {
+            "summary": "يتم عرض {from} إلى {to} من أصل {total} تسجيل"
+        },
+        "startDialog": {
+            "title": "بدء التسجيل",
+            "description": "بدء تسجيل الجلسة “{room}”. سيتم إبلاغ المشاركين قبل بدء التسجيل.",
+            "consent": "أوافق على أنه تم إعلام المشاركين بهذا التسجيل.",
+            "consentNote": "الموافقة الصريحة مطلوبة قبل بدء أي تسجيل.",
+            "confirm": "بدء التسجيل"
+        },
+        "stopDialog": {
+            "title": "إيقاف التسجيل",
+            "description": "إيقاف التسجيل الخاص بـ “{session}”. سيُرفع التسجيل إلى Google Drive تلقائيًا.",
+            "confirm": "إيقاف التسجيل"
+        },
+        "deleteDialog": {
+            "title": "حذف التسجيل",
+            "description": "احذف “{session}” من التطبيق ومن Google Drive. لا يمكن التراجع عن هذا الإجراء.",
+            "confirm": "حذف"
+        },
+        "details": {
+            "title": "تفاصيل التسجيل",
+            "status": "الحالة",
+            "uploadStatus": "حالة الرفع",
+            "duration": "المدة",
+            "size": "الحجم",
+            "host": "المضيف",
+            "room": "الغرفة",
+            "driveLink": "رابط Drive",
+            "openInDrive": "فتح في Drive",
+            "transcript": "النص المنسوخ",
+            "transcriptError": "خطأ في النسخ"
+        },
+        "unknownSession": "جلسة",
+        "feedback": {
+            "loadFailed": "تعذّر تحميل التسجيلات.",
+            "loadErrorTitle": "تعذّر تحميل التسجيلات",
+            "startFailed": "تعذّر بدء التسجيل.",
+            "stopFailed": "تعذّر إيقاف التسجيل.",
+            "retryFailed": "تعذّر إعادة رفع التسجيل.",
+            "deleteFailed": "تعذّر حذف التسجيل.",
+            "driveLoadFailed": "تعذّر تحميل حالة اتصال Drive.",
+            "driveConnectFailed": "تعذّر الاتصال بـ Google Drive.",
+            "driveDisconnectFailed": "تعذّر قطع اتصال Google Drive.",
+            "calendarLoadFailed": "تعذّر تحميل حالة اتصال Calendar.",
+            "calendarConnectFailed": "تعذّر الاتصال بـ Google Calendar.",
+            "calendarDisconnectFailed": "تعذّر قطع اتصال Google Calendar.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
+            "rateLimited": "طلبات كثيرة جداً. يرجى المحاولة لاحقاً.",
+            "networkError": "حدثت مشكلة في الاتصال بالشبكة. يرجى المحاولة مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+            "notFound": "لم يتم العثور على التسجيل المطلوب.",
+            "validation": "يرجى التحقق من التفاصيل المقدمة.",
+            "invalidResponse": "أعادت الخدمة استجابة غير متوقعة.",
+            "serverError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+            "started": "بدأ التسجيل.",
+            "stopped": "توقف التسجيل.",
+            "retryStarted": "بدأت إعادة الرفع.",
+            "deleted": "تم حذف التسجيل.",
+            "connecting": "جارٍ الاتصال…",
+            "disconnecting": "جارٍ قطع الاتصال…",
+            "starting": "جارٍ البدء…",
+            "stopping": "جارٍ الإيقاف…",
+            "deleting": "جارٍ الحذف…",
+            "refetching": "جارٍ التحديث…",
+            "driveConnected": "تم الاتصال بـ Google Drive.",
+            "calendarConnected": "تم الاتصال بـ Google Calendar.",
+            "driveDisconnected": "تم قطع اتصال Google Drive.",
+            "calendarDisconnected": "تم قطع اتصال Google Calendar.",
+            "startFromOffice": "ابدأ التسجيل من المكتب الافتراضي عند دخول غرفة."
         }
     },
     "messages": {

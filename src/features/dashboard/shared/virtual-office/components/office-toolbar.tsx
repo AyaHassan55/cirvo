@@ -9,6 +9,7 @@ import {
     MicOff,
     MonitorUp,
     ShieldCheck,
+    StopCircle,
     Video,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -37,6 +38,11 @@ interface OfficeToolbarProps {
     onToggleScreenShare: () => void;
     onToggleHand: () => void;
     onOpenHostControls: () => void;
+    isRecording?: boolean;
+    recordingCanStart?: boolean;
+    recordingPending?: boolean;
+    onStartRecording?: () => void;
+    onStopRecording?: () => void;
 }
 
 export function OfficeToolbar({
@@ -56,6 +62,11 @@ export function OfficeToolbar({
     onToggleScreenShare,
     onToggleHand,
     onOpenHostControls,
+    isRecording = false,
+    recordingCanStart = false,
+    recordingPending = false,
+    onStartRecording,
+    onStopRecording,
 }: OfficeToolbarProps) {
     const t = useTranslations("dashboardCommon.virtualOffice.toolbar");
 
@@ -122,15 +133,41 @@ export function OfficeToolbar({
                 <MonitorUp size={18} aria-hidden />
             </button>
 
-            {/* Recording is not part of the current office backend contract. */}
             <button
                 type="button"
-                disabled
-                aria-label={t("recordingUnavailable")}
-                title={t("recordingUnavailable")}
-                className={buttonClass}
+                onClick={
+                    isRecording
+                        ? onStopRecording
+                        : onStartRecording
+                }
+                disabled={
+                    !recordingCanStart ||
+                    recordingPending ||
+                    (isRecording && !onStopRecording)
+                }
+                aria-label={
+                    isRecording
+                        ? t("stopRecording")
+                        : recordingCanStart
+                          ? t("record")
+                          : t("recordingUnavailable")
+                }
+                aria-pressed={isRecording}
+                title={
+                    !recordingCanStart
+                        ? t("recordingUnavailable")
+                        : undefined
+                }
+                className={cn(
+                    buttonClass,
+                    isRecording && "bg-red-500 hover:bg-red-600",
+                )}
             >
-                <Video size={18} aria-hidden />
+                {isRecording ? (
+                    <StopCircle size={18} aria-hidden />
+                ) : (
+                    <Video size={18} aria-hidden />
+                )}
             </button>
 
             <button
