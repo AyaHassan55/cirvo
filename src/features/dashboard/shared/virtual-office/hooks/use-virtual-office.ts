@@ -682,11 +682,6 @@ export function useVirtualOffice({
         ],
     );
 
-    const isOfficeRecording =
-        pendingRecordingRoom !== null ||
-        startRecordingMutation.isPending ||
-        stopRecordingMutation.isPending;
-
     const handleStartOfficeRecording = useCallback(() => {
         if (!canStartOfficeRecording || !effectiveRoomId || !memberWorkspaceId) return;
         const room = currentRoom;

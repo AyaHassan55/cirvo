@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
 
 import { getRecording } from "../api/actions";
 import type { RecordingResource } from "../types";
@@ -12,8 +11,6 @@ export function useRecording(
     organizationId: string,
     recordingId: string,
 ) {
-    const t = useTranslations("dashboard.recordings.feedback");
-
     return useQuery({
         queryKey: recordingKeys.detail(organizationId, recordingId),
         queryFn: async (): Promise<RecordingResource> => {

@@ -17,8 +17,6 @@ import {
 import { recordingKeys } from "./queryKeys";
 
 export function useCalendar(organizationId: string) {
-    const t = useTranslations("dashboard.recordings.feedback");
-
     return useQuery({
         queryKey: recordingKeys.calendar(organizationId),
         queryFn: async (): Promise<CalendarStatus> => {

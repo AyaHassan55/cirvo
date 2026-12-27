@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { DashboardPageHeader } from "@/features/dashboard/shared/components/dashboard-page-header";
 import { SectionFadeIn } from "@/features/dashboard/shared/components/section-fade-in";
+import { AppSelectOption } from "@/features/dashboard/shared/components/app-select";
 import { AppSelect } from "@/features/dashboard/shared/components/app-select";
 
 import { DriveConnectionCard } from "./drive-connection-card";
@@ -92,7 +93,6 @@ export function RecordingsClient({
         hasHandledCallback.current = true;
 
         const isConnected = callbackParam === "connected";
-        const kind = callbackType === "drive" ? "Drive" : "Calendar";
         const key = callbackType === "drive" ? "driveConnected" : "calendarConnected";
         const errorKey =
             callbackType === "drive" ? "driveConnectFailed" : "calendarConnectFailed";
@@ -464,9 +464,7 @@ export function RecordingsClient({
                         recordings={items}
                         isAdmin={isAdminEffective}
                         isPending={isLoading}
-                        isFetching={isRefetching}
                         error={errorMessage}
-                        onRetry={() => void recordingsQuery.refetch()}
                         handlers={{
                             onOpenInDrive: handleOpenInDrive,
                             onStop: handleStopRecording,
@@ -816,4 +814,3 @@ export function RecordingsClient({
         </>
     );
 }
-                                                                                                                                                                                                                                                                                                                                                                 

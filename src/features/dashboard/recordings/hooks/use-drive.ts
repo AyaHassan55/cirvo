@@ -17,8 +17,6 @@ import {
 import { recordingKeys } from "./queryKeys";
 
 export function useDrive(organizationId: string) {
-    const t = useTranslations("dashboard.recordings.feedback");
-
     return useQuery({
         queryKey: recordingKeys.drive(organizationId),
         queryFn: async (): Promise<DriveStatus> => {

@@ -9,12 +9,9 @@ import {
     type DataTableColumn,
 } from "@/components/shared/data-table";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { AppSelectOption } from "@/features/dashboard/shared/components/app-select";
-import { AppSelect } from "@/features/dashboard/shared/components/app-select";
 import { cn } from "@/lib/utils";
 
-import type { RecordingResource, RecordingStatus, UploadStatus } from "../types";
+import type { RecordingResource } from "../types";
 import {
     formatRecordingStatus,
     formatUploadStatus,
@@ -42,23 +39,11 @@ interface RecordingsTableProps {
     recordings: RecordingResource[];
     isAdmin: boolean;
     isPending: boolean;
-    isFetching: boolean;
     error: string | null;
-    onRetry: () => void;
     handlers: RecordingActionHandlers;
     emptyMessage?: string;
     errorMessage?: string;
 }
-
-const STATUS_PILL_TONE: Record<string, "success" | "info" | "warning" | "danger"> = {
-    recording: "info",
-    ready: "success",
-    failed: "danger",
-    pending: "info",
-    uploading: "info",
-    uploaded: "success",
-    retrying: "warning",
-};
 
 function recordingRowHeight(row: RecordingResource): number {
     if (row.uploadStatus === "failed") return 86;
@@ -70,15 +55,12 @@ export function RecordingsTable({
     recordings,
     isAdmin,
     isPending,
-    isFetching,
     error,
-    onRetry,
     handlers,
     emptyMessage,
     errorMessage,
 }: RecordingsTableProps) {
     const t = useTranslations("dashboard.recordings");
-    const tFeedback = useTranslations("dashboard.recordings.feedback");
     const locale = useLocale();
 
     const columns: DataTableColumn<RecordingResource>[] = useMemo(
