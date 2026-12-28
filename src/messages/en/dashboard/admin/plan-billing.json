@@ -1,23 +1,139 @@
 {
     "page": {
         "title": "Plan & billing",
-        "subtitle": "You’re on the Academy trial."
+        "subtitle": "Manage your organization’s plan, usage and invoices."
+    },
+    "access": {
+        "deniedTitle": "Billing access denied",
+        "deniedDescription": "Only organization admins can view and manage billing.",
+        "noOrganizationTitle": "No organization found",
+        "noOrganizationDescription": "No organization is linked to your account, so there is no billing to show."
     },
     "usage": {
         "title": "Usage this month",
+        "unlimited": "Unlimited",
         "metrics": {
             "seats": "Seats",
-            "spaces": "Spaces",
-            "recordingStorage": "Recording storage",
+            "workspaces": "Workspaces",
+            "rooms": "Rooms",
+            "storageBytes": "Recording storage",
             "guestMinutes": "Guest minutes"
         }
     },
     "plan": {
         "label": "Current plan",
-        "name": "Academy, trial",
-        "detail": "9 days left. Then $8 per seat per month.",
-        "addPaymentMethod": "Add payment method",
-        "comparePlans": "Compare plans"
+        "noSubscription": "No active subscription",
+        "noSubscriptionDetail": "Choose a plan to unlock seats, offices and rooms for your organization.",
+        "choosePlan": "Choose a plan",
+        "comparePlans": "Compare plans",
+        "changePlan": "Change plan",
+        "cancelAction": "Cancel renewal",
+        "resumeAction": "Resume subscription",
+        "resuming": "Resuming…",
+        "paymentsDisabled": "Online payments are currently unavailable. Plan changes are disabled.",
+        "status": {
+            "trial": "Trial",
+            "active": "Active",
+            "scheduledCancel": "Cancelling",
+            "grace": "Grace period",
+            "pastDue": "Past due",
+            "canceled": "Cancelled",
+            "unpaid": "Unpaid",
+            "paused": "Paused",
+            "incomplete": "Incomplete",
+            "expired": "Expired",
+            "other": "Status: {status}",
+            "noStatus": "Status unavailable"
+        },
+        "detail": {
+            "trialDaysLeft": "{days, plural, one {# day left in your trial.} other {# days left in your trial.}}",
+            "trialEndedOn": "Your trial ended on {date}.",
+            "trialActive": "Your trial is active.",
+            "thenPrice": "Then {price} per seat / {interval}.",
+            "seats": "{seats, plural, one {# seat} other {# seats}}",
+            "pricePerSeat": "{price} per seat / {interval}",
+            "period": "Current period: {range}",
+            "renewsOn": "Renews on {date}.",
+            "activeNoRenewal": "Your subscription is active.",
+            "cancelsOn": "Your plan ends on {date} and will not renew.",
+            "cancelsAtPeriodEnd": "Cancels at the end of the billing period.",
+            "canceledEndsOn": "Cancelled. Access ends on {date}.",
+            "canceledOn": "Cancelled on {date}.",
+            "canceled": "This subscription has been cancelled.",
+            "pastDue": "Your last payment failed. Please update your payment details.",
+            "graceUntil": "Payment failed. Access continues until {date}.",
+            "graceEnded": "The grace period ended on {date}.",
+            "unpaid": "This subscription is unpaid.",
+            "paused": "This subscription is paused.",
+            "incomplete": "The subscription setup is incomplete.",
+            "expired": "This subscription has expired.",
+            "other": "Current subscription status: {status}.",
+            "statusUnavailable": "Subscription status is unavailable.",
+            "interval": {
+                "month": "month",
+                "year": "year",
+                "other": "billing period"
+            }
+        },
+        "paymentMethod": {
+            "label": "Payment method",
+            "none": "No payment method on file",
+            "cardEnding": "{brand} •••• {last4}",
+            "cardEndingNoBrand": "•••• {last4}",
+            "readOnlyNote": "Payment method changes are not available in this dashboard yet."
+        },
+        "cancelDialog": {
+            "title": "Cancel renewal?",
+            "description": "Your plan will stay active until the end of the current billing period, then the free plan will apply. You can resume before it ends.",
+            "confirm": "Cancel renewal",
+            "pending": "Cancelling…",
+            "back": "Keep plan"
+        }
+    },
+    "planNames": {
+        "academy": "Academy",
+        "institution": "Institution",
+        "free": "Free"
+    },
+    "plans": {
+        "title": "Plans",
+        "subtitle": "Choose the plan that fits your organization.",
+        "loading": "Loading plans",
+        "emptyTitle": "No plans available",
+        "emptyDescription": "There are no plans available to choose from right now.",
+        "intervalLabel": "Billing period",
+        "interval": {
+            "month": "Monthly",
+            "year": "Yearly"
+        },
+        "yearlyNote": "{months, plural, one {Billed yearly · # month} other {Billed yearly · # months}}",
+        "free": "Free",
+        "freeIncluded": "Included",
+        "unavailable": "Not available online",
+        "currentPlan": "Current plan",
+        "managePlan": "Manage plan",
+        "choosePlan": "Choose {plan}",
+        "selectedPlan": "Selected plan",
+        "seatsLabel": "Seats",
+        "seatsHint": "Between 1 and 100,000 seats.",
+        "seatsInvalid": "Enter a whole number of seats between 1 and 100,000.",
+        "perSeat": "per seat / {interval}",
+        "estimatedTotal": "Estimated total: {total} / {interval}",
+        "checkoutAction": "Continue to checkout",
+        "checkoutPending": "Redirecting to checkout…",
+        "close": "Close",
+        "trialNote": "{days, plural, one {Includes a #-day free trial.} other {Includes a #-day free trial.}}",
+        "featuresLabel": "Features",
+        "limits": {
+            "seats": "{value} seats",
+            "workspaces": "{value} workspaces",
+            "rooms": "{value} rooms",
+            "storage": "{value} storage",
+            "guestMinutes": "{value} guest minutes",
+            "unlimited": "Unlimited"
+        },
+        "priceUnavailable": "Price unavailable",
+        "billableNotice": "Only Academy and Institution plans can be purchased online right now."
     },
     "invoices": {
         "title": "Invoices",
@@ -26,21 +142,102 @@
             "plan": "Plan",
             "amount": "Amount",
             "status": "Status",
-            "empty": "No invoices yet"
-        },
-        "months": {
-            "nov": "Nov 2026",
-            "oct": "Oct 2026",
-            "sep": "Sep 2026",
-            "aug": "Aug 2026"
-        },
-        "plans": {
-            "starterToAcademy": "Starter → Academy"
+            "empty": "No invoices yet",
+            "viewDetails": "View details for {invoice}",
+            "unknownInvoice": "Invoice",
+            "planChange": "{from} to {to}"
         },
         "status": {
             "trial": "Trial",
-            "paid": "Paid"
+            "paid": "Paid",
+            "open": "Open",
+            "pending": "Pending",
+            "overdue": "Overdue",
+            "failed": "Failed",
+            "unpaid": "Unpaid",
+            "void": "Void",
+            "canceled": "Cancelled",
+            "cancelled": "Cancelled",
+            "refunded": "Refunded",
+            "uncollectible": "Uncollectible",
+            "draft": "Draft"
         },
-        "downloadPdf": "PDF"
+        "downloadPdf": "PDF",
+        "downloadPdfAria": "Download invoice {invoice} as PDF",
+        "payNow": "Pay now",
+        "paying": "Redirecting…",
+        "pagination": {
+            "summary": "Showing {from}–{to} of {total}",
+            "page": "Page {current} of {total}",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "details": {
+            "title": "Invoice details",
+            "description": "Invoice {invoice}",
+            "number": "Invoice number",
+            "kind": "Type",
+            "status": "Status",
+            "plan": "Plan",
+            "interval": "Billing period",
+            "seats": "Seats",
+            "subtotal": "Subtotal",
+            "credit": "Credit",
+            "amount": "Total",
+            "currency": "Currency",
+            "periodStart": "Period start",
+            "periodEnd": "Period end",
+            "dueAt": "Due date",
+            "paidAt": "Paid on",
+            "createdAt": "Created on",
+            "lastError": "Last payment error",
+            "loading": "Loading invoice details",
+            "close": "Close",
+            "intervalMonth": "Monthly",
+            "intervalYear": "Yearly"
+        }
+    },
+    "return": {
+        "checking": "Checking payment status…",
+        "returnedTitle": "Returned from checkout",
+        "returnedDescription": "Billing details were refreshed from the server. Payment is confirmed only once the server marks the invoice as paid.",
+        "confirmedTitle": "Payment confirmed",
+        "confirmedDescription": "Invoice {invoice} is marked as paid.",
+        "pendingTitle": "Payment not confirmed yet",
+        "pendingDescription": "We haven’t received payment confirmation for invoice {invoice}. Current status: {status}. If you completed checkout, the provider may still be processing it.",
+        "errorTitle": "Couldn’t check payment status",
+        "refresh": "Refresh status",
+        "refreshing": "Refreshing…",
+        "dismiss": "Dismiss"
+    },
+    "feedback": {
+        "loading": "Loading billing information",
+        "loadErrorTitle": "Couldn’t load billing information",
+        "invoicesLoadErrorTitle": "Couldn’t load invoices",
+        "plansLoadErrorTitle": "Couldn’t load available plans",
+        "invoiceLoadErrorTitle": "Couldn’t load invoice details",
+        "loadFailed": "Unable to load billing information.",
+        "invoicesLoadFailed": "Unable to load invoices.",
+        "checkoutFailed": "Unable to start checkout.",
+        "payFailed": "Unable to start invoice payment.",
+        "cancelFailed": "Unable to cancel the renewal.",
+        "resumeFailed": "Unable to resume the subscription.",
+        "pdfFailed": "Unable to download the invoice PDF.",
+        "pdfDownloaded": "Invoice PDF downloaded.",
+        "plansFailed": "Unable to load available plans.",
+        "invoiceFailed": "Unable to load invoice details.",
+        "checkoutInvalid": "The payment provider didn’t return a valid checkout link.",
+        "cancelSuccess": "Renewal cancelled. Your plan stays active until the end of the period.",
+        "resumeSuccess": "Subscription resumed.",
+        "unauthorized": "Your session has expired. Please log in again.",
+        "forbidden": "You don’t have permission to manage billing for this organization.",
+        "rateLimited": "Too many requests. Please try again later.",
+        "networkError": "Network connection problem. Please try again.",
+        "validation": "Please check the submitted details.",
+        "noOrganization": "No organization is linked to your account.",
+        "notFound": "The requested billing resource was not found.",
+        "invalidResponse": "The billing service returned an unexpected response.",
+        "retry": "Try again",
+        "retrying": "Retrying…"
     }
 }
