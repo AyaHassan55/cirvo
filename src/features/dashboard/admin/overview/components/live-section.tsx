@@ -17,7 +17,7 @@ async function LiveCardContent({ members }: LiveCardProps) {
     const t = await getTranslations("dashboard");
 
     return (
-        <section className="flex h-full flex-col gap-6 rounded-[24px] border border-gray-200 bg-card px-4 py-6 font-inter">
+        <section className="flex h-full flex-col gap-6 rounded-24 border border-gray-200 bg-card px-4 py-6 font-inter">
             <div className="flex items-center justify-between">
                 <h2 className="text-20 font-bold leading-6 text-gray-950">
                     {t("live.title")}
@@ -34,16 +34,16 @@ async function LiveCardContent({ members }: LiveCardProps) {
                 {members.map((member) => {
                     const status = statusDot[member.status];
                     return (
-                        <li key={member.id} className="flex h-[42px] items-center gap-3">
+                        <li key={member.id} className="flex h-10.5 items-center gap-3">
                             <span
                                 aria-hidden
-                                className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full text-14 font-bold text-dashboard-on-color"
+                                className="grid h-9.5 w-9.5 shrink-0 place-items-center rounded-full text-14 font-bold text-dashboard-on-color"
                                 style={{ backgroundColor: member.avatarBg }}
                             >
                                 {member.initials}
                             </span>
                             <span className="flex min-w-0 flex-1 flex-col">
-                                <span className="truncate text-16 font-bold leading-[22px] text-gray-950">
+                                <span className="truncate text-16 font-bold leading-5.5 text-gray-950">
                                     {member.name}
                                 </span>
                                 <span className="truncate text-12 leading-4 text-dashboard-muted-blue">
@@ -57,7 +57,7 @@ async function LiveCardContent({ members }: LiveCardProps) {
                             </span>
                             <span
                                 aria-hidden
-                                className="grid h-[14px] w-[14px] shrink-0 place-items-center rounded-full"
+                                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full"
                                 style={{ backgroundColor: status.bg }}
                             >
                                 <span

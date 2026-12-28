@@ -24,7 +24,7 @@ export async function TestimonialsSection() {
             {t("title")}
           </h2>
 
-          <p className="mt-2 text-[13px] leading-5 text-[#65708F]">
+          <p className="mt-2 text-13 leading-5 text-[#65708F]">
             {t("description")}
           </p>
         </div>
