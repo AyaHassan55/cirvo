@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { PricingSection as SharedPricingSection } from "@/features/website/components/shared/pricing-section";
 import type { PricingPlan } from "@/features/website/components/shared/pricing-types";
 
-interface HomeContent = Record<string, unknown> | null;
+type HomeContent = Record<string, unknown> | null;
 
 function readString(value: unknown): string | null {
   return typeof value === "string" && value.trim().length > 0 ? value : null;
