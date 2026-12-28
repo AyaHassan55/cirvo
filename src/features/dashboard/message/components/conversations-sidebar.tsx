@@ -67,7 +67,7 @@ function ConversationItem({
                     <MemberAvatar
                         avatar={conversation.other?.avatar ?? null}
                         name={displayName}
-                        className="size-6 text-[10px]"
+                        className="size-6 text-10"
                         decorative
                     />
                 ) : (
@@ -82,7 +82,7 @@ function ConversationItem({
                 </span>
 
                 {timestamp ? (
-                    <span className="shrink-0 text-[10px] text-gray-400">
+                    <span className="shrink-0 text-10 text-gray-400">
                         {timestamp}
                     </span>
                 ) : null}
@@ -93,12 +93,12 @@ function ConversationItem({
                     isDirect ? "ps-8" : "ps-5"
                 }`}
             >
-                <span className="min-w-0 flex-1 truncate text-[11px] text-gray-400">
+                <span className="min-w-0 flex-1 truncate text-11 text-gray-400">
                     {preview || "\u00A0"}
                 </span>
 
                 {unreadCount > 0 ? (
-                    <span className="grid h-4 min-w-4 shrink-0 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+                    <span className="grid h-4 min-w-4 shrink-0 place-items-center rounded-full bg-primary px-1 text-10 font-semibold text-primary-foreground">
                         {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                 ) : null}
@@ -112,7 +112,7 @@ function SidebarSkeleton() {
         <aside
             aria-busy="true"
             aria-label="Loading conversations"
-            className="flex w-full shrink-0 flex-col gap-5 border-b border-gray-100 p-3 md:w-[220px] md:border-b-0 md:border-e"
+            className="flex w-full shrink-0 flex-col gap-5 border-b border-gray-100 p-3 md:w-55 md:border-b-0 md:border-e"
         >
             <div className="flex flex-col gap-2">
                 <div className="mx-2 h-3 w-16 animate-pulse rounded bg-gray-100" />
@@ -155,7 +155,7 @@ export function ConversationsSidebar({
     );
 
     return (
-        <aside className="flex w-full shrink-0 flex-col gap-5 border-b border-gray-100 p-3 md:w-[220px] md:border-b-0 md:border-e">
+        <aside className="flex w-full shrink-0 flex-col gap-5 border-b border-gray-100 p-3 md:w-55 md:border-b-0 md:border-e">
             {isError && conversations.length === 0 ? (
                 <div
                     role="alert"
@@ -164,7 +164,7 @@ export function ConversationsSidebar({
                     <p className="text-xs font-semibold text-gray-950">
                         {t("messages.conversationsLoadErrorTitle")}
                     </p>
-                    <p className="text-[11px] leading-4 text-gray-400">
+                    <p className="text-11 leading-4 text-gray-400">
                         {errorMessage}
                     </p>
                     <Button
@@ -183,7 +183,7 @@ export function ConversationsSidebar({
                     {isError && errorMessage ? (
                         <div
                             role="alert"
-                            className="rounded-lg border border-destructive/30 bg-destructive/10 p-2 text-[11px] leading-4 text-destructive"
+                            className="rounded-lg border border-destructive/30 bg-destructive/10 p-2 text-11 leading-4 text-destructive"
                         >
                             {errorMessage}
                         </div>

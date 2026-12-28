@@ -75,7 +75,7 @@ export function CalendarConnectionCard({
     };
 
     return (
-        <div className="flex min-h-[138px] flex-wrap items-center gap-3.5 rounded-24 border border-dashboard-students-border bg-card p-[18px]">
+        <div className="flex min-h-34.5 flex-wrap items-center gap-3.5 rounded-24 border border-dashboard-students-border bg-card p-4.5">
             <span
                 aria-hidden
                 className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-dashboard-recordings-tile"
@@ -90,7 +90,7 @@ export function CalendarConnectionCard({
                 />
             </span>
 
-            <div className="flex min-w-[220px] flex-1 flex-col gap-[3px]">
+            <div className="flex min-w-55 flex-1 flex-col gap-1">
                 <span className="font-inter text-14 leading-5 font-medium text-gray-950">
                     {t("calendar.title")}
                 </span>
@@ -130,7 +130,7 @@ export function CalendarConnectionCard({
                               ? "danger"
                               : "info"
                     }
-                    className="h-[27px]"
+                    className="h-6.5"
                 >
                     {isConnected
                         ? t("calendar.connected")
@@ -143,7 +143,7 @@ export function CalendarConnectionCard({
                         type="button"
                         variant="outline"
                         disabled={connectCalendar.isPending}
-                        className={cn(OUTLINE_BUTTON_CLASS, "min-w-[152px]")}
+                        className={cn(OUTLINE_BUTTON_CLASS, "min-w-38")}
                         onClick={() => setConnectDialogOpen(true)}
                         isLoading={connectCalendar.isPending}
                         loadingText={tFeedback("connecting")}
@@ -155,7 +155,7 @@ export function CalendarConnectionCard({
                             type="button"
                             variant="outline"
                             disabled={disconnectCalendar.isPending}
-                            className={cn(OUTLINE_BUTTON_CLASS, "min-w-[129px]")}
+                            className={cn(OUTLINE_BUTTON_CLASS, "min-w-32.25")}
                             onClick={handleDisconnect}
                             isLoading={disconnectCalendar.isPending}
                             loadingText={tFeedback("disconnecting")}

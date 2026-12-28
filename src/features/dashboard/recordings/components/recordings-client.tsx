@@ -392,7 +392,7 @@ export function RecordingsClient({
                                     }
                                     ariaLabel={t("filter.statusLabel")}
                                     placeholder={t("filter.statusPlaceholder")}
-                                    className="w-[160px]"
+                                    className="w-40"
                                     disabled={isRefetching}
                                 />
                             </div>
@@ -782,17 +782,17 @@ export function RecordingsClient({
                                         <span className="text-xs font-semibold text-gray-400 uppercase">
                                             {t("details.transcript")}
                                         </span>
-                                        <p className="font-readex text-13 leading-5 text-text-muted truncate max-w-[400px]">
+                                        <p className="font-readex text-13 leading-5 text-text-muted truncate max-w-100">
                                             {String(detailsDialogRecording.transcript)}
                                         </p>
                                     </div>
                                 )}
                                 {detailsDialogRecording.transcriptError && (
                                     <div className="flex flex-col gap-1">
-                                        <span className="text-xs font-semibold text-gray-400 uppercase text-error-500">
+                                        <span className="text-xs font-semibold  uppercase text-error-500">
                                             {t("details.transcriptError")}
                                         </span>
-                                        <span className="font-readex text-13 leading-5 text-error-500 truncate max-w-[400px]">
+                                        <span className="font-readex text-13 leading-5 text-error-500 truncate max-w-100">
                                             {detailsDialogRecording.transcriptError}
                                         </span>
                                     </div>

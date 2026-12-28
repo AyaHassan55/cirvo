@@ -25,7 +25,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
             type="single"
             collapsible
             defaultValue="item-0"
-            className="mx-auto w-full max-w-[760px] gap-2"
+            className="mx-auto w-full max-w-190 gap-2"
         >
             {items.map((item, index) => (
                 <AccordionItem

@@ -1,5 +1,4 @@
 
-
 export type TeamId = "all" | "frontend" | "backend" | "uiux";
 
 export interface TeamOption {
@@ -26,65 +25,188 @@ export interface OverviewTopData {
     statsByTeam: Record<TeamId, TeamStats>;
 }
 
-const overviewTop: OverviewTopData = {
-    userName: "Mona",
-    greetingDate: new Date("2026-12-01T00:00:00"),
-    teams: [
+/* ------------------------------------------------------------------ */
+/* Backend API imports                                                */
+/* ------------------------------------------------------------------ */
+
+import {
+    getDashboardOrganizationContext,
+} from "@/features/dashboard/shared/utils/action-result";
+import {
+    getAttendanceDashboard,
+    getAttendanceRecords,
+    getCorrectionRequests,
+} from "@/features/dashboard/attendance/api/attendance-api";
+import { returnToken } from "@/lib/auth/return-token";
+import { connection } from "next/server";
+
+function todayIso(): string {
+    return new Date().toISOString().slice(0, 10);
+}
+
+function daysAgoIso(days: number): string {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    return d.toISOString().slice(0, 10);
+}
+
+function initialsFromName(name: string): string {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "?";
+    const first = parts[0]?.[0] ?? "";
+    const second = parts.length > 1 ? parts[1]?.[0] ?? "" : parts[0]?.[1] ?? "";
+    return `${first}${second}`.toUpperCase() || "?";
+}
+
+function avatarBgForStatus(status: string | null | undefined): string {
+    switch (status) {
+        case "late":
+            return "var(--dashboard-avatar-warning-bg)";
+        case "absent":
+            return "var(--dashboard-avatar-primary-bg)";
+        default:
+            return "var(--dashboard-avatar-success-bg)";
+    }
+}
+
+function avatarTextForStatus(status: string | null | undefined): string {
+    switch (status) {
+        case "late":
+            return "var(--dashboard-avatar-warning-text)";
+        case "absent":
+            return "var(--dashboard-avatar-primary-text)";
+        default:
+            return "var(--dashboard-avatar-success-text)";
+    }
+}
+
+async function getOrgId(): Promise<string | null> {
+    const context = await getDashboardOrganizationContext();
+    return context?.organizationId ?? null;
+}
+
+async function getUserName(): Promise<string> {
+    const user = await returnToken();
+    return user?.name ?? user?.email ?? "Admin";
+}
+
+/* ------------------------------------------------------------------ */
+/* OverviewTop / TeamSection                                          */
+/* ------------------------------------------------------------------ */
+
+function emptyTeamStats(): TeamStats {
+    return {
+        present: 0,
+        expected: 0,
+        onTime: 0,
+        onTimeDeltaPct: 0,
+        late: 0,
+        lateDelta: 0,
+        absent: 0,
+        pending: 0,
+    };
+}
+
+export async function getOverviewTop(): Promise<OverviewTopData> {
+    await connection();
+    const orgId = await getOrgId();
+    const userName = await getUserName();
+    const today = todayIso();
+
+    const teams: TeamOption[] = [
         { id: "all", labelKey: "filter.allTeams" },
         { id: "frontend", labelKey: "filter.frontend" },
         { id: "backend", labelKey: "filter.backend" },
         { id: "uiux", labelKey: "filter.uiux" },
-    ],
-    statsByTeam: {
-        all: {
-            present: 11,
-            expected: 14,
-            onTime: 6,
-            onTimeDeltaPct: 6,
-            late: 4,
-            lateDelta: 1,
-            absent: 1,
-            pending: 1,
-        },
-        frontend: {
-            present: 4,
-            expected: 5,
-            onTime: 3,
-            onTimeDeltaPct: 8,
-            late: 1,
-            lateDelta: 1,
-            absent: 0,
-            pending: 1,
-        },
-        backend: {
-            present: 4,
-            expected: 5,
-            onTime: 2,
-            onTimeDeltaPct: 4,
-            late: 2,
-            lateDelta: 1,
-            absent: 0,
-            pending: 0,
-        },
-        uiux: {
-            present: 3,
-            expected: 4,
-            onTime: 1,
-            onTimeDeltaPct: 5,
-            late: 1,
-            lateDelta: 1,
-            absent: 1,
-            pending: 0,
-        },
-    },
-};
+    ];
 
-export async function getOverviewTop(): Promise<OverviewTopData> {
-    return overviewTop;
+    const statsByTeam: Record<TeamId, TeamStats> = {
+        all: emptyTeamStats(),
+        frontend: emptyTeamStats(),
+        backend: emptyTeamStats(),
+        uiux: emptyTeamStats(),
+    };
+
+    if (!orgId) {
+        return {
+            userName,
+            greetingDate: new Date(),
+            teams,
+            statsByTeam,
+        };
+    }
+
+    try {
+        const data = await getAttendanceDashboard(orgId, { from: today, to: today });
+
+        const totals = data.totals ?? { on_time: 0, late: 0, absent: 0, partial: 0, excused: 0, present: 0 };
+        const onTime = totals.on_time ?? 0;
+        const late = totals.late ?? 0;
+        const absent = totals.absent ?? 0;
+        const partial = totals.partial ?? 0;
+        const excused = totals.excused ?? 0;
+        const present = totals.present ?? 0;
+        const expected = onTime + late + absent + partial + excused;
+
+        const allStats: TeamStats = {
+            present,
+            expected,
+            onTime,
+            onTimeDeltaPct: 0,
+            late,
+            lateDelta: 0,
+            absent,
+            pending: 0,
+        };
+
+        // Map backend teams to TeamId keys
+        const teamMap: Record<string, TeamId> = {
+            frontend: "frontend",
+            backend: "backend",
+            uiux: "uiux",
+        };
+
+        for (const [key, team] of Object.entries(data.teams ?? {})) {
+            const teamId = teamMap[key];
+            if (teamId) {
+                const tOnTime = team.on_time ?? 0;
+                const tLate = team.late ?? 0;
+                const tAbsent = team.absent ?? 0;
+                const tPresent = tOnTime; // backend doesn't separate present, approximate
+                const tExpected = tOnTime + tLate + tAbsent;
+                statsByTeam[teamId] = {
+                    present: tPresent,
+                    expected: tExpected,
+                    onTime: tOnTime,
+                    onTimeDeltaPct: 0,
+                    late: tLate,
+                    lateDelta: 0,
+                    absent: tAbsent,
+                    pending: 0,
+                };
+            }
+        }
+
+        statsByTeam.all = allStats;
+
+        return {
+            userName,
+            greetingDate: new Date(),
+            teams,
+            statsByTeam,
+        };
+    } catch {
+        return {
+            userName,
+            greetingDate: new Date(),
+            teams,
+            statsByTeam,
+        };
+    }
 }
 
 /* ------------------------------------------------------------------ */
-/* Attendance by date                                                  */
+/* Attendance by date                                                 */
 /* ------------------------------------------------------------------ */
 
 export interface MemberContact {
@@ -107,92 +229,99 @@ export interface AttendanceData {
     days: Record<string, AttendanceDay>;
 }
 
-const attendance: AttendanceData = {
-    today: "2026-12-01",
-    yesterday: "2026-11-30",
-    days: {
-        "2026-12-01": {
-            late: [
-                {
-                    name: "Karim Saeed",
-                    initials: "KS",
-                    avatarBg: "var(--dashboard-avatar-warning-bg)",
-                    avatarText: "var(--dashboard-avatar-warning-text)",
-                    phone: "+1 202 555 0104",
-                },
-            ],
-            absent: [
-                {
-                    name: "Salma Reda",
-                    initials: "SR",
-                    avatarBg: "var(--dashboard-avatar-primary-bg)",
-                    avatarText: "var(--dashboard-avatar-primary-text)",
-                    phone: "+1 202 555 0105",
-                },
-            ],
-        },
-        "2026-11-30": {
-            late: [
-                {
-                    name: "Hany Fathy",
-                    initials: "HF",
-                    avatarBg: "var(--dashboard-avatar-warning-bg)",
-                    avatarText: "var(--dashboard-avatar-warning-text)",
-                    phone: "+1 202 555 0106",
-                },
-            ],
-            absent: [
-                {
-                    name: "Nour Hassan",
-                    initials: "NH",
-                    avatarBg: "var(--dashboard-avatar-primary-bg)",
-                    avatarText: "var(--dashboard-avatar-primary-text)",
-                    phone: "+1 202 555 0107",
-                },
-            ],
-        },
-    },
-};
-
 export async function getAttendance(): Promise<AttendanceData> {
-    return attendance;
+    await connection();
+    const orgId = await getOrgId();
+    const today = todayIso();
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+    const days: Record<string, AttendanceDay> = {
+        [today]: { late: [], absent: [] },
+        [yesterday]: { late: [], absent: [] },
+    };
+
+    if (!orgId) {
+        return { today, yesterday, days };
+    }
+
+    try {
+        const data = await getAttendanceRecords(orgId, { from: today, to: today });
+        const records = data.data ?? [];
+
+        for (const record of records) {
+            const status = record.status;
+            const date = record.date ?? today;
+
+            if (!days[date]) {
+                days[date] = { late: [], absent: [] };
+            }
+
+            if (status === "late" || status === "absent") {
+                days[date][status === "late" ? "late" : "absent"].push({
+                    name: record.name,
+                    initials: record.initials || initialsFromName(record.name),
+                    avatarBg: avatarBgForStatus(status),
+                    avatarText: avatarTextForStatus(status),
+                    phone: "",
+                });
+            }
+        }
+
+        return { today, yesterday, days };
+    } catch {
+        return { today, yesterday, days };
+    }
 }
 
 /* ------------------------------------------------------------------ */
-/* Punctuality (last 14 days, 100% stacked)                            */
+/* Punctuality (last 14 days, 100% stacked)                           */
 /* ------------------------------------------------------------------ */
 
 export interface PunctualityPoint {
-    /** Short axis/tooltip label (mock data, like member names). */
     label: string;
     onTime: number;
     late: number;
     absent: number;
 }
 
-const punctuality: PunctualityPoint[] = [
-    { label: "Nov 18", onTime: 86.4, late: 11.5, absent: 2.1 },
-    { label: "Nov 19", onTime: 87.0, late: 9.0, absent: 4.0 },
-    { label: "Nov 20", onTime: 84.0, late: 9.3, absent: 6.7 },
-    { label: "Nov 21", onTime: 87.7, late: 10.5, absent: 1.8 },
-    { label: "Nov 22", onTime: 84.4, late: 10.8, absent: 4.8 },
-    { label: "Nov 23", onTime: 85.3, late: 8.5, absent: 6.2 },
-    { label: "Nov 24", onTime: 88.8, late: 9.6, absent: 1.6 },
-    { label: "Nov 25", onTime: 85.8, late: 9.8, absent: 4.4 },
-    { label: "Nov 26", onTime: 82.6, late: 10.1, absent: 7.3 },
-    { label: "Nov 27", onTime: 86.4, late: 11.5, absent: 2.1 },
-    { label: "Nov 28", onTime: 87.0, late: 9.0, absent: 4.0 },
-    { label: "Nov 29", onTime: 84.0, late: 9.3, absent: 6.7 },
-    { label: "Nov 30", onTime: 87.7, late: 10.5, absent: 1.8 },
-    { label: "Dec 1", onTime: 84.4, late: 10.8, absent: 4.8 },
-];
-
 export async function getPunctuality(): Promise<PunctualityPoint[]> {
-    return punctuality;
+    await connection();
+    const orgId = await getOrgId();
+    const from = daysAgoIso(13);
+    const to = todayIso();
+
+    if (!orgId) {
+        return [];
+    }
+
+    try {
+        const data = await getAttendanceDashboard(orgId, { from, to });
+        const days = data.days ?? {};
+
+        const points: PunctualityPoint[] = [];
+        for (const [dateKey, day] of Object.entries(days)) {
+            const onTime = day.on_time ?? 0;
+            const late = day.late ?? 0;
+            const absent = day.absent ?? 0;
+            const total = onTime + late + absent;
+            points.push({
+                label: dateKey,
+                onTime: total > 0 ? Math.round((onTime / total) * 100) : 0,
+                late: total > 0 ? Math.round((late / total) * 100) : 0,
+                absent: total > 0 ? Math.round((absent / total) * 100) : 0,
+            });
+        }
+
+        // Sort by date ascending
+        points.sort((a, b) => a.label.localeCompare(b.label));
+        return points;
+    } catch {
+        return [];
+    }
 }
 
 /* ------------------------------------------------------------------ */
-/* Needs your review                                                   */
+/* Needs your review                                                  */
 /* ------------------------------------------------------------------ */
 
 export type ReviewStatus = "pendingReview" | "partial" | "late" | "absent";
@@ -203,51 +332,58 @@ export interface ReviewItem {
     initials: string;
     avatarBg: string;
     status: ReviewStatus;
-    /** next-intl key for the detail line, e.g. `review.details.laila`. */
     detailKey: string;
 }
 
-const reviewItems: ReviewItem[] = [
-    {
-        id: "laila-mansour",
-        name: "Laila Mansour",
-        initials: "LM",
-        avatarBg: "var(--warning-600)",
-        status: "pendingReview",
-        detailKey: "review.details.laila",
-    },
-    {
-        id: "dina-fouad",
-        name: "Dina Fouad",
-        initials: "DF",
-        avatarBg: "var(--dashboard-avatar-violet)",
-        status: "partial",
-        detailKey: "review.details.dina",
-    },
-    {
-        id: "karim-saeed",
-        name: "Karim Saeed",
-        initials: "KS",
-        avatarBg: "var(--error-600)",
-        status: "late",
-        detailKey: "review.details.karim",
-    },
-    {
-        id: "salma-reda",
-        name: "Salma Reda",
-        initials: "SR",
-        avatarBg: "var(--success-500)",
-        status: "absent",
-        detailKey: "review.details.salma",
-    },
-];
+function statusFromRaw(raw: string | null | undefined): ReviewStatus {
+    switch (raw?.toLowerCase()) {
+        case "late":
+            return "late";
+        case "absent":
+            return "absent";
+        case "partial":
+            return "partial";
+        default:
+            return "pendingReview";
+    }
+}
 
 export async function getReviewItems(): Promise<ReviewItem[]> {
-    return reviewItems;
+    const orgId = await getOrgId();
+
+    if (!orgId) {
+        return [];
+    }
+
+    try {
+        const data = await getCorrectionRequests(orgId, { status: "pending" });
+        const items = data.data ?? [];
+
+        return items.map((item) => {
+            const name =
+                item.requested_by?.name ??
+                item.attendance?.membership?.user?.name ??
+                "—";
+            const status = statusFromRaw(item.attendance?.status);
+            return {
+                id: item.id,
+                name,
+                initials: initialsFromName(name),
+                avatarBg: avatarBgForStatus(status === "late" || status === "absent" ? status : null),
+                status,
+                detailKey: `review.details.${item.id}`,
+            };
+        });
+    } catch {
+        return [];
+    }
 }
 
 /* ------------------------------------------------------------------ */
-/* Live in the office now                                              */
+/* Live in the office now                                             */
+/* ------------------------------------------------------------------ */
+/* NOTE: No backend endpoint exists for "who is currently in the office".
+   Return an empty list until such an endpoint is available.          */
 /* ------------------------------------------------------------------ */
 
 export type PresenceStatus = "available" | "inConversation";
@@ -261,79 +397,73 @@ export interface LiveMember {
     status: PresenceStatus;
 }
 
-const liveMembers: LiveMember[] = [
-    {
-        id: "omar-haddad",
-        name: "Omar Haddad",
-        initials: "OH",
-        avatarBg: "var(--dashboard-avatar-violet)",
-        room: "Studio A",
-        status: "inConversation",
-    },
-    {
-        id: "sara-nabil",
-        name: "Sara Nabil",
-        initials: "SN",
-        avatarBg: "var(--dashboard-chart-blue)",
-        room: "Mentor desks",
-        status: "available",
-    },
-    {
-        id: "youssef-kamal",
-        name: "Youssef Kamal",
-        initials: "YK",
-        avatarBg: "var(--dashboard-avatar-cyan)",
-        room: "Lounge",
-        status: "available",
-    },
-    {
-        id: "nour-hassan",
-        name: "Nour Hassan",
-        initials: "NH",
-        avatarBg: "var(--success-500)",
-        room: "Lobby",
-        status: "inConversation",
-    },
-    {
-        id: "hany-fathy",
-        name: "Hany Fathy",
-        initials: "HF",
-        avatarBg: "var(--secondary-500)",
-        room: "Studio A",
-        status: "available",
-    },
-    {
-        id: "farida-aly",
-        name: "Farida Aly",
-        initials: "FA",
-        avatarBg: "var(--warning-600)",
-        room: "Mentor desks",
-        status: "available",
-    },
-];
-
 export async function getLiveMembers(): Promise<LiveMember[]> {
-    return liveMembers;
+    return [];
 }
 
 /* ------------------------------------------------------------------ */
-/* Teams compared (this week)                                          */
+/* Teams compared (this week)                                         */
 /* ------------------------------------------------------------------ */
 
 export interface TeamPunctuality {
     id: Exclude<TeamId, "all">;
-    /** Reuses the `filter.*` keys so names stay in sync with the filter. */
     labelKey: string;
     punctual: number;
     fill: string;
 }
 
-const teamComparison: TeamPunctuality[] = [
-    { id: "frontend", labelKey: "filter.frontend", punctual: 94, fill: "var(--dashboard-team-violet)" },
-    { id: "backend", labelKey: "filter.backend", punctual: 87, fill: "var(--dashboard-chart-blue)" },
-    { id: "uiux", labelKey: "filter.uiux", punctual: 91, fill: "var(--dashboard-team-cyan)" },
-];
+const TEAM_FILLS: Record<Exclude<TeamId, "all">, string> = {
+    frontend: "var(--dashboard-team-violet)",
+    backend: "var(--dashboard-chart-blue)",
+    uiux: "var(--dashboard-team-cyan)",
+};
 
 export async function getTeamComparison(): Promise<TeamPunctuality[]> {
-    return teamComparison;
+    await connection();
+    const orgId = await getOrgId();
+    const from = daysAgoIso(6);
+    const to = todayIso();
+
+    const teamMap: Record<string, Exclude<TeamId, "all">> = {
+        frontend: "frontend",
+        backend: "backend",
+        uiux: "uiux",
+    };
+
+    if (!orgId) {
+        return Object.entries(teamMap).map(([, id]) => ({
+            id,
+            labelKey: `filter.${id}`,
+            punctual: 0,
+            fill: TEAM_FILLS[id],
+        }));
+    }
+
+    try {
+        const data = await getAttendanceDashboard(orgId, { from, to });
+        const teams = data.teams ?? {};
+
+        return Object.entries(teamMap).map(([, id]) => {
+            const team = teams[id];
+            const onTime = team?.on_time ?? 0;
+            const late = team?.late ?? 0;
+            const absent = team?.absent ?? 0;
+            const total = onTime + late + absent;
+            const punctual = total > 0 ? Math.round((onTime / total) * 100) : 0;
+
+            return {
+                id,
+                labelKey: `filter.${id}`,
+                punctual,
+                fill: TEAM_FILLS[id],
+            };
+        });
+    } catch {
+        return Object.entries(teamMap).map(([, id]) => ({
+            id,
+            labelKey: `filter.${id}`,
+            punctual: 0,
+            fill: TEAM_FILLS[id],
+        }));
+    }
 }

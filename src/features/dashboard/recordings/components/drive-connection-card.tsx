@@ -90,7 +90,7 @@ export function DriveConnectionCard({
     };
 
     return (
-        <div className="flex min-h-[138px] flex-wrap items-center gap-3.5 rounded-24 border border-dashboard-students-border bg-card p-[18px]">
+        <div className="flex min-h-34.5 flex-wrap items-center gap-3.5 rounded-24 border border-dashboard-students-border bg-card p-4.5">
             <span
                 aria-hidden
                 className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-dashboard-recordings-tile"
@@ -104,7 +104,7 @@ export function DriveConnectionCard({
                 />
             </span>
 
-            <div className="flex min-w-[220px] flex-1 flex-col gap-[3px]">
+            <div className="flex min-w-55 flex-1 flex-col gap-1">
                 <span className="font-inter text-14 leading-5 font-medium text-gray-950">
                     {t("drive.title")}
                 </span>
@@ -140,15 +140,15 @@ export function DriveConnectionCard({
                 {isAdmin ? (
                     <>
                         {isConnected ? (
-                            <UploadStatusPill tone="success" className="h-[27px]">
+                            <UploadStatusPill tone="success" className="h-6.75">
                                 {t("drive.connected")}
                             </UploadStatusPill>
                         ) : hasError ? (
-                            <UploadStatusPill tone="danger" className="h-[27px]">
+                            <UploadStatusPill tone="danger" className="h-6.75">
                                 {t("drive.error")}
                             </UploadStatusPill>
                         ) : (
-                            <UploadStatusPill tone="warning" className="h-[27px]">
+                            <UploadStatusPill tone="warning" className="h-6.75">
                                 {t("drive.disconnected")}
                             </UploadStatusPill>
                         )}
@@ -159,7 +159,7 @@ export function DriveConnectionCard({
                                 disabled={connectDrive.isPending}
                                 className={cn(
                                     OUTLINE_BUTTON_CLASS,
-                                    "min-w-[152px]",
+                                    "min-w-38",
                                 )}
                                 onClick={handleConnect}
                                 isLoading={connectDrive.isPending}
@@ -174,7 +174,7 @@ export function DriveConnectionCard({
                                     disabled={disconnectDrive.isPending}
                                     className={cn(
                                         OUTLINE_BUTTON_CLASS,
-                                        "min-w-[129px]",
+                                        "min-w-32.25",
                                     )}
                                     onClick={handleDisconnect}
                                     isLoading={disconnectDrive.isPending}
@@ -213,7 +213,7 @@ export function DriveConnectionCard({
                                       ? "danger"
                                       : "info"
                             }
-                            className="h-[27px]"
+                            className="h-6.75"
                         >
                             {isConnected
                                 ? t("drive.connected")
