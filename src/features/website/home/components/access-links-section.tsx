@@ -12,6 +12,7 @@ export async function AccessLinksSection() {
       title={t("title")}
       description={t("description")}
       bullets={t.raw("bullets") as string[]}
+      visual={<AccessLinksVisual />}
       action={
         <Link
           href="#pricing"

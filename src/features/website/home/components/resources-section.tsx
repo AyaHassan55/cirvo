@@ -1,5 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import {
+  ArrowRight,
+  ChartNoAxesCombined,
+  CircleHelp,
+  ShieldCheck,
+} from "lucide-react";
 
 type Resource = {
   title: string;
@@ -7,6 +13,21 @@ type Resource = {
   linkLabel: string;
   href: string;
 };
+
+const RESOURCE_PRESENTATION = [
+  {
+    icon: ChartNoAxesCombined,
+    iconClassName: "bg-[#F0F1F8] text-[#6B63F5]",
+  },
+  {
+    icon: ShieldCheck,
+    iconClassName: "bg-[#EAE9FC] text-[#6758E8]",
+  },
+  {
+    icon: CircleHelp,
+    iconClassName: "bg-[#EDF5F2] text-[#279875]",
+  },
+] as const;
 
 export async function ResourcesSection() {
   const t = await getTranslations("home.resources");
@@ -32,12 +53,11 @@ export async function ResourcesSection() {
         />
 
         <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {items.slice(0, 3).map((item, index) => {
-            const Icon = [
-              "ChartNoAxesCombined",
-              "ShieldCheck",
-              "CircleHelp",
-            ][index].toString() as React.ComponentType<{ size?: number; strokeWidth?: number }>;
+          {items.slice(0, RESOURCE_PRESENTATION.length).map((item, index) => {
+            const presentation = RESOURCE_PRESENTATION[index];
+            if (!presentation) return null;
+
+            const Icon = presentation.icon;
 
             return (
               <article
@@ -46,9 +66,9 @@ export async function ResourcesSection() {
               >
                 {/* Icon */}
                 <div
-                  className={`mb-3 flex w-9 h-9 items-center justify-center rounded-md ${["bg-[#F0F1F8] text-[#6B63F5]", "bg-[#EAE9FC] text-[#6758E8]", "bg-[#EDF5F2] text-[#279875]"][index]}`}
+                  className={`mb-3 flex size-9 items-center justify-center rounded-md ${presentation.iconClassName}`}
                 >
-                  <Icon size={15} strokeWidth={1.7} />
+                  <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
                 </div>
 
                 {/* Content */}
@@ -66,18 +86,7 @@ export async function ResourcesSection() {
                   className="mt-auto inline-flex w-fit items-center gap-1 pt-2 text-base font-medium text-[#5145F5] leading-7 transition-colors hover:text-[#2998E5]"
                 >
                   {item.linkLabel}
-                  <svg
-                    className="size={14}"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M5 12h14M12 5l7 7-7 7"
-                      stroke="currentColor"
-                      strokeWidth={1.5}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
                 </Link>
               </article>
             );

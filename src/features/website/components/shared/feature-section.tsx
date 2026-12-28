@@ -32,7 +32,7 @@ export function FeatureSection({
                     }`}
             >
                 {/* Content */}
-                <div className="max-w-[480px]">
+                <div className="max-w-120">
                     <h2 className="text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-[28px]">
                         {title}
                     </h2>
@@ -72,7 +72,7 @@ export function FeatureSection({
                 </div>
 
                 {/* Visual */}
-                <div className="mx-auto w-full max-w-[560px]">
+                <div className="mx-auto w-full max-w-140">
                     {visual}
                 </div>
             </div>

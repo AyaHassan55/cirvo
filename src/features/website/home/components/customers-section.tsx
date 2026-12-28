@@ -12,7 +12,7 @@ export function CustomersSection() {
             aria-label="Our customers"
             className="border-b border-border bg-background"
         >
-            <div className="website-container flex min-h-[76px] flex-wrap items-center justify-center gap-x-10 gap-y-4 py-5 sm:justify-between sm:gap-x-6">
+            <div className="website-container flex min-h-19 flex-wrap items-center justify-center gap-x-10 gap-y-4 py-5 sm:justify-between sm:gap-x-6">
                 {customers.map((customer) => (
                     <span
                         key={customer}
