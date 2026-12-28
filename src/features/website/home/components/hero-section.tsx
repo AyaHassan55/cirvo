@@ -40,8 +40,9 @@ export async function HeroSection({ content }: { content?: HomeContent }) {
   const secondaryCta = cms?.secondaryCta ?? t("secondaryCta");
   const imageAlt = cms?.imageAlt ?? t("imageAlt");
 
-  return (
-    <section className="relative isolate overflow-hidden bg-gray-50">
+  return (    <section
+      className="relative isolate overflow-hidden bg-gray-50"
+    >
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -78,29 +79,134 @@ export async function HeroSection({ content }: { content?: HomeContent }) {
               {secondaryCta}
             </Link>
           </div>
-
-
         </div>
 
-        {/* Visual */}
+        {/* Visual - animated 3D office render */}
         <div className="hero-visual-enter relative mx-auto w-full max-w-[620px]">
-          <div className="hero-glow absolute left-1/2 top-1/2 -z-10 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/20 blur-[90px]" />
+          {/* Glow effect */}
+          <div
+            className="absolute left-1/2 top-1/2 -z-10 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/20 blur-[90px]"
+          />
 
+          {/* Floating tag container */}
           <div className="hero-float relative">
-            <div className="rounded-[28px] border border-white/70 bg-white/40 p-2 shadow-[0_24px_80px_rgba(17,24,39,0.12)] backdrop-blur-sm">
-              <Image
-                src={heroImg}
-                alt={imageAlt}
-                width={1200}
-                height={1000}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="h-auto w-full rounded-[20px] object-contain"
-              />
+            {/* Floating tag 1 - Sara joined */}
+            <div
+              className="absolute -bottom-6 -left-1/2 -translate-x-1/2 rounded-[28px] border border-white/70 bg-white/40 p-2 shadow-[0_24px_80px_rgba(17,24,39,0.12)] backdrop-blur-sm animate-float-hero"
+            >
+              <span className="text-sm font-medium text-gray-900">
+                Sara joined Studio A / 6:07 PM · on time (grace 10 min)
+              </span>
+            </div>
+
+            {/* Floating tag 2 - Recording uploaded */}
+            <div
+              className="absolute -bottom-20 -right-1/2 -translate-x-1/2 rounded-[28px] border border-white/70 bg-white/40 p-2 shadow-[0_24px_80px_rgba(17,24,39,0.12)] backdrop-blur-sm animate-float-hero"
+              style="animation-delay: 500ms"
+            >
+              <span className="text-sm font-medium text-gray-900">
+                Recording uploaded / Saved to Google Drive · 48 min
+              </span>
             </div>
           </div>
+
+          <Image
+            src={heroImg}
+            alt={imageAlt}
+            width={1200}
+            height={1000}
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="h-auto w-full rounded-[20px] object-contain"
+          />
         </div>
       </div>
     </section>
   );
+}
+
+/* Animated visual keyframes - 6s loop */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes hero-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    scale: 0.9;
+  }
+  50% {
+    opacity: 0.8;
+    scale: 1.1;
+  }
+}
+
+@keyframes hero-title-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-actions-enter {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-visual-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-content-enter {
+  animation: hero-title-enter 0.8s ease-out both;
+}
+
+.hero-actions-enter {
+  animation: hero-actions-enter 0.8s ease-out 0.3s both;
+}
+
+.hero-visual-enter {
+  animation: hero-visual-enter 1s ease-out 0.2s both;
+}
+
+.hero-float {
+  animation: hero-float 6s ease-in-out 1s infinite;
+}
+
+.hero-glow {
+  animation: hero-glow-pulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content-enter,
+  .hero-actions-enter,
+  .hero-visual-enter,
+  .hero-float,
+  .hero-glow {
+    animation: none;
+  }
 }

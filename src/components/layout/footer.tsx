@@ -1,3 +1,4 @@
+"use client";
 
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
@@ -11,7 +12,7 @@ const footerGroups = [
             { label: "features", href: "/features" },
             { label: "howItWorks", href: "#how-it-works" },
             { label: "pricing", href: "#pricing" },
-            { label: "integrations", href: "#integrations" },
+            // "integrations" - destination page not yet available
         ],
     },
     {
@@ -26,8 +27,8 @@ const footerGroups = [
         title: "trust",
         links: [
             { label: "security", href: "/security" },
-            { label: "privacyPolicy", href: "/privacy" },
-            { label: "termsOfService", href: "/terms" },
+            // "privacyPolicy" - destination page not yet available
+            // "termsOfService" - destination page not yet available
         ],
     },
 ];
