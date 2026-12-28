@@ -1,6 +1,6 @@
 "use client";
 
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
@@ -33,8 +33,19 @@ export function useVerifyLoginOtp() {
     try {
       await verifyOtp(code);
       await queryClient.invalidateQueries({ queryKey: authKeys.me() });
+
+      // Role-aware redirect: the OTP session JWT carries the organization
+      // role derived from the backend memberships.
+      const session = await getSession();
+      const role = session?.user?.role;
+
+      if (!role) {
+        toast.error(t("noOrganizationAccess"));
+        return false;
+      }
+
       toast.success(t("otpVerified"));
-      router.push("/dashboard");
+      router.push(`/${role}`);
       return true;
     } catch (error) {
       toast.error(

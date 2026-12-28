@@ -11,8 +11,15 @@
 
 import "server-only";
 
+import { redirect } from "next/navigation";
+
 import { returnToken } from "./return-token";
-import type { User } from "./auth.types";
+import type { OrganizationRole, User } from "./auth.types";
+import {
+    dashboardPathForRole,
+    resolveActiveMembership,
+    resolveOrganizationRole,
+} from "./roles";
 
 /**
  * Checks if the current user is authenticated.
@@ -47,22 +54,100 @@ export async function requireAuth(
 }
 
 /**
- * Guard for guest-only routes (e.g., login, register).
- * Redirects authenticated users away.
+ * Outcome of a server-side dashboard role check.
  *
- * @param redirectTo - URL to redirect authenticated users to (defaults to /dashboard)
+ * - `allowed`        — the session has an active membership in `requiredRole`.
+ * - `unauthenticated`— no valid session; redirect to login.
+ * - `forbidden`      — authenticated with a different role; redirect to the
+ *                      dashboard that role is authorized for.
+ * - `no-role`        — authenticated but without an eligible membership
+ *                      (e.g. platform admin with no organization); render an
+ *                      access-denied response. Never treated as admin.
+ */
+export type DashboardAccessResult =
+    | { status: "allowed"; user: User; role: OrganizationRole }
+    | { status: "unauthenticated" }
+    | { status: "forbidden"; role: OrganizationRole }
+    | { status: "no-role" };
+
+/**
+ * Server-side authorization for a role-specific dashboard segment
+ * (`/admin`, `/mentor`, `/student`). The role is resolved from the
+ * memberships stored in the NextAuth session — never from
+ * `is_platform_admin` and never with an `admin` fallback.
+ */
+export async function requireDashboardAccess(
+    requiredRole: OrganizationRole,
+): Promise<DashboardAccessResult> {
+    const user = await returnToken();
+    if (!user || !user.id) {
+        return { status: "unauthenticated" };
+    }
+
+    const resolved = resolveOrganizationRole(user.memberships);
+    if (!resolved) {
+        return { status: "no-role" };
+    }
+
+    if (resolved.role !== requiredRole) {
+        return { status: "forbidden", role: resolved.role };
+    }
+
+    return { status: "allowed", user, role: resolved.role };
+}
+
+/**
+ * Convenience wrapper for layouts: performs the locale-prefixed redirects
+ * for unauthenticated/forbidden users, returns the user when access is
+ * granted, or `null` when the caller should render an access-denied
+ * response.
+ */
+export async function enforceDashboardAccess(
+    requiredRole: OrganizationRole,
+    locale: string,
+): Promise<User | null> {
+    const access = await requireDashboardAccess(requiredRole);
+
+    switch (access.status) {
+        case "allowed":
+            return access.user;
+        case "unauthenticated":
+            redirect(`/${locale}/login`);
+            return null;
+        case "forbidden":
+            redirect(`/${locale}${dashboardPathForRole(access.role)}`);
+            return null;
+        case "no-role":
+            return null;
+    }
+}
+
+/**
+ * Guard for guest-only routes (e.g., login, register).
+ * Redirects authenticated users away to their own dashboard.
+ *
+ * @param redirectTo - Optional custom redirect URL. Defaults to the
+ *   authenticated user's role dashboard, or `/` when the account has no
+ *   eligible organization membership.
  * @returns Promise resolving to { alreadyAuthenticated: boolean; user?: User }
  */
-export async function requireGuest(
-    redirectTo = "/dashboard",
-) {
+export async function requireGuest(redirectTo?: string) {
     const user = await returnToken();
 
     if (user && user.id) {
-        return { alreadyAuthenticated: true, user };
+        const resolved = resolveOrganizationRole(user.memberships);
+        return {
+            alreadyAuthenticated: true,
+            user,
+            redirectTo:
+                redirectTo ??
+                (resolved
+                    ? dashboardPathForRole(resolved.role)
+                    : "/"),
+        };
     }
 
-    return { alreadyAuthenticated: false };
+    return { alreadyAuthenticated: false, redirectTo };
 }
 
 /**
@@ -131,6 +216,8 @@ export function hasOrganizationMembership(
 
 /**
  * Get the user's primary organization ID, if any.
+ * Uses the same eligible-membership resolution as the role checks so a
+ * non-active membership never becomes the active organization context.
  *
  * @param user - Optional user object (defaults to current session)
  * @returns Organization ID or null
@@ -139,7 +226,9 @@ export function getPrimaryOrganizationId(
     user?: User,
 ): Promise<string | null> {
     return (user ? Promise.resolve(user) : returnToken()).then(
-        (currentUser) => currentUser?.memberships[0]?.organizationId ?? null,
+        (currentUser) =>
+            resolveActiveMembership(currentUser?.memberships)
+                ?.organizationId ?? null,
     );
 }
 

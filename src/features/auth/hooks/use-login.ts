@@ -1,7 +1,7 @@
 
 "use client";
 
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
@@ -17,7 +17,8 @@ type LoginErrorKey =
     | "networkError"
     | "rateLimited"
     | "accountForbidden"
-    | "serverUnavailable";
+    | "serverUnavailable"
+    | "noOrganizationAccess";
 
 function getLoginErrorMessage(
     errorCode: string | null | undefined,
@@ -92,8 +93,20 @@ export function useLogin() {
         queryKey: authKeys.me(),
       });
 
+      // Role-aware redirect: read the freshly created session (its JWT holds
+      // the organization role resolved from the backend memberships) and send
+      // the user to their own dashboard — never a hardcoded /admin.
+      const session = await getSession();
+      const role = session?.user?.role;
+
+      if (!role) {
+        // Authenticated, but the account has no eligible membership.
+        toast.error(t("noOrganizationAccess"));
+        return false;
+      }
+
       toast.success(t("loginSuccess"));
-      router.push("/admin");
+      router.push(`/${role}`);
 
       return true;
     } catch (error) {

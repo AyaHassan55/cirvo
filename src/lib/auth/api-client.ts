@@ -436,9 +436,10 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Backend memberships embed the organization as `organization: { id, ... }`.
- * Normalize them to the shared Membership shape so organization-scoped
- * requests can resolve the active organization id from the session.
+ * Backend memberships embed the organization as `organization: { id, ... }`
+ * and carry a lifecycle `status`. Normalize them to the shared Membership
+ * shape so organization-scoped requests can resolve the active organization
+ * id from the session and role checks can respect membership status.
  */
 export function normalizeMembership(value: unknown): Membership | null {
     if (!isRecord(value)) {
@@ -463,6 +464,11 @@ export function normalizeMembership(value: unknown): Membership | null {
         return null;
     }
 
+    const status =
+        typeof value.status === "string" && value.status
+            ? (value.status.trim().toLowerCase() as Membership["status"])
+            : undefined;
+
     return {
         id: value.id,
         role: value.role,
@@ -473,6 +479,7 @@ export function normalizeMembership(value: unknown): Membership | null {
                 : typeof value.joinedAt === "string"
                   ? value.joinedAt
                   : "",
+        ...(status ? { status } : {}),
     };
 }
 

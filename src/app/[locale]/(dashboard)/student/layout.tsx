@@ -1,25 +1,39 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { studentNavigation } from "@/features/dashboard/student/config/student-navigation";
 import { studentShellOrgs } from "@/features/dashboard/student/data/shell";
+import { AccessDenied } from "@/features/dashboard/shared/components/access-denied";
 import { DashboardShell } from "@/features/dashboard/shared/components/dashboard-shell";
 import {
   getUserDisplayName,
   getUserInitials,
   resolveAvatarUrl,
 } from "@/features/dashboard/shared/utils/user-display";
-import { returnToken } from "@/lib/auth/return-token";
+import { enforceDashboardAccess } from "@/lib/auth/auth-guards";
 
 interface IProps {
   children: ReactNode;
 }
 
 export default async function StudentDashboardLayout({ children }: IProps) {
-  const [t, user] = await Promise.all([
+  const [t, tDashboard, locale] = await Promise.all([
     getTranslations("dashboardStudent"),
-    returnToken(),
+    getTranslations("dashboard"),
+    getLocale(),
   ]);
+
+  // Server-side role check: only a `student` membership may render /student.
+  const user = await enforceDashboardAccess("student", locale);
+  if (!user) {
+    return (
+      <AccessDenied
+        title={tDashboard("accessDenied.title")}
+        description={tDashboard("accessDenied.description")}
+      />
+    );
+  }
+
   const displayName = getUserDisplayName(user, "—");
   const firstName = displayName.split(" ")[0] || displayName;
 

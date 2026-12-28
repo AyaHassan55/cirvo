@@ -23,7 +23,7 @@ async function LiveCardContent({ members }: LiveCardProps) {
                     {t("live.title")}
                 </h2>
                 <Link
-                    href="/dashboard/office"
+                    href="/admin/office"
                     className="text-12 leading-4 text-dashboard-chart-blue transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashboard-chart-blue"
                 >
                     {t("live.enterOffice")}

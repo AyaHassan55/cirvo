@@ -2,6 +2,10 @@
     "meta": {
         "title": "Dashboard · Cirvo"
     },
+    "accessDenied": {
+        "title": "You don’t have access to this dashboard",
+        "description": "This account has no active organization membership for this dashboard. If you believe this is a mistake, contact your organization administrator."
+    },
     "nav": {
         "overview": "Overview",
         "office": "Virtual office",
