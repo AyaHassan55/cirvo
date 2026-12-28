@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import {
     Inter,
     Manrope,
@@ -18,18 +18,35 @@ interface IProps {
     params: Promise<{ locale: string }>;
 }
 
-export default async function DashboardGroupLayout({ children, params }: IProps) {
-    const { locale } = await params;
+interface DashboardAuthGateProps {
+    children: ReactNode;
+    locale: string;
+}
+
+async function DashboardAuthGate({
+    children,
+    locale,
+}: DashboardAuthGateProps) {
     const user = await returnToken();
     if (!user) {
         redirect(`/${locale}/login`);
     }
 
+    return children;
+}
+
+export default async function DashboardGroupLayout({ children, params }: IProps) {
+    const { locale } = await params;
+
     return (
         <div
             className={`${inter.variable} ${pjs.variable} ${readex.variable} ${manrope.variable} font-inter`}
         >
-            {children}
+            <Suspense fallback={null}>
+                <DashboardAuthGate locale={locale}>
+                    {children}
+                </DashboardAuthGate>
+            </Suspense>
         </div>
     );
 }

@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     return {
         title: t("meta.placeholder", {
-            page: t("nav.sessions"),
+            page: t("nav.mySessions"),
         }),
     };
 }

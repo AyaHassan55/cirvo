@@ -414,7 +414,7 @@ export function useVirtualOffice({
         }
         return {
             id: "guest-local",
-            name: t("guest"),
+            name: t("dialog.guest"),
             role: "guest" as const,
         };
     }, [memberContext, t]);
