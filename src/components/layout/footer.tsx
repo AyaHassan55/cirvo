@@ -1,4 +1,4 @@
-"use client";
+
 
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
@@ -10,8 +10,8 @@ const footerGroups = [
         title: "product",
         links: [
             { label: "features", href: "/features" },
-            { label: "howItWorks", href: "#how-it-works" },
-            { label: "pricing", href: "#pricing" },
+            { label: "howItWorks", href: "/#how-it-works" },
+            { label: "pricing", href: "/#pricing" },
             // "integrations" - destination page not yet available
         ],
     },
@@ -31,7 +31,7 @@ const footerGroups = [
             // "termsOfService" - destination page not yet available
         ],
     },
-];
+] as const;
 
 export async function Footer() {
     const t = await getTranslations("footer");
@@ -48,7 +48,7 @@ export async function Footer() {
                             alt="Cirvo"
                             width={120}
                             height={40}
-                            className="h-auto w-[120px] object-contain dark:brightness-0 dark:invert"
+                            className="h-auto w-30 object-contain dark:brightness-0 dark:invert"
                         />
 
                         <p className="mt-5 text-sm leading-7 text-text-muted">
