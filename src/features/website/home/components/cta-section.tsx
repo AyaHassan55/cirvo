@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-
+import ctaImg from "@/assets/images/logo-mark-3d.svg";
 type HomeContent = Record<string, unknown> | null;
 
 function readCtaContent(content: HomeContent) {
@@ -71,7 +71,7 @@ export async function CTASection({ content }: { content?: HomeContent }) {
           className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 sm:block lg:right-14"
         >
           <Image
-            src="/assets/images/logo-mark-3d.svg"
+            src={ctaImg}
             alt=""
             className="h-auto w-45 opacity-95 lg:w-60"
           />
