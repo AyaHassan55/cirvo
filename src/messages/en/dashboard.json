@@ -8,6 +8,11 @@
     },
     "nav": {
         "overview": "Overview",
+        "organizations": "Organizations",
+        "plans": "Plans",
+        "settings": "Settings",
+        "inbox": "Inbox",
+        "supportAccess": "Support Access",
         "office": "Virtual office",
         "message": "Message",
         "attendance": "Today’s attendance",

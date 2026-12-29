@@ -2,7 +2,7 @@
  * Roles the dashboard shell can be configured for. Each role gets its own
  * navigation config + route layout — never a single layout with role checks.
  */
-export type DashboardRole = "admin" | "mentor" | "student";
+export type DashboardRole = "admin" | "mentor" | "student" | "platformAdmin";
 
 export type DashboardNavIcon =
     | "Building"
@@ -38,7 +38,11 @@ export interface NavGroup {
 }
 
 /** Translation namespaces a navigation config may resolve its labels from. */
-export type DashboardNavNamespace = "dashboard" | "dashboardMentor" | "dashboardStudent";
+export type DashboardNavNamespace =
+    | "dashboard"
+    | "dashboardMentor"
+    | "dashboardStudent"
+    | "dashboardPlatformAdmin";
 
 /** Complete navigation configuration for one role. */
 export interface NavConfig {

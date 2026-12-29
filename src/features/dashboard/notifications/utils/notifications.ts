@@ -166,7 +166,7 @@ export function getNotificationTarget(
     notification: DashboardNotification,
     role: DashboardRole,
 ): string | null {
-    const base = `/${role}`;
+    const base = role === "platformAdmin" ? "/platform-admin" : `/${role}`;
 
     switch (notification.type) {
         case "schedule.changed":

@@ -90,7 +90,9 @@ export async function Header({ header, user, role }: HeaderProps) {
             <div className="flex shrink-0 items-center gap-3 ">
                 <LanguageSwitcher />
                 <ThemeToggle />
-                <NotificationsBell role={role} />
+                {role === "platformAdmin" ? null : (
+                    <NotificationsBell role={role} />
+                )}
                 <span
                     aria-hidden
                     className="hidden h-7 w-px bg-dashboard-border lg:block"

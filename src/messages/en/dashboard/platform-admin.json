@@ -1,0 +1,261 @@
+{
+    "meta": {
+        "title": "Platform Admin · Cirvo"
+    },
+    "profile": {
+        "role": "Platform Admin"
+    },
+    "org": {
+        "role": "Platform Admin"
+    },
+    "accessDenied": {
+        "title": "Platform admins only",
+        "description": "This area is restricted to platform administrators."
+    },
+    "header": {
+        "title": "Platform overview",
+        "subtitle": "{date}"
+    },
+    "nav": {
+        "main": "Platform",
+        "management": "Management",
+        "workspace": "Website & support",
+        "overview": "Overview",
+        "organizations": "Organizations",
+        "plans": "Plans",
+        "settings": "Site settings",
+        "inbox": "Inbox",
+        "supportAccess": "Support access"
+    },
+    "common": {
+        "loading": "Loading…",
+        "retry": "Try again",
+        "retrying": "Retrying…",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "create": "Create",
+        "creating": "Creating…",
+        "close": "Close",
+        "actions": "Actions",
+        "status": "Status",
+        "search": "Search",
+        "reset": "Reset filters",
+        "noResults": "No results found.",
+        "all": "All",
+        "active": "Active",
+        "inactive": "Inactive",
+        "pending": "Pending",
+        "suspended": "Suspended",
+        "rejected": "Rejected",
+        "open": "Open",
+        "handled": "Handled",
+        "unlimited": "Unlimited",
+        "previous": "Previous page",
+        "next": "Next page",
+        "pageOf": "Page {page} of {lastPage}",
+        "showing": "Showing {from}–{to} of {total}",
+        "fieldRequired": "This field is required.",
+        "invalidNumber": "Enter a valid number."
+    },
+    "overview": {
+        "title": "Overview",
+        "subtitle": "Platform-wide activity at a glance.",
+        "loadFailed": "Could not load platform overview.",
+        "kpi": {
+            "organizations": "Organizations",
+            "activeOrganizations": "Active organizations",
+            "pendingOrganizations": "Pending approval",
+            "suspendedOrganizations": "Suspended",
+            "totalUsers": "Total users",
+            "activeUsers": "Active users",
+            "platformAdmins": "Platform admins",
+            "totalRevenue": "Total revenue",
+            "monthlyRevenue": "Monthly revenue",
+            "paidInvoices": "Paid invoices",
+            "openInvoices": "Open invoices",
+            "workspaces": "Workspaces",
+            "rooms": "Rooms",
+            "storageUsed": "Storage used",
+            "weeklySignups": "Weekly sign-ups",
+            "unhandledMessages": "Unhandled messages"
+        },
+        "sections": {
+            "organizations": "Organizations",
+            "billing": "Billing",
+            "usage": "Usage",
+            "inbox": "Inbox"
+        },
+        "links": {
+            "viewOrganizations": "Manage organizations",
+            "viewPlans": "Manage plans",
+            "viewInbox": "Open inbox",
+            "viewSettings": "Site settings"
+        }
+    },
+    "organizations": {
+        "title": "Organizations",
+        "subtitle": "Review, approve and manage every organization on Cirvo.",
+        "searchPlaceholder": "Search by name or slug…",
+        "empty": "No organizations match the selected filters.",
+        "loadFailed": "Could not load organizations.",
+        "create": "New organization",
+        "createTitle": "Create organization",
+        "createDescription": "Add a new organization and its first admin.",
+        "created": "Organization created.",
+        "createFailed": "Could not create organization.",
+        "approve": "Approve",
+        "reject": "Reject",
+        "approving": "Approving…",
+        "rejecting": "Rejecting…",
+        "approved": "Organization approved.",
+        "rejected": "Organization rejected.",
+        "approveFailed": "Could not approve organization.",
+        "rejectFailed": "Could not reject organization.",
+        "rejectTitle": "Reject organization",
+        "rejectDescription": "Tell them why “{name}” was rejected.",
+        "rejectReason": "Rejection reason",
+        "rejectReasonPlaceholder": "Explain the reason for rejection…",
+        "rejectReasonRequired": "Please provide a rejection reason.",
+        "columns": {
+            "organization": "Organization",
+            "slug": "Slug",
+            "status": "Status",
+            "timezone": "Timezone",
+            "students": "Students",
+            "created": "Created",
+            "actions": "Actions"
+        },
+        "form": {
+            "name": "Organization name",
+            "slug": "Slug",
+            "timezone": "Timezone",
+            "adminName": "Admin name",
+            "adminEmail": "Admin email",
+            "adminPhone": "Admin phone",
+            "adminPassword": "Admin password",
+            "required": "This field is required."
+        }
+    },
+    "plans": {
+        "title": "Plans",
+        "subtitle": "Create and maintain the plans offered to organizations.",
+        "empty": "No plans yet.",
+        "loadFailed": "Could not load plans.",
+        "create": "New plan",
+        "createTitle": "Create plan",
+        "createDescription": "Define limits, pricing and features for a new plan.",
+        "editTitle": "Edit plan",
+        "editDescription": "Update pricing, limits and features for “{key}”.",
+        "created": "Plan created.",
+        "updated": "Plan updated.",
+        "updateFailed": "Could not update plan.",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "activated": "Plan activated.",
+        "deactivated": "Plan deactivated.",
+        "columns": {
+            "key": "Key",
+            "price": "Price",
+            "seats": "Seats",
+            "workspaces": "Workspaces",
+            "rooms": "Rooms",
+            "storage": "Storage (GB)",
+            "guestMinutes": "Guest minutes",
+            "status": "Status"
+        },
+        "form": {
+            "key": "Plan key",
+            "keyHint": "Lowercase identifier, e.g. starter.",
+            "price": "Price",
+            "seats": "Seats limit",
+            "workspaces": "Workspaces limit",
+            "rooms": "Rooms limit",
+            "storage": "Storage (GB)",
+            "guestMinutes": "Guest minutes",
+            "features": "Features",
+            "featuresHint": "One feature per line.",
+            "active": "Active plan",
+            "limitHint": "Leave empty for unlimited."
+        }
+    },
+    "settings": {
+        "title": "Site settings",
+        "subtitle": "Edit the default copy shown on the public website.",
+        "empty": "No editable pages were found.",
+        "loadFailed": "Could not load site pages.",
+        "edit": "Edit",
+        "reset": "Reset to default",
+        "editTitle": "Edit “{page}” ({locale})",
+        "editDescription": "Each line is one text block. Saving replaces the whole page copy.",
+        "loadingPage": "Loading page content…",
+        "loadPageFailed": "Could not load page content.",
+        "content": "Content",
+        "contentHint": "One line per text block.",
+        "saved": "Page updated.",
+        "saveFailed": "Could not update page.",
+        "resetTitle": "Reset page",
+        "resetDescription": "Restore “{page}” ({locale}) to its default text?",
+        "confirmReset": "Reset page",
+        "resetting": "Resetting…",
+        "resetDone": "Page reset to default.",
+        "resetFailed": "Could not reset page.",
+        "columns": {
+            "page": "Page",
+            "language": "Language",
+            "lastEdited": "Last edited",
+            "actions": "Actions"
+        },
+        "languages": {
+            "en": "English",
+            "ar": "Arabic"
+        },
+        "neverEdited": "Using default text"
+    },
+    "inbox": {
+        "title": "Inbox",
+        "subtitle": "Contact messages submitted from the website.",
+        "empty": "No messages in this view.",
+        "loadFailed": "Could not load messages.",
+        "columns": {
+            "from": "From",
+            "organization": "Organization",
+            "received": "Received",
+            "status": "Status",
+            "actions": "Actions"
+        },
+        "markHandled": "Mark as handled",
+        "markOpen": "Reopen",
+        "markHandledDone": "Message marked as handled.",
+        "markOpenDone": "Message reopened.",
+        "updateFailed": "Could not update message.",
+        "delete": "Delete",
+        "deleteTitle": "Delete message",
+        "deleteDescription": "Delete the message from “{name}”? This cannot be undone.",
+        "deleted": "Message deleted.",
+        "deleteFailed": "Could not delete message.",
+        "deleting": "Deleting…",
+        "detailsTitle": "Message details",
+        "view": "View message",
+        "email": "Email",
+        "phone": "Phone",
+        "teamSize": "Team size",
+        "locale": "Language",
+        "message": "Message"
+    },
+    "supportAccess": {
+        "title": "Support access",
+        "subtitle": "Read-only access grants issued to platform support.",
+        "empty": "No support access grants are active on your account.",
+        "columns": {
+            "id": "ID",
+            "type": "Type",
+            "grantedAt": "Granted at"
+        },
+        "types": {
+            "office": "Office access",
+            "recording": "Recording access",
+            "readOnly": "Read-only access"
+        }
+    }
+}

@@ -8,6 +8,11 @@
     },
     "nav": {
         "overview": "نظرة عامة",
+        "organizations": "المؤسسات",
+        "plans": "الخطط",
+        "settings": "الإعدادات",
+        "inbox": "البريد الوارد",
+        "supportAccess": "الوصول للدعم",
         "office": "المكتب الافتراضي",
         "message": "الرسائل",
         "attendance": "حضور اليوم",

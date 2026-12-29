@@ -1,0 +1,261 @@
+{
+    "meta": {
+        "title": "مدير المنصة · سيرفو"
+    },
+    "profile": {
+        "role": "مدير المنصة"
+    },
+    "org": {
+        "role": "مدير المنصة"
+    },
+    "accessDenied": {
+        "title": "لمديري المنصة فقط",
+        "description": "هذه المنطقة مخصصة لمديري المنصة فقط."
+    },
+    "header": {
+        "title": "نظرة عامة على المنصة",
+        "subtitle": "{date}"
+    },
+    "nav": {
+        "main": "المنصة",
+        "management": "الإدارة",
+        "workspace": "الموقع والدعم",
+        "overview": "نظرة عامة",
+        "organizations": "المؤسسات",
+        "plans": "الخطط",
+        "settings": "إعدادات الموقع",
+        "inbox": "البريد الوارد",
+        "supportAccess": "الوصول للدعم"
+    },
+    "common": {
+        "loading": "جارٍ التحميل…",
+        "retry": "إعادة المحاولة",
+        "retrying": "جارٍ إعادة المحاولة…",
+        "cancel": "إلغاء",
+        "save": "حفظ التغييرات",
+        "saving": "جارٍ الحفظ…",
+        "create": "إنشاء",
+        "creating": "جارٍ الإنشاء…",
+        "close": "إغلاق",
+        "actions": "الإجراءات",
+        "status": "الحالة",
+        "search": "بحث",
+        "reset": "إعادة ضبط الفلاتر",
+        "noResults": "لا توجد نتائج.",
+        "all": "الكل",
+        "active": "نشط",
+        "inactive": "غير نشط",
+        "pending": "قيد الانتظار",
+        "suspended": "موقوف",
+        "rejected": "مرفوض",
+        "open": "مفتوحة",
+        "handled": "تمت المعالجة",
+        "unlimited": "غير محدود",
+        "previous": "الصفحة السابقة",
+        "next": "الصفحة التالية",
+        "pageOf": "الصفحة {page} من {lastPage}",
+        "showing": "عرض {from}–{to} من {total}",
+        "fieldRequired": "هذا الحقل مطلوب.",
+        "invalidNumber": "أدخل رقمًا صالحًا."
+    },
+    "overview": {
+        "title": "نظرة عامة",
+        "subtitle": "نشاط المنصة بالكامل في لمحة.",
+        "loadFailed": "تعذّر تحميل نظرة عامة على المنصة.",
+        "kpi": {
+            "organizations": "المؤسسات",
+            "activeOrganizations": "المؤسسات النشطة",
+            "pendingOrganizations": "بانتظار الموافقة",
+            "suspendedOrganizations": "موقوفة",
+            "totalUsers": "إجمالي المستخدمين",
+            "activeUsers": "المستخدمون النشطون",
+            "platformAdmins": "مديرو المنصة",
+            "totalRevenue": "إجمالي الإيرادات",
+            "monthlyRevenue": "إيرادات الشهر",
+            "paidInvoices": "الفواتير المدفوعة",
+            "openInvoices": "الفواتير المفتوحة",
+            "workspaces": "مساحات العمل",
+            "rooms": "الغرف",
+            "storageUsed": "المساحة المستخدمة",
+            "weeklySignups": "التسجيلات الأسبوعية",
+            "unhandledMessages": "رسائل بانتظار المعالجة"
+        },
+        "sections": {
+            "organizations": "المؤسسات",
+            "billing": "الفوترة",
+            "usage": "الاستخدام",
+            "inbox": "البريد الوارد"
+        },
+        "links": {
+            "viewOrganizations": "إدارة المؤسسات",
+            "viewPlans": "إدارة الخطط",
+            "viewInbox": "فتح البريد الوارد",
+            "viewSettings": "إعدادات الموقع"
+        }
+    },
+    "organizations": {
+        "title": "المؤسسات",
+        "subtitle": "راجع المؤسسات ووافق عليها وأدرها على منصة سيرفو.",
+        "searchPlaceholder": "ابحث بالاسم أو المعرف…",
+        "empty": "لا توجد مؤسسات تطابق الفلاتر المحددة.",
+        "loadFailed": "تعذّر تحميل المؤسسات.",
+        "create": "مؤسسة جديدة",
+        "createTitle": "إنشاء مؤسسة",
+        "createDescription": "أضف مؤسسة جديدة ومسؤولها الأول.",
+        "created": "تم إنشاء المؤسسة.",
+        "createFailed": "تعذّر إنشاء المؤسسة.",
+        "approve": "موافقة",
+        "reject": "رفض",
+        "approving": "جارٍ الموافقة…",
+        "rejecting": "جارٍ الرفض…",
+        "approved": "تمت الموافقة على المؤسسة.",
+        "rejected": "تم رفض المؤسسة.",
+        "approveFailed": "تعذّرت الموافقة على المؤسسة.",
+        "rejectFailed": "تعذّر رفض المؤسسة.",
+        "rejectTitle": "رفض المؤسسة",
+        "rejectDescription": "اذكر سبب رفض «{name}».",
+        "rejectReason": "سبب الرفض",
+        "rejectReasonPlaceholder": "اشرح سبب الرفض…",
+        "rejectReasonRequired": "يرجى ذكر سبب الرفض.",
+        "columns": {
+            "organization": "المؤسسة",
+            "slug": "المعرف",
+            "status": "الحالة",
+            "timezone": "المنطقة الزمنية",
+            "students": "الطلاب",
+            "created": "تاريخ الإنشاء",
+            "actions": "الإجراءات"
+        },
+        "form": {
+            "name": "اسم المؤسسة",
+            "slug": "المعرف",
+            "timezone": "المنطقة الزمنية",
+            "adminName": "اسم المسؤول",
+            "adminEmail": "بريد المسؤول",
+            "adminPhone": "هاتف المسؤول",
+            "adminPassword": "كلمة مرور المسؤول",
+            "required": "هذا الحقل مطلوب."
+        }
+    },
+    "plans": {
+        "title": "الخطط",
+        "subtitle": "أنشئ الخطط المعروضة على المؤسسات وحدّثها.",
+        "empty": "لا توجد خطط بعد.",
+        "loadFailed": "تعذّر تحميل الخطط.",
+        "create": "خطة جديدة",
+        "createTitle": "إنشاء خطة",
+        "createDescription": "حدّد الحدود والأسعار والمزايا لخطة جديدة.",
+        "editTitle": "تعديل الخطة",
+        "editDescription": "حدّث الأسعار والحدود والمزايا للخطة «{key}».",
+        "created": "تم إنشاء الخطة.",
+        "updated": "تم تحديث الخطة.",
+        "updateFailed": "تعذّر تحديث الخطة.",
+        "activate": "تفعيل",
+        "deactivate": "تعطيل",
+        "activated": "تم تفعيل الخطة.",
+        "deactivated": "تم تعطيل الخطة.",
+        "columns": {
+            "key": "المفتاح",
+            "price": "السعر",
+            "seats": "المقاعد",
+            "workspaces": "مساحات العمل",
+            "rooms": "الغرف",
+            "storage": "التخزين (جيجابايت)",
+            "guestMinutes": "دقائق الضيوف",
+            "status": "الحالة"
+        },
+        "form": {
+            "key": "مفتاح الخطة",
+            "keyHint": "معرف بأحرف صغيرة، مثل starter.",
+            "price": "السعر",
+            "seats": "حد المقاعد",
+            "workspaces": "حد مساحات العمل",
+            "rooms": "حد الغرف",
+            "storage": "التخزين (جيجابايت)",
+            "guestMinutes": "دقائق الضيوف",
+            "features": "المزايا",
+            "featuresHint": "ميزة واحدة في كل سطر.",
+            "active": "خطة نشطة",
+            "limitHint": "اتركه فارغًا للحصول على غير محدود."
+        }
+    },
+    "settings": {
+        "title": "إعدادات الموقع",
+        "subtitle": "عدّل النصوص الافتراضية المعروضة على الموقع العام.",
+        "empty": "لم يتم العثور على صفحات قابلة للتعديل.",
+        "loadFailed": "تعذّر تحميل صفحات الموقع.",
+        "edit": "تعديل",
+        "reset": "إعادة للافتراضي",
+        "editTitle": "تعديل «{page}» ({locale})",
+        "editDescription": "كل سطر نص مستقل. الحفظ يستبدل محتوى الصفحة بالكامل.",
+        "loadingPage": "جارٍ تحميل محتوى الصفحة…",
+        "loadPageFailed": "تعذّر تحميل محتوى الصفحة.",
+        "content": "المحتوى",
+        "contentHint": "سطر واحد لكل نص.",
+        "saved": "تم تحديث الصفحة.",
+        "saveFailed": "تعذّر تحديث الصفحة.",
+        "resetTitle": "إعادة تعيين الصفحة",
+        "resetDescription": "استعادة النص الافتراضي لـ «{page}» ({locale})؟",
+        "confirmReset": "إعادة التعيين",
+        "resetting": "جارٍ إعادة التعيين…",
+        "resetDone": "تمت إعادة الصفحة إلى الافتراضي.",
+        "resetFailed": "تعذّرت إعادة تعيين الصفحة.",
+        "columns": {
+            "page": "الصفحة",
+            "language": "اللغة",
+            "lastEdited": "آخر تعديل",
+            "actions": "الإجراءات"
+        },
+        "languages": {
+            "en": "الإنجليزية",
+            "ar": "العربية"
+        },
+        "neverEdited": "يستخدم النص الافتراضي"
+    },
+    "inbox": {
+        "title": "البريد الوارد",
+        "subtitle": "رسائل التواصل المرسلة من الموقع.",
+        "empty": "لا توجد رسائل في هذا العرض.",
+        "loadFailed": "تعذّر تحميل الرسائل.",
+        "columns": {
+            "from": "المرسل",
+            "organization": "المؤسسة",
+            "received": "تاريخ الاستلام",
+            "status": "الحالة",
+            "actions": "الإجراءات"
+        },
+        "markHandled": "تحديد كمعالجة",
+        "markOpen": "إعادة فتح",
+        "markHandledDone": "تم تحديد الرسالة كمعالجة.",
+        "markOpenDone": "تمت إعادة فتح الرسالة.",
+        "updateFailed": "تعذّر تحديث الرسالة.",
+        "delete": "حذف",
+        "deleteTitle": "حذف الرسالة",
+        "deleteDescription": "حذف رسالة «{name}»؟ لا يمكن التراجع عن ذلك.",
+        "deleted": "تم حذف الرسالة.",
+        "deleteFailed": "تعذّر حذف الرسالة.",
+        "deleting": "جارٍ الحذف…",
+        "detailsTitle": "تفاصيل الرسالة",
+        "view": "عرض الرسالة",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "teamSize": "حجم الفريق",
+        "locale": "اللغة",
+        "message": "الرسالة"
+    },
+    "supportAccess": {
+        "title": "الوصول للدعم",
+        "subtitle": "صلاحيات الوصول للقراءة فقط الممنوحة لدعم المنصة.",
+        "empty": "لا توجد صلاحيات وصول للدعم نشطة على حسابك.",
+        "columns": {
+            "id": "المعرف",
+            "type": "النوع",
+            "grantedAt": "تاريخ المنح"
+        },
+        "types": {
+            "office": "الوصول للمكتب",
+            "recording": "الوصول للتسجيلات",
+            "readOnly": "وصول للقراءة فقط"
+        }
+    }
+}
