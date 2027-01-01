@@ -62,35 +62,95 @@
         "title": "نظرة عامة",
         "subtitle": "نشاط المنصة بالكامل في لمحة.",
         "loadFailed": "تعذّر تحميل نظرة عامة على المنصة.",
-        "kpi": {
-            "organizations": "المؤسسات",
-            "activeOrganizations": "المؤسسات النشطة",
-            "pendingOrganizations": "بانتظار الموافقة",
-            "suspendedOrganizations": "موقوفة",
+        "greeting": {
+            "morning": "صباح الخير، {name}",
+            "afternoon": "طاب يومك، {name}",
+            "evening": "مساء الخير، {name}",
+            "meta": "{date} · {count} مؤسسة على المنصة",
+            "fallbackName": "المدير"
+        },
+        "filter": {
+            "label": "تصفية المؤسسات حسب الحالة",
+            "all": "الكل",
+            "active": "نشطة",
+            "pending": "معلّقة",
+            "suspended": "موقوفة"
+        },
+        "hero": {
+            "all": {
+                "label": "المؤسسات",
+                "note": "{active} نشطة · {pending} معلّقة"
+            },
+            "active": {
+                "label": "المؤسسات النشطة",
+                "note": "من أصل {total} مؤسسة"
+            },
+            "pending": {
+                "label": "بانتظار الموافقة",
+                "note": "بحاجة إلى مراجعة"
+            },
+            "suspended": {
+                "label": "المؤسسات الموقوفة",
+                "note": "من أصل {total} مؤسسة"
+            }
+        },
+        "stats": {
             "totalUsers": "إجمالي المستخدمين",
-            "activeUsers": "المستخدمون النشطون",
-            "platformAdmins": "مديرو المنصة",
-            "totalRevenue": "إجمالي الإيرادات",
-            "monthlyRevenue": "إيرادات الشهر",
-            "paidInvoices": "الفواتير المدفوعة",
-            "openInvoices": "الفواتير المفتوحة",
-            "workspaces": "مساحات العمل",
-            "rooms": "الغرف",
-            "storageUsed": "المساحة المستخدمة",
-            "weeklySignups": "التسجيلات الأسبوعية",
-            "unhandledMessages": "رسائل بانتظار المعالجة"
+            "weeklySignups": "▲ {count} جديد هذا الأسبوع",
+            "pending": "بانتظار الموافقة",
+            "pendingNote": "بحاجة إلى مراجعة",
+            "suspended": "موقوفة",
+            "suspendedNote": "تحتاج إلى متابعة",
+            "unhandled": "رسائل بانتظار المعالجة",
+            "unhandledNote": "تحتاج إلى قرار"
         },
-        "sections": {
-            "organizations": "المؤسسات",
-            "billing": "الفوترة",
-            "usage": "الاستخدام",
-            "inbox": "البريد الوارد"
+        "organizations": {
+            "title": "المؤسسات حسب الحالة",
+            "adminColumn": "المسؤول",
+            "sortLabel": "ترتيب المؤسسات حسب تاريخ الإنشاء",
+            "newest": "الأحدث",
+            "oldest": "الأقدم",
+            "manage": "إدارة",
+            "pendingList": "بانتظار الموافقة",
+            "suspendedList": "موقوفة",
+            "empty": "لا توجد مؤسسات في هذه القائمة.",
+            "note": "عرض أحدث المؤسسات المعلّقة والموقوفة."
         },
-        "links": {
-            "viewOrganizations": "إدارة المؤسسات",
-            "viewPlans": "إدارة الخطط",
-            "viewInbox": "فتح البريد الوارد",
-            "viewSettings": "إعدادات الموقع"
+        "chart": {
+            "title": "المؤسسات حسب الحالة، آخر 14 يومًا",
+            "legend": {
+                "active": "نشطة",
+                "pending": "معلّقة",
+                "other": "أخرى"
+            }
+        },
+        "attention": {
+            "title": "بحاجة إلى انتباهك",
+            "openAll": "فتح الكل",
+            "pendingOrg": "بانتظار الموافقة",
+            "newMessage": "رسالة جديدة",
+            "awaiting": "بانتظار الموافقة",
+            "empty": "لا توجد عناصر معلّقة."
+        },
+        "recent": {
+            "title": "أحدث المؤسسات",
+            "viewAll": "عرض الكل",
+            "empty": "لا توجد مؤسسات بعد.",
+            "status": {
+                "active": "نشطة",
+                "pending": "معلّقة",
+                "suspended": "موقوفة",
+                "rejected": "مرفوضة"
+            }
+        },
+        "breakdown": {
+            "title": "توزيع الحالات",
+            "subtitle": "الإجمالي",
+            "share": "من الإجمالي",
+            "active": "نشطة",
+            "pending": "معلّقة",
+            "suspended": "موقوفة",
+            "note": "نسبة جميع المؤسسات حسب حالتها الحالية. تُحدَّث عند الموافقة على المؤسسات أو إيقافها أو رفضها."
         }
     },
     "organizations": {

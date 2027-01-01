@@ -15,7 +15,7 @@ export function usePlatformOrganizations(
     perPage: number = 20,
 ) {
     return useQuery({
-        queryKey: platformAdminKeys.organizations({ status, page }),
+        queryKey: platformAdminKeys.organizations({ status, page, perPage }),
         queryFn: () => listPlatformOrganizations(status, page, perPage),
         staleTime: 60_000,
         refetchOnWindowFocus: false,

@@ -25,7 +25,7 @@ export function usePlatformInbox(filters: UsePlatformInboxOptions = {}) {
     const { status, page = 1, perPage = 20 } = filters;
 
     return useQuery({
-        queryKey: platformAdminKeys.inbox({ status, page }),
+        queryKey: platformAdminKeys.inbox({ status, page, perPage }),
         queryFn: () => listPlatformInbox({ status, page, perPage }),
         staleTime: 30_000,
         refetchOnWindowFocus: false,

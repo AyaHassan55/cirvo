@@ -9,7 +9,7 @@ export const platformAdminKeys = {
     overview: () => [...platformAdminKeys.all, "overview"] as const,
 
     /** Organizations list - may include filter status and pagination */
-    organizations: (filters?: { status?: string; page?: number }) =>
+    organizations: (filters?: { status?: string; page?: number; perPage?: number }) =>
         [...platformAdminKeys.all, "organizations", filters] as const,
 
     /** Plan list */
@@ -27,7 +27,7 @@ export const platformAdminKeys = {
         [...platformAdminKeys.all, "sitePage", page, locale] as const,
 
     /** Contact messages / inbox */
-    inbox: (filters?: { status?: string; page?: number }) =>
+    inbox: (filters?: { status?: string; page?: number; perPage?: number }) =>
         [...platformAdminKeys.all, "inbox", filters] as const,
 
     /** Contact message detail */

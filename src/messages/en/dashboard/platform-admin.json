@@ -62,35 +62,95 @@
         "title": "Overview",
         "subtitle": "Platform-wide activity at a glance.",
         "loadFailed": "Could not load platform overview.",
-        "kpi": {
-            "organizations": "Organizations",
-            "activeOrganizations": "Active organizations",
-            "pendingOrganizations": "Pending approval",
-            "suspendedOrganizations": "Suspended",
+        "greeting": {
+            "morning": "Good morning, {name}",
+            "afternoon": "Good afternoon, {name}",
+            "evening": "Good evening, {name}",
+            "meta": "{date} · {count} organizations on the platform",
+            "fallbackName": "Admin"
+        },
+        "filter": {
+            "label": "Filter organizations by status",
+            "all": "All",
+            "active": "Active",
+            "pending": "Pending",
+            "suspended": "Suspended"
+        },
+        "hero": {
+            "all": {
+                "label": "Organizations",
+                "note": "{active} active · {pending} pending"
+            },
+            "active": {
+                "label": "Active organizations",
+                "note": "of {total} organizations"
+            },
+            "pending": {
+                "label": "Pending approval",
+                "note": "awaiting review"
+            },
+            "suspended": {
+                "label": "Suspended",
+                "note": "of {total} organizations"
+            }
+        },
+        "stats": {
             "totalUsers": "Total users",
-            "activeUsers": "Active users",
-            "platformAdmins": "Platform admins",
-            "totalRevenue": "Total revenue",
-            "monthlyRevenue": "Monthly revenue",
-            "paidInvoices": "Paid invoices",
-            "openInvoices": "Open invoices",
-            "workspaces": "Workspaces",
-            "rooms": "Rooms",
-            "storageUsed": "Storage used",
-            "weeklySignups": "Weekly sign-ups",
-            "unhandledMessages": "Unhandled messages"
+            "weeklySignups": "▲ {count} new this week",
+            "pending": "Pending approval",
+            "pendingNote": "awaiting review",
+            "suspended": "Suspended",
+            "suspendedNote": "needs attention",
+            "unhandled": "Unhandled messages",
+            "unhandledNote": "needs a decision"
         },
-        "sections": {
-            "organizations": "Organizations",
-            "billing": "Billing",
-            "usage": "Usage",
-            "inbox": "Inbox"
+        "organizations": {
+            "title": "Organizations by status",
+            "adminColumn": "Admin",
+            "sortLabel": "Sort organizations by creation date",
+            "newest": "Newest",
+            "oldest": "Oldest",
+            "manage": "Manage",
+            "pendingList": "Pending approval",
+            "suspendedList": "Suspended",
+            "empty": "No organizations in this list.",
+            "note": "Showing the latest pending and suspended organizations."
         },
-        "links": {
-            "viewOrganizations": "Manage organizations",
-            "viewPlans": "Manage plans",
-            "viewInbox": "Open inbox",
-            "viewSettings": "Site settings"
+        "chart": {
+            "title": "Organizations by status, last 14 days",
+            "legend": {
+                "active": "Active",
+                "pending": "Pending",
+                "other": "Other"
+            }
+        },
+        "attention": {
+            "title": "Needs your attention",
+            "openAll": "Open all",
+            "pendingOrg": "Pending approval",
+            "newMessage": "New message",
+            "awaiting": "Awaiting approval",
+            "empty": "You're all caught up."
+        },
+        "recent": {
+            "title": "Recent organizations",
+            "viewAll": "View all",
+            "empty": "No organizations yet.",
+            "status": {
+                "active": "Active",
+                "pending": "Pending",
+                "suspended": "Suspended",
+                "rejected": "Rejected"
+            }
+        },
+        "breakdown": {
+            "title": "Status breakdown",
+            "subtitle": "all time",
+            "share": "of total",
+            "active": "Active",
+            "pending": "Pending",
+            "suspended": "Suspended",
+            "note": "Share of all organizations by current status. Updated as tenants are approved, suspended or rejected."
         }
     },
     "organizations": {
