@@ -108,14 +108,14 @@ export function Navbar() {
                     </Button>
 
                     <Link
-                        href="/sign-in"
+                        href="/login"
                         className="inline-flex h-12 items-center justify-center rounded-8 border border-gray-300 bg-white px-4 py-2 text-lg font-medium leading-7 text-[#626D91] transition-colors hover:text-active-gradient dark:text-gray-300"
                     >
                         {t("signIn")}
                     </Link>
 
                     <Link
-                        href="/sign-up"
+                        href="/register"
                         className="inline-flex h-12 items-center justify-center rounded-8 bg-primary-gradient px-4 py-2 text-lg font-medium leading-7 text-white transition-all hover:brightness-105 active:scale-[0.98]"
                     >
                         {t("startFree")}
