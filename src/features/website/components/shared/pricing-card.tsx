@@ -73,26 +73,35 @@ function getCardStyles(
     }
 
     return {
-        card: `relative flex h-full flex-col rounded-xl border p-5 sm:p-6 ${featured
-                ? "border-[#252D57] bg-[#101632] text-white shadow-lg shadow-[#101632]/10"
-                : "border-[#E3E5EB] bg-white text-foreground"
+        card: `relative flex h-full flex-col rounded-[24px] px-[29px] pb-6 pt-6 transition-all duration-300 lg:min-h-[540px] ${featured
+                ? "bg-[#0E1530] text-[#F2F2F3] shadow-[0_14px_32px_-12px_rgba(26,31,77,0.10)]"
+                : "bg-white text-[#202226]"
             }`,
-        badge: "mb-3 w-fit rounded-full bg-primary px-3 py-1 text-[10px] font-medium text-white",
-        name: "text-sm font-semibold",
-        description: `mt-2 min-h-10 text-xs leading-5 ${featured
-                ? "text-[#B8BEDA]"
-                : "text-text-muted"
+        badge: "mb-3 inline-flex h-7 w-fit items-center rounded-full bg-[#4F3FE3] px-3 text-[14px] font-normal leading-5 text-[#F2F2F3]",
+        name: "text-[16px] font-medium leading-[22px]",
+        description: `mt-3 min-h-[40px] text-[14px] font-normal leading-[20px] ${featured
+                ? "text-[#F2F2F3]"
+                : "text-[#5E678A]"
             }`,
-        row: "flex items-start gap-2",
-        priceRow: "mt-5 flex items-baseline gap-2",
-        price: "text-3xl font-bold tracking-tight",
-        period: `text-[10px] ${featured ? "text-[#B8BEDA]" : "text-text-muted"}`,
-        list: "mt-5 flex-1 space-y-2.5",
-        check: "mt-0.5 text-xs font-bold text-primary",
-        feature: `text-xs leading-5 ${featured ? "text-[#E1E4F2]" : "text-foreground"}`,
-        button: `mt-7 inline-flex min-h-10 w-full items-center justify-center rounded-md border px-4 text-xs font-medium transition ${featured
-                ? "border-transparent bg-[linear-gradient(90deg,#7E68FF_0%,#1AA5D3_49.52%,#2F8BFF_100%)] text-white hover:opacity-90"
-                : "border-[#D9DCE5] bg-white text-text-muted hover:border-primary hover:text-primary"
+        row: "flex items-start gap-[10px]",
+        priceRow: "mt-3 flex items-baseline gap-2",
+        price: "text-[40px] font-semibold leading-[48px] tracking-tight sm:text-[48px] sm:leading-[58px]",
+        period: `text-[14px] font-normal leading-[20px] ${featured
+                ? "text-[#F2F2F3]"
+                : "text-[#5E678A]"
+            }`,
+        list: "mt-3 flex-1 space-y-[10px] py-[18px]",
+        check: `shrink-0 font-readex text-[15px] font-medium leading-[22px] ${featured
+                ? "text-[#F2F2F3]"
+                : "text-[#4F3FE3]"
+            }`,
+        feature: `text-[16px] font-medium leading-[22px] ${featured
+                ? "text-[#F2F2F3]"
+                : "text-[#202226]"
+            }`,
+        button: `website-btn mt-auto w-full ${featured
+                ? "website-btn-primary"
+                : "website-btn-outline"
             }`,
     };
 }
@@ -118,6 +127,10 @@ export function PricingCard({
                 <span className={styles.badge}>
                     {badge}
                 </span>
+            )}
+
+            {variant === "home" && !badge && (
+                <span aria-hidden="true" className="mb-3 block h-7" />
             )}
 
             <h3 className={styles.name}>

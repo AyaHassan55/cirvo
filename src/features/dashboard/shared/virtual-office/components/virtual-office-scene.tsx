@@ -16,6 +16,14 @@ import { useTranslations } from "next-intl";
 
 import officeImage from "@/assets/images/animate-img.svg";
 import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 
@@ -52,6 +60,8 @@ export function VirtualOfficeScene({ controller }: VirtualOfficeSceneProps) {
     );
 
     const [hostDialogOpen, setHostDialogOpen] = useState(false);
+    const [recordingDialogOpen, setRecordingDialogOpen] = useState(false);
+    const [recordingConsentGiven, setRecordingConsentGiven] = useState(false);
 
     const phase = controller.phase;
     const isGuestWaiting = phase === "guest_waiting_admission";
@@ -246,6 +256,18 @@ export function VirtualOfficeScene({ controller }: VirtualOfficeSceneProps) {
                         }
                         onToggleHand={controller.hand.toggle}
                         onOpenHostControls={() => setHostDialogOpen(true)}
+                        isRecording={controller.recording.isActive}
+                        recordingCanStart={controller.recording.canStart}
+                        recordingPending={controller.recording.isPending}
+                        onStartRecording={
+                            controller.recording.dialogOpen
+                                ? undefined
+                                : () => {
+                                      setRecordingConsentGiven(false);
+                                      setRecordingDialogOpen(true);
+                                  }
+                        }
+                        onStopRecording={controller.recording.stop}
                     />
 
                     {/* Movement hint */}
@@ -535,6 +557,67 @@ export function VirtualOfficeScene({ controller }: VirtualOfficeSceneProps) {
                 onMuteParticipant={controller.host.muteParticipant}
                 onToggleMuteAll={controller.host.toggleMuteAll}
             />
+
+            {recordingDialogOpen && controller.recording.pendingRoom && (
+                <Dialog open onOpenChange={setRecordingDialogOpen}>
+                    <DialogContent size="sm" className="gap-4">
+                        <DialogHeader>
+                            <DialogTitle>{t("toolbar.record")}</DialogTitle>
+                            <DialogDescription>
+                                {t("recordingConsent", {
+                                    room: controller.recording.pendingRoom
+                                        .roomName,
+                                })}
+                            </DialogDescription>
+                        </DialogHeader>
+                        <div className="flex items-start gap-3">
+                            <input
+                                id="office-recording-consent"
+                                type="checkbox"
+                                checked={recordingConsentGiven}
+                                onChange={(e) =>
+                                    setRecordingConsentGiven(e.target.checked)
+                                }
+                                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                            />
+                            <label
+                                htmlFor="office-recording-consent"
+                                className="text-sm leading-5 text-gray-700"
+                            >
+                                {t("recordingConsentLabel")}
+                            </label>
+                        </div>
+                        <p className="text-sm leading-5 text-text-muted">
+                            {t("recordingConsentNote")}
+                        </p>
+                        <DialogFooter>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setRecordingDialogOpen(false)}
+                                disabled={controller.recording.isPending}
+                            >
+                                {t("cancel")}
+                            </Button>
+                            <Button
+                                type="button"
+                                variant="gradient"
+                                onClick={() => {
+                                    void controller.recording.confirmStart();
+                                    setRecordingDialogOpen(false);
+                                }}
+                                disabled={
+                                    !recordingConsentGiven ||
+                                    controller.recording.isPending
+                                }
+                                isLoading={controller.recording.isPending}
+                            >
+                                {t("toolbar.record")}
+                            </Button>
+                        </DialogFooter>
+                    </DialogContent>
+                </Dialog>
+            )}
         </section>
     );
 }

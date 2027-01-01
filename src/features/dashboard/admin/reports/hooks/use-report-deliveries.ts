@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-import { getReportDeliveries } from "../api/reports";
+import { getReportDeliveries } from "../api/actions";
 import type { ReportDeliveryFilters } from "../types";
 import { ReportsRequestError } from "../utils/reports";
 import { reportsKeys } from "./query-keys";

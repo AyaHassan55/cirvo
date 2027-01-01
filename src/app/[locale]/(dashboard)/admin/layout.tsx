@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { adminNavigation } from "@/features/dashboard/admin/config/admin-navigation";
 import { formatHeaderDate } from "@/features/dashboard/shared/config/dates";
+import { AccessDenied } from "@/features/dashboard/shared/components/access-denied";
 import { DashboardShell } from "@/features/dashboard/shared/components/dashboard-shell";
 import { shellOrgs } from "@/features/dashboard/shared/data/shell-data";
 import {
@@ -11,18 +12,30 @@ import {
   getUserTimezone,
   resolveAvatarUrl,
 } from "@/features/dashboard/shared/utils/user-display";
-import { returnToken } from "@/lib/auth/return-token";
+import { enforceDashboardAccess } from "@/lib/auth/auth-guards";
 
 interface IProps {
   children: ReactNode;
 }
 
 export default async function AdminDashboardLayout({ children }: IProps) {
-  const [t, locale, user] = await Promise.all([
+  const [t, locale] = await Promise.all([
     getTranslations("dashboard"),
     getLocale(),
-    returnToken(),
   ]);
+
+  // Server-side role check: only an `admin` membership may render /admin.
+  // Unauthenticated users go to login; other roles are redirected to their
+  // own dashboard; accounts without a membership get access-denied.
+  const user = await enforceDashboardAccess("admin", locale);
+  if (!user) {
+    return (
+      <AccessDenied
+        title={t("accessDenied.title")}
+        description={t("accessDenied.description")}
+      />
+    );
+  }
 
   const displayName = getUserDisplayName(user, "—");
   const timeZone = getUserTimezone(user);
@@ -48,7 +61,7 @@ export default async function AdminDashboardLayout({ children }: IProps) {
         showSearch: true,
         primaryAction: {
           label: t("header.enterOffice"),
-          href: "/dashboard/office",
+          href: "/admin/office",
         },
       }}
     >

@@ -1,220 +1,341 @@
-import { Video } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+"use client";
+
+import { useMemo } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { Download, ExternalLink, RefreshCw, StopCircle, Trash2 } from "lucide-react";
 
 import {
     DataTable,
     type DataTableColumn,
 } from "@/components/shared/data-table";
 import { Button } from "@/components/ui/button";
-import { intlLocale } from "@/features/dashboard/shared/config/dates";
 import { cn } from "@/lib/utils";
 
-import { RECORDINGS } from "../data/recordings-data";
-import type { RecordingRow, RecordingStatus } from "../types";
-import { UploadStatusPill, type UploadStatusTone } from "./upload-status-pill";
-
-const STATUS_TONE: Record<RecordingStatus, UploadStatusTone> = {
-    uploaded: "success",
-    uploading: "info",
-    retrying: "warning",
-    failed: "danger",
-    queued: "info",
-};
-
-const STATUS_LABEL_KEY: Record<RecordingStatus, string> = {
-    uploaded: "recordings.status.uploaded",
-    uploading: "recordings.status.uploading",
-    retrying: "recordings.status.retrying",
-    failed: "recordings.status.failed",
-    queued: "recordings.status.queued",
-};
+import type { RecordingResource } from "../types";
+import {
+    formatRecordingStatus,
+    formatUploadStatus,
+    formatDurationSeconds,
+    formatSizeBytes,
+    formatRecordingDate,
+} from "../utils/recordings";
 
 const OUTLINE_BUTTON_CLASS =
     "h-10 rounded-[8px] border-gray-300 bg-card px-4 font-manrope text-base font-medium leading-none text-gray-400";
 const PRIMARY_BUTTON_CLASS =
     "h-10 min-w-[140px] rounded-[8px] px-4 font-manrope text-base font-medium leading-[28px] text-white";
+const DESTRUCTIVE_BUTTON_CLASS =
+    "h-10 rounded-[8px] border-red-200 bg-red-50 px-4 font-manrope text-base font-medium leading-none text-red-600 hover:bg-red-100";
 
-const LAST_ROW_ID = RECORDINGS[RECORDINGS.length - 1].id;
+interface RecordingActionHandlers {
+    onOpenInDrive?: (recording: RecordingResource) => void;
+    onStop?: (recording: RecordingResource) => void;
+    onRetry?: (recording: RecordingResource) => void;
+    onDelete?: (recording: RecordingResource) => void;
+    onDetails?: (recording: RecordingResource) => void;
+}
 
-/** Rows that add a progress / error sub-line are taller in Figma. */
-function recordingRowHeight(row: RecordingRow): number {
-    if (row.status === "failed") return 86;
-    if (row.status === "uploading" || row.status === "retrying") return 85;
+interface RecordingsTableProps {
+    recordings: RecordingResource[];
+    isAdmin: boolean;
+    isPending: boolean;
+    error: string | null;
+    handlers: RecordingActionHandlers;
+    emptyMessage?: string;
+    errorMessage?: string;
+}
+
+function recordingRowHeight(row: RecordingResource): number {
+    if (row.uploadStatus === "failed") return 86;
+    if (row.uploadStatus === "uploading" || row.uploadStatus === "retrying") return 85;
     return 66;
 }
 
-function formatRecordingDate(isoDate: string, locale: string): string {
-    return new Intl.DateTimeFormat(intlLocale(locale), {
-        month: "short",
-        day: "numeric",
-    }).format(new Date(`${isoDate}T00:00:00`));
-}
+export function RecordingsTable({
+    recordings,
+    isAdmin,
+    isPending,
+    error,
+    handlers,
+    emptyMessage,
+    errorMessage,
+}: RecordingsTableProps) {
+    const t = useTranslations("dashboard.recordings");
+    const locale = useLocale();
 
-/**
- * Recordings table (Figma 360:21583). Session, host, duration, size, upload
- * state (status pill + optional progress / retry / failure copy) and the
- * contextual "Open in Drive" / "Retry upload" action.
- */
-export async function RecordingsTable() {
-    const [t, locale] = await Promise.all([
-        getTranslations("dashboard"),
-        getLocale(),
-    ]);
-
-    const header = (label: string) => (
-        <span className="font-inter whitespace-nowrap">{label}</span>
-    );
-
-    const columns: DataTableColumn<RecordingRow>[] = [
-        {
-            id: "session",
-            header: header(t("recordings.columns.session")),
-            width: 324,
-            grow: true,
-            cell: (row) => (
-                <span className="flex min-w-0 items-center gap-2.5">
-                    <span
-                        aria-hidden
-                        className="grid size-8.5 shrink-0 place-items-center rounded-[9px] bg-dashboard-recordings-tile"
-                    >
-                        <Video className="size-6 text-dashboard-chart-blue" />
+    const columns: DataTableColumn<RecordingResource>[] = useMemo(
+        () => [
+            {
+                id: "session",
+                header: (
+                    <span className="font-inter whitespace-nowrap">
+                        {t("columns.session")}
                     </span>
-                    <span className="flex min-w-0 flex-col gap-px">
-                        <span className="truncate font-inter text-14 leading-5 font-medium text-gray-950">
-                            <bdi>{row.session}</bdi>
+                ),
+                width: 324,
+                grow: true,
+                cell: (row) => (
+                    <span className="flex min-w-0 items-center gap-2.5">
+                        <span
+                            aria-hidden
+                            className="grid size-8.5 shrink-0 place-items-center rounded-[9px] bg-dashboard-recordings-tile"
+                        >
+                            <Download size={6} className="text-dashboard-chart-blue" aria-hidden />
                         </span>
-                        <span className="truncate font-inter text-14 leading-5 text-gray-400">
-                            {formatRecordingDate(row.dateIso, locale)}
+                        <span className="flex min-w-0 flex-col gap-px">
+                            <span className="truncate font-inter text-14 leading-5 font-medium text-gray-950">
+                                <bdi>{row.sessionName ?? t("unknownSession")}</bdi>
+                            </span>
+                            <span className="truncate font-inter text-14 leading-5 text-gray-400">
+                                {formatRecordingDate(row.startedAt, locale)}
+                            </span>
                         </span>
                     </span>
-                </span>
-            ),
-        },
-        {
-            id: "host",
-            header: header(t("recordings.columns.host")),
-            width: 120,
-            cell: (row) => (
-                <span className="block truncate font-inter text-14 leading-5 font-medium text-gray-950">
-                    <bdi>{row.host}</bdi>
-                </span>
-            ),
-        },
-        {
-            id: "duration",
-            header: header(t("recordings.columns.duration")),
-            width: 90,
-            cell: (row) => (
-                <span className="block truncate font-inter text-14 leading-5 font-medium text-gray-950">
-                    <bdi>{row.duration}</bdi>
-                </span>
-            ),
-        },
-        {
-            id: "size",
-            header: header(t("recordings.columns.size")),
-            width: 90,
-            cell: (row) => (
-                <span className="block truncate font-inter text-14 leading-5 font-medium text-gray-950">
-                    <bdi>{row.size}</bdi>
-                </span>
-            ),
-        },
-        {
-            id: "upload",
-            header: header(t("recordings.columns.upload")),
-            width: 230,
-            cell: (row) => (
-                <span className="flex flex-col items-start gap-1.25">
-                    <UploadStatusPill tone={STATUS_TONE[row.status]}>
-                        {t(STATUS_LABEL_KEY[row.status])}
-                    </UploadStatusPill>
-
-                    {(row.status === "uploading" ||
-                        row.status === "retrying") &&
-                        row.progressPct !== undefined && (
-                            <>
+                ),
+            },
+            {
+                id: "host",
+                header: (
+                    <span className="font-inter whitespace-nowrap">
+                        {t("columns.host")}
+                    </span>
+                ),
+                width: 120,
+                cell: (row) => (
+                    <span className="block truncate font-inter text-14 leading-5 font-medium text-gray-950">
+                        <bdi>{row.startedByName ?? "—"}</bdi>
+                    </span>
+                ),
+            },
+            {
+                id: "duration",
+                header: (
+                    <span className="font-inter whitespace-nowrap">
+                        {t("columns.duration")}
+                    </span>
+                ),
+                width: 90,
+                cell: (row) => (
+                    <span className="block truncate font-inter text-14 leading-5 font-medium text-gray-950">
+                        <bdi>{formatDurationSeconds(row.durationSeconds)}</bdi>
+                    </span>
+                ),
+            },
+            {
+                id: "size",
+                header: (
+                    <span className="font-inter whitespace-nowrap">
+                        {t("columns.size")}
+                    </span>
+                ),
+                width: 90,
+                cell: (row) => (
+                    <span className="block truncate font-inter text-14 leading-5 font-medium text-gray-950">
+                        <bdi>{formatSizeBytes(row.sizeBytes)}</bdi>
+                    </span>
+                ),
+            },
+            {
+                id: "upload",
+                header: (
+                    <span className="font-inter whitespace-nowrap">
+                        {t("columns.upload")}
+                    </span>
+                ),
+                width: 230,
+                cell: (row) => (
+                    <span className="flex flex-col items-start gap-1.5">
+                        <span className="flex items-center gap-2">
+                            <span className="inline-flex font-inter h-6 w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm leading-[155%]">
                                 <span
                                     aria-hidden
-                                    className="block h-1.5 w-37.5 overflow-hidden rounded-[9px] bg-dashboard-members-border"
-                                >
-                                    <span
-                                        className="bg-dashboard-recordings-progress block h-full rounded-[9px]"
-                                        style={{ width: `${row.progressPct}%` }}
-                                    />
+                                    className="size-1.5 shrink-0 rounded-full bg-current"
+                                />
+                                {formatRecordingStatus(row.status, (key) => t(key as never))}
+                            </span>
+                            {row.status === "recording" && (
+                                <span className="inline-flex h-6 w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs leading-[155%] text-dashboard-students-active bg-success-10">
+                                    {t("status.recording")}
                                 </span>
-                                <span className="block font-inter text-14 leading-5 text-gray-400">
-                                    {row.status === "uploading"
-                                        ? t("recordings.table.progressPct", {
-                                            pct: row.progressPct,
-                                        })
-                                        : row.retry
-                                            ? t("recordings.table.retryNote", {
-                                                attempt: row.retry.attempt,
-                                                max: row.retry.maxAttempts,
-                                                seconds: row.retry.nextInSeconds,
-                                            })
-                                            : null}
-                                </span>
-                            </>
-                        )}
-
-                    {row.status === "failed" && (
-                        <span className="block max-w-52.5 font-inter text-12 leading-4 text-error-500">
-                            {t("recordings.table.storageFull")}
+                            )}
                         </span>
-                    )}
-                </span>
-            ),
-        },
-        {
-            id: "actions",
-            header: <span aria-hidden className="block h-4 w-px" />,
-            width: 140,
-            cell: (row) => {
-                if (row.status === "uploaded") {
-                    return (
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className={OUTLINE_BUTTON_CLASS}
-                        >
-                            {t("recordings.actions.openInDrive")}
-                        </Button>
-                    );
-                }
-                if (row.status === "failed") {
-                    return (
-                        <Button
-                            type="button"
-                            variant="gradient"
-                            className={PRIMARY_BUTTON_CLASS}
-                        >
-                            {t("recordings.actions.retryUpload")}
-                        </Button>
-                    );
-                }
-                return null;
+                        <span className="inline-flex font-inter h-6 w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm leading-[155%]">
+                            <span
+                                aria-hidden
+                                className="size-1.5 shrink-0 rounded-full bg-current"
+                            />
+                            {formatUploadStatus(row.uploadStatus, (key) =>
+                                t(key as never),
+                            )}
+                        </span>
+
+                        {(row.uploadStatus === "uploading" ||
+                            row.uploadStatus === "retrying") &&
+                            row.uploadProgress !== undefined && (
+                                <>
+                                    <span
+                                        aria-hidden
+                                        className="block h-1.5 w-37.5 overflow-hidden rounded-[9px] bg-dashboard-members-border"
+                                    >
+                                        <span
+                                            className="bg-dashboard-recordings-progress block h-full rounded-[9px]"
+                                            style={{ width: `${row.uploadProgress}%` }}
+                                        />
+                                    </span>
+                                    <span className="block font-inter text-14 leading-5 text-gray-400">
+                                        {row.uploadStatus === "uploading"
+                                            ? t("table.progressPct", {
+                                                  pct: row.uploadProgress ?? 0,
+                                              })
+                                            : row.uploadStatus === "retrying" &&
+                                              row.uploadAttempts !== null
+                                              ? t("table.retryNote", {
+                                                    attempt: row.uploadAttempts,
+                                                    max: 5,
+                                                    seconds: 30,
+                                                })
+                                              : null}
+                                    </span>
+                                </>
+                            )}
+
+                        {row.uploadStatus === "failed" && (
+                            <span className="block max-w-52.5 font-inter text-12 leading-4 text-error-500">
+                                {t("table.storageFull")}
+                            </span>
+                        )}
+                    </span>
+                ),
             },
-        },
-    ];
+            {
+                id: "actions",
+                header: <span aria-hidden className="block h-4 w-px" />,
+                width: 150,
+                cell: (row) => {
+                    const canDrive =
+                        Boolean(row.driveUrl) && Boolean(handlers.onOpenInDrive);
+                    const canStop =
+                        row.status === "recording" &&
+                        Boolean(handlers.onStop);
+                    const canRetry =
+                        isAdmin &&
+                        row.uploadStatus === "failed" &&
+                        Boolean(handlers.onRetry);
+                    const canDelete =
+                        isAdmin && Boolean(handlers.onDelete);
+                    const canDetails = Boolean(handlers.onDetails);
+
+                    const hasAnyAction =
+                        canDrive || canStop || canRetry || canDelete || canDetails;
+
+                    if (!hasAnyAction) return null;
+
+                    return (
+                        <span className="flex gap-1.5">
+                            {canDetails && (
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className={cn(
+                                        OUTLINE_BUTTON_CLASS,
+                                        "min-w-auto px-2.5",
+                                    )}
+                                    size="sm"
+                                    onClick={() => handlers.onDetails!(row)}
+                                >
+                                    {t("actions.details")}
+                                </Button>
+                            )}
+                            {canDrive && row.driveUrl && (
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className={cn(
+                                        OUTLINE_BUTTON_CLASS,
+                                        "min-w-auto px-2.5",
+                                    )}
+                                    size="sm"
+                                    onClick={() => handlers.onOpenInDrive!(row)}
+                                >
+                                    <ExternalLink size={14} aria-hidden />
+                                    <span className="hidden sm:inline">
+                                        {t("actions.openInDrive")}
+                                    </span>
+                                </Button>
+                            )}
+                            {canStop && (
+                                <Button
+                                    type="button"
+                                    variant="destructive"
+                                    className={cn(
+                                        DESTRUCTIVE_BUTTON_CLASS,
+                                        "min-w-auto px-2.5",
+                                    )}
+                                    size="sm"
+                                    onClick={() => handlers.onStop!(row)}
+                                >
+                                    <StopCircle size={14} aria-hidden />
+                                    <span className="hidden sm:inline">
+                                        {t("actions.stop")}
+                                    </span>
+                                </Button>
+                            )}
+                            {canRetry && (
+                                <Button
+                                    type="button"
+                                    variant="gradient"
+                                    className={cn(
+                                        PRIMARY_BUTTON_CLASS,
+                                        "min-w-auto px-2.5",
+                                    )}
+                                    size="sm"
+                                    onClick={() => handlers.onRetry!(row)}
+                                >
+                                    <RefreshCw size={14} aria-hidden />
+                                    <span className="hidden sm:inline">
+                                        {t("actions.retryUpload")}
+                                    </span>
+                                </Button>
+                            )}
+                            {canDelete && (
+                                <Button
+                                    type="button"
+                                    variant="destructive"
+                                    className={cn(
+                                        DESTRUCTIVE_BUTTON_CLASS,
+                                        "min-w-auto px-2.5",
+                                    )}
+                                    size="sm"
+                                    onClick={() => handlers.onDelete!(row)}
+                                >
+                                    <Trash2 size={14} aria-hidden />
+                                    <span className="hidden sm:inline">
+                                        {t("actions.delete")}
+                                    </span>
+                                </Button>
+                            )}
+                        </span>
+                    );
+                },
+            },
+        ],
+        [t, locale, isAdmin, handlers],
+    );
 
     return (
         <DataTable
             columns={columns}
-            rows={[...RECORDINGS]}
+            rows={recordings}
             rowKey={(row) => row.id}
             rowHeight={recordingRowHeight}
             headerHeight={39}
             headerClassName="bg-dashboard-students-surface"
             columnGap={12}
             headerBodyGap={0}
-            rowClassName={(row) =>
-                cn(
-                    "rounded-none border-b border-dashboard-members-border bg-transparent",
-                    row.id === LAST_ROW_ID && "border-b-0",
-                )
-            }
+            rowClassName="rounded-none border-b border-dashboard-members-border bg-transparent"
+            loading={isPending}
+            emptyMessage={emptyMessage ?? t("table.empty")}
+            errorMessage={error ?? errorMessage ?? undefined}
         />
     );
 }

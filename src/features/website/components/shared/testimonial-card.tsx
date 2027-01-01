@@ -1,4 +1,3 @@
-
 interface TestimonialCardProps {
     quote: string;
     name: string;
@@ -6,6 +5,7 @@ interface TestimonialCardProps {
     initials: string;
     avatarColor: string;
     featured?: boolean;
+    roleColor?: string;
 }
 
 export function TestimonialCard({
@@ -14,33 +14,37 @@ export function TestimonialCard({
     role,
     initials,
     avatarColor,
+    roleColor,
 }: TestimonialCardProps) {
     return (
-        <article className="flex min-h-35.5 flex-col rounded-[11px] bg-white px-3 py-4  shadow-[0_2px_8px_rgba(25,30,60,0.03)] sm:px-3.5">
+        <article className="flex min-h-[284px] flex-col rounded-[20px] bg-white px-6 py-7">
             <span
                 aria-hidden="true"
-                className="mb-2 text-[27px] font-extrabold leading-22 text-primary"
+                className="block h-[88px] select-none text-end text-[72px] font-bold leading-[88px] text-[#4F3FE3]"
             >
-                ”
+                “
             </span>
 
-            <p className="min-h-8.5 text-[8px] leading-5.5 text-forground sm:text-base font-medium">
+            <p className="flex-1 text-[16px] font-medium leading-[22px] text-[#202226]">
                 {quote}
             </p>
 
-            <div className="mt-auto flex items-center gap-1.5 pt-4">
+            <div className="mt-6 flex items-center gap-2">
                 <div
-                    className="flex size-9.5 shrink-0 items-center justify-center bg-info-900 rounded-full leading-5 text-sm font-bold text-white"
-                // style={{ backgroundColor: avatarColor }}
+                    className="flex size-[38px] shrink-0 items-center justify-center rounded-full text-[14px] font-bold leading-5 text-[#F2F2F3]"
+                    style={{ backgroundColor: avatarColor }}
                 >
                     {initials}
                 </div>
 
                 <div className="min-w-0">
-                    <p className="truncate text-lg font-medium leading-7 text-forground">
+                    <p className="truncate text-[18px] font-medium leading-[28px] text-[#202226]">
                         {name}
                     </p>
-                    <p className="mt-0.5 truncate text-xs leading-tight text-text-muted">
+                    <p
+                        className="mt-1 truncate text-[12px] font-normal leading-[16px] text-[#5E678A]"
+                        style={roleColor ? { color: roleColor } : undefined}
+                    >
                         {role}
                     </p>
                 </div>

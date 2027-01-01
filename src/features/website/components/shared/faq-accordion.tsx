@@ -1,7 +1,4 @@
-
 "use client";
-
-import { Plus, Minus } from "lucide-react";
 
 import {
     Accordion,
@@ -22,26 +19,34 @@ interface FAQAccordionProps {
 export function FAQAccordion({ items }: FAQAccordionProps) {
     return (
         <Accordion
-            multiple={false}
-            defaultValue={["item-0"]}
-            className="mx-auto w-full max-w-[760px] gap-2"
+            type="single"
+            collapsible
+            defaultValue="item-0"
+            className="mx-auto w-full max-w-[845px] gap-3"
         >
             {items.map((item, index) => (
                 <AccordionItem
                     key={item.question}
                     value={`item-${index}`}
-                    className="overflow-hidden rounded-xl border-none bg-[#F0EFF5] px-4"
+                    className="overflow-hidden rounded-[16px] border-none bg-[#F0EFF5] px-6 py-6"
                 >
-                    <AccordionTrigger className="gap-4 py-3 text-start text-xs font-medium text-foreground hover:no-underline [&_[data-slot=accordion-trigger-icon]]:hidden">
-                        <span>{item.question}</span>
+                    <AccordionTrigger className="gap-4 p-0 text-start text-[16px] font-medium leading-[22px] text-[#202226] hover:no-underline [&_[data-slot=accordion-trigger-icon]]:hidden">
+                        <span className="flex-1">{item.question}</span>
 
-                        <span className="relative flex size-4 shrink-0 items-center justify-center text-[#7C86A8]">
-                            <Plus className="absolute size-3.5 group-aria-expanded/accordion-trigger:hidden" />
-                            <Minus className="absolute hidden size-3.5 group-aria-expanded/accordion-trigger:block" />
+                        <span
+                            aria-hidden="true"
+                            className="relative flex h-6 w-5 shrink-0 items-center justify-center text-[20px] font-semibold leading-none text-[#5E678A]"
+                        >
+                            <span className="group-aria-expanded/accordion-trigger:hidden">
+                                +
+                            </span>
+                            <span className="hidden group-aria-expanded/accordion-trigger:block">
+                                −
+                            </span>
                         </span>
                     </AccordionTrigger>
 
-                    <AccordionContent className="pb-3 text-xs leading-5 text-text-muted">
+                    <AccordionContent className="pb-0 pt-[10px] font-readex text-[16px] font-normal leading-[22px] text-[#5E678A]">
                         {item.answer}
                     </AccordionContent>
                 </AccordionItem>

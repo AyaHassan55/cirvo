@@ -1,23 +1,139 @@
 {
     "page": {
         "title": "الخطة والفوترة",
-        "subtitle": "أنت في فترة تجربة أكاديمية."
+        "subtitle": "إدارة خطة مؤسستك واستخدامك وفواتيرك."
+    },
+    "access": {
+        "deniedTitle": "تم رفض الوصول إلى الفوترة",
+        "deniedDescription": "يمكن لمشرفي المؤسسة فقط عرض الفوترة وإدارتها.",
+        "noOrganizationTitle": "لم يتم العثور على مؤسسة",
+        "noOrganizationDescription": "لا توجد مؤسسة مرتبطة بحسابك، لذلك لا توجد فوترة لعرضها."
     },
     "usage": {
         "title": "الاستخدام هذا الشهر",
+        "unlimited": "غير محدود",
         "metrics": {
             "seats": "المقاعد",
-            "spaces": "المساحات",
-            "recordingStorage": "تخزين التسجيلات",
+            "workspaces": "مساحات العمل",
+            "rooms": "الغرف",
+            "storageBytes": "تخزين التسجيلات",
             "guestMinutes": "دقائق الضيوف"
         }
     },
     "plan": {
         "label": "الخطة الحالية",
-        "name": "أكاديمية، تجربة",
-        "detail": "9 أيام متبقية. بعد ذلك 8 دولارات لكل مقعد شهريًا.",
-        "addPaymentMethod": "إضافة طريقة دفع",
-        "comparePlans": "مقارنة الخطط"
+        "noSubscription": "لا يوجد اشتراك نشط",
+        "noSubscriptionDetail": "اختر خطة لفتح المقاعد والمساحات والغرف لمؤسستك.",
+        "choosePlan": "اختر خطة",
+        "comparePlans": "مقارنة الخطط",
+        "changePlan": "تغيير الخطة",
+        "cancelAction": "إلغاء التجديد",
+        "resumeAction": "استئناف الاشتراك",
+        "resuming": "جارٍ الاستئناف…",
+        "paymentsDisabled": "الدفع الإلكتروني غير متاح حاليًا. تغيير الخطط معطّل.",
+        "status": {
+            "trial": "تجربة",
+            "active": "نشط",
+            "scheduledCancel": "قيد الإلغاء",
+            "grace": "فترة سماح",
+            "pastDue": "متأخر السداد",
+            "canceled": "ملغى",
+            "unpaid": "غير مدفوع",
+            "paused": "متوقف مؤقتًا",
+            "incomplete": "غير مكتمل",
+            "expired": "منتهي",
+            "other": "الحالة: {status}",
+            "noStatus": "الحالة غير متاحة"
+        },
+        "detail": {
+            "trialDaysLeft": "{days, plural, one {متبقي يوم واحد في التجربة.} two {متبقي يومان في التجربة.} few {متبقي # أيام في التجربة.} other {متبقي # يومًا في التجربة.}}",
+            "trialEndedOn": "انتهت تجربتك في {date}.",
+            "trialActive": "تجربتك نشطة.",
+            "thenPrice": "ثم {price} لكل مقعد / {interval}.",
+            "seats": "{seats, plural, one {مقعد واحد} two {مقعدان} few {# مقاعد} other {# مقعدًا}}",
+            "pricePerSeat": "{price} لكل مقعد / {interval}",
+            "period": "الفترة الحالية: {range}",
+            "renewsOn": "يتجدد في {date}.",
+            "activeNoRenewal": "اشتراكك نشط.",
+            "cancelsOn": "تنتهي خطتك في {date} ولن تتجدد.",
+            "cancelsAtPeriodEnd": "سيتم الإلغاء في نهاية فترة الفوترة.",
+            "canceledEndsOn": "ملغى. ينتهي الوصول في {date}.",
+            "canceledOn": "تم الإلغاء في {date}.",
+            "canceled": "تم إلغاء هذا الاشتراك.",
+            "pastDue": "فشل آخر دفعة. يرجى تحديث بيانات الدفع.",
+            "graceUntil": "فشل الدفع. يستمر الوصول حتى {date}.",
+            "graceEnded": "انتهت فترة السماح في {date}.",
+            "unpaid": "هذا الاشتراك غير مدفوع.",
+            "paused": "هذا الاشتراك متوقف مؤقتًا.",
+            "incomplete": "إعداد الاشتراك غير مكتمل.",
+            "expired": "انتهى هذا الاشتراك.",
+            "other": "حالة الاشتراك الحالية: {status}.",
+            "statusUnavailable": "حالة الاشتراك غير متاحة.",
+            "interval": {
+                "month": "شهريًا",
+                "year": "سنويًا",
+                "other": "فترة الفوترة"
+            }
+        },
+        "paymentMethod": {
+            "label": "طريقة الدفع",
+            "none": "لا توجد طريقة دفع مسجلة",
+            "cardEnding": "{brand} •••• {last4}",
+            "cardEndingNoBrand": "•••• {last4}",
+            "readOnlyNote": "تغيير طريقة الدفع غير متاح في لوحة التحكم هذه حاليًا."
+        },
+        "cancelDialog": {
+            "title": "إلغاء التجديد؟",
+            "description": "ستبقى خطتك نشطة حتى نهاية فترة الفوترة الحالية، ثم تُطبّق الخطة المجانية. يمكنك استئناف الاشتراك قبل انتهائها.",
+            "confirm": "إلغاء التجديد",
+            "pending": "جارٍ الإلغاء…",
+            "back": "الإبقاء على الخطة"
+        }
+    },
+    "planNames": {
+        "academy": "أكاديمية",
+        "institution": "مؤسسة",
+        "free": "مجانية"
+    },
+    "plans": {
+        "title": "الخطط",
+        "subtitle": "اختر الخطة المناسبة لمؤسستك.",
+        "loading": "جارٍ تحميل الخطط",
+        "emptyTitle": "لا توجد خطط متاحة",
+        "emptyDescription": "لا توجد خطط متاحة للاختيار حاليًا.",
+        "intervalLabel": "فترة الفوترة",
+        "interval": {
+            "month": "شهري",
+            "year": "سنوي"
+        },
+        "yearlyNote": "{months, plural, one {فوترة سنوية · شهر واحد} two {فوترة سنوية · شهران} few {فوترة سنوية · # أشهر} other {فوترة سنوية · # شهرًا}}",
+        "free": "مجانية",
+        "freeIncluded": "مضمّنة",
+        "unavailable": "غير متاحة عبر الإنترنت",
+        "currentPlan": "الخطة الحالية",
+        "managePlan": "إدارة الخطة",
+        "choosePlan": "اختيار {plan}",
+        "selectedPlan": "الخطة المختارة",
+        "seatsLabel": "المقاعد",
+        "seatsHint": "من 1 إلى 100,000 مقعد.",
+        "seatsInvalid": "أدخل عددًا صحيحًا من المقاعد بين 1 و100,000.",
+        "perSeat": "لكل مقعد / {interval}",
+        "estimatedTotal": "الإجمالي التقديري: {total} / {interval}",
+        "checkoutAction": "المتابعة إلى الدفع",
+        "checkoutPending": "جارٍ التحويل إلى الدفع…",
+        "close": "إغلاق",
+        "trialNote": "{days, plural, one {تتضمن تجربة مجانية لمدة يوم واحد.} two {تتضمن تجربة مجانية ليومين.} few {تتضمن تجربة مجانية لمدة # أيام.} other {تتضمن تجربة مجانية لمدة # يومًا.}}",
+        "featuresLabel": "المزايا",
+        "limits": {
+            "seats": "{value} مقعد",
+            "workspaces": "{value} مساحة عمل",
+            "rooms": "{value} غرفة",
+            "storage": "{value} تخزين",
+            "guestMinutes": "{value} دقيقة ضيوف",
+            "unlimited": "غير محدود"
+        },
+        "priceUnavailable": "السعر غير متاح",
+        "billableNotice": "يمكن شراء خطتي أكاديمية ومؤسسة عبر الإنترنت حاليًا فقط."
     },
     "invoices": {
         "title": "الفواتير",
@@ -26,21 +142,102 @@
             "plan": "الخطة",
             "amount": "المبلغ",
             "status": "الحالة",
-            "empty": "لا توجد فواتير بعد"
-        },
-        "months": {
-            "nov": "نوفمبر 2026",
-            "oct": "أكتوبر 2026",
-            "sep": "سبتمبر 2026",
-            "aug": "أغسطس 2026"
-        },
-        "plans": {
-            "starterToAcademy": "ستارتر ← أكاديمية"
+            "empty": "لا توجد فواتير بعد",
+            "viewDetails": "عرض تفاصيل {invoice}",
+            "unknownInvoice": "فاتورة",
+            "planChange": "من {from} إلى {to}"
         },
         "status": {
             "trial": "تجربة",
-            "paid": "مدفوع"
+            "paid": "مدفوعة",
+            "open": "مفتوحة",
+            "pending": "قيد الانتظار",
+            "overdue": "متأخرة",
+            "failed": "فاشلة",
+            "unpaid": "غير مدفوعة",
+            "void": "ملغاة",
+            "canceled": "ملغاة",
+            "cancelled": "ملغاة",
+            "refunded": "مستردة",
+            "uncollectible": "غير قابلة للتحصيل",
+            "draft": "مسودة"
         },
-        "downloadPdf": "PDF"
+        "downloadPdf": "PDF",
+        "downloadPdfAria": "تنزيل الفاتورة {invoice} بصيغة PDF",
+        "payNow": "ادفع الآن",
+        "paying": "جارٍ التحويل…",
+        "pagination": {
+            "summary": "عرض {from}–{to} من {total}",
+            "page": "الصفحة {current} من {total}",
+            "previous": "السابق",
+            "next": "التالي"
+        },
+        "details": {
+            "title": "تفاصيل الفاتورة",
+            "description": "الفاتورة {invoice}",
+            "number": "رقم الفاتورة",
+            "kind": "النوع",
+            "status": "الحالة",
+            "plan": "الخطة",
+            "interval": "فترة الفوترة",
+            "seats": "المقاعد",
+            "subtotal": "المجموع الفرعي",
+            "credit": "الرصيد",
+            "amount": "الإجمالي",
+            "currency": "العملة",
+            "periodStart": "بداية الفترة",
+            "periodEnd": "نهاية الفترة",
+            "dueAt": "تاريخ الاستحقاق",
+            "paidAt": "تاريخ الدفع",
+            "createdAt": "تاريخ الإنشاء",
+            "lastError": "آخر خطأ في الدفع",
+            "loading": "جارٍ تحميل تفاصيل الفاتورة",
+            "close": "إغلاق",
+            "intervalMonth": "شهري",
+            "intervalYear": "سنوي"
+        }
+    },
+    "return": {
+        "checking": "جارٍ التحقق من حالة الدفع…",
+        "returnedTitle": "تمت العودة من الدفع",
+        "returnedDescription": "تم تحديث بيانات الفوترة من الخادم. لا يُؤكَّد الدفع إلا عندما يسجّل الخادم الفاتورة كمدفوعة.",
+        "confirmedTitle": "تم تأكيد الدفع",
+        "confirmedDescription": "الفاتورة {invoice} مسجّلة كمدفوعة.",
+        "pendingTitle": "لم يتم تأكيد الدفع بعد",
+        "pendingDescription": "لم نتلقَّ تأكيد الدفع للفاتورة {invoice}. الحالة الحالية: {status}. إذا أكملت الدفع، فقد يكون مزوّد الدفع لا يزال يعالج العملية.",
+        "errorTitle": "تعذّر التحقق من حالة الدفع",
+        "refresh": "تحديث الحالة",
+        "refreshing": "جارٍ التحديث…",
+        "dismiss": "إغلاق"
+    },
+    "feedback": {
+        "loading": "جارٍ تحميل معلومات الفوترة",
+        "loadErrorTitle": "تعذّر تحميل معلومات الفوترة",
+        "invoicesLoadErrorTitle": "تعذّر تحميل الفواتير",
+        "plansLoadErrorTitle": "تعذّر تحميل الخطط المتاحة",
+        "invoiceLoadErrorTitle": "تعذّر تحميل تفاصيل الفاتورة",
+        "loadFailed": "تعذّر تحميل معلومات الفوترة.",
+        "invoicesLoadFailed": "تعذّر تحميل الفواتير.",
+        "checkoutFailed": "تعذّر بدء الدفع.",
+        "payFailed": "تعذّر بدء دفع الفاتورة.",
+        "cancelFailed": "تعذّر إلغاء التجديد.",
+        "resumeFailed": "تعذّر استئناف الاشتراك.",
+        "pdfFailed": "تعذّر تنزيل الفاتورة بصيغة PDF.",
+        "pdfDownloaded": "تم تنزيل الفاتورة بصيغة PDF.",
+        "plansFailed": "تعذّر تحميل الخطط المتاحة.",
+        "invoiceFailed": "تعذّر تحميل تفاصيل الفاتورة.",
+        "checkoutInvalid": "لم يُرجع مزوّد الدفع رابط دفع صالحًا.",
+        "cancelSuccess": "تم إلغاء التجديد. ستبقى خطتك نشطة حتى نهاية الفترة.",
+        "resumeSuccess": "تم استئناف الاشتراك.",
+        "unauthorized": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+        "forbidden": "ليس لديك صلاحية لإدارة فوترة هذه المؤسسة.",
+        "rateLimited": "طلبات كثيرة جدًا. يرجى المحاولة لاحقًا.",
+        "networkError": "مشكلة في اتصال الشبكة. يرجى المحاولة مرة أخرى.",
+        "validation": "يرجى التحقق من البيانات المدخلة.",
+        "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+        "notFound": "لم يتم العثور على مورد الفوترة المطلوب.",
+        "invalidResponse": "أرجعت خدمة الفوترة استجابة غير متوقعة.",
+        "retry": "إعادة المحاولة",
+        "retrying": "جارٍ إعادة المحاولة…"
     }
 }

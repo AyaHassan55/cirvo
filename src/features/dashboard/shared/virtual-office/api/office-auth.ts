@@ -1,6 +1,7 @@
 import "server-only";
 
 import { returnToken } from "@/lib/auth/return-token";
+import { resolveOrganizationRole } from "@/lib/auth/roles";
 
 import { OFFICE_HOST_ROLES } from "../config/virtual-office.config";
 import type {
@@ -20,19 +21,6 @@ export type OfficeMemberContextResult =
     | { ok: true; context: OfficeMemberContext }
     | { ok: false; error: OfficeActionError };
 
-const MEMBER_ROLES: readonly OfficeMemberRole[] = [
-    "admin",
-    "mentor",
-    "student",
-];
-
-function normalizeRole(value: string): OfficeMemberRole | null {
-    const role = value.trim().toLowerCase();
-    return (MEMBER_ROLES as readonly string[]).includes(role)
-        ? (role as OfficeMemberRole)
-        : null;
-}
-
 export async function resolveOfficeMember(): Promise<OfficeMemberContextResult> {
     const user = await returnToken();
     if (!user) {
@@ -46,10 +34,10 @@ export async function resolveOfficeMember(): Promise<OfficeMemberContextResult> 
         };
     }
 
-    const membership = user.memberships?.find((item) =>
-        Boolean(normalizeRole(item.role)),
-    );
-    if (!membership?.organizationId) {
+    // Same eligibility rules as the dashboard guards: an active membership
+    // with a recognized role — never derived from `is_platform_admin`.
+    const resolved = resolveOrganizationRole(user.memberships);
+    if (!resolved || !resolved.membership.organizationId) {
         return {
             ok: false,
             error: {
@@ -59,24 +47,14 @@ export async function resolveOfficeMember(): Promise<OfficeMemberContextResult> 
         };
     }
 
-    const role = normalizeRole(membership.role);
-    if (!role) {
-        return {
-            ok: false,
-            error: {
-                code: "FORBIDDEN",
-                message: "You do not have access to the virtual office.",
-                status: 403,
-            },
-        };
-    }
+    const role: OfficeMemberRole = resolved.role;
 
     return {
         ok: true,
         context: {
             userId: user.id,
             userName: user.name?.trim() || user.email?.trim() || user.phone || "",
-            organizationId: membership.organizationId,
+            organizationId: resolved.membership.organizationId,
             role,
             canManageMeeting: (OFFICE_HOST_ROLES as readonly string[]).includes(
                 role,

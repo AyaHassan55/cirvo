@@ -10,16 +10,16 @@ export function StepCard({
     description,
 }: StepCardProps) {
     return (
-        <article className="flex min-h-[150px] flex-col rounded-2xl bg-[#F0EFF5] p-4 sm:p-5">
-            <span className="text-3xl font-bold leading-none text-primary">
+        <article className="flex min-h-[240px] flex-col rounded-[20px] bg-[#F0EFF5] px-6 pb-6 pt-7">
+            <span className="text-step-gradient text-[48px] font-bold leading-[58px]">
                 {number}
             </span>
 
-            <h3 className="mt-3 text-sm font-semibold text-foreground">
+            <h3 className="mt-3 text-[16px] font-bold leading-[22px] text-[#202226]">
                 {title}
             </h3>
 
-            <p className="mt-2 text-xs leading-[1.6] text-text-muted">
+            <p className="mt-3 text-[14px] font-normal leading-[20px] text-[#5E678A]">
                 {description}
             </p>
         </article>

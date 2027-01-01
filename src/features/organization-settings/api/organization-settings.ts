@@ -1,5 +1,7 @@
 "use server";
 
+import { connection } from "next/server";
+
 import {
     AuthApiError,
     getOrganization as getOrganizationRequest,
@@ -78,6 +80,12 @@ function mapAuthError(
 export async function getOrganizationSettings(): Promise<
     OrganizationSettingsActionResult<Organization>
 > {
+    // The session read (`returnToken`) and org fetch need a real request.
+    // Keep this outside the try/catch so React can suspend/prepone during
+    // prerendering instead of the catch block swallowing Next's dynamic
+    // `headers()` rejection and logging it as an API error at build time.
+    await connection();
+
     try {
         const user = await returnToken();
         const organizationId = resolvePrimaryOrganizationId(user);

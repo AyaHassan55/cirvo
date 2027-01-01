@@ -2,8 +2,17 @@
     "meta": {
         "title": "Dashboard · Cirvo"
     },
+    "accessDenied": {
+        "title": "You don’t have access to this dashboard",
+        "description": "This account has no active organization membership for this dashboard. If you believe this is a mistake, contact your organization administrator."
+    },
     "nav": {
         "overview": "Overview",
+        "organizations": "Organizations",
+        "plans": "Plans",
+        "settings": "Settings",
+        "inbox": "Inbox",
+        "supportAccess": "Support Access",
         "office": "Virtual office",
         "message": "Message",
         "attendance": "Today’s attendance",
@@ -48,6 +57,7 @@
         "searchShortcut": "⌘K",
         "themeToggle": "Toggle dark mode",
         "notifications": "Notifications",
+        "notificationsUnread": "Notifications, {count} unread",
         "enterOffice": "Enter office",
         "openMenu": "Open navigation menu",
         "closeMenu": "Close navigation menu"
@@ -618,8 +628,36 @@
         "drive": {
             "title": "Google Drive, connected",
             "connected": "Connected",
+            "disconnected": "Disconnected",
+            "error": "Connection error",
             "changeFolder": "Change folder",
-            "disconnect": "Disconnect"
+            "disconnect": "Disconnect",
+            "connect": "Connect",
+            "folderNotSet": "No folder set",
+            "connectionError": "Unable to connect to Drive.",
+            "connectedAt": "Connected {date}",
+            "connectFolder": "Choose folder",
+            "connectFolderDescription": "Enter the Drive folder name where recordings will be uploaded.",
+            "disconnectTitle": "Disconnect Google Drive?",
+            "disconnectDescription": "Recordings will no longer upload automatically. Files already in Drive remain untouched.",
+            "folderNamePlaceholder": "Folder name (max 120 characters)",
+            "openInDrive": "Open in Drive"
+        },
+        "calendar": {
+            "title": "Google Calendar",
+            "connected": "Connected",
+            "disconnected": "Disconnected",
+            "error": "Connection error",
+            "connectionError": "Unable to connect to Calendar.",
+            "connectedAt": "Connected {date}",
+            "lastSyncedAt": "Last synced {date}",
+            "connect": "Connect",
+            "connectTitle": "Connect Google Calendar",
+            "connectDescription": "Sign in to Google to sync your calendar with Cirvo.",
+            "disconnect": "Disconnect",
+            "disconnectTitle": "Disconnect Google Calendar?",
+            "disconnectDescription": "Your calendar will no longer sync with Cirvo. This does not affect Google Drive.",
+            "openInCalendar": "Open in Calendar"
         },
         "columns": {
             "session": "Session",
@@ -629,20 +667,118 @@
             "upload": "Upload"
         },
         "status": {
+            "recording": "Recording",
+            "ready": "Ready",
+            "failed": "Failed",
             "uploaded": "Uploaded",
             "uploading": "Uploading",
             "retrying": "Retrying",
+            "queued": "Queued",
+            "unknown": "Unknown"
+        },
+        "uploadStatus": {
+            "pending": "Pending",
+            "uploading": "Uploading",
+            "uploaded": "Uploaded",
+            "retrying": "Retrying",
             "failed": "Failed",
-            "queued": "Queued"
+            "unknown": "Unknown"
         },
         "actions": {
+            "details": "Details",
             "openInDrive": "Open in Drive",
-            "retryUpload": "Retry upload"
+            "stop": "Stop",
+            "retryUpload": "Retry upload",
+            "delete": "Delete"
         },
         "table": {
             "progressPct": "{pct}%",
             "retryNote": "Attempt {attempt} of {max}, next in {seconds}s",
-            "storageFull": "Drive storage is full. Free up space, then retry."
+            "storageFull": "Drive storage is full. Free up space, then retry.",
+            "empty": "No recordings found."
+        },
+        "filter": {
+            "all": "All",
+            "searchPlaceholder": "Search sessions…",
+            "statusLabel": "Status",
+            "statusPlaceholder": "All statuses",
+            "uploadStatusLabel": "Upload status",
+            "uploadStatusPlaceholder": "All upload statuses",
+            "fromPlaceholder": "From",
+            "toPlaceholder": "To",
+            "reset": "Reset filters"
+        },
+        "pagination": {
+            "summary": "Showing {from} to {to} of {total} recordings"
+        },
+        "startDialog": {
+            "title": "Start recording",
+            "description": "Start recording the session “{room}”. Participants will be informed before recording begins.",
+            "consent": "I confirm participants have been informed about this recording.",
+            "consentNote": "Explicit consent is required before a recording can be started.",
+            "confirm": "Start recording"
+        },
+        "stopDialog": {
+            "title": "Stop recording",
+            "description": "Stop the recording for “{session}”. The recording will be uploaded to Google Drive automatically.",
+            "confirm": "Stop recording"
+        },
+        "deleteDialog": {
+            "title": "Delete recording",
+            "description": "Delete “{session}” from the application and Google Drive. This cannot be undone.",
+            "confirm": "Delete"
+        },
+        "details": {
+            "title": "Recording details",
+            "status": "Status",
+            "uploadStatus": "Upload status",
+            "duration": "Duration",
+            "size": "Size",
+            "host": "Host",
+            "room": "Room",
+            "driveLink": "Drive link",
+            "openInDrive": "Open in Drive",
+            "transcript": "Transcript",
+            "transcriptError": "Transcript error"
+        },
+        "unknownSession": "Session",
+        "feedback": {
+            "loadFailed": "Unable to load recordings.",
+            "loadErrorTitle": "Unable to load recordings",
+            "startFailed": "Unable to start the recording.",
+            "stopFailed": "Unable to stop the recording.",
+            "retryFailed": "Unable to retry the recording upload.",
+            "deleteFailed": "Unable to delete the recording.",
+            "driveLoadFailed": "Unable to load Drive connection status.",
+            "driveConnectFailed": "Unable to connect Google Drive.",
+            "driveDisconnectFailed": "Unable to disconnect Google Drive.",
+            "calendarLoadFailed": "Unable to load Calendar connection status.",
+            "calendarConnectFailed": "Unable to connect Google Calendar.",
+            "calendarDisconnectFailed": "Unable to disconnect Google Calendar.",
+            "unauthorized": "Your session has expired. Please log in again.",
+            "forbidden": "You do not have permission to do that.",
+            "rateLimited": "Too many requests. Please try again later.",
+            "networkError": "Network connection problem. Please try again.",
+            "noOrganization": "No organization is linked to your account.",
+            "notFound": "The requested recording was not found.",
+            "validation": "Please check the submitted details.",
+            "invalidResponse": "The service returned an unexpected response.",
+            "serverError": "Something went wrong. Please try again.",
+            "started": "Recording started.",
+            "stopped": "Recording stopped.",
+            "retryStarted": "Upload retry started.",
+            "deleted": "Recording deleted.",
+            "connecting": "Connecting…",
+            "disconnecting": "Disconnecting…",
+            "starting": "Starting…",
+            "stopping": "Stopping…",
+            "deleting": "Deleting…",
+            "refetching": "Updating…",
+            "driveConnected": "Google Drive connected.",
+            "calendarConnected": "Google Calendar connected.",
+            "driveDisconnected": "Google Drive disconnected.",
+            "calendarDisconnected": "Google Calendar disconnected.",
+            "startFromOffice": "Start recording from the virtual office when you enter a room."
         }
     },
     "messages": {
@@ -654,19 +790,119 @@
         "directMessages": "Direct messages",
         "inputPlaceholder": "Write a message...",
         "send": "Send",
+        "sending": "Sending...",
         "empty": "No messages yet. Start the conversation.",
-        "mock": {
-            "channels": {
-                "general": "general",
-                "frontend": "Frontend",
-                "mentors": "Mentors"
-            },
-            "messages": {
-                "general1": "Good evening everyone, Studio A is open for the standup.",
-                "general2": "On my way, walking over now 🚶🏻",
-                "general3": "Backend office hours moved to the Lounge today.",
-                "general4": "Okay, I'll come to you after the session."
-            }
+        "loadingConversations": "Loading conversations...",
+        "selectConversation": "Select a conversation",
+        "selectConversationHint": "Choose a conversation from the list or start a new direct message.",
+        "conversationsLoadErrorTitle": "Unable to load conversations",
+        "messagesLoadErrorTitle": "Unable to load messages",
+        "unknownSender": "Organization member",
+        "newConversation": "New direct message",
+        "noDirectMessages": "No direct messages yet.",
+        "newConversationTitle": "New direct message",
+        "newConversationDescription": "Choose an active organization member to start a direct conversation.",
+        "searchMembers": "Search active members...",
+        "noActiveMembers": "No active members available.",
+        "noMatchingMembers": "No active members match your search.",
+        "selectMember": "Select a member",
+        "cancel": "Cancel",
+        "startingConversation": "Starting...",
+        "startConversation": "Start conversation",
+        "conversationKinds": {
+            "general": "General",
+            "mentors": "Mentors",
+            "team": "Team",
+            "room": "Room",
+            "direct": "Direct message"
+        },
+        "feedback": {
+            "loadFailed": "Unable to load conversations. Please try again.",
+            "messagesLoadFailed": "Unable to load messages. Please try again.",
+            "membersLoadFailed": "Unable to load members. Please try again.",
+            "sendFailed": "Unable to send the message. Please try again.",
+            "createFailed": "Unable to start the conversation. Please try again.",
+            "conversationReady": "Conversation is ready.",
+            "createdSelectFromList": "Conversation created. Select it from the list to open it.",
+            "validation": "Please check the message details.",
+            "messageTooLong": "Messages can be up to 2000 characters.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You do not have permission to perform this action.",
+            "rateLimited": "Too many requests. Please try again shortly.",
+            "networkError": "Network error. Please check your connection and try again.",
+            "noOrganization": "No organization is linked to this account.",
+            "notFound": "The requested conversation was not found.",
+            "retry": "Try again",
+            "retrying": "Retrying..."
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "markAllRead": "Mark all read",
+        "loading": "Loading…",
+        "empty": "You’re all caught up.",
+        "loadingLabel": "Loading notifications",
+        "someone": "Someone",
+        "unknown": "Notification",
+        "feedback": {
+            "loadFailed": "Unable to load notifications. Please try again.",
+            "markReadFailed": "Unable to update notifications. Please try again.",
+            "validation": "Please check the notification details.",
+            "unauthorized": "Your session has expired. Please sign in again.",
+            "forbidden": "You do not have permission to view notifications.",
+            "rateLimited": "Too many requests. Please try again shortly.",
+            "networkError": "Network error. Please check your connection and try again.",
+            "noOrganization": "No organization is linked to this account.",
+            "notFound": "The requested notifications were not found.",
+            "retry": "Try again",
+            "retrying": "Retrying..."
+        },
+        "messages": {
+            "yourSchedule": "Your schedule",
+            "newSchedule": "New schedule: {name}",
+            "scheduleRemoved": "{name} was removed from your schedule",
+            "scheduleChanged": "{name} changed",
+            "whatCancelled": "{what} was cancelled",
+            "whatNoSessions": "{what}: no sessions",
+            "attendanceCorrected": "Your attendance on {date} was corrected to {status}",
+            "correctionReviewRequested": "{student} asked for a review of their attendance on {date}",
+            "correctionEditRequested": "{by} asked to edit {student}’s attendance on {date}",
+            "reviewApplied": "Your review request on {date} was applied",
+            "reviewDismissed": "Your review request on {date} was dismissed",
+            "editApplied": "Your edit request for {student} on {date} was applied",
+            "editDismissed": "Your edit request for {student} on {date} was dismissed",
+            "lateWithMinutes": "{student} is {minutes} min late for {schedule}",
+            "late": "{student} is late for {schedule}",
+            "theirSession": "their session",
+            "guestWaitingWithRoom": "{guest} is waiting to join {room}",
+            "guestWaiting": "{guest} is waiting to join",
+            "recordingUploaded": "Recording of {room} is in Google Drive",
+            "recordingFailed": "Recording of {room} could not upload",
+            "recordingStorageFull": "Recording of {room} stopped: the plan’s recording storage is full",
+            "paymentReminder": "Pay invoice {number} by {date} to keep your plan",
+            "invoiceDue": "Invoice {number} for {amount} is due",
+            "paymentFailed": "The payment for invoice {number} did not go through",
+            "supportAccessRequested": "{name} from platform support asks for read-only access for {hours} h: {reason}",
+            "billingDowngraded": "The renewal was not paid, so the organization is on the free Starter plan",
+            "message": "{sender}: {preview}",
+            "messageWithCount": "{sender} ({count} new): {preview}"
+        },
+        "kinds": {
+            "holiday": "Holiday",
+            "leave": "Leave",
+            "exception": "Exception",
+            "absence": "Absence"
+        },
+        "statuses": {
+            "on_time": "on time",
+            "ontime": "on time",
+            "present": "present",
+            "late": "late",
+            "absent": "absent",
+            "excused": "excused",
+            "partial": "partial",
+            "pending": "pending review",
+            "pending_review": "pending review"
         }
     }
 }

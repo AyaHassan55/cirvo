@@ -37,7 +37,7 @@ function MemberList({ title, headerBg, members }: MemberListProps) {
             {members.length > 0 ? (
                 members.map((member) => (
                     <div
-                        key={member.phone}
+                        key={member.name}
                         className="flex items-center justify-between gap-3 px-1 py-2"
                     >
                         <div className="flex min-w-0 items-center gap-2">
@@ -81,8 +81,8 @@ function MemberList({ title, headerBg, members }: MemberListProps) {
 
 /**
  * "Attendance by date" card. Today / Yesterday / native date picker actually
- * switch the selected date and re-render the late/absent lists from the typed
- * mock data (unknown dates show the empty state).
+ * switch the selected date and re-render the late/absent lists from the
+ * attendance data (unknown dates show the empty state).
  */
 export function AttendanceCard({ data }: AttendanceCardProps) {
     const t = useTranslations("dashboard");

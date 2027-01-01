@@ -3,7 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { createAccessLink, revokeAccessLink } from "@/lib/auth/api-client";
-import type { AccessLinkResource, CreateAccessLinkInput } from "../types/office-api.types";
+import type { CreateAccessLinkInput } from "../types/office-api.types";
 
 /**
  * Access link mutations intentionally use `retry: false` and `gcTime: 0`.
@@ -20,8 +20,10 @@ const accessLinkMutationOptions = {
 export function useCreateAccessLink() {
     return useMutation({
         mutationKey: ["virtual-office", "access-link", "create"],
-        mutationFn: async (input: CreateAccessLinkInput) =>
-            unwrapOfficeResult(await createAccessLink(input.organizationId, input)),
+        mutationFn: async (input: CreateAccessLinkInput & { organizationId: string }) => {
+            const { organizationId, ...payload } = input;
+            return createAccessLink(organizationId, payload);
+        },
         ...accessLinkMutationOptions,
     });
 }
@@ -30,19 +32,10 @@ export function useRevokeAccessLink() {
     return useMutation({
         mutationKey: ["virtual-office", "access-link", "revoke"],
         mutationFn: async (organizationAccessLink: { organizationId: string; accessLinkId: string }) =>
-            unwrapOfficeResult(
-                await revokeAccessLink(organizationAccessLink.organizationId, organizationAccessLink.accessLinkId),
+            revokeAccessLink(
+                organizationAccessLink.organizationId,
+                organizationAccessLink.accessLinkId,
             ),
         ...accessLinkMutationOptions,
     });
-}
-
-/**
- * Unwraps the OfficeActionResult, throwing on error and returning the data.
- */
-function unwrapOfficeResult(result: { success: true; data: AccessLinkResource } | { success: false; error: unknown }): AccessLinkResource {
-    if (!result.success) {
-        throw result.error;
-    }
-    return result.data;
 }

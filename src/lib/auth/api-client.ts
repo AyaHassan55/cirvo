@@ -45,6 +45,27 @@ import type {
     WorldTokenPayload,
 } from "@/features/dashboard/shared/virtual-office/types/office-api.types";
 import type {
+    BillingCheckoutResult,
+    BillingInterval,
+    BillingPlan,
+    BillingSubscription,
+    BillingSummary,
+    BillingUsage,
+    CheckoutPlanKey,
+    Invoice,
+    InvoicePdfResult,
+    InvoicesListResult,
+    InvoicesPaginationMeta,
+    PlanLimits,
+    PlanPricePerSeat,
+    PublicPlan,
+    PublicPlanCta,
+    PublicPlansResult,
+    SubscriptionCard,
+    SupportedLocale,
+    UsageAmount,
+} from "@/features/dashboard/admin/plan-billing/types";
+import type {
     CreateScheduleInput,
     CreateScheduleExceptionInput,
     ScheduleBreak,
@@ -436,9 +457,10 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Backend memberships embed the organization as `organization: { id, ... }`.
- * Normalize them to the shared Membership shape so organization-scoped
- * requests can resolve the active organization id from the session.
+ * Backend memberships embed the organization as `organization: { id, ... }`
+ * and carry a lifecycle `status`. Normalize them to the shared Membership
+ * shape so organization-scoped requests can resolve the active organization
+ * id from the session and role checks can respect membership status.
  */
 export function normalizeMembership(value: unknown): Membership | null {
     if (!isRecord(value)) {
@@ -463,6 +485,11 @@ export function normalizeMembership(value: unknown): Membership | null {
         return null;
     }
 
+    const status =
+        typeof value.status === "string" && value.status
+            ? (value.status.trim().toLowerCase() as Membership["status"])
+            : undefined;
+
     return {
         id: value.id,
         role: value.role,
@@ -473,6 +500,7 @@ export function normalizeMembership(value: unknown): Membership | null {
                 : typeof value.joinedAt === "string"
                   ? value.joinedAt
                   : "",
+        ...(status ? { status } : {}),
     };
 }
 
@@ -3051,7 +3079,7 @@ export async function setGuestMeetingHand(
         }),
     });
 
-    // The documented contract is `204 No Content` �?� never parse a JSON body.
+    // The documented contract is `204 No Content` — never parse a JSON body.
     if (response.status !== 204) {
         throw invalidOfficeResponse(response.status);
     }
@@ -3130,7 +3158,7 @@ export async function lowerOrganizationWorkspaceRoomMeetingHands(
         },
     );
 
-    // Documented contract is `204 No Content` �?� never parse a JSON body.
+    // Documented contract is `204 No Content` — never parse a JSON body.
     if (response.status !== 204) {
         throw invalidOfficeResponse(response.status);
     }
@@ -3789,4 +3817,516 @@ export function appendQueryParam(
     const text = String(value).trim();
     if (!text) return;
     query.set(key, text);
+}
+
+// ---------------------------------------------------------------------------
+// Plans and billing API
+// ---------------------------------------------------------------------------
+
+function readApiNullableString(value: unknown): string | null {
+    if (typeof value !== "string") return null;
+    const trimmed = value.trim();
+    return trimmed.length > 0 ? trimmed : null;
+}
+
+function parsePlanPricePerSeat(value: unknown): PlanPricePerSeat {
+    if (!isRecord(value)) {
+        return { month: null, year: null };
+    }
+    return {
+        month: readApiNumber(value.month),
+        year: readApiNumber(value.year),
+    };
+}
+
+function parsePlanLimits(value: unknown): PlanLimits {
+    if (!isRecord(value)) {
+        return {
+            seats: null,
+            workspaces: null,
+            rooms: null,
+            storageGb: null,
+            guestMinutes: null,
+        };
+    }
+    return {
+        seats: readApiNumber(value.seats),
+        workspaces: readApiNumber(value.workspaces),
+        rooms: readApiNumber(value.rooms),
+        storageGb: readApiNumber(value.storage_gb),
+        guestMinutes: readApiNumber(value.guest_minutes),
+    };
+}
+
+function parseStringArray(value: unknown): string[] {
+    if (!Array.isArray(value)) return [];
+    return value
+        .map((entry) => readApiNullableString(entry))
+        .filter((entry): entry is string => entry !== null);
+}
+
+function parseUsageAmount(value: unknown): UsageAmount {
+    if (!isRecord(value)) {
+        return { used: null, limit: null };
+    }
+    const rawUsed = readApiNumber(value.used);
+    const rawLimit = readApiNumber(value.limit);
+    return {
+        used: rawUsed !== null && rawUsed >= 0 ? rawUsed : null,
+        // Non-positive or missing limits mean "no finite limit" (unlimited).
+        limit: rawLimit !== null && rawLimit > 0 ? rawLimit : null,
+    };
+}
+
+function parseBillingUsage(value: unknown): BillingUsage {
+    if (!isRecord(value)) {
+        const empty: UsageAmount = { used: null, limit: null };
+        return {
+            seats: { ...empty },
+            workspaces: { ...empty },
+            rooms: { ...empty },
+            storageBytes: { ...empty },
+            guestMinutes: { ...empty },
+        };
+    }
+    return {
+        seats: parseUsageAmount(value.seats),
+        workspaces: parseUsageAmount(value.workspaces),
+        rooms: parseUsageAmount(value.rooms),
+        storageBytes: parseUsageAmount(value.storage_bytes),
+        guestMinutes: parseUsageAmount(value.guest_minutes),
+    };
+}
+
+function parseSubscriptionCard(value: unknown): SubscriptionCard | null {
+    if (!isRecord(value)) return null;
+    const brand = readApiNullableString(value.brand);
+    const rawLast4 = readApiNullableString(value.last4);
+    // Never carry more than the documented last four digits into the client.
+    const last4 = rawLast4 ? rawLast4.slice(-4) : null;
+    if (!brand && !last4) return null;
+    return { brand, last4 };
+}
+
+function parseBillingSubscription(
+    value: unknown,
+    status?: number,
+): BillingSubscription | null {
+    if (value === null || value === undefined) return null;
+    if (!isRecord(value)) {
+        throw invalidFeatureResponse("billing subscription", status);
+    }
+    return {
+        plan: readApiNullableString(value.plan),
+        planName: readApiNullableString(value.plan_name),
+        status: readApiNullableString(value.status),
+        interval: readApiNullableString(value.interval),
+        seats: readApiNumber(value.seats),
+        trialEndsAt: readApiNullableString(value.trial_ends_at),
+        currentPeriodStart: readApiNullableString(value.current_period_start),
+        currentPeriodEnd: readApiNullableString(value.current_period_end),
+        graceEndsAt: readApiNullableString(value.grace_ends_at),
+        cancelAtPeriodEnd: readApiBoolean(value.cancel_at_period_end) ?? false,
+        pricePerSeat: readApiNumber(value.price_per_seat),
+        card: parseSubscriptionCard(value.card),
+    };
+}
+
+function parseBillingPlan(value: unknown): BillingPlan | null {
+    if (!isRecord(value)) return null;
+    const key = readApiNullableString(value.key);
+    const name = readApiNullableString(value.name);
+    if (!key || !name) return null;
+    return {
+        key,
+        name,
+        pricePerSeat: parsePlanPricePerSeat(value.price_per_seat),
+        limits: parsePlanLimits(value.limits),
+        features: parseStringArray(value.features),
+    };
+}
+
+export function parseBillingSummary(
+    payload: unknown,
+    status: number,
+): BillingSummary {
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidFeatureResponse("billing", status);
+    }
+    const data = payload.data;
+    const rawPlans = Array.isArray(data.plans) ? data.plans : [];
+    const plans = rawPlans
+        .map(parseBillingPlan)
+        .filter((plan): plan is BillingPlan => plan !== null);
+
+    return {
+        subscription: parseBillingSubscription(data.subscription, status),
+        usage: parseBillingUsage(data.usage),
+        plans,
+        currency: readApiNullableString(data.currency),
+        yearlyMonths: readApiNumber(data.yearly_months),
+        paymentsEnabled: readApiBoolean(data.payments_enabled),
+    };
+}
+
+function parsePublicPlan(value: unknown): PublicPlan | null {
+    if (!isRecord(value)) return null;
+    const key = readApiNullableString(value.key);
+    const name = readApiNullableString(value.name);
+    if (!key || !name) return null;
+
+    let cta: PublicPlanCta | null = null;
+    if (isRecord(value.cta)) {
+        const label = readApiNullableString(value.cta.label);
+        const to = readApiNullableString(value.cta.to);
+        if (label && to) {
+            cta = { label, to };
+        }
+    }
+
+    return {
+        key,
+        name,
+        blurb: readApiNullableString(value.blurb),
+        badge: readApiNullableString(value.badge),
+        highlights: parseStringArray(value.highlights),
+        cta,
+        pricePerSeat: parsePlanPricePerSeat(value.price_per_seat),
+        limits: parsePlanLimits(value.limits),
+        features: parseStringArray(value.features),
+        free: readApiBoolean(value.free) ?? false,
+        trial: readApiBoolean(value.trial) ?? false,
+    };
+}
+
+export function parsePublicPlans(
+    payload: unknown,
+    status: number,
+): PublicPlansResult {
+    const rows = readApiListArray(payload, "plans", status);
+    const plans = rows
+        .map(parsePublicPlan)
+        .filter((plan): plan is PublicPlan => plan !== null);
+
+    const meta = isRecord(payload) && isRecord(payload.meta) ? payload.meta : {};
+    return {
+        plans,
+        currency: readApiNullableString(meta.currency),
+        yearlyMonths: readApiNumber(meta.yearly_months),
+        trialDays: readApiNumber(meta.trial_days),
+    };
+}
+
+export function parseInvoice(value: unknown, status: number): Invoice {
+    if (!isRecord(value)) {
+        throw invalidFeatureResponse("invoice", status);
+    }
+    const id = readApiId(value.id);
+    if (!id) {
+        throw invalidFeatureResponse("invoice", status);
+    }
+    return {
+        id,
+        number: readApiId(value.number),
+        kind: readApiNullableString(value.kind),
+        status: readApiNullableString(value.status) ?? "",
+        plan: readApiNullableString(value.plan),
+        fromPlan: readApiNullableString(value.from_plan),
+        interval: readApiNullableString(value.interval),
+        seats: readApiNumber(value.seats),
+        subtotal: readApiNumber(value.subtotal),
+        credit: readApiNumber(value.credit),
+        amount: readApiNumber(value.amount),
+        currency: readApiNullableString(value.currency),
+        periodStart: readApiNullableString(value.period_start),
+        periodEnd: readApiNullableString(value.period_end),
+        dueAt: readApiNullableString(value.due_at),
+        paidAt: readApiNullableString(value.paid_at),
+        payable: readApiBoolean(value.payable) ?? false,
+        lastError: readApiNullableString(value.last_error),
+        createdAt: readApiNullableString(value.created_at),
+    };
+}
+
+export function parseInvoiceList(
+    payload: unknown,
+    status: number,
+): InvoicesListResult {
+    const rows = readApiListArray(payload, "billing invoices", status);
+    const invoices = rows.map((row) => parseInvoice(row, status));
+    const rawMeta =
+        isRecord(payload) && isRecord(payload.meta) ? payload.meta : null;
+
+    const total = readApiNumber(rawMeta?.total) ?? invoices.length;
+    const currentPage = Math.max(1, readApiNumber(rawMeta?.current_page) ?? 1);
+    const lastPage = Math.max(1, readApiNumber(rawMeta?.last_page) ?? 1);
+    const meta: InvoicesPaginationMeta = {
+        currentPage,
+        from: readApiNumber(rawMeta?.from),
+        lastPage,
+        perPage: readApiNumber(rawMeta?.per_page),
+        to: readApiNumber(rawMeta?.to),
+        total,
+    };
+    return { invoices, meta };
+}
+
+function parseCheckoutResponse(
+    payload: unknown,
+    status: number,
+): BillingCheckoutResult {
+    if (!isRecord(payload) || !isRecord(payload.data)) {
+        throw invalidFeatureResponse("billing checkout", status);
+    }
+    const data = payload.data;
+    const checkoutUrl = readApiNullableString(data.checkout_url);
+    if (!checkoutUrl || !isSafeCheckoutUrl(checkoutUrl)) {
+        throw invalidFeatureResponse("billing checkout", status);
+    }
+    return {
+        checkoutUrl,
+        invoice: parseInvoice(data.invoice, status),
+    };
+}
+
+function isSafeCheckoutUrl(value: string): boolean {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:";
+    } catch {
+        return false;
+    }
+}
+
+function parseInvoicePdfFilename(
+    contentDisposition: string | null,
+    invoiceId: string,
+): string {
+    let filename: string | null = null;
+    if (contentDisposition) {
+        const extended = /filename\*\s*=\s*(?:UTF-8'')?([^;]+)/i.exec(
+            contentDisposition,
+        );
+        if (extended?.[1]) {
+            const raw = extended[1].trim().replace(/^"|"$/g, "");
+            try {
+                filename = decodeURIComponent(raw);
+            } catch {
+                filename = raw;
+            }
+        }
+        if (!filename) {
+            const plain =
+                /filename\s*=\s*"([^"]+)"|filename\s*=\s*([^;]+)/i.exec(
+                    contentDisposition,
+                );
+            const candidate = plain?.[1] ?? plain?.[2];
+            if (candidate) {
+                filename = candidate.trim().replace(/^"|"$/g, "");
+            }
+        }
+    }
+
+    const sanitized = (filename ?? "")
+        .replace(/[\u0000-\u001f\u007f]/g, "")
+        .replace(/[\\/]/g, "-")
+        .trim();
+    const fallback = `invoice-${invoiceId}.pdf`;
+    if (!sanitized) return fallback;
+    return /\.pdf$/i.test(sanitized) ? sanitized : `${sanitized}.pdf`;
+}
+
+/**
+ * GET /plans?locale= — active plans (prices, limits, features) for the
+ * customer-facing plan comparison. Public endpoint; never uses /platform/plans.
+ */
+export async function getPlans(
+    locale: SupportedLocale = "en",
+): Promise<PublicPlansResult> {
+    const query = new URLSearchParams();
+    query.set("locale", locale);
+    const { response } = await fetchAuth(`/plans?${query.toString()}`, {
+        method: "GET",
+        headers: { "Accept-Language": locale },
+        cache: "no-store",
+    });
+    const payload: unknown = await response.json().catch(() => null);
+    return parsePublicPlans(payload, response.status);
+}
+
+/** GET /orgs/{organization}/billing — overview, usage and subscription state. */
+export async function getOrganizationBilling(
+    organizationId: string,
+): Promise<BillingSummary> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseBillingSummary(payload, response.status);
+}
+
+/** POST /orgs/{organization}/billing/checkout — returns a provider checkout URL. */
+export async function createOrganizationBillingCheckout(
+    organizationId: string,
+    body: {
+        plan: CheckoutPlanKey;
+        interval: BillingInterval;
+        seats: number;
+        return_path?: string;
+    },
+): Promise<BillingCheckoutResult> {
+    const payloadBody: Record<string, unknown> = {
+        plan: body.plan,
+        interval: body.interval,
+        seats: body.seats,
+    };
+    if (body.return_path) {
+        payloadBody.return_path = body.return_path;
+    }
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing/checkout`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payloadBody),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseCheckoutResponse(payload, response.status);
+}
+
+/** POST /orgs/{organization}/billing/cancel — stop renewing. */
+export async function cancelOrganizationBilling(
+    organizationId: string,
+): Promise<BillingSubscription | null> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing/cancel`,
+        { method: "POST" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !("data" in payload)) {
+        throw invalidFeatureResponse("billing cancellation", response.status);
+    }
+    return parseBillingSubscription(payload.data, response.status);
+}
+
+/** POST /orgs/{organization}/billing/resume — undo a cancellation. */
+export async function resumeOrganizationBilling(
+    organizationId: string,
+): Promise<BillingSubscription | null> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing/resume`,
+        { method: "POST" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !("data" in payload)) {
+        throw invalidFeatureResponse("billing resume", response.status);
+    }
+    return parseBillingSubscription(payload.data, response.status);
+}
+
+/** GET /orgs/{organization}/billing/invoices — paginated, newest first. */
+export async function getOrganizationBillingInvoices(
+    organizationId: string,
+    params: { page?: number } = {},
+): Promise<InvoicesListResult> {
+    const query = new URLSearchParams();
+    if (params.page !== undefined && params.page > 1) {
+        query.set("page", String(params.page));
+    }
+    const queryString = query.toString();
+    const endpoint = `/orgs/${encodeURIComponent(organizationId)}/billing/invoices${
+        queryString ? `?${queryString}` : ""
+    }`;
+    const { response } = await fetchAuth(endpoint, {
+        method: "GET",
+        cache: "no-store",
+    });
+    const payload: unknown = await response.json().catch(() => null);
+    return parseInvoiceList(payload, response.status);
+}
+
+/** GET /orgs/{organization}/billing/invoices/{invoice} — one invoice. */
+export async function getOrganizationBillingInvoice(
+    organizationId: string,
+    invoiceId: string,
+): Promise<Invoice> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing/invoices/${encodeURIComponent(
+            invoiceId,
+        )}`,
+        { method: "GET", cache: "no-store" },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    if (!isRecord(payload) || !("data" in payload)) {
+        throw invalidFeatureResponse("invoice", response.status);
+    }
+    return parseInvoice(payload.data, response.status);
+}
+
+/**
+ * GET /orgs/{organization}/billing/invoices/{invoice}/pdf — binary PDF.
+ * Returns the bytes base64-encoded so the server action can hand them to the
+ * browser without exposing backend auth cookies.
+ */
+export async function getOrganizationBillingInvoicePdf(
+    organizationId: string,
+    invoiceId: string,
+): Promise<InvoicePdfResult> {
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing/invoices/${encodeURIComponent(
+            invoiceId,
+        )}/pdf`,
+        {
+            method: "GET",
+            headers: {
+                Accept: "application/pdf, application/octet-stream;q=0.9, */*;q=0.1",
+            },
+            cache: "no-store",
+        },
+    );
+
+    const contentDisposition = response.headers.get("content-disposition");
+    const contentType =
+        response.headers.get("content-type") ?? "application/pdf";
+    const buffer = Buffer.from(await response.arrayBuffer());
+    if (buffer.byteLength === 0) {
+        throw invalidFeatureResponse("invoice PDF", response.status);
+    }
+    if (/application\/json|text\/html/i.test(contentType)) {
+        throw invalidFeatureResponse("invoice PDF", response.status);
+    }
+
+    return {
+        base64: buffer.toString("base64"),
+        filename: parseInvoicePdfFilename(contentDisposition, invoiceId),
+        contentType: contentType.includes("pdf")
+            ? "application/pdf"
+            : contentType,
+    };
+}
+
+/** POST /orgs/{organization}/billing/invoices/{invoice}/pay — provider URL. */
+export async function payOrganizationBillingInvoice(
+    organizationId: string,
+    invoiceId: string,
+    body: { return_path?: string } = {},
+): Promise<BillingCheckoutResult> {
+    const payloadBody: Record<string, unknown> = {};
+    if (body.return_path) {
+        payloadBody.return_path = body.return_path;
+    }
+    const { response } = await fetchAuth(
+        `/orgs/${encodeURIComponent(organizationId)}/billing/invoices/${encodeURIComponent(
+            invoiceId,
+        )}/pay`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payloadBody),
+        },
+    );
+    const payload: unknown = await response.json().catch(() => null);
+    return parseCheckoutResponse(payload, response.status);
 }

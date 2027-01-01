@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -42,9 +41,7 @@ export function Navbar() {
         const nextLocale = locale === "en" ? "ar" : "en";
 
         startTransition(() => {
-            router.replace(pathname, {
-                locale: nextLocale,
-            });
+            router.replace(pathname, { locale: nextLocale });
         });
     };
 
@@ -56,8 +53,7 @@ export function Navbar() {
     const toggleTheme = () => {
         setTheme(isDark ? "light" : "dark");
     };
-    return (
-        <header className="sticky top-0 z-50 w-full bg-white dark:border-b dark:border-[#263147]">
+    return (        <header className="sticky top-0 z-50 w-full bg-white dark:border-b dark:border-[#263147]">
             <div className="website-container flex h-19 items-center justify-between">
                 {/* Logo */}
                 <Image src={logo} alt="Cirvo" className="dark:brightness-0 dark:invert" />
@@ -77,7 +73,7 @@ export function Navbar() {
                                 className={`text-sm font-medium leading-6 transition-colors ${isActive
                                     ? "text-active-gradient"
                                     : "text-gray-400 hover:text-active-gradient"
-                                    }`}
+                                }`}
                             >
                                 {t(`links.${link.label}`)}
                             </Link>
@@ -94,7 +90,7 @@ export function Navbar() {
                         onClick={toggleLanguage}
                         disabled={isPending}
                         aria-label={t("switchLanguage")}
-                        className="h-10 w-10 radius-12 cursor-pointer border border-[#DDE3F2] bg-gray-50 text-lg font-medium text-[#25252B] shadow-none hover:bg-[#EDEDF2] dark:border-[#263147] dark:bg-[#1A2233] dark:text-white dark:hover:bg-[#222C40]"
+                        className="h-10 w-10 radius-12 cursor-border border border-[#DDE3F2] bg-gray-50 text-lg font-medium text-[#25252B] shadow-none hover:bg-[#EDEDF2] dark:border-[#263147] dark:bg-[#1A2233] dark:text-white dark:hover:bg-[#222C40]"
                     >
                         {locale === "en" ? "ع" : "EN"}
                     </Button>
@@ -157,7 +153,7 @@ export function Navbar() {
                                 className={`border-b border-[#F0F0F4] py-3.5 text-sm font-medium transition-colors dark:border-[#263147] ${pathname === link.href
                                     ? "text-[#7865F7] dark:text-primary-300"
                                     : "text-[#555566] hover:text-[#7865F7] dark:text-gray-300 dark:hover:text-primary-300"
-                                    }`}
+                                }`}
                             >
                                 {t(`links.${link.label}`)}
                             </Link>

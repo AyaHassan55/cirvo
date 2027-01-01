@@ -101,7 +101,10 @@ export function CreateAccessLinkDialog({
                                 <select
                                     value={settings.type}
                                     onChange={(event) =>
-                                        updateSetting("type", event.target.value)
+                                        updateSetting(
+                                            "type",
+                                            event.target.value as AccessLinkSettings["type"],
+                                        )
                                     }
                                     className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >

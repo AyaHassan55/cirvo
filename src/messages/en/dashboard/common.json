@@ -16,6 +16,9 @@
       "checkAdmission": "Check access"
     },
     "instructions": "Move with WASD or click the floor. Drag to rotate, scroll to zoom.",
+    "recordingConsent": "Start recording the session in “{room}”. Participants will be informed before recording begins.",
+    "recordingConsentLabel": "I confirm participants have been informed about this recording.",
+    "recordingConsentNote": "Explicit consent is required before a recording can be started.",
     "cancel": "Cancel",
     "dialog": {
       "title": "Create access link",
