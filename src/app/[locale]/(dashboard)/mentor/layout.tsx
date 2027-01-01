@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { mentorNavigation } from "@/features/dashboard/mentor/config/mentor-navigation";
 import { mentorShellOrgs } from "@/features/dashboard/mentor/data/shell";
 import { formatHeaderDate } from "@/features/dashboard/shared/config/dates";
+import { AccessDenied } from "@/features/dashboard/shared/components/access-denied";
 import { DashboardShell } from "@/features/dashboard/shared/components/dashboard-shell";
 import {
   getUserDisplayName,
@@ -11,18 +12,29 @@ import {
   getUserTimezone,
   resolveAvatarUrl,
 } from "@/features/dashboard/shared/utils/user-display";
-import { returnToken } from "@/lib/auth/return-token";
+import { enforceDashboardAccess } from "@/lib/auth/auth-guards";
 
 interface IProps {
   children: ReactNode;
 }
 
 export default async function MentorDashboardLayout({ children }: IProps) {
-  const [t, locale, user] = await Promise.all([
+  const [t, tDashboard, locale] = await Promise.all([
     getTranslations("dashboardMentor"),
+    getTranslations("dashboard"),
     getLocale(),
-    returnToken(),
   ]);
+
+  // Server-side role check: only a `mentor` membership may render /mentor.
+  const user = await enforceDashboardAccess("mentor", locale);
+  if (!user) {
+    return (
+      <AccessDenied
+        title={tDashboard("accessDenied.title")}
+        description={tDashboard("accessDenied.description")}
+      />
+    );
+  }
 
   const displayName = getUserDisplayName(user, "—");
   const timeZone = getUserTimezone(user);

@@ -100,6 +100,19 @@ export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
     const onSubmit = handleSubmit(async (values) => {
         setFormError(null);
 
+        const createMemberFormFields = [
+            "name",
+            "phone",
+            "countryCode",
+            "role",
+        ] as const;
+        type CreateMemberFormField = (typeof createMemberFormFields)[number];
+        const isCreateMemberFormField = (
+            field: string | null,
+        ): field is CreateMemberFormField =>
+            field !== null &&
+            (createMemberFormFields as readonly string[]).includes(field);
+
         let internationalPhone: string;
         try {
             internationalPhone = formatPhoneForBackend(
@@ -133,7 +146,10 @@ export function InviteMembersDialog({ onClose }: InviteMembersDialogProps) {
                         const formField = mapBackendFieldToFormField(field);
                         const message = messages.find(Boolean);
 
-                        if (formField && message) {
+                        if (
+                            isCreateMemberFormField(formField) &&
+                            message
+                        ) {
                             setError(formField, {
                                 type: "server",
                                 message,

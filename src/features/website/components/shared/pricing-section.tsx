@@ -48,15 +48,15 @@ export function PricingSection({
     return (
         <section
             id={id}
-            className="bg-[#F3F3F5] py-16 sm:py-20 lg:py-24"
+            className="bg-[#F2F2F3] py-14 sm:py-16 lg:pb-[72px] lg:pt-[88px]"
         >
             <div className="website-container">
-                <div className="mx-auto max-w-140 text-center">
-                    <h2 className="text-2xl font-bold leading-snug text-foreground sm:text-[28px]">
+                <div className="mx-auto max-w-[800px] text-center">
+                    <h2 className="text-balance text-[28px] font-bold leading-[1.2] tracking-[-0.01em] text-[#202226] sm:text-[32px] sm:leading-[38px]">
                         {title}
                     </h2>
 
-                    <p className="mt-3 text-sm leading-6 text-text-muted">
+                    <p className="mx-auto mt-4 max-w-[800px] text-[16px] font-medium leading-[26px] text-[#5E678A] sm:text-[18px] sm:leading-[28px]">
                         {description}
                     </p>
                 </div>

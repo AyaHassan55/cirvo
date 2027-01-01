@@ -9,7 +9,7 @@ import {
     deleteReportRecipient,
     getReportRecipients,
     updateReportRecipient,
-} from "../api/reports";
+} from "../api/actions";
 import type { ReportRecipientInput } from "../types";
 import { getReportsErrorMessage, ReportsRequestError } from "../utils/reports";
 import { reportsKeys } from "./query-keys";

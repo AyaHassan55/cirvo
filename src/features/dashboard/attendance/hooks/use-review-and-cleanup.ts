@@ -9,7 +9,7 @@ import {
     dismissCorrectionRequest,
     exportAttendanceCsv,
     getCorrectionRequests,
-} from "../api/attendance";
+} from "../api/actions";
 import type { DismissCorrectionRequestInput } from "../types";
 import {
     AttendanceRequestError,

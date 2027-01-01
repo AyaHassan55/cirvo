@@ -94,11 +94,7 @@ export function useAdmitGuest(organizationId: string) {
         },
         onError: () => {
             // Do not remove guest from waiting list on error
-            toast({
-                title: "Error",
-                description: "Failed to admit guest",
-                variant: "destructive",
-            });
+            toast.error("Failed to admit guest");
         },
     });
 }
@@ -127,11 +123,7 @@ export function useDenyGuest(organizationId: string) {
             });
         },
         onError: () => {
-            toast({
-                title: "Error",
-                description: "Failed to deny guest",
-                variant: "destructive",
-            });
+            toast.error("Failed to deny guest");
         },
     });
 }

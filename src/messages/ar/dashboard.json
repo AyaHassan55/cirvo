@@ -2,8 +2,17 @@
     "meta": {
         "title": "لوحة التحكم · سيرفو"
     },
+    "accessDenied": {
+        "title": "لا تملك صلاحية الوصول إلى لوحة التحكم هذه",
+        "description": "لا يملك هذا الحساب عضوية نشطة في مؤسسة تمنحه صلاحية الوصول إلى لوحة التحكم هذه. إذا كنت ترى أن ذلك خطأ، تواصل مع مسؤول المؤسسة."
+    },
     "nav": {
         "overview": "نظرة عامة",
+        "organizations": "المؤسسات",
+        "plans": "الخطط",
+        "settings": "الإعدادات",
+        "inbox": "البريد الوارد",
+        "supportAccess": "الوصول للدعم",
         "office": "المكتب الافتراضي",
         "message": "الرسائل",
         "attendance": "حضور اليوم",
@@ -48,6 +57,7 @@
         "searchShortcut": "⌘K",
         "themeToggle": "تبديل الوضع الداكن",
         "notifications": "الإشعارات",
+        "notificationsUnread": "الإشعارات، {count} غير مقروء",
         "enterOffice": "دخول المكتب",
         "openMenu": "فتح قائمة التنقل",
         "closeMenu": "إغلاق قائمة التنقل"
@@ -613,8 +623,36 @@
         "drive": {
             "title": "Google Drive، متصل",
             "connected": "متصل",
+            "disconnected": "غير متصل",
+            "error": "خطأ في الاتصال",
             "changeFolder": "تغيير المجلد",
-            "disconnect": "قطع الاتصال"
+            "disconnect": "قطع الاتصال",
+            "connect": "اتصال",
+            "folderNotSet": "لم يتم تعيين مجلد",
+            "connectionError": "تعذّر الاتصال بـ Drive.",
+            "connectedAt": "تم الاتصال في {date}",
+            "connectFolder": "اختيار المجلد",
+            "connectFolderDescription": "أدخل اسم المجلد في Drive الذي ستُرفع إليه التسجيلات.",
+            "disconnectTitle": "قطع اتصال Google Drive؟",
+            "disconnectDescription": "لن تُرفع التسجيلات تلقائيًا بعد الآن. الملفات الموجودة بالفعل في Drive تظل كما هي.",
+            "folderNamePlaceholder": "اسم المجلد (أقصى 120 حرفًا)",
+            "openInDrive": "فتح في Drive"
+        },
+        "calendar": {
+            "title": "Google Calendar",
+            "connected": "متصل",
+            "disconnected": "غير متصل",
+            "error": "خطأ في الاتصال",
+            "connectionError": "تعذّر الاتصال بـ Calendar.",
+            "connectedAt": "تم الاتصال في {date}",
+            "lastSyncedAt": "آخر مزامنة في {date}",
+            "connect": "اتصال",
+            "connectTitle": "اتصال بـ Google Calendar",
+            "connectDescription": "سجل الدخول إلى Google لمزامنة تقويمك مع Cirvo.",
+            "disconnect": "قطع الاتصال",
+            "disconnectTitle": "قطع اتصال Google Calendar؟",
+            "disconnectDescription": "لن يتزامن تقويمك مع Cirvo بعد الآن. هذا لا يؤثر على Google Drive.",
+            "openInCalendar": "فتح في التقويم"
         },
         "columns": {
             "session": "الجلسة",
@@ -624,20 +662,118 @@
             "upload": "الرفع"
         },
         "status": {
+            "recording": "يتم التسجيل",
+            "ready": "جاهز",
+            "failed": "فشل",
             "uploaded": "تم الرفع",
             "uploading": "جارٍ الرفع",
             "retrying": "إعادة المحاولة",
+            "queued": "في الانتظار",
+            "unknown": "غير معروفة"
+        },
+        "uploadStatus": {
+            "pending": "في الانتظار",
+            "uploading": "جارٍ الرفع",
+            "uploaded": "تم الرفع",
+            "retrying": "إعادة المحاولة",
             "failed": "فشل",
-            "queued": "في الانتظار"
+            "unknown": "غير معروفة"
         },
         "actions": {
+            "details": "التفاصيل",
             "openInDrive": "فتح في Drive",
-            "retryUpload": "إعادة الرفع"
+            "stop": "إيقاف",
+            "retryUpload": "إعادة الرفع",
+            "delete": "حذف"
         },
         "table": {
             "progressPct": "{pct}%",
             "retryNote": "المحاولة {attempt} من {max}، التالية خلال {seconds} ث",
-            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة."
+            "storageFull": "مساحة التخزين في Drive ممتلئة. فرّغ مساحة ثم أعد المحاولة.",
+            "empty": "لا توجد تسجيلات."
+        },
+        "filter": {
+            "all": "الكل",
+            "searchPlaceholder": "البحث عن الجلسات…",
+            "statusLabel": "الحالة",
+            "statusPlaceholder": "كل الحالات",
+            "uploadStatusLabel": "حالة الرفع",
+            "uploadStatusPlaceholder": "كل حالات الرفع",
+            "fromPlaceholder": "من",
+            "toPlaceholder": "إلى",
+            "reset": "إعادة ضبط المرشحات"
+        },
+        "pagination": {
+            "summary": "يتم عرض {from} إلى {to} من أصل {total} تسجيل"
+        },
+        "startDialog": {
+            "title": "بدء التسجيل",
+            "description": "بدء تسجيل الجلسة “{room}”. سيتم إبلاغ المشاركين قبل بدء التسجيل.",
+            "consent": "أوافق على أنه تم إعلام المشاركين بهذا التسجيل.",
+            "consentNote": "الموافقة الصريحة مطلوبة قبل بدء أي تسجيل.",
+            "confirm": "بدء التسجيل"
+        },
+        "stopDialog": {
+            "title": "إيقاف التسجيل",
+            "description": "إيقاف التسجيل الخاص بـ “{session}”. سيُرفع التسجيل إلى Google Drive تلقائيًا.",
+            "confirm": "إيقاف التسجيل"
+        },
+        "deleteDialog": {
+            "title": "حذف التسجيل",
+            "description": "احذف “{session}” من التطبيق ومن Google Drive. لا يمكن التراجع عن هذا الإجراء.",
+            "confirm": "حذف"
+        },
+        "details": {
+            "title": "تفاصيل التسجيل",
+            "status": "الحالة",
+            "uploadStatus": "حالة الرفع",
+            "duration": "المدة",
+            "size": "الحجم",
+            "host": "المضيف",
+            "room": "الغرفة",
+            "driveLink": "رابط Drive",
+            "openInDrive": "فتح في Drive",
+            "transcript": "النص المنسوخ",
+            "transcriptError": "خطأ في النسخ"
+        },
+        "unknownSession": "جلسة",
+        "feedback": {
+            "loadFailed": "تعذّر تحميل التسجيلات.",
+            "loadErrorTitle": "تعذّر تحميل التسجيلات",
+            "startFailed": "تعذّر بدء التسجيل.",
+            "stopFailed": "تعذّر إيقاف التسجيل.",
+            "retryFailed": "تعذّر إعادة رفع التسجيل.",
+            "deleteFailed": "تعذّر حذف التسجيل.",
+            "driveLoadFailed": "تعذّر تحميل حالة اتصال Drive.",
+            "driveConnectFailed": "تعذّر الاتصال بـ Google Drive.",
+            "driveDisconnectFailed": "تعذّر قطع اتصال Google Drive.",
+            "calendarLoadFailed": "تعذّر تحميل حالة اتصال Calendar.",
+            "calendarConnectFailed": "تعذّر الاتصال بـ Google Calendar.",
+            "calendarDisconnectFailed": "تعذّر قطع اتصال Google Calendar.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
+            "rateLimited": "طلبات كثيرة جداً. يرجى المحاولة لاحقاً.",
+            "networkError": "حدثت مشكلة في الاتصال بالشبكة. يرجى المحاولة مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بحسابك.",
+            "notFound": "لم يتم العثور على التسجيل المطلوب.",
+            "validation": "يرجى التحقق من التفاصيل المقدمة.",
+            "invalidResponse": "أعادت الخدمة استجابة غير متوقعة.",
+            "serverError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+            "started": "بدأ التسجيل.",
+            "stopped": "توقف التسجيل.",
+            "retryStarted": "بدأت إعادة الرفع.",
+            "deleted": "تم حذف التسجيل.",
+            "connecting": "جارٍ الاتصال…",
+            "disconnecting": "جارٍ قطع الاتصال…",
+            "starting": "جارٍ البدء…",
+            "stopping": "جارٍ الإيقاف…",
+            "deleting": "جارٍ الحذف…",
+            "refetching": "جارٍ التحديث…",
+            "driveConnected": "تم الاتصال بـ Google Drive.",
+            "calendarConnected": "تم الاتصال بـ Google Calendar.",
+            "driveDisconnected": "تم قطع اتصال Google Drive.",
+            "calendarDisconnected": "تم قطع اتصال Google Calendar.",
+            "startFromOffice": "ابدأ التسجيل من المكتب الافتراضي عند دخول غرفة."
         }
     },
     "messages": {
@@ -649,19 +785,119 @@
         "directMessages": "الرسائل المباشرة",
         "inputPlaceholder": "اكتب رسالة...",
         "send": "إرسال",
+        "sending": "جارٍ الإرسال...",
         "empty": "لا توجد رسائل حتى الآن. ابدأ المحادثة.",
-        "mock": {
-            "channels": {
-                "general": "عام",
-                "frontend": "فرونت إند",
-                "mentors": "المنتورز"
-            },
-            "messages": {
-                "general1": "مساء الخير يا جماعة، Studio A جاهز لاجتماع المتابعة.",
-                "general2": "أنا في الطريق، جاي حالًا 🚶🏻",
-                "general3": "تم نقل ساعات دعم الباك إند إلى الـ Lounge اليوم.",
-                "general4": "تمام، هجيلك بعد السيشن."
-            }
+        "loadingConversations": "جارٍ تحميل المحادثات...",
+        "selectConversation": "اختر محادثة",
+        "selectConversationHint": "اختر محادثة من القائمة أو ابدأ رسالة مباشرة جديدة.",
+        "conversationsLoadErrorTitle": "تعذّر تحميل المحادثات",
+        "messagesLoadErrorTitle": "تعذّر تحميل الرسائل",
+        "unknownSender": "عضو في المؤسسة",
+        "newConversation": "رسالة مباشرة جديدة",
+        "noDirectMessages": "لا توجد رسائل مباشرة حتى الآن.",
+        "newConversationTitle": "رسالة مباشرة جديدة",
+        "newConversationDescription": "اختر عضوًا نشطًا في المؤسسة لبدء محادثة مباشرة.",
+        "searchMembers": "ابحث بين الأعضاء النشطين...",
+        "noActiveMembers": "لا يوجد أعضاء نشطون متاحون.",
+        "noMatchingMembers": "لا يوجد أعضاء نشطون مطابقون لبحثك.",
+        "selectMember": "اختر عضوًا",
+        "cancel": "إلغاء",
+        "startingConversation": "جارٍ البدء...",
+        "startConversation": "بدء المحادثة",
+        "conversationKinds": {
+            "general": "عام",
+            "mentors": "المنتورز",
+            "team": "الفريق",
+            "room": "الغرفة",
+            "direct": "محادثة مباشرة"
+        },
+        "feedback": {
+            "loadFailed": "تعذّر تحميل المحادثات. حاول مرة أخرى.",
+            "messagesLoadFailed": "تعذّر تحميل الرسائل. حاول مرة أخرى.",
+            "membersLoadFailed": "تعذّر تحميل الأعضاء. حاول مرة أخرى.",
+            "sendFailed": "تعذّر إرسال الرسالة. حاول مرة أخرى.",
+            "createFailed": "تعذّر بدء المحادثة. حاول مرة أخرى.",
+            "conversationReady": "المحادثة جاهزة.",
+            "createdSelectFromList": "تم إنشاء المحادثة. اخترها من القائمة لفتحها.",
+            "validation": "يرجى التحقق من تفاصيل الرسالة.",
+            "messageTooLong": "يمكن أن تصل الرسالة إلى 2000 حرف كحد أقصى.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
+            "rateLimited": "طلبات كثيرة جدًا. حاول مرة أخرى بعد قليل.",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بهذا الحساب.",
+            "notFound": "المحادثة المطلوبة غير موجودة.",
+            "retry": "حاول مرة أخرى",
+            "retrying": "جارٍ إعادة المحاولة..."
+        }
+    },
+    "notifications": {
+        "title": "الإشعارات",
+        "markAllRead": "تعليم الكل كمقروء",
+        "loading": "جارٍ التحميل…",
+        "empty": "لا توجد إشعارات جديدة.",
+        "loadingLabel": "جارٍ تحميل الإشعارات",
+        "someone": "شخص ما",
+        "unknown": "إشعار",
+        "feedback": {
+            "loadFailed": "تعذّر تحميل الإشعارات. حاول مرة أخرى.",
+            "markReadFailed": "تعذّر تحديث حالة الإشعارات. حاول مرة أخرى.",
+            "validation": "يرجى التحقق من تفاصيل الإشعار.",
+            "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+            "forbidden": "ليس لديك صلاحية لعرض الإشعارات.",
+            "rateLimited": "طلبات كثيرة جدًا. حاول مرة أخرى بعد قليل.",
+            "networkError": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+            "noOrganization": "لا توجد مؤسسة مرتبطة بهذا الحساب.",
+            "notFound": "الإشعارات المطلوبة غير موجودة.",
+            "retry": "حاول مرة أخرى",
+            "retrying": "جارٍ إعادة المحاولة..."
+        },
+        "messages": {
+            "yourSchedule": "جدولك",
+            "newSchedule": "جدول جديد: {name}",
+            "scheduleRemoved": "تمت إزالة {name} من جدولك",
+            "scheduleChanged": "تم تغيير {name}",
+            "whatCancelled": "تم إلغاء {what}",
+            "whatNoSessions": "{what}: لا توجد جلسات",
+            "attendanceCorrected": "تم تصحيح حضورك يوم {date} إلى {status}",
+            "correctionReviewRequested": "طلب {student} مراجعة حضوره يوم {date}",
+            "correctionEditRequested": "طلب {by} تعديل حضور {student} يوم {date}",
+            "reviewApplied": "تم تطبيق طلب المراجعة الخاص بك يوم {date}",
+            "reviewDismissed": "تم تجاهل طلب المراجعة الخاص بك يوم {date}",
+            "editApplied": "تم تطبيق طلب التعديل الخاص بك لـ {student} يوم {date}",
+            "editDismissed": "تم تجاهل طلب التعديل الخاص بك لـ {student} يوم {date}",
+            "lateWithMinutes": "{student} متأخر {minutes} د عن {schedule}",
+            "late": "{student} متأخر عن {schedule}",
+            "theirSession": "جلسته",
+            "guestWaitingWithRoom": "{guest} ينتظر الانضمام إلى {room}",
+            "guestWaiting": "{guest} ينتظر الانضمام",
+            "recordingUploaded": "تسجيل {room} موجود في Google Drive",
+            "recordingFailed": "تعذّر رفع تسجيل {room}",
+            "recordingStorageFull": "توقف تسجيل {room}: امتلأت مساحة التسجيلات في الخطة",
+            "paymentReminder": "ادفع الفاتورة {number} قبل {date} للاحتفاظ بخطتك",
+            "invoiceDue": "الفاتورة {number} بمبلغ {amount} مستحقة",
+            "paymentFailed": "لم تتم عملية دفع الفاتورة {number}",
+            "supportAccessRequested": "يطلب {name} من دعم المنصة وصولًا للقراءة فقط لمدة {hours} س: {reason}",
+            "billingDowngraded": "لم يتم دفع التجديد، لذا أصبحت المؤسسة على خطة Starter المجانية",
+            "message": "{sender}: {preview}",
+            "messageWithCount": "{sender} ({count} جديدة): {preview}"
+        },
+        "kinds": {
+            "holiday": "عطلة",
+            "leave": "إجازة",
+            "exception": "استثناء",
+            "absence": "غياب"
+        },
+        "statuses": {
+            "on_time": "في الموعد",
+            "ontime": "في الموعد",
+            "present": "حاضر",
+            "late": "متأخر",
+            "absent": "غائب",
+            "excused": "بعذر",
+            "partial": "جزئي",
+            "pending": "بانتظار المراجعة",
+            "pending_review": "بانتظار المراجعة"
         }
     }
 }

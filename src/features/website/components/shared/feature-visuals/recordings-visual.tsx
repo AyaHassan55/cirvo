@@ -1,62 +1,76 @@
+import { Video } from "lucide-react";
+
 const recordings = [
     {
         title: "Frontend standup · Dec 1",
-        duration: "48 min · 612 MB",
+        meta: "48 min · 612 MB",
         status: "Uploaded",
-        color: "text-emerald-600",
-        progress: "w-full",
+        statusBg: "#EFF5F3",
+        statusColor: "#0F7B54",
+        progress: null,
     },
     {
         title: "Design critique · Dec 1",
-        duration: "12 min · 118 MB",
+        meta: "1h 12m · 1.1 GB",
         status: "Uploading",
-        color: "text-blue-600",
-        progress: "w-2/3",
+        statusBg: "#F0F1F5",
+        statusColor: "#2346A8",
+        progress: "63.85%",
     },
     {
         title: "Backend office hours",
-        duration: "Attempt 2 of 5",
+        meta: "Attempt 2 of 5",
         status: "Retrying",
-        color: "text-amber-600",
-        progress: "w-1/3",
+        statusBg: "#F6F2EF",
+        statusColor: "#B45309",
+        progress: "21.9%",
     },
 ];
 
 export function RecordingsVisual() {
     return (
-        <div className="rounded-2xl bg-[#E4F7FC] p-4 sm:p-5">
-            <div className="space-y-3 rounded-xl bg-white p-3 shadow-sm">
+        <div
+            dir="ltr"
+            className="flex w-full items-center justify-center rounded-[28px] bg-[linear-gradient(133deg,#D6F2FA_0%,#F0F7FF_100%)] px-4 py-8 sm:px-5 sm:py-10 lg:py-12"
+        >
+            <div className="w-full max-w-[560px] space-y-[10px] rounded-[18px] bg-white p-4 shadow-[0_14px_32px_-12px_rgba(26,31,77,0.10)] sm:p-[23px]">
                 {recordings.map((recording) => (
                     <div
                         key={recording.title}
-                        className="rounded-lg border border-[#ECECF0] bg-[#F8F8FA] p-3"
+                        className="flex items-center gap-3 rounded-[12px] bg-[#F2F2F3] px-[13px] py-[13px]"
                     >
-                        <div className="flex items-center justify-between gap-2">
-                            <div className="flex min-w-0 items-center gap-2">
-                                <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[#E5F5FA] text-secondary">
-                                    <span className="text-xs">▶</span>
-                                </div>
-
-                                <div className="min-w-0">
-                                    <p className="truncate text-[10px] font-semibold text-foreground">
-                                        {recording.title}
-                                    </p>
-                                    <p className="mt-1 text-[9px] text-text-muted">
-                                        {recording.duration}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <span className={`shrink-0 text-[9px] font-semibold ${recording.color}`}>
-                                • {recording.status}
-                            </span>
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#E7F2F8] text-[#0E7490]">
+                            <Video size={20} strokeWidth={1.8} aria-hidden="true" />
                         </div>
 
-                        <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#E7E7EB]">
-                            <div
-                                className={`h-full rounded-full bg-secondary ${recording.progress}`}
-                            />
+                        <div className="min-w-0 flex-1">
+                            <p className="truncate text-[14px] font-medium leading-[20px] text-[#202226]">
+                                {recording.title}
+                            </p>
+                            <p className="mt-1 text-[14px] font-normal leading-[20px] text-[#5E678A]">
+                                {recording.meta}
+                            </p>
+
+                            {recording.progress && (
+                                <div className="mt-1 h-[6px] w-full max-w-[260px] overflow-hidden rounded-full bg-[#DDE3F2]">
+                                    <div
+                                        className="h-full rounded-full bg-[linear-gradient(90deg,#4F3FE3_0%,#2952C6_55%,#0E7490_100%)]"
+                                        style={{ width: recording.progress }}
+                                    />
+                                </div>
+                            )}
                         </div>
+
+                        <span
+                            className="inline-flex h-6 shrink-0 items-center gap-[6px] rounded-full px-[10px] text-[12px] font-normal leading-4"
+                            style={{
+                                backgroundColor: recording.statusBg,
+                                color: recording.statusColor,
+                            }}
+                        >
+                            <span className="size-[6px] rounded-full bg-current" />
+                            {recording.status}
+                        </span>
                     </div>
                 ))}
             </div>

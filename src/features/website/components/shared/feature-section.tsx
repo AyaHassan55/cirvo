@@ -24,57 +24,62 @@ export function FeatureSection({
     return (
         <section
             id={id}
-            className={`py-16 sm:py-20 ${background === "muted" ? "bg-[#F3F3F5]" : "bg-background"
-                }`}
+            className={`py-14 sm:py-16 lg:py-[88px] ${
+                background === "muted" ? "bg-[#F2F2F3]" : "bg-white"
+            }`}
         >
             <div
-                className={`website-container grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 ${reverse ? "lg:[&>*:first-child]:order-2" : ""
-                    }`}
+                className={`website-container grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,608px)_minmax(0,600px)] lg:justify-between lg:gap-9 ${
+                    reverse ? "lg:[&>*:first-child]:order-2" : ""
+                }`}
             >
                 {/* Content */}
-                <div className="max-w-[480px]">
-                    <h2 className="text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-[28px]">
+                <div className="w-full max-w-[608px]">
+                    <h2 className="max-w-[540px] text-[28px] font-bold leading-[1.2] tracking-[-0.01em] text-[#202226] sm:text-[32px] sm:leading-[38px]">
                         {title}
                     </h2>
 
-                    <p className="mt-4 text-sm leading-6 text-text-muted">
+                    <p className="mt-4 max-w-[540px] text-[16px] font-medium leading-[26px] text-[#5E678A] sm:text-[18px] sm:leading-[28px]">
                         {description}
                     </p>
 
-                    <ul className="mt-5 space-y-3">
-                        {bullets.map((bullet) => (
-                            <li key={bullet} className="flex items-start gap-2.5">
-                                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                                    <svg
-                                        viewBox="0 0 16 16"
-                                        fill="none"
-                                        className="size-3"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="m4 8 2.5 2.5L12 5"
-                                            stroke="currentColor"
-                                            strokeWidth="1.8"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </span>
+                    {bullets.length > 0 && (
+                        <ul className="mt-4 max-w-[470px] space-y-[10px]">
+                            {bullets.map((bullet) => (
+                                <li
+                                    key={bullet}
+                                    className="flex items-start gap-3"
+                                >
+                                    <span className="mt-[2px] flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#4F3FE3_0%,#0E7490_100%)] text-white">
+                                        <svg
+                                            viewBox="0 0 12 10"
+                                            fill="none"
+                                            className="h-[7px] w-[9px]"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                d="M1 5L4.2 8.2L11 1.5"
+                                                stroke="currentColor"
+                                                strokeWidth="1.8"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
+                                    </span>
 
-                                <span className="text-xs leading-[1.7] text-text-muted sm:text-sm">
-                                    {bullet}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
+                                    <span className="text-[16px] font-medium leading-[22px] text-[#202226]">
+                                        {bullet}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
 
-                    {action && <div className="mt-6">{action}</div>}
+                    {action && <div className="mt-4">{action}</div>}
                 </div>
 
                 {/* Visual */}
-                <div className="mx-auto w-full max-w-[560px]">
-                    {visual}
-                </div>
+                <div className="mx-auto w-full max-w-[600px]">{visual}</div>
             </div>
         </section>
     );

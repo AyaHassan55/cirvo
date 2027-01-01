@@ -1,13 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import ctoLogo from "@/assets/images/logo-mark-3d.svg";
 import Image from "next/image";
-
+import ctaImg from "@/assets/images/logo-mark-3d.svg";
 type HomeContent = Record<string, unknown> | null;
-
-function readString(value: unknown): string | null {
-  return typeof value === "string" && value.trim().length > 0 ? value : null;
-}
 
 function readCtaContent(content: HomeContent) {
   if (!content || typeof content !== "object") return null;
@@ -16,10 +11,10 @@ function readCtaContent(content: HomeContent) {
     : null) as Record<string, unknown> | null;
   if (!cta) return null;
   return {
-    title: readString(cta.title),
-    description: readString(cta.description),
-    primaryButton: readString(cta.primaryButton) ?? readString(cta.primary_button),
-    secondaryButton: readString(cta.secondaryButton) ?? readString(cta.secondary_button),
+    title: typeof cta.title === "string" && cta.title.trim().length > 0 ? cta.title : null,
+    description: typeof cta.description === "string" && cta.description.trim().length > 0 ? cta.description : null,
+    primaryButton: typeof cta.primaryButton === "string" && cta.primaryButton.trim().length > 0 ? cta.primaryButton : typeof cta.primary_button === "string" && cta.primary_button.trim().length > 0 ? cta.primary_button : null,
+    secondaryButton: typeof cta.secondaryButton === "string" && cta.secondaryButton.trim().length > 0 ? cta.secondaryButton : typeof cta.secondary_button === "string" && cta.secondary_button.trim().length > 0 ? cta.secondary_button : null,
   };
 }
 
@@ -75,7 +70,11 @@ export async function CTASection({ content }: { content?: HomeContent }) {
           aria-hidden="true"
           className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 sm:block lg:right-14"
         >
-          <Image src={ctoLogo} alt="" className="h-auto w-45 opacity-95 lg:w-60s" />
+          <Image
+            src={ctaImg}
+            alt=""
+            className="h-auto w-45 opacity-95 lg:w-60"
+          />
         </div>
       </div>
     </section>

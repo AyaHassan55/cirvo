@@ -8,15 +8,12 @@ const customers = [
 
 export function CustomersSection() {
     return (
-        <section
-            aria-label="Our customers"
-            className="border-b border-border bg-background"
-        >
-            <div className="website-container flex min-h-[76px] flex-wrap items-center justify-center gap-x-10 gap-y-4 py-5 sm:justify-between sm:gap-x-6">
+        <section aria-label="Our customers" className="bg-white">
+            <div className="website-container flex min-h-[93px] flex-wrap items-center justify-center gap-x-10 gap-y-3 py-6 xl:gap-x-[144px]">
                 {customers.map((customer) => (
                     <span
                         key={customer}
-                        className="whitespace-nowrap text-sm font-medium text-text-muted/80"
+                        className="whitespace-nowrap text-[16px] font-medium leading-7 text-[#5E678A] sm:text-[18px]"
                     >
                         {customer}
                     </span>

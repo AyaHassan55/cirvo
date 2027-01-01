@@ -15,6 +15,7 @@ import {
     readPendingOtpCookies,
     savePendingOtpCookies,
 } from "./pending-otp";
+import { resolveOrganizationRole } from "./roles";
 
 export const AUTH_ERROR_CODES = {
     otpRequired: "OTP_REQUIRED",
@@ -186,6 +187,16 @@ export const authOptions: NextAuthOptions = {
                 token.avatar = user.avatar ?? null;
                 token.memberships = user.memberships ?? [];
                 token.supportAccess = user.supportAccess ?? [];
+
+                // Derive the organization role from the backend memberships.
+                // `is_platform_admin` is deliberately NOT treated as an
+                // organization role, and there is no fallback to "admin":
+                // accounts without an eligible membership get `null`.
+                const resolved = resolveOrganizationRole(token.memberships);
+                token.role = resolved?.role ?? null;
+                token.activeOrganizationId =
+                    resolved?.membership.organizationId ?? null;
+
                 token.backendCookies = normalizeCookieJar(
                     user.backendCookies,
                 );
@@ -205,6 +216,9 @@ export const authOptions: NextAuthOptions = {
                 session.user.avatar = token.avatar ?? null;
                 session.user.memberships = token.memberships ?? [];
                 session.user.supportAccess = token.supportAccess ?? [];
+                session.user.role = token.role ?? null;
+                session.user.activeOrganizationId =
+                    token.activeOrganizationId ?? null;
             }
 
             return session;

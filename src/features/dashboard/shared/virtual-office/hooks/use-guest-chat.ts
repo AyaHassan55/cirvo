@@ -74,11 +74,7 @@ export function useSendGuestMessage(roomId: string) {
             });
         },
         onError: () => {
-            toast({
-                title: "Error",
-                description: "Failed to send message",
-                variant: "destructive",
-            });
+            toast.error("Failed to send message");
         },
         ...guestChatMutationOptions,
     });

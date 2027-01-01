@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-import { getAuditLogs } from "../api/audit-logs";
+import { getAuditLogs } from "../api/actions";
 import type { AuditLogFilters } from "../types/audit-log.types";
 import { AuditLogsRequestError } from "../utils/audit-logs";
 import { auditLogKeys } from "./query-keys";

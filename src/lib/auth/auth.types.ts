@@ -21,11 +21,30 @@ export interface Avatar {
     // Additional avatar fields can be added here
 }
 
+/**
+ * Organization membership roles recognized by the backend
+ * (`memberships[].role`). These map 1:1 onto the dashboard route segments
+ * (`/admin`, `/mentor`, `/student`).
+ */
+export type OrganizationRole = "admin" | "mentor" | "student";
+
+/**
+ * Membership lifecycle states reported by the backend
+ * (`memberships[].status`). Only `active` memberships grant dashboard access.
+ */
+export type MembershipStatus =
+    | "active"
+    | "invited"
+    | "suspended"
+    | "deactivated";
+
 export interface Membership {
     id: string;
     role: string;
     organizationId: string;
     joinedAt: string;
+    /** Backend membership status; undefined only for legacy payloads. */
+    status?: MembershipStatus;
     // Additional membership fields
 }
 

@@ -750,7 +750,92 @@
 
 @layer components {
   .website-container {
-    @apply mx-auto max-w-7xl px-5
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-20;
+  }
+
+  .website-btn {
+    display: inline-flex;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0 16px;
+    font-family: var(--nj-manrope, "Manrope"), Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 28px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      color 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease,
+      filter 160ms ease,
+      opacity 160ms ease,
+      transform 160ms ease;
+  }
+
+  .website-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(79, 63, 227, 0.5);
+  }
+
+  .website-btn:active {
+    transform: scale(0.98);
+  }
+
+  .website-btn-primary {
+    border-color: transparent;
+    background-image: linear-gradient(90deg, #7e68ff 0%, #1aa5d3 50%, #2f8bff 100%);
+    color: #f2f2f3;
+  }
+
+  .website-btn-primary:hover {
+    filter: brightness(1.05);
+  }
+
+  .website-btn-outline {
+    border-color: #9fa3ad;
+    background-color: transparent;
+    color: #5e678a;
+  }
+
+  .website-btn-outline:hover {
+    border-color: #4f3fe3;
+    color: #4f3fe3;
+  }
+
+  .website-btn-ghost {
+    border-color: transparent;
+    background-color: transparent;
+    color: #5e678a;
+  }
+
+  .website-btn-ghost:hover {
+    color: #4f3fe3;
+  }
+
+  .website-btn-outline-dark {
+    border-color: #a6b0d1;
+    background-color: transparent;
+    color: #f2f2f3;
+  }
+
+  .website-btn-outline-dark:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: #f2f2f3;
+  }
+
+  .website-btn-link {
+    border-color: transparent;
+    background-color: transparent;
+    color: #4f3fe3;
+  }
+
+  .website-btn-link:hover {
+    opacity: 0.78;
   }
 }
 
@@ -848,7 +933,21 @@
 
 @layer utilities {
   .bg-primary-gradient {
-    background: linear-gradient(to right, #8064FF, #168FE8);
+    background-image: linear-gradient(90deg, #7e68ff 0%, #1aa5d3 50%, #2f8bff 100%);
+  }
+
+  .text-brand-gradient {
+    background-image: linear-gradient(90deg, #7e68ff 0%, #1aa5d3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-step-gradient {
+    background-image: linear-gradient(90deg, #4f3fe3 0%, #2952c6 55%, #0e7490 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .bg-dashboard-header {
@@ -919,7 +1018,7 @@ html[lang="ar"] {
 }
 
 html[lang="ar"] body,
-html[lang="ar"] :is(.font-inter, .font-pjs, .font-manrope, .font-readex, [class*="__className"]) {
+html[lang="ar"] :is(.font-inter, .font-pjs, .font-manrope, .font-readex, .website-btn, [class*="__className"]) {
   font-family: var(--font-alexandria), Arial, sans-serif;
 }
 

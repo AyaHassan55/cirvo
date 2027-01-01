@@ -1,57 +1,63 @@
+import { Globe, KeyRound, Link2, UserPlus } from "lucide-react";
+
 const accessLinks = [
     {
-        icon: "↗",
+        icon: Link2,
         title: "Private workspace link",
         description: "Still needs sign-in and membership",
-        status: "Active",
     },
     {
-        icon: "↗",
+        icon: Globe,
         title: "Public guest link",
-        description: "Guests: Dec 6 · max 20 guests · host approval",
-        status: "Active",
+        description: "Expires Dec 8 · max 20 guests · host approval",
     },
     {
-        icon: "♙",
+        icon: UserPlus,
         title: "Member invitation",
         description: "For a pending, approved member",
-        status: "Active",
     },
     {
-        icon: "♧",
+        icon: KeyRound,
         title: "Passwordless link",
-        description: "Single-use · bound to one person · 15 min",
-        status: "Active",
+        description: "Single use · bound to one person · 15 min",
     },
 ];
 
 export function AccessLinksVisual() {
     return (
-        <div className="rounded-2xl bg-[#F0EDFF] p-4 sm:p-5">
-            <div className="space-y-2 rounded-xl border border-[#E4E1EC] bg-white p-3 shadow-sm">
-                {accessLinks.map((link) => (
-                    <div
-                        key={link.title}
-                        className="flex items-center gap-3 rounded-lg border border-[#E9E9ED] bg-[#FAFAFB] px-3 py-3"
-                    >
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[#F0EDFF] text-sm text-primary">
-                            {link.icon}
-                        </span>
+        <div
+            dir="ltr"
+            className="flex w-full items-center justify-center rounded-[28px] bg-[linear-gradient(133deg,#E5E8FF_0%,#F7EDFF_100%)] px-4 py-8 sm:px-5 sm:py-10 lg:py-12"
+        >
+            <div className="w-full max-w-[560px] space-y-[10px] rounded-[18px] bg-white p-4 shadow-[0_14px_32px_-12px_rgba(26,31,77,0.10)] sm:p-[23px]">
+                {accessLinks.map((link) => {
+                    const Icon = link.icon;
 
-                        <div className="min-w-0 flex-1">
-                            <p className="text-[10px] font-semibold text-foreground">
-                                {link.title}
-                            </p>
-                            <p className="mt-1 truncate text-[9px] text-text-muted">
-                                {link.description}
-                            </p>
+                    return (
+                        <div
+                            key={link.title}
+                            className="flex items-center gap-3 rounded-[12px] bg-[#F2F2F3] px-[13px] py-[13px]"
+                        >
+                            <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#F0F1F5] text-[#2346A8]">
+                                <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+                            </span>
+
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[14px] font-medium leading-[20px] text-[#202226]">
+                                    {link.title}
+                                </p>
+                                <p className="mt-1 text-[14px] font-normal leading-[20px] text-[#5E678A]">
+                                    {link.description}
+                                </p>
+                            </div>
+
+                            <span className="inline-flex h-6 shrink-0 items-center gap-[6px] rounded-full bg-[#EFF5F3] px-[10px] text-[12px] font-normal leading-4 text-[#0F7B54]">
+                                <span className="size-[6px] rounded-full bg-current" />
+                                Active
+                            </span>
                         </div>
-
-                        <span className="shrink-0 text-[9px] font-semibold text-emerald-600">
-                            • {link.status}
-                        </span>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );
