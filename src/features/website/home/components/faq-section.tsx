@@ -13,14 +13,14 @@ export async function FAQSection() {
   return (
     <section
       id="faq"
-      className="bg-background py-14 sm:py-16 lg:py-20"
+      className="bg-white py-14 sm:py-16 lg:py-[88px]"
     >
       <div className="website-container">
-        <h2 className="text-center text-xl font-bold leading-snug text-foreground sm:text-2xl">
+        <h2 className="text-balance text-center text-[28px] font-bold leading-[1.2] tracking-[-0.01em] text-[#202226] sm:text-[32px] sm:leading-[38px]">
           {t("title")}
         </h2>
 
-        <div className="mt-7">
+        <div className="mt-8 sm:mt-10 lg:mt-11">
           <FAQAccordion items={faqs} />
         </div>
       </div>

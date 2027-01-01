@@ -30,7 +30,7 @@ export function PricingPlansGrid({
     const gridClassName =
         variant === "pricing"
             ? "mt-8 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3"
-            : "mt-9 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5";
+            : "mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3";
 
     return (
         <div className={variant === "pricing" ? "mt-10" : undefined}>

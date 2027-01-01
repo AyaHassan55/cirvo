@@ -5,12 +5,12 @@ interface RoleCardProps {
 
 export function RoleCard({ title, description }: RoleCardProps) {
     return (
-        <article className="min-h-[130px] rounded-xl border border-white/5 bg-[#1C234D] p-4 transition duration-300 hover:-translate-y-1 hover:bg-[#242C5B]">
-            <h3 className="text-sm font-semibold text-white">
+        <article className="min-h-[200px] rounded-[16px] bg-[#1B1F4A] px-5 pb-5 pt-7 transition-colors duration-300 hover:bg-[#232858]">
+            <h3 className="text-[16px] font-semibold leading-[22px] text-[#F2F2F3]">
                 {title}
             </h3>
 
-            <p className="mt-3 text-xs leading-[1.7] text-[#B8BEDA]">
+            <p className="mt-3 text-[14px] font-normal leading-[20px] text-[#F2F2F3]">
                 {description}
             </p>
         </article>

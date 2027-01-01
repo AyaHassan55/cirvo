@@ -31,33 +31,16 @@ export async function PricingSection({ content }: { content?: HomeContent }) {
   const title = cms?.title ?? t("title");
   const description = cms?.description ?? t("description");
   const period = cms?.period ?? t("period");
-  const plans = cms?.plans ?? t.raw("plans") as PricingPlan[];
+  const plans = (cms?.plans && cms.plans.length > 0 ? cms.plans : t.raw("plans")) as PricingPlan[];
 
   return (
-    <section
+    <SharedPricingSection
+      variant="home"
       id="pricing"
-      className="bg-[#F3F3F5] py-16 sm:py-20 lg:py-24"
-    >
-      <div className="website-container">
-        <div className="mx-auto max-w-140 text-center">
-          <h2 className="text-2xl font-bold leading-snug text-foreground sm:text-[28px]">
-            {title}
-          </h2>
-
-          <p className="mt-3 text-sm leading-6 text-text-muted">
-            {description}
-          </p>
-        </div>
-
-        <SharedPricingSection
-          variant="home"
-          id="pricing"
-          title={title}
-          description={description}
-          period={period}
-          plans={plans}
-        />
-      </div>
-    </section>
+      title={title}
+      description={description}
+      period={period}
+      plans={plans}
+    />
   );
 }
