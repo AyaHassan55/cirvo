@@ -93,8 +93,8 @@ export function SignInForm() {
                 variant="gradient"
                 size="xl"
                 className="w-full"
-                isLoading={isSubmitting}
-                loadingText="Signing in..."
+                isLoading={isSubmitting }
+                // loadingText="Signing in..."
             >
                 sign in
             </Button>
@@ -107,7 +107,7 @@ export function SignInForm() {
 
 
             <Link
-                href="/sign-up"
+                href="/register"
                 className="flex h-12 w-full items-center justify-center rounded-lg border border-gray-300 bg-transparent px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
             >
                 Register your company

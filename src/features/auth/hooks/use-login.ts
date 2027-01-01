@@ -94,10 +94,18 @@ export function useLogin() {
       });
 
       // Role-aware redirect: read the freshly created session (its JWT holds
-      // the organization role resolved from the backend memberships) and send
-      // the user to their own dashboard — never a hardcoded /admin.
+      // the platform-admin flag and the organization role resolved from the
+      // backend memberships) and send the user to their own dashboard — never
+      // a hardcoded /admin.
       const session = await getSession();
       const role = session?.user?.role;
+      const isPlatformAdmin = session?.user?.isPlatformAdmin === true;
+
+      if (isPlatformAdmin) {
+        toast.success(t("loginSuccess"));
+        router.push("/platform-admin");
+        return true;
+      }
 
       if (!role) {
         // Authenticated, but the account has no eligible membership.

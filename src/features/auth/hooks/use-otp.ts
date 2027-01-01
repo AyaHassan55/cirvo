@@ -34,10 +34,17 @@ export function useVerifyLoginOtp() {
       await verifyOtp(code);
       await queryClient.invalidateQueries({ queryKey: authKeys.me() });
 
-      // Role-aware redirect: the OTP session JWT carries the organization
-      // role derived from the backend memberships.
+      // Role-aware redirect: the OTP session JWT carries the platform-admin
+      // flag and the organization role derived from the backend memberships.
       const session = await getSession();
       const role = session?.user?.role;
+      const isPlatformAdmin = session?.user?.isPlatformAdmin === true;
+
+      if (isPlatformAdmin) {
+        toast.success(t("otpVerified"));
+        router.push("/platform-admin");
+        return true;
+      }
 
       if (!role) {
         toast.error(t("noOrganizationAccess"));

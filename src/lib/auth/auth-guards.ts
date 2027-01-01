@@ -141,9 +141,11 @@ export async function requireGuest(redirectTo?: string) {
             user,
             redirectTo:
                 redirectTo ??
-                (resolved
-                    ? dashboardPathForRole(resolved.role)
-                    : "/"),
+                (user.isPlatformAdmin
+                    ? "/platform-admin"
+                    : resolved
+                      ? dashboardPathForRole(resolved.role)
+                      : "/"),
         };
     }
 
